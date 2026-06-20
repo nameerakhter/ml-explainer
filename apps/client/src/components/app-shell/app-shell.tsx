@@ -2,6 +2,7 @@ import { Link } from '@tanstack/react-router'
 import {
   ContrastIcon,
   Home,
+  LineChartIcon,
   MoonIcon,
   SearchIcon,
   SunIcon,
@@ -102,6 +103,9 @@ export default function AppShell({ children }: AppShellProps) {
                 <NavLink icon={<Home />} to="/">
                   Home
                 </NavLink>
+                <NavLink to="/logistic-regression" icon={<LineChartIcon />}>
+                  Logistic Regression
+                </NavLink>
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
@@ -194,6 +198,14 @@ export default function AppShell({ children }: AppShellProps) {
             <CommandItem asChild>
               <Link to="/" onClick={() => setCommandOpen(false)}>
                 Home
+              </Link>
+            </CommandItem>
+            <CommandItem asChild>
+              <Link
+                to="/logistic-regression"
+                onClick={() => setCommandOpen(false)}
+              >
+                Logistic Regression
               </Link>
             </CommandItem>
           </CommandGroup>

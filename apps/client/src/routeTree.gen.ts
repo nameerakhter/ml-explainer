@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -21,24 +22,33 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppLogisticRegressionIndexRoute =
+  AppLogisticRegressionIndexRouteImport.update({
+    id: '/logistic-regression/',
+    path: '/logistic-regression/',
+    getParentRoute: () => AppRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
+  '/logistic-regression': typeof AppLogisticRegressionIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
+  '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/logistic-regression/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/_app' | '/_app/'
+  to: '/' | '/logistic-regression'
+  id: '__root__' | '/_app' | '/_app/' | '/_app/logistic-regression/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -61,15 +71,24 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/logistic-regression/': {
+      id: '/_app/logistic-regression/'
+      path: '/logistic-regression'
+      fullPath: '/logistic-regression/'
+      preLoaderRoute: typeof AppLogisticRegressionIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
