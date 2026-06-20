@@ -3,7 +3,6 @@ FROM oven/bun:1.3.12-alpine AS base
 WORKDIR /app
 
 COPY package.json .
-COPY apps/server/package.json apps/server/package.json
 COPY apps/client/package.json apps/client/package.json
 COPY packages/config/package.json packages/config/package.json
 COPY bun.lock bun.lock
@@ -13,9 +12,6 @@ RUN bun install --frozen-lockfile
 COPY . .
 
 FROM base AS build
-
-ARG VITE_API_BASE_URL
-ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
 
 RUN bun run build --filter @repo/client
 
