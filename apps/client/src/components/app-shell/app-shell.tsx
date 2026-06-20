@@ -5,6 +5,7 @@ import {
   LineChartIcon,
   MoonIcon,
   SearchIcon,
+  SigmaIcon,
   SunIcon,
 } from 'lucide-react'
 import { useState } from 'react'
@@ -106,6 +107,9 @@ export default function AppShell({ children }: AppShellProps) {
                 <NavLink to="/logistic-regression" icon={<LineChartIcon />}>
                   Logistic Regression
                 </NavLink>
+                <NavLink to="/support-vector-machines" icon={<SigmaIcon />}>
+                  Support Vector Machines
+                </NavLink>
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
@@ -206,6 +210,14 @@ export default function AppShell({ children }: AppShellProps) {
                 onClick={() => setCommandOpen(false)}
               >
                 Logistic Regression
+              </Link>
+            </CommandItem>
+            <CommandItem asChild>
+              <Link
+                to="/support-vector-machines"
+                onClick={() => setCommandOpen(false)}
+              >
+                Support Vector Machines
               </Link>
             </CommandItem>
           </CommandGroup>

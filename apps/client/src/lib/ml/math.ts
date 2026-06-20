@@ -1,3 +1,9 @@
+export type Point2D = {
+  x: number
+  y: number
+  label: 0 | 1
+}
+
 export function sigmoid(z: number): number {
   if (z > 20) return 1
   if (z < -20) return 0
@@ -68,4 +74,23 @@ export function gradientDescentStep(
     weight: weight - (learningRate / n) * weightGradient,
     bias: bias - (learningRate / n) * biasGradient,
   }
+}
+
+export function rbfKernel(
+  x1: number,
+  y1: number,
+  x2: number,
+  y2: number,
+  gamma: number,
+) {
+  const distanceSquared = (x1 - x2) ** 2 + (y1 - y2) ** 2
+  return Math.exp(-gamma * distanceSquared)
+}
+
+export function linearDecisionValue(x: number, y: number, w: number, b: number) {
+  return w * x + b * y - 1
+}
+
+export function hingeLoss(margin: number) {
+  return Math.max(0, 1 - margin)
 }

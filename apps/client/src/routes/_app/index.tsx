@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { BrainCircuitIcon, LineChartIcon } from 'lucide-react'
+import { BrainCircuitIcon, LineChartIcon, SigmaIcon } from 'lucide-react'
 
 import {
   Breadcrumb,
@@ -23,6 +23,14 @@ const TOPICS = [
     href: '/logistic-regression',
     icon: LineChartIcon,
     color: 'from-chart-1/20 to-primary/10',
+  },
+  {
+    title: 'Support Vector Machines',
+    description:
+      'Maximum-margin classifiers, support vectors, soft margin, hinge loss, and the kernel trick.',
+    href: '/support-vector-machines',
+    icon: SigmaIcon,
+    color: 'from-chart-2/20 to-chart-3/10',
   },
 ] as const
 
