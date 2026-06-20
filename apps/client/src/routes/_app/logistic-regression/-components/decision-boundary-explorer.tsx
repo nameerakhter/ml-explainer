@@ -1,6 +1,6 @@
 import * as d3 from 'd3'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { HyperparameterNotes, InteractivePanel } from '@/components/ml-explainer'
 import { MathFormula } from '@/components/ml-explainer/math'
 import { Button } from '@/components/ui/button'
 import { Label } from '@/components/ui/label'
@@ -224,6 +224,19 @@ export default function DecisionBoundaryExplorer({
             Good fit
           </Button>
         </div>
+
+        <HyperparameterNotes
+          notes={[
+            {
+              name: 'Weight (w)',
+              text: 'Sets how much email length affects the spam score. A higher weight means longer emails are more likely labeled spam (if positive). It also moves the decision boundary — the vertical line where the model switches from "not spam" to "spam."',
+            },
+            {
+              name: 'Bias (b)',
+              text: 'Shifts the decision boundary without changing how strongly length matters. A more negative bias pushes the boundary right (fewer emails called spam); a more positive bias pushes it left (more emails called spam).',
+            },
+          ]}
+        />
       </div>
     </InteractivePanel>
   )

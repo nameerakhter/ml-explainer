@@ -1,6 +1,6 @@
 import * as d3 from 'd3'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { HyperparameterNotes, InteractivePanel } from '@/components/ml-explainer'
 import { MathFormula } from '@/components/ml-explainer/math'
 import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
@@ -158,11 +158,6 @@ export default function MarginExplorer({
               onValueChange={([value]) => onSlopeChange(value)}
             />
           </div>
-          <p className="text-muted-foreground text-xs/relaxed ">
-            Orange rings mark support vectors — the points that lie on the
-            margin and define the boundary. A good boundary balances margin
-            width with correct classification.
-          </p>
           <div className="flex flex-col gap-1 text-xs">
             <span className="flex items-center gap-2">
               <span className="size-3 rounded-full bg-ml-class-0" />
@@ -179,6 +174,15 @@ export default function MarginExplorer({
           </div>
         </div>
       </div>
+
+      <HyperparameterNotes
+        notes={[
+          {
+            name: 'Boundary slope',
+            text: 'The angle of the line that separates the two classes. An SVM picks the slope that gives the widest gap (margin) between classes while still separating them. A bad slope either misclassifies points or leaves a narrow margin that may not generalize well.',
+          },
+        ]}
+      />
     </InteractivePanel>
   )
 }

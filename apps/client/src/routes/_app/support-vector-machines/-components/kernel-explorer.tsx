@@ -1,6 +1,6 @@
 import * as d3 from 'd3'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { HyperparameterNotes, InteractivePanel } from '@/components/ml-explainer'
 import { MathFormula } from '@/components/ml-explainer/math'
 import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
@@ -155,14 +155,17 @@ export default function KernelExplorer({
               onValueChange={([value]) => onGammaChange(value)}
             />
           </div>
-          <p className="text-muted-foreground text-xs/relaxed ">
-            The RBF kernel{' '}
-            <MathFormula>{'K(x, x\') = \\exp(-\\gamma \\|x - x\'\\|^2)'}</MathFormula>{' '}
-            measures similarity to support vectors. Large γ fits tightly;
-            small γ yields a smoother boundary.
-          </p>
         </div>
       </div>
+
+      <HyperparameterNotes
+        notes={[
+          {
+            name: 'γ (gamma)',
+            text: 'Controls how far each training point\'s influence reaches. A high γ means each point only affects a small nearby area, creating a tight, wiggly boundary that can overfit. A low γ spreads influence wider, producing a smoother boundary that may miss fine detail but generalizes better.',
+          },
+        ]}
+      />
     </InteractivePanel>
   )
 }

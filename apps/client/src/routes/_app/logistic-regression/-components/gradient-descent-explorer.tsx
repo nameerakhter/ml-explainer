@@ -1,7 +1,7 @@
 import * as d3 from 'd3'
 import { useState } from 'react'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { HyperparameterNotes, InteractivePanel } from '@/components/ml-explainer'
 import { MathFormula } from '@/components/ml-explainer/math'
 import { Button } from '@/components/ui/button'
 import { SPAM_DATA } from '@/lib/ml/data'
@@ -200,6 +200,19 @@ export default function GradientDescentExplorer({
           Current model:{' '}
           <MathFormula>{`\\hat{p} = \\sigma(${weight.toFixed(2)} \\cdot x + ${bias.toFixed(2)})`}</MathFormula>
         </p>
+
+        <HyperparameterNotes
+          notes={[
+            {
+              name: 'Weight (w) and bias (b)',
+              text: 'These are the values the model learns. Gradient descent adjusts them step by step to lower log loss — nudging weight and bias in the direction that makes better predictions on the training data.',
+            },
+            {
+              name: 'Learning rate (η)',
+              text: 'Controls how big each update step is. A larger rate learns faster but can overshoot the best values. A smaller rate is steadier but needs more steps. This demo uses a fixed rate of 2.',
+            },
+          ]}
+        />
       </div>
     </InteractivePanel>
   )

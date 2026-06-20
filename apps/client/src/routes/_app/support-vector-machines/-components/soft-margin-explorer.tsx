@@ -1,6 +1,6 @@
 import * as d3 from 'd3'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { HyperparameterNotes, InteractivePanel } from '@/components/ml-explainer'
 import { MathFormula } from '@/components/ml-explainer/math'
 import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
@@ -157,13 +157,17 @@ export default function SoftMarginExplorer({
             <p className="text-muted-foreground text-xs">Margin violations</p>
             <p className="text-lg font-semibold">{misclassified}</p>
           </div>
-          <p className="text-muted-foreground text-xs/relaxed ">
-            Small C → wider margin, more slack. Large C → narrower margin,
-            fewer errors allowed. C controls the hinge-loss penalty for
-            misclassified points.
-          </p>
         </div>
       </div>
+
+      <HyperparameterNotes
+        notes={[
+          {
+            name: 'C (regularization)',
+            text: 'Balances margin width against training errors. A high C punishes mistakes heavily — the model keeps a tight margin and tries to classify every point correctly (can overfit noisy data). A low C allows more points inside the margin or on the wrong side, giving a wider, simpler boundary that may generalize better.',
+          },
+        ]}
+      />
     </InteractivePanel>
   )
 }

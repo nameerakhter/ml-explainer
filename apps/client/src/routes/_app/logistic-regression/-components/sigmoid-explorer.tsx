@@ -1,6 +1,6 @@
 import * as d3 from 'd3'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { HyperparameterNotes, InteractivePanel } from '@/components/ml-explainer'
 import { MathFormula } from '@/components/ml-explainer/math'
 import { Label } from '@/components/ui/label'
 import { Slider } from '@/components/ui/slider'
@@ -178,12 +178,21 @@ export default function SigmoidExplorer({
               onValueChange={([value]) => onBiasChange(value)}
             />
           </div>
-          <p className="text-muted-foreground text-xs/relaxed ">
-            Steeper weight shifts the transition; bias moves it left or right.
-            Output is always between 0 and 1.
-          </p>
         </div>
       </div>
+
+      <HyperparameterNotes
+        notes={[
+          {
+            name: 'Weight (w)',
+            text: 'Controls how strongly the input affects the predicted probability. A larger weight makes the S-curve steeper — small changes in x cause bigger jumps in probability. A positive weight means higher x pushes toward class 1; a negative weight pushes toward class 0. If weight is 0, the model ignores the feature.',
+          },
+          {
+            name: 'Bias (b)',
+            text: 'Shifts the curve left or right without changing its steepness. It sets the model\'s baseline: where the predicted probability is 0.5 before the feature value matters. Think of it as the default tendency toward one class.',
+          },
+        ]}
+      />
     </InteractivePanel>
   )
 }
