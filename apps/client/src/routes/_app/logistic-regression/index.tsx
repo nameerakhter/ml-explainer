@@ -23,13 +23,14 @@ import {
 } from '@/components/ui/breadcrumb'
 
 const SECTIONS = [
-  { id: 'introduction', title: 'Introduction' },
+  { id: 'start-here', title: 'Start Here' },
+  { id: 'from-regression', title: 'From a Line to a Probability' },
   { id: 'sigmoid', title: 'The Sigmoid' },
   { id: 'decision-boundary', title: 'Decision Boundary' },
-  { id: 'evaluation', title: 'Model Evaluation' },
-  { id: 'learning', title: 'Learning Coefficients' },
-  { id: 'interpretation', title: 'Interpretation' },
-  { id: 'assumptions', title: 'Assumptions' },
+  { id: 'evaluation', title: 'Measuring Mistakes' },
+  { id: 'learning', title: 'Learning with Gradient Descent' },
+  { id: 'interpretation', title: 'Reading the Weights' },
+  { id: 'assumptions', title: 'When to Use It' },
 ]
 
 export const Route = createFileRoute('/_app/logistic-regression/')({
@@ -61,67 +62,117 @@ function LogisticRegressionPage() {
 
       <ExplainerHero
         title="Logistic Regression"
-        subtitle="A Visual Introduction To Binary Classification"
+        subtitle="From a straight line to yes-or-no predictions"
         author="ML Explainer"
         date="June 2026"
       />
 
       <ExplainerArticle sections={SECTIONS}>
-        <ExplainerSection id="introduction" title="Introduction">
+        <ExplainerSection id="start-here" title="Start Here">
           <p>
-            Logistic regression is a supervised classification algorithm that
-            models the probability of a binary outcome (0 or 1) as a function of
-            one or more input features. Despite its name, it is a{' '}
-            <strong>classification</strong> method — not regression — because
-            the output is a probability bounded between 0 and 1.
+            Machine learning starts with a simple idea: look at examples, learn a
+            pattern, and use that pattern on new examples. When each example
+            comes with a correct answer, we call that{' '}
+            <strong>supervised learning</strong>.
           </p>
           <p>
-            The model assumes a linear relationship between features and the{' '}
-            <em>log-odds</em> of the outcome, then passes that linear
-            combination through a sigmoid function to produce a probability:
+            Think of predicting whether an email is spam. Each email gives you
+            some numbers you can measure — how long it is, how many links it has,
+            and so on. Those measured values are your <strong>features</strong>{' '}
+            (we write them as <MathFormula>{'x'}</MathFormula>). The answer you
+            want — spam or not spam — is the <strong>label</strong> (we write it
+            as <MathFormula>{'y'}</MathFormula>, usually 0 or 1).
           </p>
-          <MathFormula block>
-            {'P(y=1 \\mid x) = \\sigma(w^\\top x + b) = \\frac{1}{1 + e^{-(w^\\top x + b)}}'}
-          </MathFormula>
-          <p>where:</p>
+          <p>
+            Before classification, Andrew Ng&apos;s course builds intuition with{' '}
+            <strong>linear regression</strong>: predict a number, like a house
+            price, using a straight-line formula. The model has two knobs you
+            learn from data:
+          </p>
           <ul className="list-disc space-y-2 pl-6">
             <li>
-              <MathFormula>{'x'}</MathFormula> — input features (e.g., email length, patient
-              age)
+              <MathFormula>{'w'}</MathFormula> — the <strong>weight</strong>.
+              It says how much each feature matters.
             </li>
             <li>
-              <MathFormula>{'w'}</MathFormula> — learned weights (one per feature)
-            </li>
-            <li>
-              <MathFormula>{'b'}</MathFormula> — bias (intercept) term
-            </li>
-            <li>
-              <MathFormula>{'\\sigma'}</MathFormula> — the sigmoid function, squashing any
-              real number into (0, 1)
+              <MathFormula>{'b'}</MathFormula> — the <strong>bias</strong>. It
+              shifts the line up or down.
             </li>
           </ul>
           <p>
-            To make a hard classification, we compare the predicted probability
-            to a threshold (typically 0.5): if{' '}
-            <MathFormula>{'P(y=1 \\mid x) \\geq 0.5'}</MathFormula>, predict class 1;
-            otherwise predict class 0.
+            For one feature, the line looks like this:
+          </p>
+          <MathFormula block>{'\\hat{y} = w \\cdot x + b'}</MathFormula>
+          <p>
+            The hat on <MathFormula>{'\\hat{y}'}</MathFormula> means
+            &quot;predicted value.&quot; You pick <MathFormula>{'w'}</MathFormula>{' '}
+            and <MathFormula>{'b'}</MathFormula> by minimizing a{' '}
+            <strong>cost function</strong> — a score that says how far off your
+            predictions are — using <strong>gradient descent</strong>, which
+            nudges the knobs bit by bit until the error is small. Those same
+            ideas carry straight into logistic regression.
+          </p>
+        </ExplainerSection>
+
+        <ExplainerSection id="from-regression" title="From a Line to a Probability">
+          <p>
+            Logistic regression is for <strong>classification</strong>: the label
+            is 0 or 1, not a free-ranging number like price. Despite the name,
+            it is not linear regression — but it reuses the same building
+            blocks: features <MathFormula>{'x'}</MathFormula>, weights{' '}
+            <MathFormula>{'w'}</MathFormula>, and bias{' '}
+            <MathFormula>{'b'}</MathFormula>.
+          </p>
+          <p>
+            We still compute a score with a line:
+          </p>
+          <MathFormula block>{'z = w \\cdot x + b'}</MathFormula>
+          <p>
+            A plain line can output any number — 5, −200, 0.3. That is fine for
+            house prices, but not for &quot;probability of spam.&quot; A
+            probability must stay between 0 and 1. So we pass{' '}
+            <MathFormula>{'z'}</MathFormula> through the{' '}
+            <strong>sigmoid</strong> function:
+          </p>
+          <MathFormula block>
+            {'P(y=1 \\mid x) = \\sigma(z) = \\frac{1}{1 + e^{-z}}'}
+          </MathFormula>
+          <p>
+            Now the output is always between 0 and 1. We read it as &quot;how
+            likely is class 1?&quot; To pick a class, compare to a threshold —
+            usually 0.5: if the probability is 0.5 or higher, predict 1;
+            otherwise predict 0.
           </p>
         </ExplainerSection>
 
         <ExplainerSection id="sigmoid" title="The Sigmoid Function">
           <p>
-            The sigmoid (logistic) function is what makes logistic regression
-            work for classification. It takes any real-valued score{' '}
-            <MathFormula>{'z = w \\cdot x + b'}</MathFormula> and maps it smoothly to a
-            probability:
+            The sigmoid squashes any real number into the range (0, 1). That is
+            its whole job.
           </p>
           <MathFormula block>{'\\sigma(z) = \\frac{1}{1 + e^{-z}}'}</MathFormula>
           <p>
-            Key properties: when <MathFormula>{'z \\to +\\infty'}</MathFormula>,{' '}
-            <MathFormula>{'\\sigma(z) \\to 1'}</MathFormula>; when{' '}
-            <MathFormula>{'z \\to -\\infty'}</MathFormula>, <MathFormula>{'\\sigma(z) \\to 0'}</MathFormula>
-            ; and <MathFormula>{'\\sigma(0) = 0.5'}</MathFormula>. The curve is always
-            S-shaped, never exceeding the (0, 1) interval.
+            A few values to anchor your intuition:
+          </p>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>
+              When <MathFormula>{'z'}</MathFormula> is large and positive,{' '}
+              <MathFormula>{'\\sigma(z)'}</MathFormula> gets close to 1.
+            </li>
+            <li>
+              When <MathFormula>{'z'}</MathFormula> is large and negative,{' '}
+              <MathFormula>{'\\sigma(z)'}</MathFormula> gets close to 0.
+            </li>
+            <li>
+              When <MathFormula>{'z = 0'}</MathFormula>,{' '}
+              <MathFormula>{'\\sigma(z) = 0.5'}</MathFormula> — exactly
+              undecided.
+            </li>
+          </ul>
+          <p>
+            Move the sliders below. You are changing <MathFormula>{'w'}</MathFormula>{' '}
+            and <MathFormula>{'b'}</MathFormula>, which changes{' '}
+            <MathFormula>{'z'}</MathFormula>, which changes the S-shaped curve.
           </p>
           <SigmoidExplorer
             weight={weight}
@@ -133,17 +184,22 @@ function LogisticRegressionPage() {
 
         <ExplainerSection id="decision-boundary" title="Decision Boundary">
           <p>
-            Consider predicting whether an email is spam based on its length.
-            Each point below is one email: blue circles are not spam (0), red
-            circles are spam (1). The S-curve shows the model&apos;s predicted
-            probability, and the vertical dashed line marks the{' '}
-            <strong>decision boundary</strong> — where{' '}
-            <MathFormula>{'P(y=1) = 0.5'}</MathFormula>.
+            Each dot below is one email. Blue means not spam (0), red means spam
+            (1). The S-curve is the model&apos;s predicted probability. The
+            dashed vertical line is the <strong>decision boundary</strong> — where
+            the model says &quot;50% spam, 50% not spam.&quot;
           </p>
           <p>
-            Adjust the weight and bias sliders. A weight of zero means the model
-            ignores the feature entirely (predicting ~0.5 for everything). A
-            positive weight means longer emails are more likely classified as
+            That boundary sits where <MathFormula>{'z = 0'}</MathFormula>, which
+            means <MathFormula>{'w \\cdot x + b = 0'}</MathFormula>. So even
+            though we output a probability, the split between classes is still a
+            line — the same kind of object you saw in linear regression, just
+            used differently.
+          </p>
+          <p>
+            Try the sliders. If <MathFormula>{'w = 0'}</MathFormula>, the feature
+            is ignored and every email gets about 50%. A positive{' '}
+            <MathFormula>{'w'}</MathFormula> means longer emails lean toward
             spam.
           </p>
           <DecisionBoundaryExplorer
@@ -154,47 +210,53 @@ function LogisticRegressionPage() {
           />
         </ExplainerSection>
 
-        <ExplainerSection id="evaluation" title="Model Evaluation">
+        <ExplainerSection id="evaluation" title="Measuring Mistakes">
           <p>
-            For classification, we need loss functions suited to probabilities.
-            The standard choice is <strong>log loss</strong> (binary
-            cross-entropy), which penalizes confident wrong predictions
-            heavily:
+            For regression, we often use squared error: how far is{' '}
+            <MathFormula>{'\\hat{y}'}</MathFormula> from the true{' '}
+            <MathFormula>{'y'}</MathFormula>? That works when{' '}
+            <MathFormula>{'y'}</MathFormula> is a number. For classification,
+            squared error on probabilities gives a wobbly cost surface and is a
+            poor fit. Instead, logistic regression uses{' '}
+            <strong>log loss</strong> (also called binary cross-entropy):
           </p>
           <MathFormula block>
             {'\\mathcal{L} = -\\frac{1}{n} \\sum_{i=1}^{n} \\left[ y_i \\log(\\hat{p}_i) + (1 - y_i) \\log(1 - \\hat{p}_i) \\right]'}
           </MathFormula>
           <p>
-            When the true label is 1, loss decreases as predicted probability
-            approaches 1. When the true label is 0, loss decreases as predicted
-            probability approaches 0. Confident mistakes are punished
-            exponentially.
+            In plain terms: if the true label is 1, push{' '}
+            <MathFormula>{'\\hat{p}'}</MathFormula> toward 1. If the true label
+            is 0, push it toward 0. Confident wrong answers hurt a lot — which
+            is what we want.
           </p>
           <LogLossExplorer />
           <p>
-            Other metrics include <strong>accuracy</strong> (fraction of correct
-            predictions), <strong>precision</strong> and <strong>recall</strong>{' '}
-            (especially important for imbalanced classes), and{' '}
-            <strong>AUC-ROC</strong> (area under the receiver operating
-            characteristic curve, measuring ranking quality across all
-            thresholds).
+            Once the model is trained, you might also track{' '}
+            <strong>accuracy</strong> (how often it is right),{' '}
+            <strong>precision</strong> and <strong>recall</strong> (useful when
+            one class is rare), or <strong>AUC-ROC</strong> (how well it ranks
+            examples). Log loss is what we minimize while learning; the others
+            help you judge the finished model.
           </p>
         </ExplainerSection>
 
-        <ExplainerSection id="learning" title="Learning Coefficients">
+        <ExplainerSection id="learning" title="Learning with Gradient Descent">
           <p>
-            We find optimal weights by minimizing average log loss. Since there
-            is no closed-form solution (unlike ordinary least squares), we use
-            iterative optimization — most commonly <strong>gradient descent</strong>
-            :
+            There is no simple closed-form formula for logistic regression like
+            there is for basic linear regression. So we learn{' '}
+            <MathFormula>{'w'}</MathFormula> and <MathFormula>{'b'}</MathFormula>{' '}
+            the same way Andrew Ng introduces it for every model: repeat
+            gradient descent on the cost function.
           </p>
           <MathFormula block>
             {'w \\leftarrow w - \\eta \\cdot \\frac{1}{n} \\sum_{i=1}^{n} (\\hat{p}_i - y_i) \\, x_i'}
           </MathFormula>
           <p>
-            where <MathFormula>{'\\eta'}</MathFormula> is the learning rate. Each step nudges
-            weights in the direction that reduces loss. Click the buttons below
-            to run gradient descent steps and watch the S-curve fit the data.
+            <MathFormula>{'\\eta'}</MathFormula> is the <strong>learning rate</strong>{' '}
+            — how big each step is. Too large and you overshoot; too small and
+            learning crawls. Each step moves <MathFormula>{'w'}</MathFormula> in
+            the direction that lowers log loss. Click below to watch the curve
+            fit the data step by step.
           </p>
           <GradientDescentExplorer
             weight={weight}
@@ -204,81 +266,97 @@ function LogisticRegressionPage() {
           />
         </ExplainerSection>
 
-        <ExplainerSection id="interpretation" title="Interpretation">
+        <ExplainerSection id="interpretation" title="Reading the Weights">
           <p>
-            One of logistic regression&apos;s strengths is interpretability. The
-            coefficients relate to <strong>odds ratios</strong>. For a single
-            feature <MathFormula>{'x_j'}</MathFormula>:
+            A nice thing about logistic regression: the weights tell a story.
+            Inside the model, features combine on a log-odds scale:
           </p>
           <MathFormula block>
-            {'\\log\\left(\\frac{P(y=1)}{1 - P(y=1)}\\right) = w^\\top x + b'}
+            {'\\log\\left(\\frac{P(y=1)}{1 - P(y=1)}\\right) = w \\cdot x + b'}
           </MathFormula>
           <p>
-            A one-unit increase in <MathFormula>{'x_j'}</MathFormula> multiplies the odds of
-            class 1 by <MathFormula>{'e^{w_j}'}</MathFormula>. If{' '}
-            <MathFormula>{'w_j = 0.7'}</MathFormula>, the odds increase by a factor of{' '}
-            <MathFormula>{'e^{0.7} \\approx 2.01'}</MathFormula> — roughly doubling the odds
-            of the positive class, holding other features fixed.
-          </p>
-          <p>
-            The sign of <MathFormula>{'w_j'}</MathFormula> tells you direction (positive
-            association vs. negative), and the magnitude tells you strength on
-            the log-odds scale. For categorical features, each level is
-            typically one-hot encoded with its own coefficient.
-          </p>
-        </ExplainerSection>
-
-        <ExplainerSection id="assumptions" title="Assumptions">
-          <p>
-            In statistical settings, logistic regression carries several
-            assumptions. In machine learning practice, predictive performance on
-            held-out data matters most:
+            You do not need to live in log-odds every day. The practical
+            takeaway is simpler:
           </p>
           <ul className="list-disc space-y-2 pl-6">
             <li>
-              <strong>Log-linear odds:</strong> Features combine linearly on the
-              log-odds scale (the link function is logit).
+              The <strong>sign</strong> of <MathFormula>{'w_j'}</MathFormula>{' '}
+              tells you direction — does bigger{' '}
+              <MathFormula>{'x_j'}</MathFormula> push toward class 1 or away from
+              it?
             </li>
             <li>
-              <strong>Independence:</strong> Observations are independent of one
-              another.
-            </li>
-            <li>
-              <strong>No perfect multicollinearity:</strong> Features should not
-              be perfectly correlated.
-            </li>
-            <li>
-              <strong>Large sample size:</strong> Maximum likelihood estimates
-              are more reliable with sufficient data.
+              The <strong>size</strong> of <MathFormula>{'w_j'}</MathFormula>{' '}
+              tells you strength — how much that feature moves the score.
             </li>
           </ul>
           <p>
-            When assumptions are violated, consider feature engineering,
-            regularization (L1/L2), or alternative models. If the decision
-            boundary is clearly non-linear, kernel methods or neural networks
-            may fit better — see our{' '}
+            Example: if <MathFormula>{'w_j = 0.7'}</MathFormula>, increasing{' '}
+            <MathFormula>{'x_j'}</MathFormula> by 1 multiplies the odds of class 1
+            by <MathFormula>{'e^{0.7} \\approx 2'}</MathFormula> — about double,
+            holding everything else fixed.
+          </p>
+        </ExplainerSection>
+
+        <ExplainerSection id="assumptions" title="When to Use It">
+          <p>
+            Logistic regression works best when:
+          </p>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>
+              You have labeled examples (supervised learning).
+            </li>
+            <li>
+              The decision boundary is roughly linear — a line (or flat plane in
+              higher dimensions) can separate the classes well enough.
+            </li>
+            <li>
+              You want probabilities, not just yes/no labels.
+            </li>
+            <li>
+              You care about understanding which features push the prediction
+              up or down.
+            </li>
+          </ul>
+          <p>
+            It struggles when classes overlap heavily or the boundary is clearly
+            curved. In those cases, a model that cares about geometry and margin
+            — like a{' '}
             <Link
               to="/support-vector-machines"
               className="text-primary font-medium hover:underline"
             >
-              Support Vector Machines
+              Support Vector Machine
             </Link>{' '}
-            explainer.
+            — may fit better. The vocabulary stays the same: features{' '}
+            <MathFormula>{'x'}</MathFormula>, weights <MathFormula>{'w'}</MathFormula>
+            , bias <MathFormula>{'b'}</MathFormula>, and a line that splits the
+            data.
           </p>
         </ExplainerSection>
       </ExplainerArticle>
 
       <footer className="border-border text-muted-foreground border-t px-6 py-8 text-center text-sm">
         <p>
-          Inspired by{' '}
+          Pedagogy inspired by{' '}
+          <a
+            href="https://www.youtube.com/playlist?list=PLkDaE6sCZn6FNC6YRfRQc_FbeQrF8BwGI"
+            className="text-primary hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Andrew Ng&apos;s Machine Learning Specialization
+          </a>
+          . Visual style influenced by{' '}
           <a
             href="https://mlu-explain.github.io/linear-regression/"
             className="text-primary hover:underline"
             target="_blank"
             rel="noopener noreferrer"
           >
-            MLU-Explain: Linear Regression
+            MLU-Explain
           </a>
+          .
         </p>
       </footer>
     </div>
