@@ -1,22 +1,16 @@
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import {
-  BellIcon,
-  ChevronsUpDownIcon,
   ContrastIcon,
-  FolderIcon,
-  FolderKanbanIcon,
   Home,
+  LineChartIcon,
   MoonIcon,
   SearchIcon,
-  SettingsIcon,
+  SigmaIcon,
   SunIcon,
 } from 'lucide-react'
 import { useState } from 'react'
 import { useHotkeys } from 'react-hotkeys-hook'
-import { toast } from 'sonner'
 
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar'
 import {
   CommandDialog,
   CommandEmpty,
@@ -28,22 +22,14 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from '../ui/dropdown-menu'
 import { InputGroup, InputGroupAddon } from '../ui/input-group'
 import { Kbd } from '../ui/kbd'
 import { Logo } from '../ui/logo'
 
-import MenuGroup from './components/menu-group'
 import NavLink from './components/nav-link'
-import ShowForUserRole from './components/show-for-user-role'
 
 import {
   Sidebar,
@@ -60,18 +46,11 @@ import {
   SidebarProvider,
   SidebarTrigger,
 } from '@/components/ui/sidebar'
-import { useIsMobile } from '@/hooks/use-mobile'
 import { useTheme } from '@/hooks/use-theme'
-import { authClient, type User } from '@/lib/auth'
-import { getErrorMessage, getInitials, invariant } from '@/lib/utils'
 
-type AppShellProps = React.PropsWithChildren<{ user: User }>
+type AppShellProps = React.PropsWithChildren
 
-export default function AppShell({ user, children }: AppShellProps) {
-  const userRole = user.role
-  invariant(userRole, 'user role should be present')
-
-  const isMobile = useIsMobile()
+export default function AppShell({ children }: AppShellProps) {
   const { theme, setTheme } = useTheme()
 
   const [commandOpen, setCommandOpen] = useState(false)
@@ -87,26 +66,6 @@ export default function AppShell({ user, children }: AppShellProps) {
       enableOnContentEditable: false,
     },
   )
-
-  const navigate = useNavigate()
-
-  const queryClient = useQueryClient()
-  const signOutMutation = useMutation({
-    mutationFn: () => {
-      return authClient.signOut()
-    },
-    onSuccess: () => {
-      toast.success('Signed out successfully')
-      queryClient.clear()
-      navigate({ to: '/login', replace: true })
-    },
-    onError: (error) => {
-      const errorMessage = getErrorMessage(error)
-      toast.error('Failed to sign out', {
-        description: errorMessage,
-      })
-    },
-  })
 
   return (
     <SidebarProvider
@@ -126,11 +85,9 @@ export default function AppShell({ user, children }: AppShellProps) {
                     <Logo className="size-12" />
                   </div>
                   <div className="grid flex-1 text-left text-sm/tight ">
-                    <span className="truncate font-semibold">
-                      Vite Full Stack
-                    </span>
+                    <span className="truncate font-semibold">ML Explainer</span>
                     <span className="truncate text-xs text-muted-foreground">
-                      Starter
+                      Visual ML Guides
                     </span>
                   </div>
                 </Link>
@@ -141,49 +98,18 @@ export default function AppShell({ user, children }: AppShellProps) {
 
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel>General</SidebarGroupLabel>
+            <SidebarGroupLabel>Explainers</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                <ShowForUserRole roles={['USER', 'OFFICER', 'SUPER_ADMIN']}>
-                  <>
-                    <NavLink icon={<Home />} to="/">
-                      Home
-                    </NavLink>
-                    <MenuGroup icon={<FolderKanbanIcon />} label="Projects">
-                      <ShowForUserRole
-                        roles={['USER', 'SUPER_ADMIN', 'OFFICER']}
-                      >
-                        <NavLink to="/projects" icon={<FolderIcon />}>
-                          All Projects
-                        </NavLink>
-                      </ShowForUserRole>
-                    </MenuGroup>
-                  </>
-                </ShowForUserRole>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-          <SidebarGroup>
-            <SidebarGroupLabel>Notifications</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <ShowForUserRole roles={['USER', 'SUPER_ADMIN', 'OFFICER']}>
-                  <NavLink to="/notifications" icon={<BellIcon />}>
-                    Notifications
-                  </NavLink>
-                </ShowForUserRole>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-          <SidebarGroup>
-            <SidebarGroupLabel>Account</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <ShowForUserRole roles={['USER', 'SUPER_ADMIN', 'OFFICER']}>
-                  <NavLink to="/settings" icon={<SettingsIcon />}>
-                    Settings
-                  </NavLink>
-                </ShowForUserRole>
+                <NavLink icon={<Home />} to="/">
+                  Home
+                </NavLink>
+                <NavLink to="/logistic-regression" icon={<LineChartIcon />}>
+                  Logistic Regression
+                </NavLink>
+                <NavLink to="/support-vector-machines" icon={<SigmaIcon />}>
+                  Support Vector Machines
+                </NavLink>
               </SidebarMenu>
             </SidebarGroupContent>
           </SidebarGroup>
@@ -195,97 +121,43 @@ export default function AppShell({ user, children }: AppShellProps) {
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                   <SidebarMenuButton size="lg">
-                    <Avatar className="size-8  rounded-lg">
-                      <AvatarImage
-                        src={user.image ?? undefined}
-                        alt={user.name}
-                      />
-                      <AvatarFallback className="rounded-full text-xs">
-                        {getInitials(user.name)}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="grid flex-1 text-left text-sm/tight ">
-                      <span className="truncate font-medium">{user.name}</span>
-                      <span className="truncate text-xs text-muted-foreground">
-                        {user.email}
+                    <div className="bg-muted flex size-8 items-center justify-center rounded-lg">
+                      <ContrastIcon className="size-4" />
+                    </div>
+                    <div className="grid flex-1 text-left text-sm/tight">
+                      <span className="truncate font-medium">Theme</span>
+                      <span className="truncate text-xs text-muted-foreground capitalize">
+                        {theme}
                       </span>
                     </div>
-                    <ChevronsUpDownIcon className="ml-auto size-4" />
                   </SidebarMenuButton>
                 </DropdownMenuTrigger>
-
                 <DropdownMenuContent
-                  className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
-                  side={isMobile ? 'bottom' : 'right'}
+                  className="w-(--radix-dropdown-menu-trigger-width) min-w-48 rounded-lg"
+                  side="right"
                   align="end"
                   sideOffset={4}
                 >
-                  <DropdownMenuLabel className="p-0 font-normal">
-                    <div className="flex items-center gap-2 px-1 py-1.5 text-left text-sm">
-                      <Avatar className="size-8  rounded-lg">
-                        {user.image ? (
-                          <AvatarImage src={user.image} alt={user.name} />
-                        ) : null}
-                        <AvatarFallback className="rounded-full text-xs">
-                          {getInitials(user.name)}
-                        </AvatarFallback>
-                      </Avatar>
-                      <div className="grid flex-1 text-left text-sm/tight ">
-                        <span className="truncate font-medium">
-                          {user.name}
-                        </span>
-                        <span className="truncate text-xs text-muted-foreground">
-                          {user.email}
-                        </span>
-                      </div>
-                    </div>
-                  </DropdownMenuLabel>
-
-                  <DropdownMenuSeparator />
-
-                  <DropdownMenuGroup>
-                    <DropdownMenuItem asChild>
-                      <Link to="/">Profile</Link>
-                    </DropdownMenuItem>
-                  </DropdownMenuGroup>
-
-                  <DropdownMenuSeparator />
-
-                  <DropdownMenuSub>
-                    <DropdownMenuSubTrigger>Theme</DropdownMenuSubTrigger>
-                    <DropdownMenuSubContent>
-                      <DropdownMenuItem
-                        onClick={() => setTheme('light')}
-                        className={theme === 'light' ? 'bg-muted' : undefined}
-                      >
-                        <span className="flex-1">Light</span>
-                        <SunIcon className="text-muted-foreground size-4" />
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => setTheme('dark')}
-                        className={theme === 'dark' ? 'bg-muted' : undefined}
-                      >
-                        <span className="flex-1">Dark</span>
-                        <MoonIcon className="text-muted-foreground size-4" />
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => setTheme('system')}
-                        className={theme === 'system' ? 'bg-muted' : undefined}
-                      >
-                        <span className="flex-1">System</span>
-                        <ContrastIcon className="text-muted-foreground size-4" />
-                      </DropdownMenuItem>
-                    </DropdownMenuSubContent>
-                  </DropdownMenuSub>
-
-                  <DropdownMenuSeparator />
-
                   <DropdownMenuItem
-                    onClick={() => {
-                      signOutMutation.mutate()
-                    }}
+                    onClick={() => setTheme('light')}
+                    className={theme === 'light' ? 'bg-muted' : undefined}
                   >
-                    Log out
+                    <span className="flex-1">Light</span>
+                    <SunIcon className="text-muted-foreground size-4" />
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => setTheme('dark')}
+                    className={theme === 'dark' ? 'bg-muted' : undefined}
+                  >
+                    <span className="flex-1">Dark</span>
+                    <MoonIcon className="text-muted-foreground size-4" />
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onClick={() => setTheme('system')}
+                    className={theme === 'system' ? 'bg-muted' : undefined}
+                  >
+                    <span className="flex-1">System</span>
+                    <ContrastIcon className="text-muted-foreground size-4" />
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
@@ -326,6 +198,29 @@ export default function AppShell({ user, children }: AppShellProps) {
         <CommandInput placeholder="Search for..." />
         <CommandList>
           <CommandEmpty>No results found</CommandEmpty>
+          <CommandGroup heading="Explainers">
+            <CommandItem asChild>
+              <Link to="/" onClick={() => setCommandOpen(false)}>
+                Home
+              </Link>
+            </CommandItem>
+            <CommandItem asChild>
+              <Link
+                to="/logistic-regression"
+                onClick={() => setCommandOpen(false)}
+              >
+                Logistic Regression
+              </Link>
+            </CommandItem>
+            <CommandItem asChild>
+              <Link
+                to="/support-vector-machines"
+                onClick={() => setCommandOpen(false)}
+              >
+                Support Vector Machines
+              </Link>
+            </CommandItem>
+          </CommandGroup>
           <CommandGroup heading="Theme">
             <CommandItem
               onSelect={() => {

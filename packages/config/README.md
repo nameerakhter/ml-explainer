@@ -1,6 +1,6 @@
 # @repo/config
 
-Shared tooling configuration for the vite-fullstack-starter monorepo. Provides base ESLint and Prettier settings consumed by the root, client, and server packages.
+Shared tooling configuration for the ml-explainer monorepo. Provides base ESLint and Prettier settings consumed by the root and client packages.
 
 See the [root README](../../README.md) for monorepo setup and workspace scripts.
 
@@ -28,7 +28,7 @@ export default defineConfig([
 ])
 ```
 
-The client adds React and React Hooks plugins on top of this base. The server uses the base config directly.
+The client adds React and React Hooks plugins on top of this base.
 
 **Prettier** — packages reference the shared config via their local `prettier.config.js`:
 
