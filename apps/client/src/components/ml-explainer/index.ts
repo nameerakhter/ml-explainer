@@ -1,4 +1,6 @@
 export { ExplainerArticle } from './explainer-article'
+export { ExplainerCallout } from './explainer-callout'
+export { ExplainerDiagram } from './explainer-diagram'
 export { ExplainerHero } from './explainer-hero'
 export { ExplainerSection } from './explainer-section'
 export { HyperparameterNotes } from './hyperparameter-notes'
