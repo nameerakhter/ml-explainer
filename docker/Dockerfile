@@ -2,10 +2,7 @@ FROM oven/bun:1.3.12-alpine AS base
 
 WORKDIR /app
 
-COPY package.json .
-COPY apps/client/package.json apps/client/package.json
-COPY packages/config/package.json packages/config/package.json
-COPY bun.lock bun.lock
+COPY package.json bun.lock ./
 
 RUN bun install --frozen-lockfile
 
@@ -13,24 +10,21 @@ COPY . .
 
 FROM base AS build
 
-RUN bun run build --filter @repo/client
+RUN bun run build
 
 FROM joseluisq/static-web-server:2.42.0-alpine AS release
 
 USER root
 RUN apk add --no-cache curl
 
-# create a non-root user and group
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
 
 WORKDIR /app
 
-COPY --from=build /app/apps/client/dist ./dist
+COPY --from=build /app/dist ./dist
 
-# change the ownership of the /app directory to the non-root user
 RUN chown -R appuser:appgroup /app
 
-# switch to the non-root user
 USER appuser
 
 EXPOSE 80
