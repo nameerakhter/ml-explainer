@@ -5,7 +5,7 @@ description: Frontend conventions for the Vite client app — component colocati
 
 # Frontend
 
-Apply these conventions for all work in `apps/client/src/`.
+Apply these conventions for all work in `src/`.
 
 ## Quick rules
 
