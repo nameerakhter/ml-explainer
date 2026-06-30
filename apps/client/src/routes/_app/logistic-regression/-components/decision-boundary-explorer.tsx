@@ -59,8 +59,8 @@ export default function DecisionBoundaryExplorer({
 
   return (
     <InteractivePanel
-      title="Fitting a Decision Boundary"
-      description="Classify emails as spam (1) or not spam (0) by email length"
+      title="Fit the spam filter"
+      description="Each dot is an email. Try to separate red (spam) from blue (inbox) by moving the boundary."
     >
       <div className="grid gap-6">
         <svg
