@@ -31,8 +31,8 @@ export default function HingeLossExplorer() {
 
   return (
     <InteractivePanel
-      title="Hinge Loss"
-      description="Zero loss when margin ≥ 1; linear penalty otherwise"
+      title="The hinge loss shape"
+      description="Flat at zero inside the safe zone (margin ≥ 1), then ramps up for mistakes"
     >
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
