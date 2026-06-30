@@ -1,14 +1,21 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
 import { useState } from 'react'
 
-
 import HingeLossExplorer from './-components/hinge-loss-explorer'
+import HingeLossIntuitionDiagram from './-components/hinge-loss-intuition-diagram'
 import KernelExplorer from './-components/kernel-explorer'
+import KernelTrickDiagram from './-components/kernel-trick-diagram'
 import MarginExplorer from './-components/margin-explorer'
+import MarginStreetDiagram from './-components/margin-street-diagram'
+import SoftMarginDialDiagram from './-components/soft-margin-dial-diagram'
 import SoftMarginExplorer from './-components/soft-margin-explorer'
+import SupportVectorFenceDiagram from './-components/support-vector-fence-diagram'
+import SvmApproachDiagram from './-components/svm-approach-diagram'
+import SvmUseCasesExplainer from './-components/svm-use-cases-explainer'
 
 import {
   ExplainerArticle,
+  ExplainerCallout,
   ExplainerHero,
   ExplainerSection,
   MathFormula,
@@ -23,7 +30,7 @@ import {
 } from '@/components/ui/breadcrumb'
 
 const SECTIONS = [
-  { id: 'start-here', title: 'Start Here' },
+  { id: 'start-here', title: 'The Big Picture' },
   { id: 'max-margin', title: 'The Widest Gap' },
   { id: 'support-vectors', title: 'The Points That Matter' },
   { id: 'soft-margin', title: 'When Data Overlaps' },
@@ -64,125 +71,167 @@ function SupportVectorMachinesPage() {
 
       <ExplainerHero
         title="Support Vector Machines"
-        subtitle="Find the line with the most breathing room"
+        subtitle="Draw the line with the most breathing room — from plant disease apps to text filters"
         author="ML Explainer"
         date="June 2026"
       />
 
       <ExplainerArticle sections={SECTIONS}>
-        <ExplainerSection id="start-here" title="Start Here">
+        <ExplainerSection id="start-here" title="The Big Picture">
           <p>
-            You already know the setup from{' '}
+            You already met one way to draw a yes-or-no boundary in our{' '}
             <Link
               to="/logistic-regression"
               className="text-primary font-medium hover:underline"
             >
               logistic regression
-            </Link>
-            : each example has features <MathFormula>{'x'}</MathFormula>, a
-            label <MathFormula>{'y'}</MathFormula> (0 or 1), and a decision
-            boundary where <MathFormula>{'w \\cdot x + b = 0'}</MathFormula>.
-            Logistic regression picks that line by fitting probabilities. A{' '}
-            <strong>Support Vector Machine</strong> (SVM) picks it a different
-            way — by geometry.
+            </Link>{' '}
+            guide: fit a probability curve and pick a cutoff. A{' '}
+            <strong>Support Vector Machine</strong> (SVM) asks a different
+            question — not &quot;what percentage?&quot; but &quot;what is the
+            <em>widest safe gap</em> between the two groups?&quot;
           </p>
+
+          <ExplainerCallout variant="example" title="Plant disease detection (PlantVillage-style apps)">
+            <p>
+              Apps like PlantIX photograph a leaf and ask: healthy or diseased?
+              The model might use two measurements — how yellow the leaf is (
+              <MathFormula>{'x_1'}</MathFormula>) and how many dark spots appear (
+              <MathFormula>{'x_2'}</MathFormula>). Each past photo is a dot on a
+              chart. An SVM draws the line with the <strong>widest empty band</strong>{' '}
+              between healthy and diseased clusters, then classifies new photos by
+              which side they fall on.
+            </p>
+          </ExplainerCallout>
+
+          <SvmApproachDiagram />
+
           <p>
-            Imagine two groups of points on a page. Many lines can separate
-            them. An SVM asks: <em>which line leaves the biggest gap on both
-            sides?</em> That gap is the <strong>margin</strong>. The model
-            predicts using the same score you have seen before:
+            Many lines can separate two groups. The SVM picks the one that leaves
+            the biggest <strong>margin</strong> — the empty street between
+            classes. It predicts using a simple score:
           </p>
           <MathFormula block>
             {'f(x) = \\text{sign}(w^\\top x + b)'}
           </MathFormula>
           <p>
-            If <MathFormula>{'w^\\top x + b \\geq 0'}</MathFormula>, predict
-            class +1. Otherwise predict class −1. (Some courses use 0/1 labels;
-            the idea is the same — one side of the line vs. the other.)
+            Positive score → one class. Negative score → the other. No
+            probability dial — just which side of the line you are on. (Some
+            courses label classes +1/−1 instead of 0/1; the idea is identical.)
           </p>
-          <p>
-            Unlike logistic regression, a hard-margin SVM does not output a
-            probability. It finds the widest street between classes and puts
-            the line in the middle. Only the points near that street matter for
-            training.
-          </p>
+
+          <ExplainerCallout variant="tip" title="Geometry over probability">
+            <p>
+              This makes SVMs great when you want a crisp boundary and care
+              about <em>how confidently separated</em> your groups are, not
+              &quot;73% chance.&quot; Fraud teams sometimes prefer logistic
+              regression for audit trails; image and text classifiers often reach
+              for SVMs when the data is separable and moderately sized.
+            </p>
+          </ExplainerCallout>
         </ExplainerSection>
 
         <ExplainerSection id="max-margin" title="The Widest Gap">
+          <ExplainerCallout variant="analogy" title="A street between neighborhoods">
+            <p>
+              Picture two neighborhoods on a map. You want to build a road down
+              the middle that stays as far as possible from houses on both
+              sides. That road is the <strong>decision boundary</strong>. The
+              distance from the road to the nearest house on each side is the{' '}
+              <strong>margin</strong>. The SVM widens that street until houses
+              on both sides pin it in place.
+            </p>
+          </ExplainerCallout>
+
+          <MarginStreetDiagram />
+
           <p>
-            When data is cleanly separable, you can draw many separating lines.
-            The SVM picks the one with the <strong>maximum margin</strong> — the
-            largest empty band between the two classes.
-          </p>
-          <p>
-            Picture two parallel lines hugging each class. The decision boundary
-            sits halfway between them. The SVM makes that band as wide as
-            possible:
+            Mathematically, the SVM maximizes margin width while keeping every
+            training point on the correct side:
           </p>
           <MathFormula block>
             {'\\max_{w,b} \\; \\frac{2}{\\|w\\|} \\quad \\text{subject to} \\quad y_i(w^\\top x_i + b) \\geq 1 \\; \\forall i'}
           </MathFormula>
           <p>
-            The rule <MathFormula>{'y_i(w^\\top x_i + b) \\geq 1'}</MathFormula>{' '}
-            means every point must land on the correct side, at least one margin
-            width away from the line. Points that sit exactly on those parallel
-            edges are the ones that pin the solution in place.
+            The constraint <MathFormula>{'y_i(w^\\top x_i + b) \\geq 1'}</MathFormula>{' '}
+            means each leaf photo must land on the right side, at least one
+            margin-width away from the line. Points sitting exactly on the
+            dashed margin edges are the ones that lock the solution — we will
+            meet them in the next section.
           </p>
           <p>
-            Drag the slider below. A tilted line may still separate the classes,
-            but only one angle gives the widest margin — that is the SVM
-            choice.
+            Drag the slider below. A tilted line may still separate healthy from
+            diseased leaves, but only one angle gives the widest street — that
+            is the SVM&apos;s choice.
           </p>
           <MarginExplorer slope={slope} onSlopeChange={setSlope} />
         </ExplainerSection>
 
         <ExplainerSection id="support-vectors" title="The Points That Matter">
+          <ExplainerCallout variant="analogy" title="Fence posts, not every tree in the forest">
+            <p>
+              Imagine a fence between two fields. Only the fence <em>posts</em>{' '}
+              at the edge matter — moving a tree deep inside a field does not
+              move the fence. <strong>Support vectors</strong> are those posts:
+              the training examples sitting right on the margin edge.
+            </p>
+          </ExplainerCallout>
+
+          <SupportVectorFenceDiagram />
+
           <p>
-            <strong>Support vectors</strong> are the training points sitting on
-            the margin edges — where{' '}
-            <MathFormula>{'y_i(w^\\top x_i + b) = 1'}</MathFormula>. They
-            &quot;support&quot; the boundary, like posts holding up a fence.
+            Formally, support vectors are the points where{' '}
+            <MathFormula>{'y_i(w^\\top x_i + b) = 1'}</MathFormula> — exactly
+            one margin-width from the boundary. This sparsity is powerful:
           </p>
-          <p>
-            This is a useful property: points far from the boundary do not
-            change the model. Remove a point that is comfortably on the correct
-            side, and the line stays put. Move a support vector, and the line
-            moves. At prediction time, only support vectors matter — not the
-            full training set.
-          </p>
+          <ul className="list-disc space-y-2 pl-6">
+            <li>
+              Delete a leaf photo that is comfortably on the correct side → the
+              line does not move.
+            </li>
+            <li>
+              Nudge a support vector → the entire boundary can shift.
+            </li>
+            <li>
+              At prediction time, only support vectors matter — not the full
+              training set. That keeps inference memory-efficient.
+            </li>
+          </ul>
           <p>
             In the chart above, support vectors are marked with orange rings.
-            They are the only examples the hard-margin SVM truly listens to.
+            They are the only examples a hard-margin SVM truly listens to.
           </p>
         </ExplainerSection>
 
         <ExplainerSection id="soft-margin" title="When Data Overlaps">
           <p>
-            Real data is messy. Points from different classes often overlap, or
-            sit right on top of each other. A hard margin cannot fit — there is
-            no line that separates everyone perfectly.
+            Real leaf photos are messy. A slightly yellow healthy leaf might
+            sit near a mildly spotted diseased one. A hard margin cannot fit —
+            there is no line that separates everyone perfectly.
           </p>
+
+          <SoftMarginDialDiagram />
+
           <p>
-            The <strong>soft-margin</strong> SVM allows slack. Each point gets a
-            non-negative slack variable <MathFormula>{'\\xi_i'}</MathFormula>{' '}
-            that says &quot;how much this point is allowed to break the rules&quot;:
+            The <strong>soft-margin</strong> SVM allows slack. Each point gets
+            a non-negative slack variable <MathFormula>{'\\xi_i'}</MathFormula>{' '}
+            measuring how much it is allowed to break the rules:
           </p>
           <MathFormula block>
             {'\\min_{w,b,\\xi} \\; \\frac{1}{2}\\|w\\|^2 + C \\sum_{i=1}^{n} \\xi_i'}
           </MathFormula>
           <p>
-            Think of <MathFormula>{'C'}</MathFormula> as a strictness dial:
+            <MathFormula>{'C'}</MathFormula> is the strictness dial:
           </p>
           <ul className="list-disc space-y-2 pl-6">
             <li>
               <strong>Large <MathFormula>{'C'}</MathFormula></strong> — punish
-              mistakes hard. The margin narrows; the model tries hard to
-              classify every point correctly.
+              mistakes hard. Narrow margin; the model chases every outlier.
             </li>
             <li>
-              <strong>Small <MathFormula>{'C'}</MathFormula></strong> — allow
-              more mistakes. The margin widens; the model prefers a simpler,
-              more tolerant boundary.
+              <strong>Small <MathFormula>{'C'}</MathFormula></strong> — tolerate
+              some overlap. Wider margin; the model prefers a simpler boundary
+              that may generalize better on new photos.
             </li>
           </ul>
           <SoftMarginExplorer
@@ -193,121 +242,107 @@ function SupportVectorMachinesPage() {
 
         <ExplainerSection id="hinge-loss" title="Hinge Loss">
           <p>
-            Soft margin connects to a loss function you can compare with log
-            loss from logistic regression. For each point,{' '}
-            <strong>hinge loss</strong> is:
+            How does soft margin connect to training? Through{' '}
+            <strong>hinge loss</strong> — the SVM&apos;s answer to log loss from
+            logistic regression.
           </p>
+
+          <HingeLossIntuitionDiagram />
+
           <MathFormula block>
             {'L_{\\text{hinge}} = \\max(0, \\; 1 - y_i \\cdot (w^\\top x_i + b))'}
           </MathFormula>
-          <p>
-            Read it like this:
-          </p>
+          <p>Read it in plain language:</p>
           <ul className="list-disc space-y-2 pl-6">
             <li>
-              If the point is on the correct side with room to spare (margin ≥
-              1), loss is <strong>zero</strong>. The model stops caring about
-              that point — just like support vectors define the boundary and
-              the rest fade out.
+              Point on the correct side with room to spare (margin ≥ 1)? Loss is{' '}
+              <strong>zero</strong>. The model stops caring — just like support
+              vectors define the fence and the rest fade out.
             </li>
             <li>
-              If the point sits inside the margin or on the wrong side, loss
-              grows. The model is penalized until it moves the line.
+              Point inside the margin or on the wrong side? Loss grows linearly
+              until the boundary moves to fix it.
             </li>
           </ul>
           <p>
-            Log loss never hits exactly zero and pulls on every point a little.
-            Hinge loss is flat for easy examples. That difference is why SVMs
-            often feel crisp and sparse.
+            Log loss never hits exactly zero and gently pulls on every point.
+            Hinge loss is flat for easy examples. That is why SVMs feel crisp
+            and sparse compared to probability-fitting models.
           </p>
           <HingeLossExplorer />
         </ExplainerSection>
 
         <ExplainerSection id="kernels" title="Curved Boundaries">
           <p>
-            So far, the boundary is a straight line — same as logistic
-            regression. But many datasets are not linearly separable. One
-            circle inside another, for example, cannot be split by a single
-            line.
+            So far the boundary is a straight line — fine when healthy and
+            diseased leaves form two blobs. But some patterns are circular:
+            diseased spots clustered in the center of an otherwise healthy-looking
+            leaf ring. No single straight cut works.
           </p>
+
+          <KernelTrickDiagram />
+
           <p>
-            The <strong>kernel trick</strong> handles this without you having
-            to engineer new features by hand. The idea: map points into a
-            higher-dimensional space where a line <em>does</em> work, but compute
-            distances cheaply with a kernel function:
+            The <strong>kernel trick</strong> handles this without you manually
+            inventing features like <MathFormula>{'x_1^2 + x_2^2'}</MathFormula>.
+            It measures similarity between points in a higher-dimensional space,
+            but computes it cheaply:
           </p>
           <MathFormula block>
             {'K(x_i, x_j) = \\phi(x_i)^\\top \\phi(x_j)'}
           </MathFormula>
           <p>
-            The common <strong>RBF (Gaussian) kernel</strong> measures how close
-            two points are:
+            The common <strong>RBF (Gaussian) kernel</strong> asks &quot;how
+            close are these two points?&quot;:
           </p>
           <MathFormula block>
             {'K(x, x\') = \\exp\\left(-\\gamma \\|x - x\'\\|^2\\right)'}
           </MathFormula>
           <p>
-            <MathFormula>{'\\gamma'}</MathFormula> controls how local the
-            influence is:
+            <MathFormula>{'\\gamma'}</MathFormula> (gamma) controls locality:
           </p>
           <ul className="list-disc space-y-2 pl-6">
             <li>
               <strong>Large <MathFormula>{'\\gamma'}</MathFormula></strong> —
-              each point only affects its neighborhood. The boundary can wiggle
-              (risk of overfitting).
+              each leaf photo only influences its neighborhood. Boundary can
+              wiggle tightly around outliers (overfitting risk).
             </li>
             <li>
               <strong>Small <MathFormula>{'\\gamma'}</MathFormula></strong> —
-              smoother boundary, more like a gentle hill.
+              influence spreads wider. Smoother, gentler boundary that may miss
+              fine detail but generalizes better.
             </li>
           </ul>
           <KernelExplorer gamma={gamma} onGammaChange={setGamma} />
         </ExplainerSection>
 
         <ExplainerSection id="when-to-use" title="When to Use SVM">
-          <p>SVMs shine when:</p>
-          <ul className="list-disc space-y-2 pl-6">
-            <li>
-              You have many features but not a huge number of examples (text
-              with bag-of-words is a classic case).
-            </li>
-            <li>
-              You want a clear maximum-margin boundary and only need a yes/no
-              answer, not a probability.
-            </li>
-            <li>
-              The classes are separable — or nearly so — and a kernel can
-              capture the shape of the boundary.
-            </li>
-          </ul>
-          <p>Consider something else when:</p>
-          <ul className="list-disc space-y-2 pl-6">
-            <li>
-              You need calibrated probabilities out of the box —{' '}
-              <Link
-                to="/logistic-regression"
-                className="text-primary font-medium hover:underline"
-              >
-                logistic regression
-              </Link>{' '}
-              is the natural fit.
-            </li>
-            <li>
-              The dataset is very large. Training can scale between{' '}
-              <MathFormula>{'O(n^2)'}</MathFormula> and{' '}
-              <MathFormula>{'O(n^3)'}</MathFormula>, which gets slow fast.
-            </li>
-            <li>
-              You need to explain each feature&apos;s effect on the outcome.
-              Logistic weights read more directly.
-            </li>
-          </ul>
+          <SvmUseCasesExplainer />
+
+          <ExplainerCallout variant="example" title="Same vocabulary, different question">
+            <p>
+              Both SVMs and logistic regression use features, weights, bias, and
+              a linear score <MathFormula>{'w^\\top x + b'}</MathFormula>. The
+              difference is what they optimize: logistic regression minimizes log
+              loss to fit probabilities; SVMs maximize margin (or balance margin
+              vs. mistakes with hinge loss). Pick based on whether you need
+              percentages and interpretable coefficients, or a robust geometric
+              separator.
+            </p>
+          </ExplainerCallout>
+
           <p>
-            Both models share the same vocabulary — features, weights, bias, a
-            linear score <MathFormula>{'w^\\top x + b'}</MathFormula>, and
-            gradient-based or convex optimization to find good values. The
-            difference is the question they optimize: probabilities and log loss
-            vs. margin width and hinge loss.
+            Quick rule of thumb: if your data is moderately sized, classes are
+            roughly separable, and you want a strong baseline without neural
+            networks — try an SVM. If you need to explain &quot;why 87%&quot;
+            to a human or regulator, start with{' '}
+            <Link
+              to="/logistic-regression"
+              className="text-primary font-medium hover:underline"
+            >
+              logistic regression
+            </Link>
+            .
           </p>
         </ExplainerSection>
       </ExplainerArticle>
