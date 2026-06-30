@@ -49,8 +49,8 @@ export default function SigmoidExplorer({
 
   return (
     <InteractivePanel
-      title="The Sigmoid Function"
-      description="Drag the sliders to see how weight and bias reshape the curve"
+      title="Try the confidence dial yourself"
+      description="Move the sliders — weight tilts the curve, bias slides it left or right"
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_200px]">
         <svg

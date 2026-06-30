@@ -42,8 +42,8 @@ export default function LogLossExplorer() {
 
   return (
     <InteractivePanel
-      title="Log Loss (Cross-Entropy)"
-      description="Penalty grows sharply as predicted probability moves away from the true label"
+      title="Why overconfidence hurts"
+      description="Blue curve: true label is not spam. Red curve: true label is spam. Watch loss explode near wrong extremes."
     >
       <svg
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}

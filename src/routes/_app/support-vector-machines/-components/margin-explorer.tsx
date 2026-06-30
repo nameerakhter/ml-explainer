@@ -58,8 +58,8 @@ export default function MarginExplorer({
 
   return (
     <InteractivePanel
-      title="Maximum Margin Classifier"
-      description="The decision boundary maximizes the distance to the nearest points from each class"
+      title="Find the widest street"
+      description="Tilt the line — only one angle maximizes the gap between healthy and diseased clusters"
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_200px]">
         <svg

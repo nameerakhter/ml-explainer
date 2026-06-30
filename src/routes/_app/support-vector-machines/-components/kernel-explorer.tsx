@@ -81,8 +81,8 @@ export default function KernelExplorer({
 
   return (
     <InteractivePanel
-      title="Kernel Trick (RBF)"
-      description="Map data to higher dimensions to separate non-linearly separable classes"
+      title="Wrap a curved boundary"
+      description="Drag γ — high values hug individual points, low values smooth the curve"
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_200px]">
         <svg

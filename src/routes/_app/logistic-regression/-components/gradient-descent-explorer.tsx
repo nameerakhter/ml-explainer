@@ -110,8 +110,8 @@ export default function GradientDescentExplorer({
 
   return (
     <InteractivePanel
-      title="Gradient Descent"
-      description="Iteratively update weights to minimize average log loss"
+      title="Watch the model learn"
+      description="Each click runs gradient descent — the S-curve should hug the dots as loss drops"
     >
       <div className="grid gap-6">
         <svg

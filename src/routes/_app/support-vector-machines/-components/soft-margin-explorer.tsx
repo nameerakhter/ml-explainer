@@ -56,8 +56,8 @@ export default function SoftMarginExplorer({
 
   return (
     <InteractivePanel
-      title="Soft Margin (C Parameter)"
-      description="Trade off a wider margin against allowing some misclassifications"
+      title="Turn the strictness dial"
+      description="Low C = wider margin, some mistakes OK. High C = tight fit, fewer violations."
     >
       <div className="grid gap-6 lg:grid-cols-[1fr_200px]">
         <svg
