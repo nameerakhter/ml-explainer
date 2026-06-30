@@ -1,6 +1,6 @@
 # Project structure reference
 
-Client root: `apps/client/src/`
+Client root: `src/`
 
 ```
 src/
