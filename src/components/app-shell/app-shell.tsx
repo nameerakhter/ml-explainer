@@ -7,6 +7,7 @@ import {
   SearchIcon,
   SigmaIcon,
   SunIcon,
+  TrendingUpIcon,
 } from 'lucide-react'
 import { useState } from 'react'
 import { useHotkeys } from 'react-hotkeys-hook'
@@ -101,8 +102,11 @@ export default function AppShell({ children }: AppShellProps) {
             <SidebarGroupLabel>Explainers</SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
-                <NavLink icon={<Home />} to="/">
+                <NavLink to="/" icon={<Home />}>
                   Home
+                </NavLink>
+                <NavLink to="/linear-regression" icon={<TrendingUpIcon />}>
+                  Linear Regression
                 </NavLink>
                 <NavLink to="/logistic-regression" icon={<LineChartIcon />}>
                   Logistic Regression
@@ -202,6 +206,14 @@ export default function AppShell({ children }: AppShellProps) {
             <CommandItem asChild>
               <Link to="/" onClick={() => setCommandOpen(false)}>
                 Home
+              </Link>
+            </CommandItem>
+            <CommandItem asChild>
+              <Link
+                to="/linear-regression"
+                onClick={() => setCommandOpen(false)}
+              >
+                Linear Regression
               </Link>
             </CommandItem>
             <CommandItem asChild>

@@ -1,4 +1,24 @@
-import type { Point2D } from './math'
+import type { Point2D, RegressionPoint } from './math'
+
+/** Synthetic 1D data: home size (normalized) vs price in $100k */
+export const HOUSE_PRICE_DATA: RegressionPoint[] = [
+  { x: 0.18, y: 0.42 },
+  { x: 0.24, y: 0.48 },
+  { x: 0.31, y: 0.55 },
+  { x: 0.35, y: 0.58 },
+  { x: 0.42, y: 0.62 },
+  { x: 0.48, y: 0.68 },
+  { x: 0.52, y: 0.71 },
+  { x: 0.58, y: 0.76 },
+  { x: 0.63, y: 0.79 },
+  { x: 0.67, y: 0.84 },
+  { x: 0.71, y: 0.88 },
+  { x: 0.76, y: 0.91 },
+  { x: 0.81, y: 0.95 },
+  { x: 0.85, y: 0.98 },
+  { x: 0.89, y: 1.02 },
+  { x: 0.93, y: 1.05 },
+]
 
 /** Synthetic 1D data: email length (normalized) vs spam label */
 export const SPAM_DATA: { x: number; label: 0 | 1 }[] = [

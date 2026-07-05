@@ -249,12 +249,18 @@ function LogisticRegressionPage() {
         <ExplainerSection id="learning" title="How It Learns">
           <ExplainerCallout variant="analogy" title="Walking downhill in the fog">
             <p>
-              Unlike linear regression, there is no one-shot formula to find the
-              best weights. Instead, the model starts with a bad guess and
-              repeatedly asks: &quot;If I nudge weight a tiny bit this way, does
-              my error go down?&quot; That is <strong>gradient descent</strong> —
-              taking small steps downhill on a loss landscape until you reach a
-              valley.
+              Unlike{' '}
+              <Link
+                to="/linear-regression"
+                className="text-primary font-medium hover:underline"
+              >
+                linear regression
+              </Link>
+              , there is no one-shot formula to find the best weights. Instead,
+              the model starts with a bad guess and repeatedly asks: &quot;If I
+              nudge weight a tiny bit this way, does my error go down?&quot;
+              That is <strong>gradient descent</strong> — taking small steps
+              downhill on a loss landscape until you reach a valley.
             </p>
           </ExplainerCallout>
 

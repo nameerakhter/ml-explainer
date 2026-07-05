@@ -321,13 +321,20 @@ function SupportVectorMachinesPage() {
 
           <ExplainerCallout variant="example" title="Same vocabulary, different question">
             <p>
-              Both SVMs and logistic regression use features, weights, bias, and
-              a linear score <MathFormula>{'w^\\top x + b'}</MathFormula>. The
-              difference is what they optimize: logistic regression minimizes log
-              loss to fit probabilities; SVMs maximize margin (or balance margin
-              vs. mistakes with hinge loss). Pick based on whether you need
-              percentages and interpretable coefficients, or a robust geometric
-              separator.
+              SVMs, logistic regression, and{' '}
+              <Link
+                to="/linear-regression"
+                className="text-primary font-medium hover:underline"
+              >
+                linear regression
+              </Link>{' '}
+              all use features, weights, bias, and a linear score{' '}
+              <MathFormula>{'w^\\top x + b'}</MathFormula>. The difference is
+              what they optimize: linear regression minimizes MSE for continuous
+              targets; logistic regression minimizes log loss to fit
+              probabilities; SVMs maximize margin (or balance margin vs.
+              mistakes with hinge loss). Pick based on whether you need a number,
+              percentages, or a robust geometric separator.
             </p>
           </ExplainerCallout>
 
