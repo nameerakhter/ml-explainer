@@ -49,6 +49,8 @@
   --color-ml-grid: var(--ml-grid);
   --color-ml-axis: var(--ml-axis);
   --color-ml-accent: var(--ml-accent);
+  --color-ml-residual: var(--ml-residual);
+  --color-ml-regression-line: var(--ml-regression-line);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -101,6 +103,8 @@
   --ml-grid: oklch(0.92 0.004 286.32);
   --ml-axis: oklch(0.552 0.016 285.938);
   --ml-accent: oklch(0.508 0.118 165.612);
+  --ml-residual: oklch(0.647 0.085 337.181);
+  --ml-regression-line: oklch(0.642 0.137 141.332);
 }
 
 .dark {

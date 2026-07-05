@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { BrainCircuitIcon, LineChartIcon, SigmaIcon } from 'lucide-react'
+import { BrainCircuitIcon, LineChartIcon, SigmaIcon, TrendingUpIcon } from 'lucide-react'
 
 import {
   Breadcrumb,
@@ -16,6 +16,14 @@ export const Route = createFileRoute('/_app/')({
 })
 
 const TOPICS = [
+  {
+    title: 'Linear Regression',
+    description:
+      'Continuous prediction with the best-fit line, mean squared error, the normal equation, and R².',
+    href: '/linear-regression',
+    icon: TrendingUpIcon,
+    color: 'from-chart-3/20 to-chart-4/10',
+  },
   {
     title: 'Logistic Regression',
     description:
