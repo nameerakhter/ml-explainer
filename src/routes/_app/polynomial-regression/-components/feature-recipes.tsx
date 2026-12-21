@@ -14,7 +14,7 @@ export default function FeatureRecipes() {
       title="Feature engineering: make new columns from old ones"
       caption="The model stays a plain weighted sum. Only its inputs change."
     >
-      <div className="overflow-x-auto">
+      <div className="min-w-0 overflow-x-auto">
         <table className="w-full min-w-120 text-left text-sm">
           <thead>
             <tr className="text-muted-foreground border-border border-b text-xs">
