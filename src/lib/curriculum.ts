@@ -264,7 +264,7 @@ export const CURRICULUM: Track[] = [
         title: 'Principal component analysis (PCA)',
         question: 'How do we squash many features into a few?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['feature-scaling'],
       },
     ],

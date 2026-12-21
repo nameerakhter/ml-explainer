@@ -20,6 +20,7 @@ import { Route as AppRegularizationIndexRouteImport } from './routes/_app/regula
 import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
+import { Route as AppPcaIndexRouteImport } from './routes/_app/pca/index'
 import { Route as AppOverfittingIndexRouteImport } from './routes/_app/overfitting/index'
 import { Route as AppNaiveBayesIndexRouteImport } from './routes/_app/naive-bayes/index'
 import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/models-as-functions/index'
@@ -95,6 +96,11 @@ const AppPolynomialRegressionIndexRoute =
 const AppPerceptronIndexRoute = AppPerceptronIndexRouteImport.update({
   id: '/perceptron/',
   path: '/perceptron/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPcaIndexRoute = AppPcaIndexRouteImport.update({
+  id: '/pca/',
+  path: '/pca/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppOverfittingIndexRoute = AppOverfittingIndexRouteImport.update({
@@ -215,6 +221,7 @@ export interface FileRoutesByFullPath {
   '/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/naive-bayes/': typeof AppNaiveBayesIndexRoute
   '/overfitting/': typeof AppOverfittingIndexRoute
+  '/pca/': typeof AppPcaIndexRoute
   '/perceptron/': typeof AppPerceptronIndexRoute
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/random-forests/': typeof AppRandomForestsIndexRoute
@@ -245,6 +252,7 @@ export interface FileRoutesByTo {
   '/models-as-functions': typeof AppModelsAsFunctionsIndexRoute
   '/naive-bayes': typeof AppNaiveBayesIndexRoute
   '/overfitting': typeof AppOverfittingIndexRoute
+  '/pca': typeof AppPcaIndexRoute
   '/perceptron': typeof AppPerceptronIndexRoute
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/random-forests': typeof AppRandomForestsIndexRoute
@@ -277,6 +285,7 @@ export interface FileRoutesById {
   '/_app/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/_app/naive-bayes/': typeof AppNaiveBayesIndexRoute
   '/_app/overfitting/': typeof AppOverfittingIndexRoute
+  '/_app/pca/': typeof AppPcaIndexRoute
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/random-forests/': typeof AppRandomForestsIndexRoute
@@ -309,6 +318,7 @@ export interface FileRouteTypes {
     | '/models-as-functions/'
     | '/naive-bayes/'
     | '/overfitting/'
+    | '/pca/'
     | '/perceptron/'
     | '/polynomial-regression/'
     | '/random-forests/'
@@ -339,6 +349,7 @@ export interface FileRouteTypes {
     | '/models-as-functions'
     | '/naive-bayes'
     | '/overfitting'
+    | '/pca'
     | '/perceptron'
     | '/polynomial-regression'
     | '/random-forests'
@@ -370,6 +381,7 @@ export interface FileRouteTypes {
     | '/_app/models-as-functions/'
     | '/_app/naive-bayes/'
     | '/_app/overfitting/'
+    | '/_app/pca/'
     | '/_app/perceptron/'
     | '/_app/polynomial-regression/'
     | '/_app/random-forests/'
@@ -462,6 +474,13 @@ declare module '@tanstack/react-router' {
       path: '/perceptron'
       fullPath: '/perceptron/'
       preLoaderRoute: typeof AppPerceptronIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pca/': {
+      id: '/_app/pca/'
+      path: '/pca'
+      fullPath: '/pca/'
+      preLoaderRoute: typeof AppPcaIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/overfitting/': {
@@ -613,6 +632,7 @@ interface AppRouteChildren {
   AppModelsAsFunctionsIndexRoute: typeof AppModelsAsFunctionsIndexRoute
   AppNaiveBayesIndexRoute: typeof AppNaiveBayesIndexRoute
   AppOverfittingIndexRoute: typeof AppOverfittingIndexRoute
+  AppPcaIndexRoute: typeof AppPcaIndexRoute
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
@@ -645,6 +665,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppModelsAsFunctionsIndexRoute: AppModelsAsFunctionsIndexRoute,
   AppNaiveBayesIndexRoute: AppNaiveBayesIndexRoute,
   AppOverfittingIndexRoute: AppOverfittingIndexRoute,
+  AppPcaIndexRoute: AppPcaIndexRoute,
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,

@@ -180,6 +180,12 @@ export const GLOSSARY = {
     lesson: 'slopes-and-derivatives',
     aliases: ['slope'],
   },
+  'dimensionality-reduction': {
+    term: 'Dimensionality reduction',
+    definition:
+      'Turning data with many features into data with fewer features, while keeping as much of the useful information as possible.',
+    lesson: 'pca',
+  },
   elbow: {
     term: 'Elbow',
     definition:
@@ -210,6 +216,12 @@ export const GLOSSARY = {
     definition:
       'One full pass of the training algorithm over every example in the training set.',
     lesson: 'stochastic-gradient-descent',
+  },
+  'explained-variance-ratio': {
+    term: 'Explained variance ratio',
+    definition:
+      'The share of the total variance that one principal component holds: its eigenvalue divided by the sum of all eigenvalues.',
+    lesson: 'pca',
   },
   error: {
     term: 'Error',
@@ -529,6 +541,12 @@ export const GLOSSARY = {
     definition: 'The output of a model for one input.',
     lesson: 'what-is-ml',
   },
+  'principal-component': {
+    term: 'Principal component',
+    definition:
+      'A direction in feature space found by PCA. The first one has the most variance; each next one has the most variance left while staying at a right angle to the ones before.',
+    lesson: 'pca',
+  },
   prior: {
     term: 'Prior',
     definition:
@@ -714,17 +732,17 @@ export const GLOSSARY = {
       'Learning from examples with no answers given, to find groups or patterns.',
     lesson: 'what-is-ml',
   },
+  variance: {
+    term: 'Variance',
+    definition:
+      'The average squared distance of the values from their mean. A large variance means the values are spread out.',
+    lesson: 'pca',
+  },
   'validation-set': {
     term: 'Validation set',
     definition:
       'Examples held out from training and used to compare models or settings. The final grade still comes from a separate test set.',
     lesson: 'train-test-split',
-  },
-  variance: {
-    term: 'Variance (in error)',
-    definition:
-      'How much the predictions change when the model is trained on a different sample of data. High variance means the model depends a lot on luck.',
-    lesson: 'bias-variance',
   },
   weight: {
     term: 'Weight',
