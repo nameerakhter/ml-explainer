@@ -15,6 +15,7 @@ import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppKMeansIndexRouteImport } from './routes/_app/k-means/index'
+import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -48,9 +49,15 @@ const AppKMeansIndexRoute = AppKMeansIndexRouteImport.update({
   path: '/k-means/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppGlossaryIndexRoute = AppGlossaryIndexRouteImport.update({
+  id: '/glossary/',
+  path: '/glossary/',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/glossary/': typeof AppGlossaryIndexRoute
   '/k-means/': typeof AppKMeansIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
+  '/glossary': typeof AppGlossaryIndexRoute
   '/k-means': typeof AppKMeansIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
+  '/_app/glossary/': typeof AppGlossaryIndexRoute
   '/_app/k-means/': typeof AppKMeansIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
@@ -76,6 +85,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/glossary/'
     | '/k-means/'
     | '/linear-regression/'
     | '/logistic-regression/'
@@ -83,6 +93,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/glossary'
     | '/k-means'
     | '/linear-regression'
     | '/logistic-regression'
@@ -91,6 +102,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_app'
     | '/_app/'
+    | '/_app/glossary/'
     | '/_app/k-means/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
@@ -145,11 +157,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppKMeansIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/glossary/': {
+      id: '/_app/glossary/'
+      path: '/glossary'
+      fullPath: '/glossary/'
+      preLoaderRoute: typeof AppGlossaryIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
   AppKMeansIndexRoute: typeof AppKMeansIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
@@ -158,6 +178,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppGlossaryIndexRoute: AppGlossaryIndexRoute,
   AppKMeansIndexRoute: AppKMeansIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
