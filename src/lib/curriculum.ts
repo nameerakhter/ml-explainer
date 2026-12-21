@@ -232,7 +232,7 @@ export const CURRICULUM: Track[] = [
         title: 'Feature scaling & normalization',
         question: 'Why does the unit of a feature matter?',
         minutes: 10,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['gradient-descent', 'k-nearest-neighbors'],
       },
     ],

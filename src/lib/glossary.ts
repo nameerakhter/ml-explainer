@@ -347,6 +347,12 @@ export const GLOSSARY = {
       'Each of the k neighbors votes for its own label. The label with the most votes wins.',
     lesson: 'k-nearest-neighbors',
   },
+  'min-max-scaling': {
+    term: 'Min–max scaling',
+    definition:
+      'Scaling a feature so its smallest value becomes 0 and its largest becomes 1.',
+    lesson: 'feature-scaling',
+  },
   'mini-batch': {
     term: 'Mini-batch',
     definition: 'A small random group of examples used for one training step.',
@@ -538,6 +544,12 @@ export const GLOSSARY = {
     definition:
       'Adding a small count (often 1) to every word in every class, so no word gets a probability of exactly 0.',
     lesson: 'naive-bayes',
+  },
+  'standardization': {
+    term: 'Standardization',
+    definition:
+      'Scaling a feature so it has mean 0 and standard deviation 1: subtract the mean, then divide by the standard deviation.',
+    lesson: 'feature-scaling',
   },
   'step-function': {
     term: 'Step function',

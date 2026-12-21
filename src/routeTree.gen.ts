@@ -30,6 +30,7 @@ import { Route as AppKNearestNeighborsIndexRouteImport } from './routes/_app/k-n
 import { Route as AppGradientDescentIndexRouteImport } from './routes/_app/gradient-descent/index'
 import { Route as AppGradientBoostingIndexRouteImport } from './routes/_app/gradient-boosting/index'
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
+import { Route as AppFeatureScalingIndexRouteImport } from './routes/_app/feature-scaling/index'
 import { Route as AppDecisionTreesIndexRouteImport } from './routes/_app/decision-trees/index'
 import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
 import { Route as AppCrossValidationIndexRouteImport } from './routes/_app/cross-validation/index'
@@ -149,6 +150,11 @@ const AppGlossaryIndexRoute = AppGlossaryIndexRouteImport.update({
   path: '/glossary/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppFeatureScalingIndexRoute = AppFeatureScalingIndexRouteImport.update({
+  id: '/feature-scaling/',
+  path: '/feature-scaling/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDecisionTreesIndexRoute = AppDecisionTreesIndexRouteImport.update({
   id: '/decision-trees/',
   path: '/decision-trees/',
@@ -183,6 +189,7 @@ export interface FileRoutesByFullPath {
   '/cross-validation/': typeof AppCrossValidationIndexRoute
   '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees/': typeof AppDecisionTreesIndexRoute
+  '/feature-scaling/': typeof AppFeatureScalingIndexRoute
   '/glossary/': typeof AppGlossaryIndexRoute
   '/gradient-boosting/': typeof AppGradientBoostingIndexRoute
   '/gradient-descent/': typeof AppGradientDescentIndexRoute
@@ -210,6 +217,7 @@ export interface FileRoutesByTo {
   '/cross-validation': typeof AppCrossValidationIndexRoute
   '/data-and-features': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees': typeof AppDecisionTreesIndexRoute
+  '/feature-scaling': typeof AppFeatureScalingIndexRoute
   '/glossary': typeof AppGlossaryIndexRoute
   '/gradient-boosting': typeof AppGradientBoostingIndexRoute
   '/gradient-descent': typeof AppGradientDescentIndexRoute
@@ -239,6 +247,7 @@ export interface FileRoutesById {
   '/_app/cross-validation/': typeof AppCrossValidationIndexRoute
   '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/_app/decision-trees/': typeof AppDecisionTreesIndexRoute
+  '/_app/feature-scaling/': typeof AppFeatureScalingIndexRoute
   '/_app/glossary/': typeof AppGlossaryIndexRoute
   '/_app/gradient-boosting/': typeof AppGradientBoostingIndexRoute
   '/_app/gradient-descent/': typeof AppGradientDescentIndexRoute
@@ -268,6 +277,7 @@ export interface FileRouteTypes {
     | '/cross-validation/'
     | '/data-and-features/'
     | '/decision-trees/'
+    | '/feature-scaling/'
     | '/glossary/'
     | '/gradient-boosting/'
     | '/gradient-descent/'
@@ -295,6 +305,7 @@ export interface FileRouteTypes {
     | '/cross-validation'
     | '/data-and-features'
     | '/decision-trees'
+    | '/feature-scaling'
     | '/glossary'
     | '/gradient-boosting'
     | '/gradient-descent'
@@ -323,6 +334,7 @@ export interface FileRouteTypes {
     | '/_app/cross-validation/'
     | '/_app/data-and-features/'
     | '/_app/decision-trees/'
+    | '/_app/feature-scaling/'
     | '/_app/glossary/'
     | '/_app/gradient-boosting/'
     | '/_app/gradient-descent/'
@@ -497,6 +509,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGlossaryIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/feature-scaling/': {
+      id: '/_app/feature-scaling/'
+      path: '/feature-scaling'
+      fullPath: '/feature-scaling/'
+      preLoaderRoute: typeof AppFeatureScalingIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/decision-trees/': {
       id: '/_app/decision-trees/'
       path: '/decision-trees'
@@ -542,6 +561,7 @@ interface AppRouteChildren {
   AppCrossValidationIndexRoute: typeof AppCrossValidationIndexRoute
   AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
   AppDecisionTreesIndexRoute: typeof AppDecisionTreesIndexRoute
+  AppFeatureScalingIndexRoute: typeof AppFeatureScalingIndexRoute
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
   AppGradientBoostingIndexRoute: typeof AppGradientBoostingIndexRoute
   AppGradientDescentIndexRoute: typeof AppGradientDescentIndexRoute
@@ -570,6 +590,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCrossValidationIndexRoute: AppCrossValidationIndexRoute,
   AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
   AppDecisionTreesIndexRoute: AppDecisionTreesIndexRoute,
+  AppFeatureScalingIndexRoute: AppFeatureScalingIndexRoute,
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,
   AppGradientBoostingIndexRoute: AppGradientBoostingIndexRoute,
   AppGradientDescentIndexRoute: AppGradientDescentIndexRoute,
