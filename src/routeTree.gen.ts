@@ -13,6 +13,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
+import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/models-as-functions/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
@@ -35,6 +36,12 @@ const AppSupportVectorMachinesIndexRoute =
   AppSupportVectorMachinesIndexRouteImport.update({
     id: '/support-vector-machines/',
     path: '/support-vector-machines/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppModelsAsFunctionsIndexRoute =
+  AppModelsAsFunctionsIndexRouteImport.update({
+    id: '/models-as-functions/',
+    path: '/models-as-functions/',
     getParentRoute: () => AppRoute,
   } as any)
 const AppLogisticRegressionIndexRoute =
@@ -60,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
@@ -68,6 +76,7 @@ export interface FileRoutesByTo {
   '/data-and-features': typeof AppDataAndFeaturesIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
+  '/models-as-functions': typeof AppModelsAsFunctionsIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
   '/what-is-ml': typeof AppWhatIsMlIndexRoute
 }
@@ -78,6 +87,7 @@ export interface FileRoutesById {
   '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/_app/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/_app/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
@@ -88,6 +98,7 @@ export interface FileRouteTypes {
     | '/data-and-features/'
     | '/linear-regression/'
     | '/logistic-regression/'
+    | '/models-as-functions/'
     | '/support-vector-machines/'
     | '/what-is-ml/'
   fileRoutesByTo: FileRoutesByTo
@@ -96,6 +107,7 @@ export interface FileRouteTypes {
     | '/data-and-features'
     | '/linear-regression'
     | '/logistic-regression'
+    | '/models-as-functions'
     | '/support-vector-machines'
     | '/what-is-ml'
   id:
@@ -105,6 +117,7 @@ export interface FileRouteTypes {
     | '/_app/data-and-features/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
+    | '/_app/models-as-functions/'
     | '/_app/support-vector-machines/'
     | '/_app/what-is-ml/'
   fileRoutesById: FileRoutesById
@@ -143,6 +156,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSupportVectorMachinesIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/models-as-functions/': {
+      id: '/_app/models-as-functions/'
+      path: '/models-as-functions'
+      fullPath: '/models-as-functions/'
+      preLoaderRoute: typeof AppModelsAsFunctionsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/logistic-regression/': {
       id: '/_app/logistic-regression/'
       path: '/logistic-regression'
@@ -172,6 +192,7 @@ interface AppRouteChildren {
   AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
+  AppModelsAsFunctionsIndexRoute: typeof AppModelsAsFunctionsIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
   AppWhatIsMlIndexRoute: typeof AppWhatIsMlIndexRoute
 }
@@ -181,6 +202,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
+  AppModelsAsFunctionsIndexRoute: AppModelsAsFunctionsIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
   AppWhatIsMlIndexRoute: AppWhatIsMlIndexRoute,
 }

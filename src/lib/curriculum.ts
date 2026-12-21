@@ -54,7 +54,7 @@ export const CURRICULUM: Track[] = [
         title: 'Models are functions with knobs',
         question: 'What exactly is a "model"?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['data-and-features'],
       },
       {
