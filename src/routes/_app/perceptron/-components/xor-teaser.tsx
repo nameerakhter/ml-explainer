@@ -7,7 +7,8 @@ import { Button } from '@/components/ui/button'
 import { XOR_CORNERS } from '@/lib/ml/datasets/xor'
 import { countMistakes, trainPerceptron, type PerceptronParams } from '@/lib/ml/perceptron'
 
-const START: PerceptronParams = { w1: 1, w2: 1, b: -0.5 }
+/** A vertical line at switch A = 0.5: 2 of the 4 corners wrong. */
+const START: PerceptronParams = { w1: 1, w2: 0, b: -0.5 }
 
 /** Figure 4: one line cannot solve XOR. */
 export default function XorTeaser() {
@@ -51,7 +52,11 @@ export default function XorTeaser() {
       <TryThis
         goals={[
           { id: 'three', label: 'Get 3 of the 4 corners right.', done: mistakes <= 1 },
-          { id: 'rule', label: 'Ask the learning rule to do better.', done: ruleResult !== null },
+          {
+            id: 'rule',
+            label: 'Run the learning rule. Check its last 5 passes: does any of them reach 0 mistakes?',
+            done: ruleResult !== null && ruleResult.slice(-5).every((m) => m > 0),
+          },
         ]}
       />
     </LinePlayground>

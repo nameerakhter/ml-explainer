@@ -1,3 +1,5 @@
+import { useId } from 'react'
+
 import { Plot2D, DataPoint } from './kit'
 
 import type { LabeledPoint } from '@/lib/ml/datasets/types'
@@ -34,6 +36,7 @@ export default function PerceptronPlot({
   showArrow = false,
   highlight = null,
 }: PerceptronPlotProps) {
+  const markerId = `weight-arrow-${useId().replace(/:/g, '')}`
   const region = positiveRegion(params, xDomain, yDomain)
   const segment = boundarySegment(params, xDomain, yDomain)
   const norm = Math.hypot(params.w1, params.w2)
@@ -55,7 +58,7 @@ export default function PerceptronPlot({
       {({ x, y }) => (
         <>
           <defs>
-            <marker id="weight-arrow-head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <marker id={markerId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="var(--foreground)" />
             </marker>
           </defs>
@@ -93,7 +96,7 @@ export default function PerceptronPlot({
                 y2={y(arrow.to[1])}
                 stroke="var(--foreground)"
                 strokeWidth={2}
-                markerEnd="url(#weight-arrow-head)"
+                markerEnd={`url(#${markerId})`}
               />
               <text x={(x(arrow.from[0]) + x(arrow.to[0])) / 2 - 4} y={(y(arrow.from[1]) + y(arrow.to[1])) / 2 - 8} className="fill-foreground text-[13px] font-semibold italic">
                 w
