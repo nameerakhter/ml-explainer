@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
+import { Route as AppPcaIndexRouteImport } from './routes/_app/pca/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppKMeansIndexRouteImport } from './routes/_app/k-means/index'
@@ -32,6 +33,11 @@ const AppSupportVectorMachinesIndexRoute =
     path: '/support-vector-machines/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppPcaIndexRoute = AppPcaIndexRouteImport.update({
+  id: '/pca/',
+  path: '/pca/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppLogisticRegressionIndexRoute =
   AppLogisticRegressionIndexRouteImport.update({
     id: '/logistic-regression/',
@@ -62,6 +68,7 @@ export interface FileRoutesByFullPath {
   '/k-means/': typeof AppKMeansIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/pca/': typeof AppPcaIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -70,6 +77,7 @@ export interface FileRoutesByTo {
   '/k-means': typeof AppKMeansIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
+  '/pca': typeof AppPcaIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
 }
 export interface FileRoutesById {
@@ -80,6 +88,7 @@ export interface FileRoutesById {
   '/_app/k-means/': typeof AppKMeansIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/_app/pca/': typeof AppPcaIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
 }
 export interface FileRouteTypes {
@@ -90,6 +99,7 @@ export interface FileRouteTypes {
     | '/k-means/'
     | '/linear-regression/'
     | '/logistic-regression/'
+    | '/pca/'
     | '/support-vector-machines/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/k-means'
     | '/linear-regression'
     | '/logistic-regression'
+    | '/pca'
     | '/support-vector-machines'
   id:
     | '__root__'
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/_app/k-means/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
+    | '/_app/pca/'
     | '/_app/support-vector-machines/'
   fileRoutesById: FileRoutesById
 }
@@ -135,6 +147,13 @@ declare module '@tanstack/react-router' {
       path: '/support-vector-machines'
       fullPath: '/support-vector-machines/'
       preLoaderRoute: typeof AppSupportVectorMachinesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/pca/': {
+      id: '/_app/pca/'
+      path: '/pca'
+      fullPath: '/pca/'
+      preLoaderRoute: typeof AppPcaIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/logistic-regression/': {
@@ -174,6 +193,7 @@ interface AppRouteChildren {
   AppKMeansIndexRoute: typeof AppKMeansIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
+  AppPcaIndexRoute: typeof AppPcaIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
 }
 
@@ -184,6 +204,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppKMeansIndexRoute: AppKMeansIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
+  AppPcaIndexRoute: AppPcaIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
 }
 
