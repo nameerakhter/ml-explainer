@@ -143,7 +143,7 @@ export const CURRICULUM: Track[] = [
         title: 'Decision trees',
         question: 'Can a model play 20 questions?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['data-and-features'],
       },
       {
