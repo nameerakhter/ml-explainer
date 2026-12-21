@@ -297,7 +297,7 @@ export const CURRICULUM: Track[] = [
         title: 'Layers & the XOR problem',
         question: 'What can many neurons do that one cannot?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['activation-functions'],
       },
       {
