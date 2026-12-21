@@ -116,11 +116,13 @@ export function DraggablePoint({
         commit(plot.toData(event.clientX, event.clientY))
       }}
       onPointerUp={(event) => {
+        if (!dragging) return
         event.currentTarget.releasePointerCapture(event.pointerId)
         setDragging(false)
         onDragEnd?.()
       }}
       onPointerCancel={() => {
+        if (!dragging) return
         setDragging(false)
         onDragEnd?.()
       }}

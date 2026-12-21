@@ -23,7 +23,8 @@ type ScrollyProps = WithBasicProps<React.PropsWithChildren>
 /**
  * Scrollytelling block. Prose steps scroll on the left; the `ScrollyFigure`
  * stays pinned on the right and receives the active step index.
- * On narrow screens the figure pins to the top and the steps scroll under it.
+ * On narrow screens the figure pins below the top bar and the steps scroll
+ * under it; a step turns active in the band just below the figure.
  *
  * ```tsx
  * <Scrolly>
@@ -50,7 +51,7 @@ export function Scrolly({ children, className, style }: ScrollyProps) {
         )}
         style={style}
       >
-        <div className="sticky top-[calc(var(--top-bar-height)+0.5rem)] z-10 self-start lg:order-2 lg:top-[calc(var(--top-bar-height)+2rem)]">
+        <div className="sticky top-[calc(var(--top-bar-height)+0.5rem)] z-20 self-start lg:order-2 lg:top-[calc(var(--top-bar-height)+2rem)]">
           {figure}
         </div>
         <div className="flex flex-col gap-[40vh] pt-[10vh] pb-[30vh] lg:order-1 lg:gap-[50vh] lg:py-[20vh]">
@@ -67,7 +68,7 @@ export function Scrolly({ children, className, style }: ScrollyProps) {
 
 type ScrollyStepProps = WithBasicProps<React.PropsWithChildren>
 
-/** One block of prose. It becomes active when it reaches the middle of the screen. */
+/** One block of prose. It becomes active when it reaches the middle of the screen (50–60% down). */
 export function ScrollyStep({ children, className, style }: ScrollyStepProps) {
   const context = useContext(ScrollyContext)
   const index = useContext(StepIndexContext)
@@ -82,7 +83,8 @@ export function ScrollyStep({ children, className, style }: ScrollyStepProps) {
         ([entry]) => {
           if (entry.isIntersecting) setActive(index)
         },
-        { rootMargin: '-45% 0px -45% 0px' },
+        // Active band: 50–60% of the viewport, below the phone's pinned figure.
+        { rootMargin: '-50% 0px -40% 0px' },
       )
       observer.observe(node)
       return () => observer.disconnect()
@@ -95,7 +97,7 @@ export function ScrollyStep({ children, className, style }: ScrollyStepProps) {
       ref={observe}
       aria-current={isActive ? 'step' : undefined}
       className={cn(
-        'relative z-20 flex flex-col gap-3 rounded-xl border bg-card/95 p-5 text-[1.0625rem]/relaxed shadow-sm backdrop-blur transition-opacity duration-200 lg:bg-card',
+        'relative flex flex-col gap-3 rounded-xl border bg-card p-5 text-[1.0625rem]/relaxed shadow-sm transition-opacity duration-200',
         isActive ? 'opacity-100' : 'opacity-50',
         className,
       )}
@@ -123,7 +125,7 @@ export function ScrollyFigure({
   return (
     <div
       className={cn(
-        'flex max-h-[45vh] flex-col gap-2 overflow-hidden rounded-xl border bg-card p-3 shadow-sm lg:max-h-none lg:p-5',
+        'flex max-h-[40vh] flex-col gap-2 overflow-hidden rounded-xl border bg-card p-3 shadow-sm lg:max-h-none lg:p-5',
         className,
       )}
       style={style}
