@@ -59,6 +59,12 @@ export const GLOSSARY = {
     lesson: 'models-as-functions',
     aliases: ['intercept', 'b'],
   },
+  centroid: {
+    term: 'Centroid',
+    definition:
+      'The center of a cluster: the average position of all points in it. In k-means, each cluster is represented by its centroid.',
+    lesson: 'k-means',
+  },
   'bias-variance-tradeoff': {
     term: 'Bias–variance tradeoff',
     definition:
@@ -81,6 +87,12 @@ export const GLOSSARY = {
     term: 'Classification',
     definition: 'Predicting a category, such as spam or not spam.',
     lesson: 'logistic-regression',
+  },
+  cluster: {
+    term: 'Cluster',
+    definition:
+      'A group of data points that are closer to each other than to points in other groups.',
+    lesson: 'k-means',
   },
   'confusion-matrix': {
     term: 'Confusion matrix',
@@ -144,6 +156,18 @@ export const GLOSSARY = {
     lesson: 'slopes-and-derivatives',
     aliases: ['slope'],
   },
+  elbow: {
+    term: 'Elbow',
+    definition:
+      'The point on a plot of inertia against k where the curve bends and flattens. Adding groups past it helps much less.',
+    lesson: 'k-means',
+  },
+  entropy: {
+    term: 'Entropy',
+    definition:
+      'Roughly, the average number of yes/no questions needed to learn the label of a pick from the group. 0 means the group is pure.',
+    lesson: 'decision-trees',
+  },
   divergence: {
     term: 'Divergence',
     definition:
@@ -156,12 +180,6 @@ export const GLOSSARY = {
     definition:
       'Stopping training when the error on held-out data stops improving, before the model starts to overfit.',
     lesson: 'gradient-boosting',
-  },
-  entropy: {
-    term: 'Entropy',
-    definition:
-      'Roughly, the average number of yes/no questions needed to learn the label of a pick from the group. 0 means the group is pure.',
-    lesson: 'decision-trees',
   },
   epoch: {
     term: 'Epoch',
@@ -259,6 +277,20 @@ export const GLOSSARY = {
     definition:
       'A setting you choose before training, such as the learning rate. The model does not learn it.',
     lesson: 'gradient-descent',
+  },
+  inertia: {
+    term: 'Inertia',
+    definition:
+      'The sum of squared distances from every point to the centroid of its cluster. Lower means tighter clusters.',
+    lesson: 'k-means',
+    aliases: ['within-cluster sum of squares'],
+  },
+  'k-means-plus-plus': {
+    term: 'k-means++',
+    definition:
+      'A way to choose starting centroids for k-means. Each next centroid is picked at random, with far-away points much more likely to be picked.',
+    lesson: 'k-means',
+    aliases: ['kmeans++'],
   },
   'information-gain': {
     term: 'Gain (information gain)',
@@ -469,8 +501,7 @@ export const GLOSSARY = {
   },
   'pure-group': {
     term: 'Pure group',
-    definition:
-      'A group in which every example has the same label.',
+    definition: 'A group in which every example has the same label.',
     lesson: 'decision-trees',
   },
   'random-forest': {
@@ -566,8 +597,7 @@ export const GLOSSARY = {
   },
   stump: {
     term: 'Stump',
-    definition:
-      'A decision tree with only one question, so it has two leaves.',
+    definition: 'A decision tree with only one question, so it has two leaves.',
     lesson: 'gradient-boosting',
   },
   'supervised-learning': {
