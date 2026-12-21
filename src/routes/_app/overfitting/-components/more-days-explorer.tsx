@@ -1,10 +1,9 @@
 import * as d3 from 'd3'
 import { useId, useState } from 'react'
 
-import { Axes, Legend, Num, Readout, TryThis, useChartWidth } from '../../train-test-split/-track-kit'
+import { Axes, LabeledSlider, Legend, Num, Readout, TryThis, useChartWidth } from '../../train-test-split/-track-kit'
 
 import { InteractivePanel } from '@/components/ml-explainer'
-import { Slider } from '@/components/ui/slider'
 import { TEMP_MAX, TEMP_MIN, trueSales } from '@/lib/ml/datasets/ice-cream-sales'
 import { DAY_COUNTS, fitWithMoreDays, MAX_DEGREE } from '@/lib/ml/overfitting'
 
@@ -19,6 +18,7 @@ export default function MoreDaysExplorer() {
   const dayCount = DAY_COUNTS[index]
   const { train, fit } = fitWithMoreDays(dayCount)
   const first = fitWithMoreDays(DAY_COUNTS[0]).fit
+  const firstBelow50 = DAY_COUNTS.findIndex((count) => fitWithMoreDays(count).fit.testMiss < 50)
 
   const x = d3.scaleLinear().domain([TEMP_MIN, TEMP_MAX]).range([MARGIN.left, width - MARGIN.right])
   const y = d3.scaleLinear().domain([-40, 420]).range([HEIGHT - MARGIN.bottom, MARGIN.top])
@@ -35,7 +35,7 @@ export default function MoreDaysExplorer() {
   return (
     <InteractivePanel
       title="Same wiggly curve, more days"
-      description={`The degree stays at ${MAX_DEGREE}, the bendiest curve from above. Only the size of the notebook changes.`}
+      description={`The degree stays at ${MAX_DEGREE}, the bendiest curve from above. Each bigger notebook keeps the first 15 days and adds new ones.`}
     >
       <div className="grid gap-4">
         <Legend
@@ -63,12 +63,20 @@ export default function MoreDaysExplorer() {
           </svg>
         </div>
 
-        <div className="space-y-2">
-          <label htmlFor="day-count" className="block text-sm font-medium">
-            Days in the notebook: <Num>{dayCount}</Num>
-          </label>
-          <Slider id="day-count" min={0} max={DAY_COUNTS.length - 1} step={1} value={[index]} onValueChange={([value]) => change(value)} />
-          <div className="text-muted-foreground flex justify-between text-xs">
+        <div className="space-y-1">
+          <LabeledSlider
+            label={
+              <>
+                Days in the notebook: <Num>{dayCount}</Num>
+              </>
+            }
+            min={0}
+            max={DAY_COUNTS.length - 1}
+            value={index}
+            onChange={change}
+            valueText={(v) => `${DAY_COUNTS[v]} days`}
+          />
+          <div className="text-muted-foreground flex justify-between text-xs" aria-hidden>
             {DAY_COUNTS.map((count) => (
               <span key={count}>{count}</span>
             ))}
@@ -85,7 +93,7 @@ export default function MoreDaysExplorer() {
 
         <TryThis
           goals={[
-            { label: 'Find the smallest notebook where the test error drops below 50 cups.', done: maxIndex >= 2 },
+            { label: 'Find the smallest notebook where the test error drops below 50 cups.', done: maxIndex >= firstBelow50 },
             { label: 'Slide to 120 days. Does the wiggly curve now look like the dashed true pattern?', done: maxIndex >= 4 },
           ]}
         />

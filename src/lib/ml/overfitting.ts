@@ -63,8 +63,12 @@ export function fitZone(fits: readonly PolynomialFit[], degree: number): FitZone
 
 export const DAY_COUNTS = [15, 20, 30, 60, 120] as const
 
-/** A wiggly (degree 12) curve trained on notebooks of different sizes. */
+/**
+ * A wiggly (degree 12) curve trained on notebooks of different sizes.
+ * Bigger notebooks keep the original 15 days and add new ones, so "more days" adds to the notebook.
+ */
 export function fitWithMoreDays(dayCount: number, degree = MAX_DEGREE) {
-  const train = dayCount === 15 ? SMALL_TRAIN_DAYS : sampleSpreadDays(dayCount, 1)
+  const extra = dayCount > SMALL_TRAIN_DAYS.length ? sampleSpreadDays(dayCount - SMALL_TRAIN_DAYS.length, 4) : []
+  const train = [...SMALL_TRAIN_DAYS, ...extra]
   return { train, fit: fitDegree(degree, train) }
 }
