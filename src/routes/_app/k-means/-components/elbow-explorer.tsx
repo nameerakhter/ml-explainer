@@ -41,13 +41,17 @@ function percentDrop(from: number, to: number) {
 export default function ElbowExplorer() {
   const [k, setK] = useState(2)
   const [visited, setVisited] = useState<Set<number>>(() => new Set([2]))
+  const [elbowFound, setElbowFound] = useState(false)
   const result = CURVE[k - 1]
   const previous = CURVE[k - 2]
   const next = CURVE[k]
 
   const changeK = (value: number) => {
+    const nextVisited = visited.has(value) ? visited : new Set(visited).add(value)
     setK(value)
-    setVisited((prev) => (prev.has(value) ? prev : new Set(prev).add(value)))
+    setVisited(nextVisited)
+    // Latch: the goal stays ticked after the slider moves on.
+    if (value === 4 && nextVisited.size >= 5) setElbowFound(true)
   }
 
   const linePath =
@@ -177,8 +181,8 @@ export default function ElbowExplorer() {
             },
             {
               id: 'elbow',
-              done: k === 4 && visited.size >= 5,
-              text: 'Park the slider at the elbow: the last k where adding a group still helps a lot.',
+              done: elbowFound,
+              text: 'After trying at least 5 values of k, park the slider at the elbow: the last k where adding a group still helps a lot.',
             },
           ]}
         />

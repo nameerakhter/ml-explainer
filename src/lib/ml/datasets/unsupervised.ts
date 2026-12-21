@@ -188,28 +188,3 @@ export const FOOD_STALLS: (Vec2 & { name: string })[] = [
   { name: 'Kebab', x: 8.5, y: 1.9 },
   { name: 'Dumplings', x: 8.2, y: 3.2 },
 ]
-
-// ---------------------------------------------------------------------------
-// PCA: body measurements
-// ---------------------------------------------------------------------------
-
-export type Person = { height: number; armSpan: number; shoe: number }
-
-/**
- * 60 adults. Height and arm span in cm, shoe size in EU sizes.
- * Arm span tracks height closely (it does in real people, roughly 1:1);
- * shoe size grows with height too, with more scatter.
- */
-export const PEOPLE: Person[] = (() => {
-  const rng = createRng(1234)
-  return Array.from({ length: 60 }, () => {
-    const height = 171 + gaussian(rng) * 9
-    const armSpan = height + 1 + gaussian(rng) * 3.2
-    const shoe = 42 + 0.22 * (height - 171) + gaussian(rng) * 1.1
-    return {
-      height: Math.round(height * 10) / 10,
-      armSpan: Math.round(armSpan * 10) / 10,
-      shoe: Math.round(shoe * 2) / 2,
-    }
-  })
-})()

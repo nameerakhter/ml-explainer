@@ -63,6 +63,17 @@ const KMEANS: Record<DatasetId, ReturnType<typeof bestKMeans>> = {
   crowds: bestKMeans(FESTIVAL_CROWDS, 3, 13),
 }
 
+/** Ping indices sorted west to east, for keyboard selection. */
+const WEST_TO_EAST = Object.fromEntries(
+  (Object.keys(DATASETS) as DatasetId[]).map((id) => [
+    id,
+    DATASETS[id].points
+      .map((p, i) => ({ i, x: p.x }))
+      .sort((a, b) => a.x - b.x)
+      .map(({ i }) => i),
+  ]),
+) as Record<DatasetId, number[]>
+
 const { x: xScale, y: yScale } = DEFAULT_SCALES
 const PX_PER_UNIT = xScale(1) - xScale(0)
 
@@ -104,7 +115,7 @@ export default function DbscanExplorer() {
     const noise = r.roles.filter((role) => role === 'noise').length
     setGoals((prev) => ({
       paths: prev.paths || (id === 'paths' && r.clusterCount === 2 && noise <= 15),
-      stage: prev.stage || (id === 'stage' && r.clusterCount === 2),
+      stage: prev.stage || (id === 'stage' && r.clusterCount === 2 && noise <= 15),
       noise: prev.noise || noise > DATASETS[id].points.length / 2,
     }))
   }
@@ -145,6 +156,13 @@ export default function DbscanExplorer() {
         .map(({ i }) => i)
 
   const kmeans = KMEANS[datasetId]
+
+  // Keyboard path: walk through the pings from west to east.
+  const order = WEST_TO_EAST[datasetId]
+  const stepSelection = (delta: number) => {
+    const at = selected === null ? (delta > 0 ? -1 : 0) : order.indexOf(selected)
+    setSelected(order[(at + delta + order.length) % order.length])
+  }
 
   return (
     <InteractivePanel
@@ -299,6 +317,12 @@ export default function DbscanExplorer() {
           >
             {showCircles ? 'Hide' : 'Show'} eps circles on core points
           </Button>
+          <Button size="sm" variant="outline" onClick={() => stepSelection(-1)} disabled={compare}>
+            Previous ping
+          </Button>
+          <Button size="sm" variant="outline" onClick={() => stepSelection(1)} disabled={compare}>
+            Next ping
+          </Button>
           <Button
             size="sm"
             variant="outline"
@@ -331,11 +355,12 @@ export default function DbscanExplorer() {
               </p>
               <p className="mt-1">
                 {selected === null ? (
-                  'Click any ping to see its eps circle.'
+                  'Click any ping (or use the Previous / Next ping buttons) to see its eps circle.'
                 ) : (
                   <>
                     The ping you picked has <Num>{selectedNeighbors.length}</Num>{' '}
-                    pings within eps (itself included).{' '}
+                    {selectedNeighbors.length === 1 ? 'ping' : 'pings'} within
+                    eps (itself included).{' '}
                     {result.roles[selected] === 'core'
                       ? `That is at least ${minPts}, so it is a core point.`
                       : result.roles[selected] === 'border'
@@ -360,7 +385,7 @@ export default function DbscanExplorer() {
             {
               id: 'stage',
               done: goals.stage,
-              text: 'On "Round stage", separate the crowd in the middle from the ring around it (2 clusters).',
+              text: 'On "Round stage", separate the crowd in the middle from the ring around it: 2 clusters, at most 15 noise points.',
             },
             {
               id: 'noise',
