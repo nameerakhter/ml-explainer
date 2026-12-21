@@ -283,7 +283,7 @@ function KMeansPage() {
               {
                 text: 'Always exactly 0 at the end.',
                 feedback:
-                  'Zero would mean every point sits exactly on a centroid. That only happens when k equals the number of distinct points.',
+                  'Zero would mean every point sits exactly on a centroid. That only happens when k is at least the number of distinct points.',
               },
             ]}
           />
@@ -429,8 +429,9 @@ function KMeansPage() {
             </li>
           </ul>
           <p>
-            The next lesson shows two methods that do not assume round groups,
-            and one that does not need k at all.
+            The next lesson shows two methods that do not assume round groups.
+            With hierarchical clustering you choose the number of groups after
+            you see the result. DBSCAN finds the number of groups on its own.
           </p>
         </ExplainerSection>
 

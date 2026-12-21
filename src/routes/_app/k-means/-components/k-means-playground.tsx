@@ -43,6 +43,8 @@ type PlaygroundState = {
   found: boolean
   stuck: boolean
   seed: number
+  /** One-off message about the last edit (e.g. "the run restarted"). */
+  notice: string | null
 }
 
 function fromStart(start: Vec2[], prev?: PlaygroundState): PlaygroundState {
@@ -54,7 +56,44 @@ function fromStart(start: Vec2[], prev?: PlaygroundState): PlaygroundState {
     found: prev?.found ?? false,
     stuck: prev?.stuck ?? false,
     seed: prev?.seed ?? 1,
+    notice: null,
   }
+}
+
+const RESTART_NOTE = 'Changing the seeds mid-run restarts k-means from your starting seeds.'
+
+function clamp10(value: number) {
+  return Math.min(9.8, Math.max(0.2, value))
+}
+
+/** Add a seed. Mid-run, this restarts the run and says so. */
+function addSeed(prev: PlaygroundState, point: Vec2): PlaygroundState {
+  if (prev.start.length >= MAX_CENTROIDS) {
+    return { ...prev, notice: `You already have ${MAX_CENTROIDS} centroids, the most this demo allows.` }
+  }
+  const midRun = prev.run.assignment !== null
+  return {
+    ...fromStart([...prev.start, point], prev),
+    notice: midRun ? `You added a centroid. ${RESTART_NOTE}` : null,
+  }
+}
+
+/** Remove seed i (the centroid drawn as number i). */
+function removeSeed(prev: PlaygroundState, i: number): PlaygroundState {
+  const midRun = prev.run.assignment !== null
+  return {
+    ...fromStart(prev.start.filter((_, j) => j !== i), prev),
+    notice: midRun ? `You removed a centroid. ${RESTART_NOTE}` : 'Centroid removed.',
+  }
+}
+
+/** Move seed i by (dx, dy). Mid-run, this restarts the run. */
+function moveSeed(prev: PlaygroundState, i: number, dx: number, dy: number): PlaygroundState {
+  const midRun = prev.run.assignment !== null
+  const start = prev.start.map((c, j) =>
+    j === i ? { x: clamp10(c.x + dx), y: clamp10(c.y + dy) } : c,
+  )
+  return { ...fromStart(start, prev), notice: midRun ? RESTART_NOTE : null }
 }
 
 function advance(state: PlaygroundState): PlaygroundState {
@@ -65,6 +104,7 @@ function advance(state: PlaygroundState): PlaygroundState {
   const k = run.centroids.length
   return {
     ...state,
+    notice: null,
     run,
     history: [...state.history, score],
     trail: isUpdate ? [...state.trail, run.centroids] : state.trail,
@@ -84,20 +124,35 @@ export default function KMeansPlayground() {
 
   const handlePlotClick = (point: Vec2) => {
     setState((prev) => {
-      const isSetup = prev.run.assignment === null
-      if (isSetup) {
-        const hit = prev.start.findIndex((c) => distance(c, point) < 0.4)
-        if (hit >= 0) {
-          return fromStart(
-            prev.start.filter((_, i) => i !== hit),
-            prev,
-          )
-        }
-      }
-      if (prev.start.length >= MAX_CENTROIDS) return prev
-      return fromStart([...prev.start, point], prev)
+      // A click on a centroid (where it is drawn now) removes it.
+      const hit = prev.run.centroids.findIndex((c) => distance(c, point) < 0.45)
+      return hit >= 0 ? removeSeed(prev, hit) : addSeed(prev, point)
     })
   }
+
+  const handleCentroidKey = (i: number, event: React.KeyboardEvent<SVGGElement>) => {
+    const moves: Record<string, [number, number]> = {
+      ArrowLeft: [-0.25, 0],
+      ArrowRight: [0.25, 0],
+      ArrowUp: [0, 0.25],
+      ArrowDown: [0, -0.25],
+    }
+    if (event.key === 'Delete' || event.key === 'Backspace') {
+      event.preventDefault()
+      setState((prev) => removeSeed(prev, i))
+    } else if (moves[event.key]) {
+      event.preventDefault()
+      const [dx, dy] = moves[event.key]
+      setState((prev) => moveSeed(prev, i, dx, dy))
+    }
+  }
+
+  const addRandomSeed = () =>
+    setState((prev) => {
+      const rng = createRng(prev.seed * 104729)
+      const point = { x: clamp10(1 + rng() * 8), y: clamp10(1 + rng() * 8) }
+      return { ...addSeed(prev, point), seed: prev.seed + 1 }
+    })
 
   const step = () => setState(advance)
   const runToEnd = () =>
@@ -217,12 +272,25 @@ export default function KMeansPlayground() {
               : null}
 
             {run.centroids.map((c, i) => (
-              <CentroidMark
+              <g
                 key={`c${i}`}
-                cx={xScale(c.x)}
-                cy={yScale(c.y)}
-                cluster={i}
-              />
+                role="button"
+                tabIndex={0}
+                aria-label={`Centroid ${i + 1} (${CLUSTER_NAMES[i]}) at visits ${c.x.toFixed(1)}, spend ${c.y.toFixed(1)}. Arrow keys move its seed, Delete removes it.`}
+                onKeyDown={(event) => handleCentroidKey(i, event)}
+                className="cursor-pointer outline-none focus-visible:[&>circle]:stroke-(--foreground)"
+              >
+                <circle
+                  cx={xScale(c.x)}
+                  cy={yScale(c.y)}
+                  r={16}
+                  fill="transparent"
+                  stroke="transparent"
+                  strokeWidth={2}
+                  strokeDasharray="3 2"
+                />
+                <CentroidMark cx={xScale(c.x)} cy={yScale(c.y)} cluster={i} />
+              </g>
             ))}
 
             {k === 0 ? (
@@ -259,6 +327,13 @@ export default function KMeansPlayground() {
           <Button variant="outline" onClick={resetRun} disabled={!started}>
             Restart from same seeds
           </Button>
+          <Button
+            variant="outline"
+            onClick={addRandomSeed}
+            disabled={start.length >= MAX_CENTROIDS}
+          >
+            Add centroid
+          </Button>
           <Button variant="ghost" onClick={clear} disabled={start.length === 0}>
             Clear
           </Button>
@@ -282,6 +357,9 @@ export default function KMeansPlayground() {
         </div>
 
         <Readout>
+          {state.notice ? (
+            <p className="mb-1 font-medium">{state.notice}</p>
+          ) : null}
           <PlaygroundReadout state={state} score={score} sizes={clusterSizes} />
         </Readout>
 
@@ -332,8 +410,9 @@ function PlaygroundReadout({ state, score, sizes }: PlaygroundReadoutProps) {
   if (k === 0) {
     return (
       <p>
-        No centroids yet. Click the plot to drop one (up to {MAX_CENTROIDS}), or
-        pick a set of starting seeds below.
+        No centroids yet. Click the plot to drop one (up to {MAX_CENTROIDS}),
+        press <strong>Add centroid</strong>, or pick a set of starting seeds
+        below.
       </p>
     )
   }
@@ -343,7 +422,8 @@ function PlaygroundReadout({ state, score, sizes }: PlaygroundReadoutProps) {
       <p>
         You placed <Num>{k}</Num> {k === 1 ? 'centroid' : 'centroids'}. Nobody
         belongs to a group yet. Press <strong>Step</strong>: every customer will
-        join the centroid closest to them. Click a centroid to remove it.
+        join the centroid closest to them. Click a centroid (or focus it and
+        press Delete) to remove it; arrow keys move a focused centroid.
       </p>
     )
   }
