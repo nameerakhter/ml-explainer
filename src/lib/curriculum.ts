@@ -224,7 +224,7 @@ export const CURRICULUM: Track[] = [
         title: 'Confusion matrix, precision, recall & ROC',
         question: 'Is 99% accuracy always good?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['logistic-regression'],
       },
       {

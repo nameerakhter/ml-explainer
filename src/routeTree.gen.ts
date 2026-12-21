@@ -33,6 +33,7 @@ import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/ind
 import { Route as AppDecisionTreesIndexRouteImport } from './routes/_app/decision-trees/index'
 import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
 import { Route as AppCrossValidationIndexRouteImport } from './routes/_app/cross-validation/index'
+import { Route as AppClassificationMetricsIndexRouteImport } from './routes/_app/classification-metrics/index'
 import { Route as AppBiasVarianceIndexRouteImport } from './routes/_app/bias-variance/index'
 
 const AppRoute = AppRouteImport.update({
@@ -163,6 +164,12 @@ const AppCrossValidationIndexRoute = AppCrossValidationIndexRouteImport.update({
   path: '/cross-validation/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppClassificationMetricsIndexRoute =
+  AppClassificationMetricsIndexRouteImport.update({
+    id: '/classification-metrics/',
+    path: '/classification-metrics/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppBiasVarianceIndexRoute = AppBiasVarianceIndexRouteImport.update({
   id: '/bias-variance/',
   path: '/bias-variance/',
@@ -172,6 +179,7 @@ const AppBiasVarianceIndexRoute = AppBiasVarianceIndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/bias-variance/': typeof AppBiasVarianceIndexRoute
+  '/classification-metrics/': typeof AppClassificationMetricsIndexRoute
   '/cross-validation/': typeof AppCrossValidationIndexRoute
   '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees/': typeof AppDecisionTreesIndexRoute
@@ -198,6 +206,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/bias-variance': typeof AppBiasVarianceIndexRoute
+  '/classification-metrics': typeof AppClassificationMetricsIndexRoute
   '/cross-validation': typeof AppCrossValidationIndexRoute
   '/data-and-features': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees': typeof AppDecisionTreesIndexRoute
@@ -226,6 +235,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/bias-variance/': typeof AppBiasVarianceIndexRoute
+  '/_app/classification-metrics/': typeof AppClassificationMetricsIndexRoute
   '/_app/cross-validation/': typeof AppCrossValidationIndexRoute
   '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/_app/decision-trees/': typeof AppDecisionTreesIndexRoute
@@ -254,6 +264,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bias-variance/'
+    | '/classification-metrics/'
     | '/cross-validation/'
     | '/data-and-features/'
     | '/decision-trees/'
@@ -280,6 +291,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/bias-variance'
+    | '/classification-metrics'
     | '/cross-validation'
     | '/data-and-features'
     | '/decision-trees'
@@ -307,6 +319,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_app/'
     | '/_app/bias-variance/'
+    | '/_app/classification-metrics/'
     | '/_app/cross-validation/'
     | '/_app/data-and-features/'
     | '/_app/decision-trees/'
@@ -505,6 +518,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCrossValidationIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/classification-metrics/': {
+      id: '/_app/classification-metrics/'
+      path: '/classification-metrics'
+      fullPath: '/classification-metrics/'
+      preLoaderRoute: typeof AppClassificationMetricsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/bias-variance/': {
       id: '/_app/bias-variance/'
       path: '/bias-variance'
@@ -518,6 +538,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppBiasVarianceIndexRoute: typeof AppBiasVarianceIndexRoute
+  AppClassificationMetricsIndexRoute: typeof AppClassificationMetricsIndexRoute
   AppCrossValidationIndexRoute: typeof AppCrossValidationIndexRoute
   AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
   AppDecisionTreesIndexRoute: typeof AppDecisionTreesIndexRoute
@@ -545,6 +566,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppBiasVarianceIndexRoute: AppBiasVarianceIndexRoute,
+  AppClassificationMetricsIndexRoute: AppClassificationMetricsIndexRoute,
   AppCrossValidationIndexRoute: AppCrossValidationIndexRoute,
   AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
   AppDecisionTreesIndexRoute: AppDecisionTreesIndexRoute,
