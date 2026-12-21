@@ -59,7 +59,7 @@ function KNearestNeighborsPage() {
         <p>
           Each pet is a point: weight on the horizontal axis, height on the vertical axis (see{' '}
           <LessonLink slug="data-and-features">data &amp; features</LessonLink>). The diamond is the
-          mystery pet. The lines connect it to its nearest known pets, and the dashed circle shows how
+          mystery pet. The lines connect it to its nearest known pets, and the dashed oval shows how
           far the search reached.
         </p>
 
@@ -193,8 +193,9 @@ function KNearestNeighborsPage() {
         <p>
           Go back to the first widget and tick “Measure in raw kg and cm”. Now a 1 cm difference counts
           as much as a 1 kg difference. Our pets’ heights spread over about 28 cm, but their weights
-          over only about 12 kg. So height gets much more say than weight. The neighbor circle stretches into a tall ellipse on the
-          chart, and the vote can change.
+          over only about 12 kg. So height gets much more say than weight. The dashed oval squashes into a wide, flat
+          ellipse: it reaches only a short way up and down, because each centimeter of height now counts
+          as much as a whole kilogram. The vote can change.
         </p>
         <p>
           In this lesson we divide each feature by its range before we measure distance, so both

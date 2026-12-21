@@ -7,10 +7,11 @@ import { FuelPlot } from './fuel-plot'
 import { InteractivePanel } from '@/components/ml-explainer'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Label } from '@/components/ui/label'
-import { FUEL_SPEED_RANGE, FUEL_TEST, FUEL_TRAIN } from '@/lib/ml/datasets/fuel'
+import { FUEL_SPEED_RANGE, FUEL_TEST, FUEL_TRAIN, FUEL_USE_RANGE } from '@/lib/ml/datasets/fuel'
 import { fitPolynomial, meanSquaredError, predictPolynomial } from '@/lib/ml/polynomial'
 
 const MAX_DEGREE = FUEL_TRAIN.length - 1
+const CHART_XS = Array.from({ length: 121 }, (_, i) => FUEL_SPEED_RANGE.min + i)
 const DEGREE_NAMES = ['flat line', 'straight line', 'parabola', 'cubic curve']
 const SUPERSCRIPTS = ['⁰', '¹', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹']
 
@@ -39,14 +40,19 @@ export default function DegreeExplorer() {
   const powers = Array.from({ length: degree }, (_, i) => i + 1)
   const exampleRows = [FUEL_TRAIN[0], FUEL_TRAIN[4], FUEL_TRAIN[FUEL_TRAIN.length - 1]]
 
+  // Judge only what the reader can see: does the curve leave the chart anywhere in view?
+  const leavesChart = CHART_XS.some((x) => {
+    const y = predict(x)
+    return y < FUEL_USE_RANGE.min || y > FUEL_USE_RANGE.max
+  })
   const verdict =
     trainError < 0.001
       ? 'The curve goes through every training dot exactly. Look at how wildly it swings between them.'
       : degree === 1
         ? 'A straight line cannot follow the U shape.'
-        : testError > 1
-          ? 'The curve starts to wiggle to chase every dot.'
-          : 'The curve follows the U shape well.'
+        : leavesChart
+          ? 'The curve starts to bend sharply to chase single dots, and shoots off the chart near the edges.'
+          : 'The curve follows the U shape.'
 
   return (
     <InteractivePanel
@@ -91,7 +97,7 @@ export default function DegreeExplorer() {
           </div>
         </div>
 
-        <div className="overflow-x-auto">
+        <div className="min-w-0 overflow-x-auto">
           <table className="w-full min-w-max text-right font-mono text-xs tabular-nums">
             <caption className="text-muted-foreground mb-2 text-left font-sans text-xs">
               The features the model sees for 3 of the trips. Each new column is one more power of speed.
@@ -136,7 +142,8 @@ export default function DegreeExplorer() {
           Degree <strong>{degree}</strong> gives a <strong>{degreeName}</strong> with {degree + 1} weights. {verdict}
           {showNewTrips ? (
             <>
-              {' '}On new trips it {testError < trainError * 1.5 ? 'does about as well as on training trips' : `is ${(testError / Math.max(trainError, 0.001)).toFixed(0)}× worse than on training trips`}.
+              {' '}On new trips its error is {testError.toFixed(3)}, against {trainError.toFixed(3)} on training trips
+              {testError > trainError * 2 + 0.05 ? ': much worse on data it has not seen.' : ': about as good on data it has not seen.'}
             </>
           ) : null}
         </Readout>

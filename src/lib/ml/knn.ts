@@ -43,6 +43,7 @@ export type KnnVote = {
 
 export function vote<P extends LabeledPoint2D>(neighbors: Neighbor<P>[]): KnnVote {
   const votes = new Map<number, number>()
+  if (neighbors.length === 0) return { votes, label: 0, confidence: 0 }
   for (const neighbor of neighbors) {
     votes.set(neighbor.point.label, (votes.get(neighbor.point.label) ?? 0) + 1)
   }
