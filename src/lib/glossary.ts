@@ -82,6 +82,12 @@ export const GLOSSARY = {
     lesson: 'slopes-and-derivatives',
     aliases: ['slope'],
   },
+  'dimensionality-reduction': {
+    term: 'Dimensionality reduction',
+    definition:
+      'Turning data with many features into data with fewer features, while keeping as much of the useful information as possible.',
+    lesson: 'pca',
+  },
   elbow: {
     term: 'Elbow',
     definition:
@@ -93,6 +99,12 @@ export const GLOSSARY = {
     definition:
       'One full pass of the training algorithm over every example in the training set.',
     lesson: 'stochastic-gradient-descent',
+  },
+  'explained-variance-ratio': {
+    term: 'Explained variance ratio',
+    definition:
+      'The share of the total variance that one principal component holds: its eigenvalue divided by the sum of all eigenvalues.',
+    lesson: 'pca',
   },
   feature: {
     term: 'Feature',
@@ -207,6 +219,12 @@ export const GLOSSARY = {
     definition: 'The output of a model for one input.',
     lesson: 'what-is-ml',
   },
+  'principal-component': {
+    term: 'Principal component',
+    definition:
+      'A direction in feature space found by PCA. The first one has the most variance; each next one has the most variance left while staying at a right angle to the ones before.',
+    lesson: 'pca',
+  },
   probability: {
     term: 'Probability',
     definition:
@@ -270,6 +288,12 @@ export const GLOSSARY = {
     definition:
       'Learning from data with no labels. The goal is to find structure, such as groups or main directions, in the data itself.',
     lesson: 'k-means',
+  },
+  variance: {
+    term: 'Variance',
+    definition:
+      'The average squared distance of the values from their mean. A large variance means the values are spread out.',
+    lesson: 'pca',
   },
   weight: {
     term: 'Weight',

@@ -1,18 +1,10 @@
 import { useRef, useState } from 'react'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout, TryThis, Value } from '@/components/lesson'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
-import { Slider } from '@/components/ui/slider'
+import { ParamSlider } from '@/components/viz'
 import { PEOPLE } from '@/lib/ml/datasets/unsupervised'
 import { dot, pca, project, standardize } from '@/lib/ml/pca'
-import { swatches } from '@/routes/_app/k-means/-components/cluster-plot'
-import {
-  Legend,
-  Num,
-  Readout,
-  TryThis,
-} from '@/routes/_app/k-means/-components/lesson-kit'
 
 const FEATURES = ['Height', 'Arm span', 'Shoe size'] as const
 const RAW = PEOPLE.map((p) => [p.height, p.armSpan, p.shoe])
@@ -21,7 +13,7 @@ const PCA_STD = pca(STD)
 const PCA_RAW = pca(RAW)
 const SCORES = project(STD, PCA_STD.mean, PCA_STD.components)
 
-const PC_COLORS = ['var(--ml-support-vector)', 'var(--ml-decision-boundary)', 'var(--ml-class-1)']
+const PC_COLORS = ['var(--viz-highlight)', 'var(--viz-class-c)', 'var(--viz-class-b)']
 
 const SIZE = 400
 const CENTER = SIZE / 2
@@ -103,25 +95,79 @@ export default function Pca3DExplorer() {
   const kept = PCA_STD.explainedRatio.slice(0, keep).reduce((a, b) => a + b, 0)
 
   return (
-    <InteractivePanel
+    <Playground
       title="Three features, one cloud"
       description="Height, arm span and shoe size, each standardized. Drag the cloud to turn it."
+      onReset={() => {
+        setView(-35, 20)
+        setFlatten(false)
+        setKeep(3)
+      }}
+      legend={[
+        { label: 'Person', color: 'var(--viz-class-a)', shape: 'circle' },
+        { label: 'PC1 (most spread)', color: PC_COLORS[0], shape: 'line' },
+        { label: 'PC2', color: PC_COLORS[1], shape: 'line' },
+        { label: 'PC3 (least spread)', color: PC_COLORS[2], shape: 'line' },
+        { label: 'Original feature axis', color: 'var(--viz-axis)', shape: 'dashed' },
+      ]}
+      readout={
+        <Readout>
+          <p>
+            Keeping <Value>{keep}</Value> {keep === 1 ? 'component' : 'components'}{' '}
+            keeps <Value>{(kept * 100).toFixed(1)}%</Value> of the spread.{' '}
+            {flatten
+              ? keep === 1
+                ? 'Every person is now squashed onto the PC1 line: one number per person.'
+                : keep === 2
+                  ? 'Every person is now squashed onto the flat sheet spanned by PC1 and PC2: two numbers per person.'
+                  : 'With all 3 components nothing is squashed: the points are back where they were.'
+              : 'Press "Flatten" to squash the points onto the components you keep.'}{' '}
+            {viewAlongPc1 > 0.97
+              ? 'You are looking straight down PC1, so the long direction of the cloud points at you and the cloud looks small.'
+              : null}
+          </p>
+        </Readout>
+      }
+      controls={
+        <>
+          <ParamSlider
+            label="Turn left–right"
+            value={Math.round(yaw)}
+            onChange={(value) => setView(value, pitch)}
+            min={-180}
+            max={180}
+            step={1}
+            format={(v) => `${v}°`}
+            description="Spin the cloud around the vertical axis."
+          />
+          <ParamSlider
+            label="Tilt up–down"
+            value={Math.round(pitch)}
+            onChange={(value) => setView(yaw, value)}
+            min={-89}
+            max={89}
+            step={1}
+            format={(v) => `${v}°`}
+            description="Tip the cloud toward or away from you."
+          />
+        </>
+      }
+      footer={
+        <>
+          <TryThis done={goals.endOn}>
+            Turn the cloud until you look straight down PC1. The cloud should shrink to a small round patch.
+          </TryThis>
+          <TryThis done={goals.keep}>
+            Choose the fewest components that keep at least 95% of the spread.
+          </TryThis>
+        </>
+      }
     >
       <div className="grid gap-4">
-        <Legend
-          items={[
-            { label: 'Person', swatch: swatches.cluster(0) },
-            { label: 'PC1 (most spread)', swatch: swatches.line(PC_COLORS[0]) },
-            { label: 'PC2', swatch: swatches.line(PC_COLORS[1]) },
-            { label: 'PC3 (least spread)', swatch: swatches.line(PC_COLORS[2]) },
-            { label: 'Original feature axis', swatch: swatches.line('var(--ml-axis)', true) },
-          ]}
-        />
-
         <div className="mx-auto w-full max-w-md">
           <svg
             viewBox={`0 0 ${SIZE} ${SIZE}`}
-            className="bg-muted/30 h-auto w-full cursor-grab touch-none rounded-lg select-none active:cursor-grabbing"
+            className="h-auto bg-muted/30 w-full cursor-grab touch-none rounded-lg select-none active:cursor-grabbing"
             role="img"
             aria-label={`3D scatter of 60 people, turned ${yaw.toFixed(0)} degrees left-right and ${pitch.toFixed(0)} degrees up-down`}
             onPointerDown={(event) => {
@@ -142,7 +188,7 @@ export default function Pca3DExplorer() {
           >
             {axes.map((axis) => (
               <g key={axis.name}>
-                <line x1={CENTER} y1={CENTER} x2={axis.x} y2={axis.y} stroke="var(--ml-axis)" strokeDasharray="4 3" />
+                <line x1={CENTER} y1={CENTER} x2={axis.x} y2={axis.y} stroke="var(--viz-axis)" strokeDasharray="4 3" />
                 <text x={axis.x} y={axis.y} dx={4} dy={-4} className="fill-muted-foreground text-[11px]">
                   {axis.name}
                 </text>
@@ -158,7 +204,7 @@ export default function Pca3DExplorer() {
                   cx={x}
                   cy={y}
                   r={4.2 - depth * 1.2}
-                  fill="var(--ml-class-0)"
+                  fill="var(--viz-class-a)"
                   opacity={0.85 - depth * 0.3}
                   stroke="var(--card)"
                   strokeWidth={0.6}
@@ -182,25 +228,10 @@ export default function Pca3DExplorer() {
           </svg>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="pca-yaw">
-              Turn left–right: <Num>{yaw.toFixed(0)}°</Num>
-            </Label>
-            <Slider id="pca-yaw" min={-180} max={180} step={1} value={[Math.round(yaw)]} onValueChange={([value]) => setView(value, pitch)} />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="pca-pitch">
-              Tilt up–down: <Num>{pitch.toFixed(0)}°</Num>
-            </Label>
-            <Slider id="pca-pitch" min={-89} max={89} step={1} value={[Math.round(pitch)]} onValueChange={([value]) => setView(yaw, value)} />
-          </div>
-        </div>
-
         <ExplainedVarianceBars keep={keep} />
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-muted-foreground text-xs">Keep:</span>
+          <span className="text-xs text-muted-foreground">Keep:</span>
           {[1, 2, 3].map((k) => (
             <Button
               key={k}
@@ -216,40 +247,8 @@ export default function Pca3DExplorer() {
             {flatten ? 'Show original points' : `Flatten onto ${keep === 3 ? 'all 3' : `PC1${keep === 2 ? '–PC2' : ''}`}`}
           </Button>
         </div>
-
-        <Readout>
-          <p>
-            Keeping <Num>{keep}</Num> {keep === 1 ? 'component' : 'components'}{' '}
-            keeps <Num>{(kept * 100).toFixed(1)}%</Num> of the spread.{' '}
-            {flatten
-              ? keep === 1
-                ? 'Every person is now squashed onto the PC1 line: one number per person.'
-                : keep === 2
-                  ? 'Every person is now squashed onto the flat sheet spanned by PC1 and PC2: two numbers per person.'
-                  : 'With all 3 components nothing is squashed: the points are back where they were.'
-              : 'Press "Flatten" to squash the points onto the components you keep.'}{' '}
-            {viewAlongPc1 > 0.97
-              ? 'You are looking straight down PC1, so the long direction of the cloud points at you and the cloud looks small.'
-              : null}
-          </p>
-        </Readout>
-
-        <TryThis
-          goals={[
-            {
-              id: 'endOn',
-              done: goals.endOn,
-              text: 'Turn the cloud until you look straight down PC1. The cloud should shrink to a small round patch.',
-            },
-            {
-              id: 'keep',
-              done: goals.keep,
-              text: 'Choose the fewest components that keep at least 95% of the spread.',
-            },
-          ]}
-        />
       </div>
-    </InteractivePanel>
+    </Playground>
   )
 }
 
