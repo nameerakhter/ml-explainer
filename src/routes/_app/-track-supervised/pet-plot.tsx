@@ -32,6 +32,7 @@ type PetPlotProps = React.PropsWithChildren<{
   /** Click or tap on the plot area, in data units (kg, cm). */
   onPick?: (point: { weight: number; height: number }) => void
   onKeyDown?: React.KeyboardEventHandler<SVGSVGElement>
+  onBlur?: React.FocusEventHandler<SVGSVGElement>
   /** Makes the SVG focusable (for keyboard control). */
   focusable?: boolean
 }>
@@ -44,6 +45,7 @@ export function PetPlot({
   markerProps,
   onPick,
   onKeyDown,
+  onBlur,
   focusable = false,
   children,
 }: PetPlotProps) {
@@ -55,6 +57,7 @@ export function PetPlot({
       aria-label={label}
       tabIndex={focusable ? 0 : undefined}
       onKeyDown={onKeyDown}
+      onBlur={onBlur}
       onClick={
         onPick
           ? (event) => {

@@ -31,7 +31,7 @@ export function TreeDiagram({ tree, selectedId, onSelect }: TreeDiagramProps) {
   const onPath = (id: string) => selectedId !== null && selectedId.startsWith(id)
 
   return (
-    <div className="overflow-x-auto">
+    <div className="min-w-0 overflow-x-auto">
       <svg
         viewBox={`${minX} -4 ${width} ${maxY + 4}`}
         width={width}
