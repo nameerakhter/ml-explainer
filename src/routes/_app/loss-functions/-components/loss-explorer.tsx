@@ -1,6 +1,6 @@
 import * as d3 from 'd3'
 import { RotateCcw, Sparkles } from 'lucide-react'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 
 import { Axes } from '../../-start-here-kit/axes'
 import { VIZ } from '../../-start-here-kit/colors'
@@ -87,6 +87,8 @@ export default function LossExplorer() {
   const worstShare = mse === 0 ? 0 : (errors[worst] ** 2 / errors.length / mse) * 100
   const hasOutlier = cones.some((c, i) => Math.abs(c - ORIGINAL_CONES[i]) > 40)
   const [t0, t1] = TEMP_DOMAIN
+  // Clip the line, misses and squares to the plot area so a steep line keeps its true slope.
+  const clipId = useId()
 
   const setConeAt = (index: number, value: number) => {
     const clamped = Math.round(Math.max(CONES_DOMAIN[0], Math.min(CONES_DOMAIN[1], value)))
@@ -162,47 +164,59 @@ export default function LossExplorer() {
             onPointerLeave={() => setDragging(null)}
           >
             <Axes x={x} y={y} xLabel="Temperature (°C)" yLabel="Cones sold" />
-            {mode === 'mse'
-              ? points.map((p, i) => {
-                const side = Math.abs(y(p.y) - y(p.y + errors[i]))
-                const top = Math.min(y(p.y), y(p.y + errors[i]))
-                // Draw the square on the side with more room.
-                const left = p.x > 24 ? x(p.x) - side : x(p.x)
-                return (
-                  <rect
-                    key={`sq${i}`}
-                    x={left}
-                    y={top}
-                    width={side}
-                    height={side}
-                    fill={VIZ.error}
-                    fillOpacity={i === worst ? 0.28 : 0.14}
-                    stroke={VIZ.error}
-                    strokeOpacity={0.6}
-                  />
-                )
-              })
-              : null}
-            <line
-              x1={x(t0)}
-              y1={y(predictLine(t0, w, b, REFERENCE_TEMPERATURE))}
-              x2={x(t1)}
-              y2={y(predictLine(t1, w, b, REFERENCE_TEMPERATURE))}
-              stroke={VIZ.model}
-              strokeWidth={3}
-              strokeLinecap="round"
-            />
-            {points.map((p, i) => (
+            <defs>
+              <clipPath id={clipId}>
+                <rect
+                  x={MARGIN.left}
+                  y={MARGIN.top}
+                  width={Math.max(0, width - MARGIN.left - MARGIN.right)}
+                  height={HEIGHT - MARGIN.top - MARGIN.bottom}
+                />
+              </clipPath>
+            </defs>
+            <g clipPath={`url(#${clipId})`}>
+              {mode === 'mse'
+                ? points.map((p, i) => {
+                  const side = Math.abs(y(p.y) - y(p.y + errors[i]))
+                  const top = Math.min(y(p.y), y(p.y + errors[i]))
+                  // Draw the square on the side with more room.
+                  const left = p.x > 24 ? x(p.x) - side : x(p.x)
+                  return (
+                    <rect
+                      key={`sq${i}`}
+                      x={left}
+                      y={top}
+                      width={side}
+                      height={side}
+                      fill={VIZ.error}
+                      fillOpacity={i === worst ? 0.28 : 0.14}
+                      stroke={VIZ.error}
+                      strokeOpacity={0.6}
+                    />
+                  )
+                })
+                : null}
               <line
-                key={`e${i}`}
-                x1={x(p.x)}
-                x2={x(p.x)}
-                y1={y(p.y)}
-                y2={y(p.y + errors[i])}
-                stroke={VIZ.error}
-                strokeWidth={2.5}
+                x1={x(t0)}
+                y1={y(predictLine(t0, w, b, REFERENCE_TEMPERATURE))}
+                x2={x(t1)}
+                y2={y(predictLine(t1, w, b, REFERENCE_TEMPERATURE))}
+                stroke={VIZ.model}
+                strokeWidth={3}
+                strokeLinecap="round"
               />
-            ))}
+              {points.map((p, i) => (
+                <line
+                  key={`e${i}`}
+                  x1={x(p.x)}
+                  x2={x(p.x)}
+                  y1={y(p.y)}
+                  y2={y(p.y + errors[i])}
+                  stroke={VIZ.error}
+                  strokeWidth={2.5}
+                />
+              ))}
+            </g>
             {points.map((p, i) => (
               <g key={`p${i}`}>
                 <circle
