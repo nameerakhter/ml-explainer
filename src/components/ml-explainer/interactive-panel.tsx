@@ -1,4 +1,5 @@
-import { cn, type WithBasicProps } from '@/lib/utils'
+import { Playground } from '@/components/lesson/playground'
+import type { WithBasicProps } from '@/lib/utils'
 
 type InteractivePanelProps = WithBasicProps<
   React.PropsWithChildren<{
@@ -7,6 +8,10 @@ type InteractivePanelProps = WithBasicProps<
   }>
 >
 
+/**
+ * Legacy widget frame. New lessons should use `Playground` from `@/components/lesson`,
+ * which adds legend, readout, controls and goal slots.
+ */
 export function InteractivePanel({
   title,
   description,
@@ -15,26 +20,13 @@ export function InteractivePanel({
   style,
 }: InteractivePanelProps) {
   return (
-    <div
-      className={cn(
-        'border-border bg-card overflow-hidden rounded-xl border shadow-sm',
-        className,
-      )}
+    <Playground
+      title={title}
+      description={description}
+      className={className}
       style={style}
     >
-      {title || description ? (
-        <div className="border-border border-b px-4 py-3 md:px-6">
-          {title ? (
-            <p className="text-foreground text-sm font-semibold">{title}</p>
-          ) : null}
-          {description ? (
-            <p className="text-muted-foreground mt-0.5 text-xs">
-              {description}
-            </p>
-          ) : null}
-        </div>
-      ) : null}
-      <div className="p-4 md:p-6">{children}</div>
-    </div>
+      {children}
+    </Playground>
   )
 }
