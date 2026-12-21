@@ -13,6 +13,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppTrainTestSplitIndexRouteImport } from './routes/_app/train-test-split/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
+import { Route as AppOverfittingIndexRouteImport } from './routes/_app/overfitting/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 
@@ -36,6 +37,11 @@ const AppSupportVectorMachinesIndexRoute =
     path: '/support-vector-machines/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppOverfittingIndexRoute = AppOverfittingIndexRouteImport.update({
+  id: '/overfitting/',
+  path: '/overfitting/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppLogisticRegressionIndexRoute =
   AppLogisticRegressionIndexRouteImport.update({
     id: '/logistic-regression/',
@@ -53,6 +59,7 @@ export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/overfitting/': typeof AppOverfittingIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/train-test-split/': typeof AppTrainTestSplitIndexRoute
 }
@@ -60,6 +67,7 @@ export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
+  '/overfitting': typeof AppOverfittingIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
   '/train-test-split': typeof AppTrainTestSplitIndexRoute
 }
@@ -69,6 +77,7 @@ export interface FileRoutesById {
   '/_app/': typeof AppIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/_app/overfitting/': typeof AppOverfittingIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/_app/train-test-split/': typeof AppTrainTestSplitIndexRoute
 }
@@ -78,6 +87,7 @@ export interface FileRouteTypes {
     | '/'
     | '/linear-regression/'
     | '/logistic-regression/'
+    | '/overfitting/'
     | '/support-vector-machines/'
     | '/train-test-split/'
   fileRoutesByTo: FileRoutesByTo
@@ -85,6 +95,7 @@ export interface FileRouteTypes {
     | '/'
     | '/linear-regression'
     | '/logistic-regression'
+    | '/overfitting'
     | '/support-vector-machines'
     | '/train-test-split'
   id:
@@ -93,6 +104,7 @@ export interface FileRouteTypes {
     | '/_app/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
+    | '/_app/overfitting/'
     | '/_app/support-vector-machines/'
     | '/_app/train-test-split/'
   fileRoutesById: FileRoutesById
@@ -131,6 +143,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSupportVectorMachinesIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/overfitting/': {
+      id: '/_app/overfitting/'
+      path: '/overfitting'
+      fullPath: '/overfitting/'
+      preLoaderRoute: typeof AppOverfittingIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/logistic-regression/': {
       id: '/_app/logistic-regression/'
       path: '/logistic-regression'
@@ -152,6 +171,7 @@ interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
+  AppOverfittingIndexRoute: typeof AppOverfittingIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
   AppTrainTestSplitIndexRoute: typeof AppTrainTestSplitIndexRoute
 }
@@ -160,6 +180,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
+  AppOverfittingIndexRoute: AppOverfittingIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
   AppTrainTestSplitIndexRoute: AppTrainTestSplitIndexRoute,
 }

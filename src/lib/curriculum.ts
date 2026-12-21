@@ -192,7 +192,7 @@ export const CURRICULUM: Track[] = [
         title: 'Overfitting & underfitting',
         question: 'Can a model be too good at its homework?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['train-test-split', 'polynomial-regression'],
       },
       {
