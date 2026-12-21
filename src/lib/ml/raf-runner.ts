@@ -2,7 +2,8 @@
  * A tiny animation-loop store for training demos.
  *
  * - `tick()` runs once per animation frame while playing. Do a small batch of work in it
- *   (a few training steps), so the main thread never blocks for long.
+ *   (a few training steps), so the main thread never blocks for long. Return `false` to stop
+ *   playing, `'idle'` when nothing changed this frame (no re-render), anything else to continue.
  * - Works with React's `useSyncExternalStore(runner.subscribe, runner.getSnapshot)`.
  *   When the last subscriber leaves (the widget unmounts), the frame loop stops.
  * - `getSnapshot()` returns a number that changes whenever the runner calls `notify()`.
@@ -19,8 +20,9 @@ export type RafRunner = {
   isPlaying: () => boolean
 }
 
-/** `tick` returns false to stop playing (for example when training converged). */
-export function createRafRunner(tick: () => boolean | void): RafRunner {
+export type TickResult = boolean | 'idle' | void
+
+export function createRafRunner(tick: () => TickResult): RafRunner {
   const listeners = new Set<() => void>()
   let version = 0
   let playing = false
@@ -45,9 +47,9 @@ export function createRafRunner(tick: () => boolean | void): RafRunner {
   function loop() {
     frame = null
     if (!playing) return
-    const keepGoing = tick()
-    if (keepGoing === false) playing = false
-    notify()
+    const result = tick()
+    if (result === false) playing = false
+    if (result !== 'idle') notify()
     schedule()
   }
 

@@ -29,7 +29,7 @@ const SECTIONS = [
   { id: 'neuron', title: 'One neuron, one decision' },
   { id: 'line', title: 'Every neuron draws a line' },
   { id: 'learning', title: 'Learning the knobs' },
-  { id: 'logistic', title: 'You have met this neuron' },
+  { id: 'logistic', title: 'You have met this neuron before' },
   { id: 'limits', title: 'What one neuron cannot do' },
   { id: 'recap', title: 'Recap' },
 ]
@@ -83,7 +83,7 @@ function PerceptronPage() {
             An <KeyTerm>artificial neuron</KeyTerm> is a tiny machine that does the same thing with numbers.
             It takes a few measurements, multiplies each one by how much it matters, adds them up, and
             makes a yes-or-no call. Every neural network, from a spam filter to ChatGPT, is built from
-            millions of these simple parts.
+            many of these parts, with one change you will see later in this lesson.
           </p>
           <p>Our running example for this lesson is that mango. We measure two things, each from 0 to 1:</p>
           <ul className="list-disc space-y-1 pl-6">
@@ -337,10 +337,12 @@ function PerceptronPage() {
           </p>
           <p>
             The smooth version has a big advantage. Its output changes a little when a knob changes a
-            little, so we can ask &quot;which way should each knob move to reduce the loss?&quot; and use{' '}
+            little, so we can ask &quot;which way should each knob move to reduce the{' '}
+            <LessonLink slug="loss-functions">loss</LessonLink> (the score for how wrong the model is)?&quot; and use{' '}
             <LessonLink slug="gradient-descent">gradient descent</LessonLink>. The step function is flat
-            almost everywhere, so it gives no such hint. That is why modern networks use smooth
-            &quot;bends&quot; instead of the step, the topic of the next lesson.
+            almost everywhere, so it gives no such hint. That is why modern networks use{' '}
+            <KeyTerm>activation functions</KeyTerm> with a useful slope instead of the step, the topic of the
+            next lesson.
           </p>
           <ExplainerCallout variant="tip" title="Same idea, two names">
             <p>
