@@ -102,3 +102,26 @@ export function connectTheDots(train: readonly XY[]): (x: number) => number {
     return a.y + t * (b.y - a.y)
   }
 }
+
+/**
+ * Stratified split: sort rows by `key`, cut them into consecutive groups, and draw the
+ * test rows evenly from every group. Each range of the key (e.g. cold, mild, hot days)
+ * then appears in both parts, so no split leaves the training set without a whole range.
+ */
+export function stratifiedSplit(keys: readonly number[], testFraction: number, seed: number) {
+  const n = keys.length
+  const rng = seededRandom(seed)
+  const testCount = Math.min(n - 2, Math.max(1, Math.round(n * testFraction)))
+  const order = range(n).sort((a, b) => keys[a] - keys[b])
+  const test: number[] = []
+  for (let g = 0; g < testCount; g++) {
+    const start = Math.floor((g * n) / testCount)
+    const end = Math.floor(((g + 1) * n) / testCount)
+    test.push(order[start + Math.floor(rng() * (end - start))])
+  }
+  const isTest = new Set(test)
+  return {
+    test: test.sort((a, b) => a - b),
+    train: range(n).filter((i) => !isTest.has(i)),
+  }
+}

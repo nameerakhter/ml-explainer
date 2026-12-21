@@ -5,6 +5,7 @@
  */
 import { Link } from '@tanstack/react-router'
 import { CheckCircle2Icon, CircleIcon, ChevronDownIcon, TargetIcon } from 'lucide-react'
+import { Popover } from 'radix-ui'
 import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
@@ -147,19 +148,34 @@ export function MathReveal({
   )
 }
 
-/** A new term, defined on first use. Hover or focus shows the short definition. */
+/** A new term, defined on first use. Click, tap or press Enter to see the short definition. */
 export function KeyTerm({
   definition,
   children,
 }: React.PropsWithChildren<{ definition: string }>) {
   return (
-    <dfn
-      title={definition}
-      tabIndex={0}
-      className="text-foreground decoration-primary/60 cursor-help font-semibold not-italic underline decoration-dotted underline-offset-4"
-    >
-      {children}
-    </dfn>
+    <Popover.Root>
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          className="text-foreground decoration-primary/60 cursor-help font-semibold underline decoration-dotted underline-offset-4"
+        >
+          {children}
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          side="top"
+          sideOffset={6}
+          collisionPadding={12}
+          className="bg-popover text-popover-foreground border-border z-50 max-w-72 rounded-lg border px-3 py-2 text-sm/relaxed shadow-md"
+        >
+          <span className="font-semibold">{children}: </span>
+          {definition}
+          <Popover.Arrow className="fill-popover" />
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
   )
 }
 
