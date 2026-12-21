@@ -76,7 +76,7 @@ function ModelsAsFunctionsPage() {
 
       <LessonSection id="knobs" title="Turn the knobs">
         <p>
-          Below, the model is drawn as a green line: its answer for every temperature at once. The orange ring is one
+          Below, the model is drawn as a green line: its answer for every temperature at once. The pink ring is one
           question you ask it. Move the knobs and watch the line. Try to make it pass through the middle of the real
           days.
         </p>
