@@ -1,45 +1,18 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
+import { createFileRoute } from '@tanstack/react-router'
 
 import DbscanExplorer from './-components/dbscan-explorer'
 import DendrogramExplorer from './-components/dendrogram-explorer'
 import LinkageDiagram from './-components/linkage-diagram'
 
 import {
-  ExplainerArticle,
-  ExplainerCallout,
-  ExplainerHero,
-  ExplainerSection,
-  MathFormula,
-} from '@/components/ml-explainer'
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from '@/components/ui/breadcrumb'
-import { getLesson } from '@/lib/curriculum'
-import {
+  Analogy,
   KeyTerm,
-  LessonLink,
+  LessonLayout,
+  LessonSection,
   MathReveal,
   QuickCheck,
-  Recap,
-} from '@/routes/_app/k-means/-components/lesson-kit'
-
-const LESSON = getLesson('hierarchical-clustering-and-dbscan')
-
-const SECTIONS = [
-  { id: 'the-question', title: 'Crowds are not round' },
-  { id: 'hierarchical', title: 'A family tree of groups' },
-  { id: 'dendrogram', title: 'Cut the tree' },
-  { id: 'linkage', title: 'Distance between groups' },
-  { id: 'dbscan', title: 'DBSCAN: follow the crowd' },
-  { id: 'dbscan-play', title: 'Tune eps and minPts' },
-  { id: 'which-one', title: 'Which method when?' },
-  { id: 'recap', title: 'Recap' },
-]
+} from '@/components/lesson'
+import { LessonRef } from '@/lib/ml/lesson-ref'
 
 export const Route = createFileRoute('/_app/hierarchical-clustering-and-dbscan/')({
   head: () => ({
@@ -50,35 +23,18 @@ export const Route = createFileRoute('/_app/hierarchical-clustering-and-dbscan/'
 
 function HierarchicalDbscanPage() {
   return (
-    <div className="m-0 w-full">
-      <div className="border-border border-b px-6 py-3">
-        <Breadcrumb>
-          <BreadcrumbList>
-            <BreadcrumbItem>
-              <BreadcrumbLink asChild>
-                <Link to="/">Home</Link>
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage>Hierarchical clustering &amp; DBSCAN</BreadcrumbPage>
-            </BreadcrumbItem>
-          </BreadcrumbList>
-        </Breadcrumb>
-      </div>
-
-      <ExplainerHero
-        eyebrow="Finding structure · Lesson 2 of 3"
-        title="Hierarchical clustering & DBSCAN"
-        subtitle={
-          LESSON?.question ??
-          'What if groups are not round, or we do not know how many?'
-        }
-        author={`${LESSON?.minutes ?? 15}-minute read · Builds on: k-means`}
-      />
-
-      <ExplainerArticle sections={SECTIONS}>
-        <ExplainerSection id="the-question" title="Crowds are not round">
+    <LessonLayout
+      slug="hierarchical-clustering-and-dbscan"
+      recap={[
+        'Build a dendrogram by merging the two closest groups, again and again.',
+        'Cut a dendrogram to get any number of groups, and spot a natural cut from a big gap.',
+        'Explain single, complete and average linkage, and when single linkage chains.',
+        'Run DBSCAN in your head: core, border and noise points from eps and minPts.',
+        'Tune eps with the sorted reach-distance plot.',
+        'Choose between k-means, hierarchical clustering and DBSCAN for a data set.',
+      ]}
+    >
+        <LessonSection id="the-question" title="Crowds are not round">
           <p>
             You run a music festival. Every phone in the park sends its
             location now and then, so you have thousands of GPS dots. You want
@@ -91,7 +47,7 @@ function HierarchicalDbscanPage() {
             alone. And nobody tells you in advance how many crowds there are.
           </p>
           <p>
-            In <LessonLink slug="k-means">k-means</LessonLink> you saw two
+            In <LessonRef slug="k-means">k-means</LessonRef> you saw two
             weak spots: you must choose k first, and every group is assumed to
             be round. There is a third: k-means puts every point in some group,
             even a lone wanderer far from everyone else. This lesson covers two
@@ -108,10 +64,10 @@ function HierarchicalDbscanPage() {
               many there are by itself, and labels loners as noise.
             </li>
           </ul>
-        </ExplainerSection>
+        </LessonSection>
 
-        <ExplainerSection id="hierarchical" title="A family tree of groups">
-          <ExplainerCallout variant="analogy" title="Friends finding each other">
+        <LessonSection id="hierarchical" title="A family tree of groups">
+          <Analogy title="Friends finding each other">
             <p>
               At the start of the festival, everyone stands alone. The two
               people standing closest together say hi and become a pair. Then
@@ -119,12 +75,10 @@ function HierarchicalDbscanPage() {
               Small groups merge into bigger ones, until the whole park is one
               big group. If you write down every merge, you get a family tree.
             </p>
-          </ExplainerCallout>
+          </Analogy>
           <p>
             That is{' '}
-            <KeyTerm definition="Clustering that builds a tree of nested groups. The common bottom-up version starts with every point alone and repeatedly merges the two closest groups.">
-              hierarchical clustering
-            </KeyTerm>{' '}
+            <KeyTerm id="hierarchical-clustering">hierarchical clustering</KeyTerm>{' '}
             (the bottom-up kind, also called agglomerative clustering). The
             steps:
           </p>
@@ -135,16 +89,14 @@ function HierarchicalDbscanPage() {
           </ol>
           <p>
             The tree of merges is called a{' '}
-            <KeyTerm definition="A tree diagram that shows every merge in hierarchical clustering. The height of each join is the distance at which the two groups merged.">
-              dendrogram
-            </KeyTerm>{' '}
+            <KeyTerm id="dendrogram">dendrogram</KeyTerm>{' '}
             (from the Greek word for tree). Each join in the tree is drawn at
             the height where the merge happened, so a high join means the two
             groups were far apart.
           </p>
-        </ExplainerSection>
+        </LessonSection>
 
-        <ExplainerSection id="dendrogram" title="Cut the tree">
+        <LessonSection id="dendrogram" title="Cut the tree">
           <p>
             We start small: 14 food stalls on the festival map. To get groups
             from the tree, draw a horizontal line across it. Every branch below
@@ -167,33 +119,31 @@ function HierarchicalDbscanPage() {
             question="You cut a dendrogram and get 6 groups. You move the cut line higher. What can happen?"
             options={[
               {
-                text: 'You get 6 or fewer groups.',
+                label: 'You get 6 or fewer groups.',
                 correct: true,
                 feedback:
                   'A higher line lets more merges count, and merges only join groups. So the count can stay the same or go down, never up.',
               },
               {
-                text: 'You might get more groups.',
+                label: 'You might get more groups.',
                 feedback:
                   'Moving up only adds merges. A merge joins two groups into one, so the number of groups can never grow.',
               },
               {
-                text: 'The groups are recomputed from scratch, so anything can happen.',
+                label: 'The groups are recomputed from scratch, so anything can happen.',
                 feedback:
                   'The tree is built once. Cutting it at a new height reuses the same merges, which is why the groups are nested.',
               },
             ]}
           />
-        </ExplainerSection>
+        </LessonSection>
 
-        <ExplainerSection id="linkage" title="Distance between groups">
+        <LessonSection id="linkage" title="Distance between groups">
           <p>
             Step 2 says &quot;merge the two closest groups&quot;. Between two
             single stalls, distance is clear. But how far apart are two
             <em> groups</em> of stalls? There are several answers, called{' '}
-            <KeyTerm definition="The rule that hierarchical clustering uses to measure the distance between two groups, such as the closest pair (single), the farthest pair (complete), or the average of all pairs.">
-              linkage
-            </KeyTerm>{' '}
+            <KeyTerm id="linkage">linkage</KeyTerm>{' '}
             rules.
           </p>
 
@@ -216,35 +166,32 @@ function HierarchicalDbscanPage() {
           </ul>
 
           <MathReveal
-            summary={
-              <p>
-                In words: single linkage takes the smallest distance between
-                any member of one group and any member of the other. Complete
-                takes the largest. Average takes the mean over all pairs.
-              </p>
-            }
+            steps={[
+              {
+                tex: 'd_{\\text{single}}(A,B) = \\min_{a \\in A,\\, b \\in B} d(a,b)',
+                explain:
+                  'For groups A and B, with d(a, b) the distance between two points. Single linkage takes the smallest distance across the two groups.',
+              },
+              {
+                tex: 'd_{\\text{complete}}(A,B) = \\max_{a \\in A,\\, b \\in B} d(a,b)',
+                explain: 'Complete linkage takes the largest distance across the two groups.',
+              },
+              {
+                tex: 'd_{\\text{average}}(A,B) = \\frac{1}{|A|\\,|B|} \\sum_{a \\in A} \\sum_{b \\in B} d(a,b)',
+                explain: 'Average linkage takes the mean over all pairs.',
+              },
+            ]}
           >
             <p>
-              For groups <MathFormula>{'A'}</MathFormula> and{' '}
-              <MathFormula>{'B'}</MathFormula>, with{' '}
-              <MathFormula>{'d(a, b)'}</MathFormula> the distance between two
-              points:
+              In words: single linkage takes the smallest distance between any
+              member of one group and any member of the other. Complete takes
+              the largest. Average takes the mean over all pairs.
             </p>
-            <MathFormula block>
-              {'d_{\\text{single}}(A,B) = \\min_{a \\in A,\\, b \\in B} d(a,b)'}
-            </MathFormula>
-            <MathFormula block>
-              {'d_{\\text{complete}}(A,B) = \\max_{a \\in A,\\, b \\in B} d(a,b)'}
-            </MathFormula>
-            <MathFormula block>
-              {'d_{\\text{average}}(A,B) = \\frac{1}{|A|\\,|B|} \\sum_{a \\in A} \\sum_{b \\in B} d(a,b)'}
-            </MathFormula>
             <p>
               The simple algorithm compares every pair of groups at every step.
               It needs the distance between every pair of points, so memory
-              grows with <MathFormula>{'n^2'}</MathFormula>. With 100,000 points
-              that is about 5 billion pairs. Hierarchical clustering is best for
-              small and medium data sets.
+              grows with n². With 100,000 points that is about 5 billion pairs.
+              Hierarchical clustering is best for small and medium data sets.
             </p>
           </MathReveal>
 
@@ -252,37 +199,35 @@ function HierarchicalDbscanPage() {
             question="Two dense groups are joined by a thin bridge of points. Which linkage is most likely to merge them too early?"
             options={[
               {
-                text: 'Single linkage',
+                label: 'Single linkage',
                 correct: true,
                 feedback:
                   'Single linkage only looks at the closest pair. The bridge gives a short hop between the groups, so they look close.',
               },
               {
-                text: 'Complete linkage',
+                label: 'Complete linkage',
                 feedback:
                   'Complete linkage looks at the farthest pair. The far ends of two big groups are far apart, so it waits.',
               },
               {
-                text: 'All linkages give the same tree.',
+                label: 'All linkages give the same tree.',
                 feedback:
                   'Try the linkage buttons in the widget above: the merge heights change, and on harder data the groups change too.',
               },
             ]}
           />
-        </ExplainerSection>
+        </LessonSection>
 
-        <ExplainerSection id="dbscan" title="DBSCAN: follow the crowd">
+        <LessonSection id="dbscan" title="DBSCAN: follow the crowd">
           <p>
             Now the full GPS data: hundreds of pings. Hierarchical clustering
             would work, but there is a method built for this kind of map.{' '}
-            <KeyTerm definition="Density-Based Spatial Clustering of Applications with Noise. It grows clusters from points that have many close neighbors, and marks isolated points as noise.">
-              DBSCAN
-            </KeyTerm>{' '}
+            <KeyTerm id="dbscan">DBSCAN</KeyTerm>{' '}
             (Ester and colleagues, 1996) defines a crowd as a place where
             people stand densely, and follows that density wherever it goes.
           </p>
 
-          <ExplainerCallout variant="analogy" title="Arm's reach">
+          <Analogy title="Arm's reach">
             <p>
               Each person stretches out their arms. If at least 5 people
               (counting themselves) are within arm&apos;s reach, they are
@@ -291,7 +236,7 @@ function HierarchicalDbscanPage() {
               who is reached, but has fewer people around them, is still part
               of the crowd. Someone nobody reaches is alone.
             </p>
-          </ExplainerCallout>
+          </Analogy>
 
           <p>DBSCAN has two knobs:</p>
           <ul className="list-disc space-y-2 pl-6">
@@ -308,23 +253,17 @@ function HierarchicalDbscanPage() {
           <ul className="list-disc space-y-2 pl-6">
             <li>
               A{' '}
-              <KeyTerm definition="In DBSCAN, a point with at least minPts points (itself included) within distance eps.">
-                core point
-              </KeyTerm>{' '}
+              <KeyTerm id="core-point">core point</KeyTerm>{' '}
               has at least minPts points within eps.
             </li>
             <li>
               A{' '}
-              <KeyTerm definition="In DBSCAN, a point that is not core itself but lies within eps of a core point. It joins that core point's cluster.">
-                border point
-              </KeyTerm>{' '}
+              <KeyTerm id="border-point">border point</KeyTerm>{' '}
               is not core, but lies within eps of a core point.
             </li>
             <li>
               A{' '}
-              <KeyTerm definition="In DBSCAN, a point that is neither core nor within eps of any core point. It belongs to no cluster.">
-                noise point
-              </KeyTerm>{' '}
+              <KeyTerm id="noise-point">noise point</KeyTerm>{' '}
               is everything else. It belongs to no cluster.
             </li>
           </ul>
@@ -338,26 +277,26 @@ function HierarchicalDbscanPage() {
             question="minPts is 5. A ping has 4 pings within eps, itself included. One of the others is a core point. What role does this ping get?"
             options={[
               {
-                text: 'Core point',
+                label: 'Core point',
                 feedback:
                   'A core point needs at least minPts = 5 pings within eps, itself included. This one has only 4.',
               },
               {
-                text: 'Border point',
+                label: 'Border point',
                 correct: true,
                 feedback:
                   'It is not dense enough to be core, but a core point is within its reach. So it joins that core point’s cluster as a border point.',
               },
               {
-                text: 'Noise point',
+                label: 'Noise point',
                 feedback:
                   'Noise is only for pings that no core point reaches. This ping has a core point within eps.',
               },
             ]}
           />
-        </ExplainerSection>
+        </LessonSection>
 
-        <ExplainerSection id="dbscan-play" title="Tune eps and minPts">
+        <LessonSection id="dbscan-play" title="Tune eps and minPts">
           <p>
             The defaults below are too strict, so the walkways break into many
             pieces. Try to find settings that see the two walkways as two
@@ -390,30 +329,23 @@ function HierarchicalDbscanPage() {
           </p>
 
           <MathReveal
-            summary={
-              <p>
-                In words: DBSCAN looks at the eps-circle of every point, marks
-                the core points, then grows each cluster from a core point by
-                adding everything it reaches, and repeating from every new core
-                point it finds.
-              </p>
-            }
+            steps={[
+              {
+                tex: 'N_\\varepsilon(p) = \\{\\, q : d(p, q) \\le \\varepsilon \\,\\}',
+                explain: 'The eps-neighborhood of a point p is the set of points within distance eps.',
+              },
+              {
+                tex: '|N_\\varepsilon(p)| \\ge \\text{minPts}',
+                explain:
+                  'p is a core point if this holds. Pick any core point not yet in a cluster and start a new cluster. Add every point in its neighborhood. For each added point that is also core, add its neighborhood too. Repeat until nothing new is added. Points never added to any cluster are noise.',
+              },
+            ]}
           >
             <p>
-              The eps-neighborhood of a point <MathFormula>{'p'}</MathFormula>{' '}
-              is the set of points within distance eps:
-            </p>
-            <MathFormula block>
-              {'N_\\varepsilon(p) = \\{\\, q : d(p, q) \\le \\varepsilon \\,\\}'}
-            </MathFormula>
-            <p>
-              <MathFormula>{'p'}</MathFormula> is a core point if{' '}
-              <MathFormula>{'|N_\\varepsilon(p)| \\ge \\text{minPts}'}</MathFormula>
-              . Pick any core point not yet in a cluster and start a new
-              cluster. Add every point in its neighborhood. For each added
-              point that is also core, add its neighborhood too. Repeat until
-              nothing new is added. Points never added to any cluster are
-              noise.
+              In words: DBSCAN looks at the eps-circle of every point, marks the
+              core points, then grows each cluster from a core point by adding
+              everything it reaches, and repeating from every new core point it
+              finds.
             </p>
             <p>
               One honest detail: a border point within reach of two different
@@ -427,26 +359,26 @@ function HierarchicalDbscanPage() {
             question="DBSCAN put every ping into one giant cluster. Which change is most likely to split it into real crowds?"
             options={[
               {
-                text: 'Lower eps',
+                label: 'Lower eps',
                 correct: true,
                 feedback:
                   'A smaller reach stops the circles from bridging the gaps between crowds, so the chains of core points break apart.',
               },
               {
-                text: 'Raise eps',
+                label: 'Raise eps',
                 feedback:
                   'A bigger reach bridges even more gaps. Everything stays in one cluster.',
               },
               {
-                text: 'Lower minPts',
+                label: 'Lower minPts',
                 feedback:
                   'A lower minPts makes it easier to be a core point, so even more pings connect. That keeps everything merged.',
               },
             ]}
           />
-        </ExplainerSection>
+        </LessonSection>
 
-        <ExplainerSection id="which-one" title="Which method when?">
+        <LessonSection id="which-one" title="Which method when?">
           <div className="border-border overflow-x-auto rounded-xl border">
             <table className="w-full text-left text-xs sm:text-sm">
               <thead className="bg-muted/50">
@@ -495,7 +427,7 @@ function HierarchicalDbscanPage() {
           <p>
             All three use distances, so all three need features on similar
             scales (see{' '}
-            <LessonLink slug="feature-scaling">feature scaling</LessonLink>).
+            <LessonRef slug="feature-scaling">feature scaling</LessonRef>).
             And none of them is &quot;right&quot; on its own. Unsupervised
             results are suggestions. Always look at the groups and ask if they
             make sense for your problem.
@@ -505,39 +437,24 @@ function HierarchicalDbscanPage() {
             question="Your data has a few strange outliers that you want flagged, and the groups have odd shapes. Which method fits best?"
             options={[
               {
-                text: 'k-means',
+                label: 'k-means',
                 feedback:
                   'k-means puts every point in a group, outliers included, and assumes round groups.',
               },
               {
-                text: 'DBSCAN',
+                label: 'DBSCAN',
                 correct: true,
                 feedback:
                   'DBSCAN follows dense regions of any shape and labels isolated points as noise.',
               },
               {
-                text: 'Hierarchical clustering with complete linkage',
+                label: 'Hierarchical clustering with complete linkage',
                 feedback:
                   'Complete linkage prefers compact, round groups. Outliers would show up as tiny groups at best, not as noise.',
               },
             ]}
           />
-        </ExplainerSection>
-
-        <ExplainerSection id="recap" title="Recap">
-          <Recap
-            items={[
-              'Build a dendrogram by merging the two closest groups, again and again.',
-              'Cut a dendrogram to get any number of groups, and spot a natural cut from a big gap.',
-              'Explain single, complete and average linkage, and when single linkage chains.',
-              'Run DBSCAN in your head: core, border and noise points from eps and minPts.',
-              'Tune eps with the sorted reach-distance plot.',
-              'Choose between k-means, hierarchical clustering and DBSCAN for a data set.',
-            ]}
-            nextSlug="pca"
-          />
-        </ExplainerSection>
-      </ExplainerArticle>
-    </div>
+        </LessonSection>
+    </LessonLayout>
   )
 }

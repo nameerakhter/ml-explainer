@@ -1,38 +1,15 @@
-import * as d3 from 'd3'
 import { useState } from 'react'
 
-import {
-  CentroidMark,
-  ClusterMark,
-  DEFAULT_SCALES,
-  PlotFrame,
-  swatches,
-} from './cluster-plot'
-import { Legend, Num, Readout, TryThis } from './lesson-kit'
-
-import { InteractivePanel } from '@/components/ml-explainer'
-import { Label } from '@/components/ui/label'
-import { Slider } from '@/components/ui/slider'
+import { Playground, Readout, TryThis, Value } from '@/components/lesson'
+import { ParamSlider, Plot } from '@/components/viz'
+import { CentroidMark, ClusterPoint, clusterLegend } from '@/lib/ml/cluster-marks'
 import { elbowCurve } from '@/lib/ml/clustering'
 import { CUSTOMERS } from '@/lib/ml/datasets/unsupervised'
 
 const K_MAX = 8
 /** Best of 10 k-means++ runs for every k. Computed once. */
 const CURVE = elbowCurve(CUSTOMERS, K_MAX, 42)
-const { x: xScale, y: yScale } = DEFAULT_SCALES
-
-const W = 400
-const H = 260
-const M = { top: 16, right: 16, bottom: 40, left: 52 }
-const kScale = d3
-  .scaleLinear()
-  .domain([1, K_MAX])
-  .range([M.left, W - M.right])
-const inertiaScale = d3
-  .scaleLinear()
-  .domain([0, (CURVE[0]?.inertia ?? 1) * 1.05])
-  .nice()
-  .range([H - M.bottom, M.top])
+const TOP = (CURVE[0]?.inertia ?? 1) * 1.05
 
 function percentDrop(from: number, to: number) {
   return Math.round(((from - to) / from) * 100)
@@ -54,109 +31,24 @@ export default function ElbowExplorer() {
     if (value === 4 && nextVisited.size >= 5) setElbowFound(true)
   }
 
-  const linePath =
-    d3
-      .line<number>()
-      .x((_, i) => kScale(i + 1))
-      .y((d) => inertiaScale(d))(CURVE.map((r) => r.inertia)) ?? ''
-
   return (
-    <InteractivePanel
+    <Playground
       title="How many groups? The elbow plot"
       description="For every k from 1 to 8, k-means ran 10 times from k-means++ starts. The best score for each k is plotted."
-    >
-      <div className="grid gap-4">
-        <Legend
-          items={[
-            { label: 'Customer, colored by group', swatch: swatches.cluster(0) },
-            { label: 'Centroid', swatch: swatches.centroid },
-            { label: 'Best score for each k', swatch: swatches.line('var(--ml-loss)') },
-          ]}
-        />
-
-        <div className="grid items-start gap-4 md:grid-cols-2">
-          <PlotFrame
-            label={`Customers split into ${k} groups`}
-            xLabel="Visits per month"
-            yLabel="Spend per order"
-          >
-            {CUSTOMERS.map((p, i) => (
-              <ClusterMark
-                key={i}
-                cx={xScale(p.x)}
-                cy={yScale(p.y)}
-                cluster={result.assignment[i]}
-              />
-            ))}
-            {result.centroids.map((c, i) => (
-              <CentroidMark key={i} cx={xScale(c.x)} cy={yScale(c.y)} cluster={i} animate={false} />
-            ))}
-          </PlotFrame>
-
-          <svg
-            viewBox={`0 0 ${W} ${H}`}
-            className="h-auto w-full"
-            role="img"
-            aria-label={`Elbow plot. Inertia for k = 1 to 8: ${CURVE.map((r) => r.inertia.toFixed(0)).join(', ')}`}
-          >
-            {inertiaScale.ticks(4).map((tick) => (
-              <g key={tick}>
-                <line x1={M.left} x2={W - M.right} y1={inertiaScale(tick)} y2={inertiaScale(tick)} stroke="var(--ml-grid)" />
-                <text x={M.left - 8} y={inertiaScale(tick)} dy="0.32em" textAnchor="end" className="fill-muted-foreground font-mono text-[11px]">
-                  {tick}
-                </text>
-              </g>
-            ))}
-            {CURVE.map((_, i) => (
-              <text key={i} x={kScale(i + 1)} y={H - M.bottom + 16} textAnchor="middle" className="fill-muted-foreground font-mono text-[11px]">
-                {i + 1}
-              </text>
-            ))}
-            <text x={(M.left + W - M.right) / 2} y={H - 6} textAnchor="middle" className="fill-muted-foreground text-[12px]">
-              k (number of groups)
-            </text>
-            <text transform={`translate(12, ${(M.top + H - M.bottom) / 2}) rotate(-90)`} textAnchor="middle" className="fill-muted-foreground text-[12px]">
-              Score (inertia)
-            </text>
-            <line x1={kScale(k)} x2={kScale(k)} y1={M.top} y2={H - M.bottom} stroke="var(--ml-axis)" strokeDasharray="3 3" />
-            <path d={linePath} fill="none" stroke="var(--ml-loss)" strokeWidth={2.5} />
-            {CURVE.map((r, i) => (
-              <circle
-                key={i}
-                cx={kScale(i + 1)}
-                cy={inertiaScale(r.inertia)}
-                r={i + 1 === k ? 7 : 4}
-                fill={i + 1 === k ? 'var(--card)' : 'var(--ml-loss)'}
-                stroke="var(--ml-loss)"
-                strokeWidth={i + 1 === k ? 3 : 0}
-              />
-            ))}
-          </svg>
-        </div>
-
-        <div className="space-y-2">
-          <Label htmlFor="elbow-k">
-            Number of groups: <Num>k = {k}</Num>
-          </Label>
-          <Slider
-            id="elbow-k"
-            min={1}
-            max={K_MAX}
-            step={1}
-            value={[k]}
-            onValueChange={([value]) => changeK(value)}
-            aria-valuetext={`${k} groups`}
-          />
-        </div>
-
+      legend={[
+        clusterLegend(0, 'Customer, colored by group'),
+        { label: 'Centroid', color: 'var(--viz-class-a)', shape: 'ring' },
+        { label: 'Best score for each k', color: 'var(--viz-error)', shape: 'line' },
+      ]}
+      readout={
         <Readout>
           <p>
-            With <Num>{k}</Num> {k === 1 ? 'group' : 'groups'}, the score is{' '}
-            <Num>{result.inertia.toFixed(1)}</Num>.{' '}
+            With <Value>{k}</Value> {k === 1 ? 'group' : 'groups'}, the score is{' '}
+            <Value>{result.inertia.toFixed(1)}</Value>.{' '}
             {previous ? (
               <>
                 Going from {k - 1} to {k} groups cut it by{' '}
-                <Num>{percentDrop(previous.inertia, result.inertia)}%</Num>.{' '}
+                <Value>{percentDrop(previous.inertia, result.inertia)}%</Value>.{' '}
               </>
             ) : (
               <>One group means one centroid in the middle of everyone. </>
@@ -164,7 +56,7 @@ export default function ElbowExplorer() {
             {next ? (
               <>
                 Going on to {k + 1} groups would cut it by another{' '}
-                <Num>{percentDrop(result.inertia, next.inertia)}%</Num>.
+                <Value>{percentDrop(result.inertia, next.inertia)}%</Value>.
               </>
             ) : (
               <>This is the most groups on the plot.</>
@@ -172,21 +64,95 @@ export default function ElbowExplorer() {
           </p>
         </Readout>
 
-        <TryThis
-          goals={[
-            {
-              id: 'all',
-              done: visited.size === K_MAX,
-              text: 'Slide k through every value from 1 to 8 and watch the score fall.',
-            },
-            {
-              id: 'elbow',
-              done: elbowFound,
-              text: 'After trying at least 5 values of k, park the slider at the elbow: the last k where adding a group still helps a lot.',
-            },
-          ]}
+      }
+      controls={
+        <ParamSlider
+          label="Number of groups (k)"
+          value={k}
+          onChange={changeK}
+          min={1}
+          max={K_MAX}
+          step={1}
+          format={(v) => `k = ${v}`}
+          valueText={(v) => `${v} ${v === 1 ? 'group' : 'groups'}`}
+          description="How many centroids k-means may use."
+          className="sm:col-span-2"
         />
+      }
+      footer={
+        <>
+          <TryThis done={visited.size === K_MAX}>
+            Slide k through every value from 1 to 8 and watch the score fall.
+          </TryThis>
+          <TryThis done={elbowFound}>
+            After trying at least 5 values of k, park the slider at the elbow:
+            the last k where adding a group still helps a lot.
+          </TryThis>
+        </>
+      }
+    >
+      <div className="grid items-start gap-4 md:grid-cols-2">
+        <Plot
+          label={`Customers split into ${k} groups`}
+          xLabel="Visits per month"
+          yLabel="Spend per order"
+          xDomain={[0, 10]}
+          yDomain={[0, 10]}
+          aspectRatio={1}
+          minHeight={240}
+          maxHeight={380}
+        >
+          {CUSTOMERS.map((p, i) => (
+            <ClusterPoint key={i} x={p.x} y={p.y} cluster={result.assignment[i]} />
+          ))}
+          {result.centroids.map((c, i) => (
+            <CentroidMark key={i} x={c.x} y={c.y} cluster={i} animate={false} />
+          ))}
+        </Plot>
+
+        <Plot
+          label={`Elbow plot. Inertia for k = 1 to 8: ${CURVE.map((r) => r.inertia.toFixed(0)).join(', ')}`}
+          xLabel="k (number of groups)"
+          yLabel="Score (inertia)"
+          xDomain={[1, K_MAX]}
+          yDomain={[0, TOP]}
+          xTicks={K_MAX - 1}
+          xTickFormat={(v) => String(v)}
+          aspectRatio={1}
+          minHeight={240}
+          maxHeight={380}
+        >
+          {({ x, y, margin, innerHeight }) => (
+            <>
+              <line
+                x1={x(k)}
+                x2={x(k)}
+                y1={margin.top}
+                y2={margin.top + innerHeight}
+                stroke="var(--viz-axis)"
+                strokeDasharray="3 3"
+              />
+              <polyline
+                points={CURVE.map((r, i) => `${x(i + 1)},${y(r.inertia)}`).join(' ')}
+                fill="none"
+                stroke="var(--viz-error)"
+                strokeWidth={2.5}
+              />
+              {CURVE.map((r, i) => (
+                <circle
+                  key={i}
+                  cx={x(i + 1)}
+                  cy={y(r.inertia)}
+                  r={i + 1 === k ? 7 : 4}
+                  fill={i + 1 === k ? 'var(--card)' : 'var(--viz-error)'}
+                  stroke="var(--viz-error)"
+                  strokeWidth={i + 1 === k ? 3 : 0}
+                />
+              ))}
+            </>
+          )}
+        </Plot>
       </div>
-    </InteractivePanel>
+    </Playground>
   )
 }

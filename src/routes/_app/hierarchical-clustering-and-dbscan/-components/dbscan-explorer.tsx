@@ -1,10 +1,11 @@
 import * as d3 from 'd3'
 import { useMemo, useState } from 'react'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout, TryThis, Value } from '@/components/lesson'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
-import { Slider } from '@/components/ui/slider'
+import { ParamSlider, Plot, usePlot } from '@/components/viz'
+import { CentroidMark, ClusterPoint, clusterLegend } from '@/lib/ml/cluster-marks'
+import { clusterColor } from '@/lib/ml/cluster-style'
 import {
   bestKMeans,
   dbscan,
@@ -16,20 +17,6 @@ import {
   FESTIVAL_PATHS,
   FESTIVAL_STAGE,
 } from '@/lib/ml/datasets/unsupervised'
-import {
-  CentroidMark,
-  ClusterMark,
-  clusterColor,
-  DEFAULT_SCALES,
-  PlotFrame,
-  swatches,
-} from '@/routes/_app/k-means/-components/cluster-plot'
-import {
-  Legend,
-  Num,
-  Readout,
-  TryThis,
-} from '@/routes/_app/k-means/-components/lesson-kit'
 
 type DatasetId = 'paths' | 'stage' | 'crowds'
 
@@ -73,9 +60,6 @@ const WEST_TO_EAST = Object.fromEntries(
       .map(({ i }) => i),
   ]),
 ) as Record<DatasetId, number[]>
-
-const { x: xScale, y: yScale } = DEFAULT_SCALES
-const PX_PER_UNIT = xScale(1) - xScale(0)
 
 /** Distance from each point to its (minPts − 1)-th nearest other point. */
 function coreDistances(points: Vec2[], minPts: number) {
@@ -165,13 +149,110 @@ export default function DbscanExplorer() {
   }
 
   return (
-    <InteractivePanel
+    <Playground
       title="DBSCAN on festival GPS pings"
       description="Each dot is one phone's location. Tune the two knobs and watch crowds form."
+      onReset={() => {
+        setEps(0.5)
+        setMinPts(5)
+        setSelected(null)
+      }}
+      legend={
+        compare
+          ? [
+              clusterLegend(0, 'Group chosen by k-means'),
+              { label: 'k-means centroid', color: 'var(--viz-class-a)', shape: 'ring' },
+            ]
+          : [
+              clusterLegend(0, 'Core point (filled)'),
+              { label: 'Border point (hollow)', color: 'var(--viz-class-a)', shape: 'ring' },
+              { label: 'Noise (gray ×)', color: 'var(--viz-axis)', shape: 'cross' },
+              { label: 'eps circle', color: 'var(--viz-axis)', shape: 'ring' },
+            ]
+      }
+      readout={
+        <Readout>
+          {compare ? (
+            <p>
+              This is k-means with <Value>k = {dataset.k}</Value> on the same pings.
+              It must put every ping in a group, strays included, and its
+              borders are straight lines between centroids.
+              {datasetId === 'crowds'
+                ? ' On round blobs like these, it does fine.'
+                : ' Look how it slices the shapes in half.'}
+            </p>
+          ) : (
+            <>
+              <p>
+                {dataset.description} With eps <Value>{eps.toFixed(2)}</Value> and
+                minPts <Value>{minPts}</Value>, DBSCAN finds{' '}
+                <Value>{result.clusterCount}</Value>{' '}
+                {result.clusterCount === 1 ? 'cluster' : 'clusters'}:{' '}
+                <Value>{counts.core}</Value> core, <Value>{counts.border}</Value> border
+                and <Value>{counts.noise}</Value> noise points (of {points.length}).
+              </p>
+              <p className="mt-1">
+                {selected === null ? (
+                  'Click any ping (or use the Previous / Next ping buttons) to see its eps circle.'
+                ) : (
+                  <>
+                    The ping you picked has <Value>{selectedNeighbors.length}</Value>{' '}
+                    {selectedNeighbors.length === 1 ? 'ping' : 'pings'} within
+                    eps (itself included).{' '}
+                    {result.roles[selected] === 'core'
+                      ? `That is at least ${minPts}, so it is a core point.`
+                      : result.roles[selected] === 'border'
+                        ? `That is fewer than ${minPts}, but a core point is within reach, so it is a border point.`
+                        : `That is fewer than ${minPts}, and no core point reaches it, so it is noise.`}
+                  </>
+                )}
+              </p>
+            </>
+          )}
+        </Readout>
+      }
+      controls={
+        <>
+          <ParamSlider
+            label="eps (reach)"
+            value={eps}
+            onChange={changeEps}
+            min={0.2}
+            max={2}
+            step={0.05}
+            format={(v) => v.toFixed(2)}
+            valueText={(v) => `eps ${v.toFixed(2)}, about ${Math.round(v * 10)} meters`}
+            description="How far one ping reaches to find neighbors."
+          />
+          <ParamSlider
+            label="minPts (crowd size)"
+            value={minPts}
+            onChange={changeMinPts}
+            min={2}
+            max={12}
+            step={1}
+            valueText={(v) => `minPts ${v}`}
+            description="How many pings (itself included) make a crowd."
+          />
+        </>
+      }
+      footer={
+        <>
+          <TryThis done={goals.paths}>
+            On &quot;Two curved walkways&quot;, find settings that give exactly 2 clusters with at most 15 noise points.
+          </TryThis>
+          <TryThis done={goals.stage}>
+            On &quot;Round stage&quot;, separate the crowd in the middle from the ring around it: 2 clusters, at most 15 noise points.
+          </TryThis>
+          <TryThis done={goals.noise}>
+            Make eps so small that more than half the pings count as noise.
+          </TryThis>
+        </>
+      }
     >
       <div className="grid gap-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-muted-foreground text-xs">Data:</span>
+          <span className="text-xs text-muted-foreground">Data:</span>
           {(Object.keys(DATASETS) as DatasetId[]).map((id) => (
             <Button
               key={id}
@@ -185,126 +266,28 @@ export default function DbscanExplorer() {
           ))}
         </div>
 
-        <Legend
-          items={
-            compare
-              ? [
-                { label: 'Group chosen by k-means', swatch: swatches.cluster(0) },
-                { label: 'k-means centroid', swatch: swatches.centroid },
-              ]
-              : [
-                { label: 'Core point (filled)', swatch: swatches.cluster(0) },
-                {
-                  label: 'Border point (hollow)',
-                  swatch: <path d={d3.symbol(d3.symbolCircle, 40)() ?? ''} fill="none" stroke={clusterColor(0)} strokeWidth={1.5} />,
-                },
-                { label: 'Noise (gray ×)', swatch: <NoiseMark cx={0} cy={0} /> },
-                { label: 'eps circle', swatch: swatches.ring('var(--ml-axis)') },
-              ]
-          }
-        />
-
-        <div className="mx-auto w-full max-w-md">
-          <PlotFrame
+        <div className="mx-auto w-full max-w-lg">
+          <Plot
             label={`${dataset.label}: ${compare ? `k-means with k = ${dataset.k}` : `DBSCAN found ${result.clusterCount} clusters and ${counts.noise} noise points`}`}
             xLabel="Map position east (×10 m)"
             yLabel="Map position north (×10 m)"
-            onPlotClick={handlePlotClick}
+            xDomain={[0, 10]}
+            yDomain={[0, 10]}
+            aspectRatio={1}
+            minHeight={280}
+            maxHeight={460}
           >
-            {!compare && showCircles
-              ? points.map((p, i) =>
-                result.roles[i] === 'core' ? (
-                  <circle
-                    key={`r${i}`}
-                    cx={xScale(p.x)}
-                    cy={yScale(p.y)}
-                    r={eps * PX_PER_UNIT}
-                    fill={clusterColor(result.labels[i])}
-                    fillOpacity={0.05}
-                    pointerEvents="none"
-                  />
-                ) : null,
-              )
-              : null}
-
-            {points.map((p, i) => {
-              if (compare) {
-                return <ClusterMark key={i} cx={xScale(p.x)} cy={yScale(p.y)} cluster={kmeans.assignment[i]} area={32} />
-              }
-              const role = result.roles[i]
-              if (role === 'noise') return <NoiseMark key={i} cx={xScale(p.x)} cy={yScale(p.y)} />
-              return (
-                <ClusterMark
-                  key={i}
-                  cx={xScale(p.x)}
-                  cy={yScale(p.y)}
-                  cluster={result.labels[i]}
-                  area={role === 'core' ? 34 : 30}
-                  hollow={role === 'border'}
-                />
-              )
-            })}
-
-            {compare
-              ? kmeans.centroids.map((c, i) => (
-                <CentroidMark key={i} cx={xScale(c.x)} cy={yScale(c.y)} cluster={i} animate={false} />
-              ))
-              : null}
-
-            {selected !== null && !compare ? (
-              <g pointerEvents="none">
-                <circle
-                  cx={xScale(points[selected].x)}
-                  cy={yScale(points[selected].y)}
-                  r={eps * PX_PER_UNIT}
-                  fill="var(--ml-margin)"
-                  fillOpacity={0.15}
-                  stroke="var(--foreground)"
-                  strokeWidth={1.5}
-                  strokeDasharray="4 3"
-                />
-                <circle
-                  cx={xScale(points[selected].x)}
-                  cy={yScale(points[selected].y)}
-                  r={6}
-                  fill="none"
-                  stroke="var(--foreground)"
-                  strokeWidth={2}
-                />
-              </g>
-            ) : null}
-          </PlotFrame>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div className="space-y-2">
-            <Label htmlFor="dbscan-eps">
-              eps (reach): <Num>{eps.toFixed(2)}</Num>
-            </Label>
-            <Slider
-              id="dbscan-eps"
-              min={0.2}
-              max={2}
-              step={0.05}
-              value={[eps]}
-              onValueChange={([value]) => changeEps(value)}
-              aria-valuetext={`eps ${eps.toFixed(2)}, about ${Math.round(eps * 10)} meters`}
+            <PingCanvas
+              points={points}
+              result={result}
+              eps={eps}
+              compare={compare}
+              showCircles={showCircles}
+              selected={selected}
+              kmeans={kmeans}
+              onPlotClick={handlePlotClick}
             />
-          </div>
-          <div className="space-y-2">
-            <Label htmlFor="dbscan-minpts">
-              minPts (crowd size): <Num>{minPts}</Num>
-            </Label>
-            <Slider
-              id="dbscan-minpts"
-              min={2}
-              max={12}
-              step={1}
-              value={[minPts]}
-              onValueChange={([value]) => changeMinPts(value)}
-              aria-valuetext={`minPts ${minPts}`}
-            />
-          </div>
+          </Plot>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -333,69 +316,112 @@ export default function DbscanExplorer() {
           </Button>
         </div>
 
-        <Readout>
-          {compare ? (
-            <p>
-              This is k-means with <Num>k = {dataset.k}</Num> on the same pings.
-              It must put every ping in a group, strays included, and its
-              borders are straight lines between centroids.
-              {datasetId === 'crowds'
-                ? ' On round blobs like these, it does fine.'
-                : ' Look how it slices the shapes in half.'}
-            </p>
-          ) : (
-            <>
-              <p>
-                {dataset.description} With eps <Num>{eps.toFixed(2)}</Num> and
-                minPts <Num>{minPts}</Num>, DBSCAN finds{' '}
-                <Num>{result.clusterCount}</Num>{' '}
-                {result.clusterCount === 1 ? 'cluster' : 'clusters'}:{' '}
-                <Num>{counts.core}</Num> core, <Num>{counts.border}</Num> border
-                and <Num>{counts.noise}</Num> noise points (of {points.length}).
-              </p>
-              <p className="mt-1">
-                {selected === null ? (
-                  'Click any ping (or use the Previous / Next ping buttons) to see its eps circle.'
-                ) : (
-                  <>
-                    The ping you picked has <Num>{selectedNeighbors.length}</Num>{' '}
-                    {selectedNeighbors.length === 1 ? 'ping' : 'pings'} within
-                    eps (itself included).{' '}
-                    {result.roles[selected] === 'core'
-                      ? `That is at least ${minPts}, so it is a core point.`
-                      : result.roles[selected] === 'border'
-                        ? `That is fewer than ${minPts}, but a core point is within reach, so it is a border point.`
-                        : `That is fewer than ${minPts}, and no core point reaches it, so it is noise.`}
-                  </>
-                )}
-              </p>
-            </>
-          )}
-        </Readout>
-
         <KDistancePlot distances={kDistances} eps={eps} minPts={minPts} />
-
-        <TryThis
-          goals={[
-            {
-              id: 'paths',
-              done: goals.paths,
-              text: 'On "Two curved walkways", find settings that give exactly 2 clusters with at most 15 noise points.',
-            },
-            {
-              id: 'stage',
-              done: goals.stage,
-              text: 'On "Round stage", separate the crowd in the middle from the ring around it: 2 clusters, at most 15 noise points.',
-            },
-            {
-              id: 'noise',
-              done: goals.noise,
-              text: 'Make eps so small that more than half the pings count as noise.',
-            },
-          ]}
-        />
       </div>
-    </InteractivePanel>
+    </Playground>
+  )
+}
+
+type PingCanvasProps = {
+  points: Vec2[]
+  result: ReturnType<typeof dbscan>
+  eps: number
+  compare: boolean
+  showCircles: boolean
+  selected: number | null
+  kmeans: ReturnType<typeof bestKMeans>
+  onPlotClick: (point: Vec2) => void
+}
+
+/** Everything drawn inside the map. Lives inside `<Plot>` to read its scales. */
+function PingCanvas({
+  points,
+  result,
+  eps,
+  compare,
+  showCircles,
+  selected,
+  kmeans,
+  onPlotClick,
+}: PingCanvasProps) {
+  const { x, y, margin, innerWidth, innerHeight, toData } = usePlot()
+  const epsPx = eps * (x(1) - x(0))
+
+  return (
+    <>
+      <rect
+        x={margin.left}
+        y={margin.top}
+        width={innerWidth}
+        height={innerHeight}
+        fill="transparent"
+        className="cursor-crosshair"
+        onClick={(event) => onPlotClick(toData(event.clientX, event.clientY))}
+      />
+      <g pointerEvents="none">
+        {!compare && showCircles
+          ? points.map((p, i) =>
+              result.roles[i] === 'core' ? (
+                <circle
+                  key={`r${i}`}
+                  cx={x(p.x)}
+                  cy={y(p.y)}
+                  r={epsPx}
+                  fill={clusterColor(result.labels[i])}
+                  fillOpacity={0.05}
+                />
+              ) : null,
+            )
+          : null}
+
+        {points.map((p, i) => {
+          if (compare) {
+            return <ClusterPoint key={i} x={p.x} y={p.y} cluster={kmeans.assignment[i]} radius={3.3} />
+          }
+          const role = result.roles[i]
+          if (role === 'noise') return <NoiseMark key={i} cx={x(p.x)} cy={y(p.y)} />
+          return (
+            <ClusterPoint
+              key={i}
+              x={p.x}
+              y={p.y}
+              cluster={result.labels[i]}
+              radius={role === 'core' ? 3.5 : 3.3}
+              hollow={role === 'border'}
+            />
+          )
+        })}
+
+        {compare
+          ? kmeans.centroids.map((c, i) => (
+              <CentroidMark key={i} x={c.x} y={c.y} cluster={i} animate={false} />
+            ))
+          : null}
+
+        {selected !== null && !compare ? (
+          <g>
+            <circle
+              cx={x(points[selected].x)}
+              cy={y(points[selected].y)}
+              r={epsPx}
+              fill="var(--viz-highlight)"
+              fillOpacity={0.15}
+              stroke="var(--foreground)"
+              strokeWidth={1.5}
+              strokeDasharray="4 3"
+            />
+            <circle
+              cx={x(points[selected].x)}
+              cy={y(points[selected].y)}
+              r={6}
+              fill="none"
+              stroke="var(--foreground)"
+              strokeWidth={2}
+            />
+          </g>
+        ) : null}
+      </g>
+    </>
   )
 }
 
@@ -403,16 +429,12 @@ function NoiseMark({ cx, cy }: { cx: number; cy: number }) {
   return (
     <path
       d={`M${cx - 3},${cy - 3}L${cx + 3},${cy + 3}M${cx - 3},${cy + 3}L${cx + 3},${cy - 3}`}
-      stroke="var(--ml-axis)"
+      stroke="var(--viz-axis)"
       strokeWidth={1.6}
       strokeLinecap="round"
     />
   )
 }
-
-const KW = 400
-const KH = 150
-const KM = { top: 10, right: 10, bottom: 30, left: 40 }
 
 function KDistancePlot({
   distances,
@@ -424,59 +446,55 @@ function KDistancePlot({
   minPts: number
 }) {
   const yMax = Math.max(2, d3.max(distances) ?? 2)
-  const x = d3
-    .scaleLinear()
-    .domain([0, distances.length - 1])
-    .range([KM.left, KW - KM.right])
-  const y = d3
-    .scaleLinear()
-    .domain([0, yMax])
-    .range([KH - KM.bottom, KM.top])
-  const path =
-    d3
-      .line<number>()
-      .x((_, i) => x(i))
-      .y((d) => y(d))(distances) ?? ''
   const coreCount = distances.filter((d) => d <= eps).length
 
   return (
-    <figure className="mx-auto w-full max-w-md">
-      <figcaption className="text-muted-foreground mb-1 text-xs/snug">
+    <figure className="mx-auto w-full max-w-lg">
+      <figcaption className="mb-1 text-xs/snug text-muted-foreground">
         Every ping, sorted by how far it must reach to touch {minPts} pings
         (itself included). Pings under the dashed eps line are core points (
         {coreCount}). A good eps sits near the bend.
       </figcaption>
-      <svg
-        viewBox={`0 0 ${KW} ${KH}`}
-        className="h-auto w-full"
-        role="img"
-        aria-label={`Sorted distance to the ${minPts}th nearest ping. ${coreCount} pings are within eps ${eps.toFixed(2)}.`}
+      <Plot
+        label={`Sorted distance to the ${minPts}th nearest ping. ${coreCount} pings are within eps ${eps.toFixed(2)}.`}
+        xLabel="pings, sorted from most crowded to most alone"
+        xDomain={[0, Math.max(distances.length - 1, 1)]}
+        yDomain={[0, yMax]}
+        aspectRatio={3}
+        minHeight={150}
+        maxHeight={200}
+        xTicks={0}
+        xTickFormat={() => ''}
+        yTicks={4}
       >
-        {y.ticks(4).map((tick) => (
-          <g key={tick}>
-            <line x1={KM.left} x2={KW - KM.right} y1={y(tick)} y2={y(tick)} stroke="var(--ml-grid)" />
-            <text x={KM.left - 6} y={y(tick)} dy="0.32em" textAnchor="end" className="fill-muted-foreground font-mono text-[10px]">
-              {tick}
+        {({ x, y, margin, innerWidth }) => (
+          <>
+            <polyline
+              points={distances.map((d, i) => `${x(i)},${y(d)}`).join(' ')}
+              fill="none"
+              stroke="var(--viz-class-a)"
+              strokeWidth={2}
+            />
+            <line
+              x1={margin.left}
+              x2={margin.left + innerWidth}
+              y1={y(Math.min(eps, yMax))}
+              y2={y(Math.min(eps, yMax))}
+              stroke="var(--viz-class-b)"
+              strokeDasharray="5 4"
+              strokeWidth={1.5}
+            />
+            <text
+              x={margin.left + innerWidth - 4}
+              y={y(Math.min(eps, yMax)) - 4}
+              textAnchor="end"
+              className="fill-viz-class-b font-mono text-[10px]"
+            >
+              eps = {eps.toFixed(2)}
             </text>
-          </g>
-        ))}
-        <path d={path} fill="none" stroke="var(--ml-class-0)" strokeWidth={2} />
-        <line
-          x1={KM.left}
-          x2={KW - KM.right}
-          y1={y(Math.min(eps, yMax))}
-          y2={y(Math.min(eps, yMax))}
-          stroke="var(--ml-class-1)"
-          strokeDasharray="5 4"
-          strokeWidth={1.5}
-        />
-        <text x={KW - KM.right - 4} y={y(Math.min(eps, yMax)) - 4} textAnchor="end" className="fill-ml-class-1 font-mono text-[10px]">
-          eps = {eps.toFixed(2)}
-        </text>
-        <text x={(KM.left + KW - KM.right) / 2} y={KH - 6} textAnchor="middle" className="fill-muted-foreground text-[11px]">
-          pings, sorted from most crowded to most alone
-        </text>
-      </svg>
+          </>
+        )}
+      </Plot>
     </figure>
   )
 }

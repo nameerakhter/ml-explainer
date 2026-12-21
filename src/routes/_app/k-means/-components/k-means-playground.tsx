@@ -1,19 +1,11 @@
 import * as d3 from 'd3'
 import { useState } from 'react'
 
-import {
-  CentroidMark,
-  CLUSTER_NAMES,
-  ClusterMark,
-  clusterColor,
-  DEFAULT_SCALES,
-  PlotFrame,
-  swatches,
-} from './cluster-plot'
-import { Legend, Num, Readout, TryThis } from './lesson-kit'
-
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout, TryThis, Value } from '@/components/lesson'
 import { Button } from '@/components/ui/button'
+import { LossChart, Plot, usePlot } from '@/components/viz'
+import { CentroidMark, ClusterPoint, clusterLegend } from '@/lib/ml/cluster-marks'
+import { clusterColor, clusterName } from '@/lib/ml/cluster-style'
 import {
   bestKMeans,
   createRng,
@@ -29,9 +21,6 @@ import { CUSTOMERS, KMEANS_START_PRESETS } from '@/lib/ml/datasets/unsupervised'
 
 const MAX_CENTROIDS = 6
 const BEST_K4 = bestKMeans(CUSTOMERS, 4, 7).inertia
-const { x: xScale, y: yScale } = DEFAULT_SCALES
-const [X0, X1] = xScale.range()
-const [Y0, Y1] = yScale.range()
 
 type PlaygroundState = {
   start: Vec2[]
@@ -175,136 +164,62 @@ export default function KMeansPlayground() {
       }
     })
 
-  // Voronoi cells: the "territory" of each centroid.
-  const cells =
-    k > 0
-      ? d3.Delaunay.from(
-        run.centroids,
-        (c) => xScale(c.x),
-        (c) => yScale(c.y),
-      ).voronoi([X0, Y1, X1, Y0])
-      : null
-
   const justAssigned = started && run.next === 'update' && !run.converged
   const clusterSizes = run.centroids.map(
     (_, c) => run.assignment?.filter((a) => a === c).length ?? 0,
   )
 
   return (
-    <InteractivePanel
+    <Playground
       title="Run k-means by hand"
       description="86 shop customers. Click the plot to drop centroids, then step through the two rules."
+      legend={[
+        { label: 'Customer (no group yet)', color: 'var(--viz-axis)', shape: 'circle' },
+        clusterLegend(1, 'Customer in a group (color + shape)'),
+        { label: 'Centroid (group center)', color: 'var(--viz-class-a)', shape: 'ring' },
+        { label: 'Path a centroid moved', color: 'var(--viz-axis)', shape: 'dashed' },
+      ]}
+      onReset={clear}
+      readout={
+        <Readout>
+          {state.notice ? <p className="font-medium">{state.notice}</p> : null}
+          <PlaygroundReadout state={state} score={score} sizes={clusterSizes} />
+        </Readout>
+      }
+      footer={
+        <>
+          <TryThis done={state.found}>
+            Find the 4 customer groups: drop 4 centroids, then step until
+            nothing moves. (Best possible score: <Value>{BEST_K4.toFixed(1)}</Value>.)
+          </TryThis>
+          <TryThis done={state.stuck}>
+            Get k-means stuck: with 4 centroids, make it stop at a score above{' '}
+            <Value>{(BEST_K4 * 1.5).toFixed(0)}</Value>. Hint: start two seeds
+            in the same group.
+          </TryThis>
+        </>
+      }
     >
       <div className="grid gap-4">
-        <Legend
-          items={[
-            { label: 'Customer (no group yet)', swatch: swatches.unassigned },
-            { label: 'Customer in a group (color + shape)', swatch: swatches.cluster(1) },
-            { label: 'Centroid (group center)', swatch: swatches.centroid },
-            { label: 'Path a centroid moved', swatch: swatches.line('var(--ml-axis)', true) },
-          ]}
-        />
-
-        <div className="mx-auto w-full max-w-md">
-          <PlotFrame
+        <div className="mx-auto w-full max-w-lg">
+          <Plot
             label={`Scatter plot of 86 customers with ${k} centroids`}
             xLabel="Visits per month (score 0–10)"
             yLabel="Spend per order (score 0–10)"
-            onPlotClick={handlePlotClick}
+            xDomain={[0, 10]}
+            yDomain={[0, 10]}
+            aspectRatio={1}
+            minHeight={280}
+            maxHeight={460}
           >
-            {cells
-              ? run.centroids.map((_, c) => (
-                <path
-                  key={`cell${c}`}
-                  d={cells.renderCell(c)}
-                  fill={clusterColor(c)}
-                  opacity={started ? 0.1 : 0.05}
-                  stroke={clusterColor(c)}
-                  strokeOpacity={0.35}
-                  strokeDasharray="4 4"
-                  pointerEvents="none"
-                />
-              ))
-              : null}
-
-            {justAssigned && run.assignment
-              ? CUSTOMERS.map((p, i) => {
-                const c = run.centroids[run.assignment?.[i] ?? 0]
-                return (
-                  <line
-                    key={`l${i}`}
-                    x1={xScale(p.x)}
-                    y1={yScale(p.y)}
-                    x2={xScale(c.x)}
-                    y2={yScale(c.y)}
-                    stroke={clusterColor(run.assignment?.[i] ?? 0)}
-                    strokeOpacity={0.3}
-                    pointerEvents="none"
-                  />
-                )
-              })
-              : null}
-
-            {CUSTOMERS.map((p, i) => (
-              <ClusterMark
-                key={i}
-                cx={xScale(p.x)}
-                cy={yScale(p.y)}
-                cluster={run.assignment ? run.assignment[i] : -1}
-                area={run.assignment ? 46 : 30}
-              />
-            ))}
-
-            {state.trail.length > 1
-              ? run.centroids.map((_, c) => (
-                <polyline
-                  key={`t${c}`}
-                  points={state.trail
-                    .map((cs) => `${xScale(cs[c].x)},${yScale(cs[c].y)}`)
-                    .join(' ')}
-                  fill="none"
-                  stroke="var(--ml-axis)"
-                  strokeWidth={1.5}
-                  strokeDasharray="3 3"
-                  pointerEvents="none"
-                />
-              ))
-              : null}
-
-            {run.centroids.map((c, i) => (
-              <g
-                key={`c${i}`}
-                role="button"
-                tabIndex={0}
-                aria-label={`Centroid ${i + 1} (${CLUSTER_NAMES[i]}) at visits ${c.x.toFixed(1)}, spend ${c.y.toFixed(1)}. Arrow keys move its seed, Delete removes it.`}
-                onKeyDown={(event) => handleCentroidKey(i, event)}
-                className="cursor-pointer outline-none focus-visible:[&>circle]:stroke-(--foreground)"
-              >
-                <circle
-                  cx={xScale(c.x)}
-                  cy={yScale(c.y)}
-                  r={16}
-                  fill="transparent"
-                  stroke="transparent"
-                  strokeWidth={2}
-                  strokeDasharray="3 2"
-                />
-                <CentroidMark cx={xScale(c.x)} cy={yScale(c.y)} cluster={i} />
-              </g>
-            ))}
-
-            {k === 0 ? (
-              <text
-                x={(X0 + X1) / 2}
-                y={(Y0 + Y1) / 2}
-                textAnchor="middle"
-                className="fill-foreground text-[15px] font-medium"
-                pointerEvents="none"
-              >
-                Click anywhere to drop a centroid
-              </text>
-            ) : null}
-          </PlotFrame>
+            <PlaygroundCanvas
+              state={state}
+              justAssigned={justAssigned}
+              onPlotClick={handlePlotClick}
+              onCentroidClick={(i) => setState((prev) => removeSeed(prev, i))}
+              onCentroidKey={handleCentroidKey}
+            />
+          </Plot>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -340,7 +255,7 @@ export default function KMeansPlayground() {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-muted-foreground text-xs">Starting seeds:</span>
+          <span className="text-xs text-muted-foreground">Starting seeds:</span>
           {KMEANS_START_PRESETS.map((preset) => (
             <Button
               key={preset.id}
@@ -356,44 +271,159 @@ export default function KMeansPlayground() {
           </Button>
         </div>
 
-        <Readout>
-          {state.notice ? (
-            <p className="mb-1 font-medium">{state.notice}</p>
-          ) : null}
-          <PlaygroundReadout state={state} score={score} sizes={clusterSizes} />
-        </Readout>
-
         {state.history.length > 0 ? (
-          <InertiaSparkline history={state.history} best={k === 4 ? BEST_K4 : null} />
+          <LossChart
+            values={state.history}
+            label="Score (inertia) after each step — it never goes up"
+            maxSteps={Math.max(state.history.length - 1, 6)}
+            format={(v) => v.toFixed(1)}
+          />
         ) : null}
-
-        <TryThis
-          goals={[
-            {
-              id: 'found',
-              done: state.found,
-              text: (
-                <>
-                  Find the 4 customer groups: drop 4 centroids, then step until
-                  nothing moves. (Best possible score: <Num>{BEST_K4.toFixed(1)}</Num>.)
-                </>
-              ),
-            },
-            {
-              id: 'stuck',
-              done: state.stuck,
-              text: (
-                <>
-                  Get k-means stuck: with 4 centroids, make it stop at a score
-                  above <Num>{(BEST_K4 * 1.5).toFixed(0)}</Num>. Hint: start two
-                  seeds in the same group.
-                </>
-              ),
-            },
-          ]}
-        />
       </div>
-    </InteractivePanel>
+    </Playground>
+  )
+}
+
+type PlaygroundCanvasProps = {
+  state: PlaygroundState
+  justAssigned: boolean
+  onPlotClick: (point: Vec2) => void
+  onCentroidClick: (i: number) => void
+  onCentroidKey: (i: number, event: React.KeyboardEvent<SVGGElement>) => void
+}
+
+/** Everything drawn inside the plot. Lives inside `<Plot>` to read its scales. */
+function PlaygroundCanvas({
+  state,
+  justAssigned,
+  onPlotClick,
+  onCentroidClick,
+  onCentroidKey,
+}: PlaygroundCanvasProps) {
+  const { x, y, margin, innerWidth, innerHeight, toData } = usePlot()
+  const { run } = state
+  const k = run.centroids.length
+  const started = run.assignment !== null
+  const left = margin.left
+  const top = margin.top
+
+  // Voronoi cells: the "territory" of each centroid.
+  const cells =
+    k > 0
+      ? d3.Delaunay.from(
+          run.centroids,
+          (c) => x(c.x),
+          (c) => y(c.y),
+        ).voronoi([left, top, left + innerWidth, top + innerHeight])
+      : null
+
+  return (
+    <>
+      <rect
+        x={left}
+        y={top}
+        width={innerWidth}
+        height={innerHeight}
+        fill="transparent"
+        className="cursor-crosshair"
+        onClick={(event) => onPlotClick(toData(event.clientX, event.clientY))}
+      />
+      {cells
+        ? run.centroids.map((_, c) => (
+            <path
+              key={`cell${c}`}
+              d={cells.renderCell(c)}
+              fill={clusterColor(c)}
+              opacity={started ? 0.1 : 0.05}
+              stroke={clusterColor(c)}
+              strokeOpacity={0.35}
+              strokeDasharray="4 4"
+              pointerEvents="none"
+            />
+          ))
+        : null}
+
+      {justAssigned && run.assignment
+        ? CUSTOMERS.map((p, i) => {
+            const c = run.centroids[run.assignment?.[i] ?? 0]
+            return (
+              <line
+                key={`l${i}`}
+                x1={x(p.x)}
+                y1={y(p.y)}
+                x2={x(c.x)}
+                y2={y(c.y)}
+                stroke={clusterColor(run.assignment?.[i] ?? 0)}
+                strokeOpacity={0.3}
+                pointerEvents="none"
+              />
+            )
+          })
+        : null}
+
+      <g pointerEvents="none">
+        {CUSTOMERS.map((p, i) => (
+          <ClusterPoint
+            key={i}
+            x={p.x}
+            y={p.y}
+            cluster={run.assignment ? run.assignment[i] : -1}
+            radius={run.assignment ? 3.8 : 3.2}
+          />
+        ))}
+      </g>
+
+      {state.trail.length > 1
+        ? run.centroids.map((_, c) => (
+            <polyline
+              key={`t${c}`}
+              points={state.trail
+                .map((cs) => `${x(cs[c].x)},${y(cs[c].y)}`)
+                .join(' ')}
+              fill="none"
+              stroke="var(--viz-axis)"
+              strokeWidth={1.5}
+              strokeDasharray="3 3"
+              pointerEvents="none"
+            />
+          ))
+        : null}
+
+      {run.centroids.map((c, i) => (
+        <g
+          key={`c${i}`}
+          role="button"
+          tabIndex={0}
+          aria-label={`Centroid ${i + 1} (${clusterName(i)}) at visits ${c.x.toFixed(1)}, spend ${c.y.toFixed(1)}. Arrow keys move its seed, Delete removes it.`}
+          onClick={() => onCentroidClick(i)}
+          onKeyDown={(event) => onCentroidKey(i, event)}
+          className="cursor-pointer outline-none focus-visible:[&>circle]:stroke-(--foreground)"
+        >
+          <circle
+            cx={x(c.x)}
+            cy={y(c.y)}
+            r={16}
+            fill="transparent"
+            stroke="transparent"
+            strokeWidth={2}
+            strokeDasharray="3 2"
+          />
+          <CentroidMark x={c.x} y={c.y} cluster={i} />
+        </g>
+      ))}
+
+      {k === 0 ? (
+        <text
+          x={left + innerWidth / 2}
+          y={top + innerHeight / 2}
+          textAnchor="middle"
+          className="fill-foreground text-[15px] font-medium"
+          pointerEvents="none"
+        >
+          Click anywhere to drop a centroid
+        </text>
+      ) : null}
+    </>
   )
 }
 
@@ -420,7 +450,7 @@ function PlaygroundReadout({ state, score, sizes }: PlaygroundReadoutProps) {
   if (!run.assignment) {
     return (
       <p>
-        You placed <Num>{k}</Num> {k === 1 ? 'centroid' : 'centroids'}. Nobody
+        You placed <Value>{k}</Value> {k === 1 ? 'centroid' : 'centroids'}. Nobody
         belongs to a group yet. Press <strong>Step</strong>: every customer will
         join the centroid closest to them. Click a centroid (or focus it and
         press Delete) to remove it; arrow keys move a focused centroid.
@@ -430,7 +460,7 @@ function PlaygroundReadout({ state, score, sizes }: PlaygroundReadoutProps) {
 
   const scoreText = score === null ? '' : score.toFixed(1)
   const groups = sizes
-    .map((size, c) => `${CLUSTER_NAMES[c]} ${size}`)
+    .map((size, c) => `${clusterName(c)} ${size}`)
     .join(', ')
 
   if (run.converged) {
@@ -444,7 +474,7 @@ function PlaygroundReadout({ state, score, sizes }: PlaygroundReadoutProps) {
       <p>
         <strong>Done after {run.round} {run.round === 1 ? 'round' : 'rounds'}.</strong> No customer switched
         group, so no centroid can move any more. Final score (inertia):{' '}
-        <Num>{scoreText}</Num>. {verdict}
+        <Value>{scoreText}</Value>. {verdict}
       </p>
     )
   }
@@ -457,10 +487,10 @@ function PlaygroundReadout({ state, score, sizes }: PlaygroundReadoutProps) {
         {run.round > 0 ? (
           <>
             {' '}
-            — <Num>{run.lastChanged}</Num> switched group
+            — <Value>{run.lastChanged}</Value> switched group
           </>
         ) : null}
-        . Group sizes: {groups}. Score: <Num>{scoreText}</Num>. Next, each
+        . Group sizes: {groups}. Score: <Value>{scoreText}</Value>. Next, each
         centroid moves to the middle of its group.
       </p>
     )
@@ -470,83 +500,8 @@ function PlaygroundReadout({ state, score, sizes }: PlaygroundReadoutProps) {
     <p>
       <strong>Round {run.round}, rule 2 (update):</strong> each centroid moved
       to the average position of its customers (total move:{' '}
-      <Num>{run.lastShift.toFixed(2)}</Num>). Score dropped to{' '}
-      <Num>{scoreText}</Num>. Next, customers pick their nearest centroid again.
+      <Value>{run.lastShift.toFixed(2)}</Value>). Score dropped to{' '}
+      <Value>{scoreText}</Value>. Next, customers pick their nearest centroid again.
     </p>
-  )
-}
-
-const SPARK_W = 400
-const SPARK_H = 84
-
-function InertiaSparkline({
-  history,
-  best,
-}: {
-  history: number[]
-  best: number | null
-}) {
-  const max = Math.max(...history, best ?? 0)
-  const x = d3
-    .scaleLinear()
-    .domain([0, Math.max(history.length - 1, 1)])
-    .range([40, SPARK_W - 10])
-  const y = d3
-    .scaleLinear()
-    .domain([0, max * 1.05])
-    .range([SPARK_H - 18, 8])
-  const path =
-    d3
-      .line<number>()
-      .x((_, i) => x(i))
-      .y((d) => y(d))(history) ?? ''
-
-  return (
-    <figure className="mx-auto w-full max-w-md">
-      <figcaption className="text-muted-foreground mb-1 text-xs">
-        Score (inertia) after each step — it never goes up
-      </figcaption>
-      <svg
-        viewBox={`0 0 ${SPARK_W} ${SPARK_H}`}
-        className="h-auto w-full"
-        role="img"
-        aria-label={`Inertia after each step: ${history.map((h) => h.toFixed(0)).join(', ')}`}
-      >
-        <line x1={40} x2={SPARK_W - 10} y1={SPARK_H - 18} y2={SPARK_H - 18} stroke="var(--ml-axis)" />
-        {best !== null ? (
-          <g>
-            <line
-              x1={40}
-              x2={SPARK_W - 10}
-              y1={y(best)}
-              y2={y(best)}
-              stroke="var(--ml-accent)"
-              strokeDasharray="4 3"
-            />
-            <text
-              x={SPARK_W - 12}
-              y={y(best) - 4}
-              textAnchor="end"
-              className="fill-ml-accent text-[10px]"
-            >
-              best for 4 groups
-            </text>
-          </g>
-        ) : null}
-        <path d={path} fill="none" stroke="var(--ml-loss)" strokeWidth={2} />
-        {history.map((h, i) => (
-          <circle key={i} cx={x(i)} cy={y(h)} r={3} fill="var(--ml-loss)" />
-        ))}
-        <text x={36} y={y(max)} dy="0.32em" textAnchor="end" className="fill-muted-foreground font-mono text-[10px]">
-          {max.toFixed(0)}
-        </text>
-        <text x={36} y={SPARK_H - 18} dy="0.32em" textAnchor="end" className="fill-muted-foreground font-mono text-[10px]">
-          0
-        </text>
-        <text x={(SPARK_W + 30) / 2} y={SPARK_H - 3} textAnchor="middle" className="fill-muted-foreground text-[10px]">
-          step
-        </text>
-      </svg>
-    </figure>
   )
 }
