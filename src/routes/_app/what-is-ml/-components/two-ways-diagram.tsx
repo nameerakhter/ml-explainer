@@ -1,6 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 
-import { ExplainerDiagram } from '@/components/ml-explainer'
+import { Figure } from '@/components/lesson'
 
 function Box({ children, tone = 'plain' }: React.PropsWithChildren<{ tone?: 'plain' | 'out' }>) {
   return (
@@ -36,7 +36,7 @@ function Row({ title, inputs, output }: { title: string; inputs: string[]; outpu
 
 export default function TwoWaysDiagram() {
   return (
-    <ExplainerDiagram
+    <Figure
       title="Two ways to make a computer do a job"
       caption="Machine learning flips the arrow: you give answers, the computer finds the rule."
     >
@@ -44,6 +44,6 @@ export default function TwoWaysDiagram() {
         <Row title="Normal programming" inputs={['Rule you write', 'New day’s weather']} output="Answer" />
         <Row title="Machine learning" inputs={['Past days’ weather', 'Past days’ sales']} output="Rule (a model)" />
       </div>
-    </ExplainerDiagram>
+    </Figure>
   )
 }
