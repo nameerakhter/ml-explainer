@@ -69,13 +69,7 @@ export default function AppShell({ children }: AppShellProps) {
   )
 
   return (
-    <SidebarProvider
-      style={
-        {
-          '--header-height': '3rem',
-        } as React.CSSProperties
-      }
-    >
+    <SidebarProvider>
       <Sidebar collapsible="icon" variant="floating">
         <SidebarHeader>
           <SidebarMenu>
@@ -171,7 +165,7 @@ export default function AppShell({ children }: AppShellProps) {
       </Sidebar>
 
       <SidebarInset>
-        <header className="bg-background sticky top-0 z-50 flex h-(--header-height) shrink-0 items-center gap-4 border-b px-4">
+        <header className="bg-background sticky top-0 z-50 flex h-(--top-bar-height) shrink-0 items-center gap-4 border-b px-4">
           <SidebarTrigger className="-ml-1" />
           <div className="flex-1" />
           <InputGroup
@@ -195,7 +189,7 @@ export default function AppShell({ children }: AppShellProps) {
             </InputGroupAddon>
           </InputGroup>
         </header>
-        <main className="flex flex-1 flex-col overflow-y-auto">{children}</main>
+        <main className="flex flex-1 flex-col">{children}</main>
       </SidebarInset>
 
       <CommandDialog open={commandOpen} onOpenChange={setCommandOpen}>
