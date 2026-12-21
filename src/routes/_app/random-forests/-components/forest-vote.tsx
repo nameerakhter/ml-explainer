@@ -19,10 +19,12 @@ const MINI_COUNT = 6
 /** A forest votes. Slide the number of trees and click the map to ask about one pet. */
 export default function ForestVote() {
   const [treeCount, setTreeCount] = useState(1)
-  const [seed, setSeed] = useState(1)
+  const [seed, setSeed] = useState(10)
   const [randomFeatures, setRandomFeatures] = useState(true)
   const [query, setQuery] = useState({ weight: 6.4, height: 27 })
   const [rerolled, setRerolled] = useState(false)
+  // The even-split goal only counts after the reader has moved the pet.
+  const [moved, setMoved] = useState(false)
 
   const forest = useMemo(
     () =>
@@ -44,11 +46,13 @@ export default function ForestVote() {
   const singleOob = singleTreeOutOfBagAccuracy(forest, PET_SAMPLES)
   const dogShare = vote.votes[1] / treeCount
 
-  const move = (dWeight: number, dHeight: number) =>
+  const move = (dWeight: number, dHeight: number) => {
+    setMoved(true)
     setQuery((q) => ({
       weight: Math.min(PET_RANGES.weight.max, Math.max(PET_RANGES.weight.min, q.weight + dWeight)),
       height: Math.min(PET_RANGES.height.max, Math.max(PET_RANGES.height.min, q.height + dHeight)),
     }))
+  }
 
   return (
     <Playground
@@ -62,7 +66,8 @@ export default function ForestVote() {
       ]}
       onReset={() => {
         setTreeCount(1)
-        setSeed(1)
+        setSeed(10)
+        setMoved(false)
         setRandomFeatures(true)
         setQuery({ weight: 6.4, height: 27 })
         setRerolled(false)
@@ -114,7 +119,7 @@ export default function ForestVote() {
       footer={
         <>
           <TryThis done={treeCount >= 40}>Slide from 1 tree to 40 or more. Watch the sharp boxes blend into a smoother map.</TryThis>
-          <TryThis done={treeCount >= 10 && dogShare >= 0.4 && dogShare <= 0.6}>
+          <TryThis done={moved && treeCount >= 10 && dogShare >= 0.4 && dogShare <= 0.6}>
             With 10 or more trees, find a spot where the trees are split almost evenly (40–60% each way).
           </TryThis>
           <TryThis done={rerolled && treeCount >= 30}>
@@ -127,7 +132,10 @@ export default function ForestVote() {
         <PetScatter
           label={`Forest of ${treeCount} trees. At ${query.weight.toFixed(1)} kg and ${query.height.toFixed(1)} cm, ${vote.votes[0]} trees say cat and ${vote.votes[1]} say dog. Click to move your pet, or use arrow keys.`}
           pets={PETS}
-          onPick={setQuery}
+          onPick={(point) => {
+            setQuery(point)
+            setMoved(true)
+          }}
           onKeyDown={(event) => {
             const step = event.shiftKey ? 2 : 0.5
             const moves: Record<string, [number, number]> = {
