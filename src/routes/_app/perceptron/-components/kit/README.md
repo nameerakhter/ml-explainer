@@ -1,5 +1,17 @@
-# Temporary lesson kit (neural-networks track)
+# Kept lesson helpers (neural-networks track)
 
-Local stand-ins for the planned `src/components/lesson/*` and `src/components/viz/*`
-(see `docs/plan/ui-redesign.md`). Names and props follow that plan, so swapping to the shared
-kit is an import change. Delete this folder once the UI foundation is on `main`.
+The shared kit lives in `@/components/lesson` and `@/components/viz`. This folder keeps only
+what the shared kit does not have yet. Later lessons (activation-functions, multilayer-perceptron,
+backpropagation) import these from `@/routes/_app/perceptron/-components/kit`.
+
+Kept helpers: TryThis, Segmented, StepControls, useRafRunner, LossChart (multi-series),
+DecisionMap/decisionGrid, heatmap-image.
+
+- `TryThis`: latching goals. A goal stays ticked once reached. Renders the shared `TryThis` per goal.
+- `Segmented`: radio-group buttons.
+- `StepControls` + `useRafRunner`: play/pause/step/reset with a requestAnimationFrame loop that stops on unmount.
+- `LossChart`: multi-series loss chart (the shared `LossChart` has one series).
+- `DecisionMap` + `decisionGrid`: coloured cell background for a decision region.
+- `heatmap-image`: lives on the later lesson branches. It is not on this branch.
+
+Delete a helper when the shared kit covers it and no lesson imports it.

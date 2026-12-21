@@ -54,13 +54,13 @@ export default function LossChart({
     <svg viewBox={`0 0 ${WIDTH} ${height}`} role="img" aria-label={ariaLabel} className={cn('h-auto w-full', className)} style={style}>
       {y.ticks(3).map((t) => (
         <g key={t}>
-          <line x1={MARGIN.left} x2={WIDTH - MARGIN.right} y1={y(t)} y2={y(t)} stroke="var(--ml-grid)" strokeOpacity={0.6} />
+          <line x1={MARGIN.left} x2={WIDTH - MARGIN.right} y1={y(t)} y2={y(t)} stroke="var(--viz-grid)" strokeOpacity={0.6} />
           <text x={MARGIN.left - 5} y={y(t) + 3} textAnchor="end" className="fill-muted-foreground text-[10px]">
             {t}
           </text>
         </g>
       ))}
-      <line x1={MARGIN.left} x2={WIDTH - MARGIN.right} y1={height - MARGIN.bottom} y2={height - MARGIN.bottom} stroke="var(--ml-axis)" />
+      <line x1={MARGIN.left} x2={WIDTH - MARGIN.right} y1={height - MARGIN.bottom} y2={height - MARGIN.bottom} stroke="var(--viz-axis)" />
       {series.map((s) => (
         <path
           key={s.id}

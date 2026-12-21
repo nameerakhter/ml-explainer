@@ -1,7 +1,6 @@
 import { useId } from 'react'
 
-import { Plot2D, DataPoint } from './kit'
-
+import { DataPoint, Plot } from '@/components/viz'
 import type { LabeledPoint } from '@/lib/ml/datasets/types'
 import {
   boundarySegment,
@@ -10,6 +9,8 @@ import {
   type PerceptronParams,
 } from '@/lib/ml/perceptron'
 
+const POINT_RADIUS = 7
+
 type PerceptronPlotProps = {
   data: LabeledPoint[]
   params: PerceptronParams
@@ -17,7 +18,7 @@ type PerceptronPlotProps = {
   yDomain: [number, number]
   xLabel: string
   yLabel: string
-  ariaLabel: string
+  label: string
   /** Draw the weight vector as an arrow from the line. */
   showArrow?: boolean
   /** Index of a point to highlight (the one the learning rule just used). */
@@ -32,7 +33,7 @@ export default function PerceptronPlot({
   yDomain,
   xLabel,
   yLabel,
-  ariaLabel,
+  label,
   showArrow = false,
   highlight = null,
 }: PerceptronPlotProps) {
@@ -54,68 +55,94 @@ export default function PerceptronPlot({
   }
 
   return (
-    <Plot2D xDomain={xDomain} yDomain={yDomain} xLabel={xLabel} yLabel={yLabel} ariaLabel={ariaLabel}>
-      {({ x, y }) => (
+    <Plot
+      xDomain={xDomain}
+      yDomain={yDomain}
+      xLabel={xLabel}
+      yLabel={yLabel}
+      label={label}
+      aspectRatio={1}
+      maxHeight={440}
+    >
+      {({ x, y, clipPath }) => (
         <>
           <defs>
             <marker id={markerId} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
               <path d="M0,0 L10,5 L0,10 z" fill="var(--foreground)" />
             </marker>
           </defs>
-          <rect
-            x={x(xDomain[0])}
-            y={y(yDomain[1])}
-            width={x(xDomain[1]) - x(xDomain[0])}
-            height={y(yDomain[0]) - y(yDomain[1])}
-            fill="var(--ml-class-0)"
-            fillOpacity={0.12}
-          />
-          {region.length > 2 ? (
-            <polygon
-              points={region.map(([px, py]) => `${x(px)},${y(py)}`).join(' ')}
-              fill="var(--ml-class-1)"
-              fillOpacity={0.16}
+          <g clipPath={clipPath}>
+            <rect
+              x={x(xDomain[0])}
+              y={y(yDomain[1])}
+              width={x(xDomain[1]) - x(xDomain[0])}
+              height={y(yDomain[0]) - y(yDomain[1])}
+              fill="var(--viz-class-a)"
+              fillOpacity={0.12}
             />
-          ) : null}
-          {segment ? (
-            <line
-              x1={x(segment[0][0])}
-              y1={y(segment[0][1])}
-              x2={x(segment[1][0])}
-              y2={y(segment[1][1])}
-              stroke="var(--ml-decision-boundary)"
-              strokeWidth={3}
-            />
-          ) : null}
-          {arrow ? (
-            <g>
-              <line
-                x1={x(arrow.from[0])}
-                y1={y(arrow.from[1])}
-                x2={x(arrow.to[0])}
-                y2={y(arrow.to[1])}
-                stroke="var(--foreground)"
-                strokeWidth={2}
-                markerEnd={`url(#${markerId})`}
+            {region.length > 2 ? (
+              <polygon
+                points={region.map(([px, py]) => `${x(px)},${y(py)}`).join(' ')}
+                fill="var(--viz-class-b)"
+                fillOpacity={0.16}
               />
-              <text x={(x(arrow.from[0]) + x(arrow.to[0])) / 2 - 4} y={(y(arrow.from[1]) + y(arrow.to[1])) / 2 - 8} className="fill-foreground text-[13px] font-semibold italic">
-                w
-              </text>
-            </g>
-          ) : null}
+            ) : null}
+            {segment ? (
+              <line
+                x1={x(segment[0][0])}
+                y1={y(segment[0][1])}
+                x2={x(segment[1][0])}
+                y2={y(segment[1][1])}
+                stroke="var(--viz-model)"
+                strokeWidth={3}
+              />
+            ) : null}
+            {arrow ? (
+              <g>
+                <line
+                  x1={x(arrow.from[0])}
+                  y1={y(arrow.from[1])}
+                  x2={x(arrow.to[0])}
+                  y2={y(arrow.to[1])}
+                  stroke="var(--foreground)"
+                  strokeWidth={2}
+                  markerEnd={`url(#${markerId})`}
+                />
+                <text
+                  x={(x(arrow.from[0]) + x(arrow.to[0])) / 2 - 4}
+                  y={(y(arrow.from[1]) + y(arrow.to[1])) / 2 - 8}
+                  className="fill-foreground text-[13px] font-semibold italic"
+                >
+                  w
+                </text>
+              </g>
+            ) : null}
+          </g>
           {data.map((point, index) => (
-            <DataPoint
-              key={index}
-              cx={x(point.x)}
-              cy={y(point.y)}
-              label={point.label}
-              size={7}
-              wrong={perceptronOutput(params, point.x, point.y) !== point.label}
-              highlighted={highlight === index}
-            />
+            <g key={index}>
+              {perceptronOutput(params, point.x, point.y) !== point.label ? (
+                <circle
+                  cx={x(point.x)}
+                  cy={y(point.y)}
+                  r={POINT_RADIUS + 5}
+                  fill="none"
+                  stroke="var(--foreground)"
+                  strokeWidth={1.5}
+                  strokeDasharray="2 2"
+                />
+              ) : null}
+              <DataPoint
+                x={point.x}
+                y={point.y}
+                color={point.label === 1 ? 'var(--viz-class-b)' : 'var(--viz-class-a)'}
+                shape={point.label === 1 ? 'triangle' : 'circle'}
+                radius={POINT_RADIUS}
+                ring={highlight === index}
+              />
+            </g>
           ))}
         </>
       )}
-    </Plot2D>
+    </Plot>
   )
 }
