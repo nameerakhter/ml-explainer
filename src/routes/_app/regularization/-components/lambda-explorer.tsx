@@ -111,7 +111,7 @@ export default function LambdaExplorer() {
           <ParamSlider
             className="sm:col-span-2"
             label="Penalty strength λ"
-            description="Left: tiny, the curve is free to wiggle. Right: huge, the curve is a flat line. Each step is ×10 or so."
+            description="Left: tiny, the curve is free to wiggle. Right: huge, the curve is a flat line. Each step multiplies λ by about 1.8; four steps make ×10."
             min={0}
             max={LAMBDA_EXPONENTS.length - 1}
             step={1}
@@ -223,7 +223,7 @@ export default function LambdaExplorer() {
             label="Training and test error for every penalty strength"
             xDomain={[LAMBDA_EXPONENTS[0], LAMBDA_EXPONENTS[LAMBDA_EXPONENTS.length - 1]]}
             yDomain={[0, ERR_MAX]}
-            xLabel="Penalty strength λ (each step = ×10)"
+            xLabel="Penalty strength λ (log scale: each tick is ×100)"
             yLabel="Typical miss (cups)"
             xTicks={5}
             xTickFormat={(v) => (v === 0 ? '1' : v > 0 ? `${10 ** v}` : `10⁻${String(-v).replace('2', '²').replace('4', '⁴').replace('6', '⁶')}`)}

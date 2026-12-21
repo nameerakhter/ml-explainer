@@ -109,7 +109,7 @@ export default function ConstraintShapesExplorer() {
                 L1 picks w₁ = <Value>{l1.w1.toFixed(2)}</Value>, w₂ = <Value>{l1.w2.toFixed(2)}</Value>
                 {l1Zero ? ' — the ring first touches the diamond at a corner, so w₂ is exactly zero.' : '.'} L2 picks
                 w₁ = <Value>{l2.w1.toFixed(2)}</Value>, w₂ = <Value>{l2.w2.toFixed(2)}</Value>
-                {l2Zero ? '.' : ' — the circle has no corners, so both weights shrink but stay above zero.'}
+                {l2Zero ? '.' : ' — the circle has no corners, so w₂ stays above zero.'}
               </>
             )}
           </p>

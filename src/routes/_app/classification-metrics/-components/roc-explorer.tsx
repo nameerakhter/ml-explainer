@@ -21,7 +21,7 @@ export default function RocExplorer() {
     const next = metricsOf(confusionAt(EMAILS[nextModel], nextThreshold))
     setSeen((s) => ({
       weak: s.weak || nextModel === 'weak',
-      corner: s.corner || (next.recall >= 0.8 && next.falseAlarmRate <= 0.12 && nextModel === 'strong'),
+      corner: s.corner || (next.recall >= 0.85 && next.falseAlarmRate <= 0.13 && nextModel === 'strong'),
       recall90: s.recall90 || next.recall >= 0.9,
     }))
   }
@@ -104,7 +104,7 @@ export default function RocExplorer() {
       }
       footer={
         <>
-          <TryThis done={seen.corner}>With the strong filter, find a threshold that catches 80% of spam with at most 12% false alarms.</TryThis>
+          <TryThis done={seen.corner}>With the strong filter, find a threshold that catches at least 85% of spam with at most 13% false alarms.</TryThis>
           <TryThis done={seen.recall90}>Find a threshold that catches 90% of the spam. How many false alarms does it cost?</TryThis>
           <TryThis done={seen.weak}>Switch to the weak filter. How does the curve and the AUC change?</TryThis>
         </>
