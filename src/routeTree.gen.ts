@@ -14,6 +14,7 @@ import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
+import { Route as AppNaiveBayesIndexRouteImport } from './routes/_app/naive-bayes/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppKNearestNeighborsIndexRouteImport } from './routes/_app/k-nearest-neighbors/index'
@@ -46,6 +47,11 @@ const AppPolynomialRegressionIndexRoute =
     path: '/polynomial-regression/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppNaiveBayesIndexRoute = AppNaiveBayesIndexRouteImport.update({
+  id: '/naive-bayes/',
+  path: '/naive-bayes/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppLogisticRegressionIndexRoute =
   AppLogisticRegressionIndexRouteImport.update({
     id: '/logistic-regression/',
@@ -83,6 +89,7 @@ export interface FileRoutesByFullPath {
   '/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/naive-bayes/': typeof AppNaiveBayesIndexRoute
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/random-forests/': typeof AppRandomForestsIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/k-nearest-neighbors': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
+  '/naive-bayes': typeof AppNaiveBayesIndexRoute
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/random-forests': typeof AppRandomForestsIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/_app/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/_app/naive-bayes/': typeof AppNaiveBayesIndexRoute
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/random-forests/': typeof AppRandomForestsIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
@@ -120,6 +129,7 @@ export interface FileRouteTypes {
     | '/k-nearest-neighbors/'
     | '/linear-regression/'
     | '/logistic-regression/'
+    | '/naive-bayes/'
     | '/polynomial-regression/'
     | '/random-forests/'
     | '/support-vector-machines/'
@@ -131,6 +141,7 @@ export interface FileRouteTypes {
     | '/k-nearest-neighbors'
     | '/linear-regression'
     | '/logistic-regression'
+    | '/naive-bayes'
     | '/polynomial-regression'
     | '/random-forests'
     | '/support-vector-machines'
@@ -143,6 +154,7 @@ export interface FileRouteTypes {
     | '/_app/k-nearest-neighbors/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
+    | '/_app/naive-bayes/'
     | '/_app/polynomial-regression/'
     | '/_app/random-forests/'
     | '/_app/support-vector-machines/'
@@ -187,6 +199,13 @@ declare module '@tanstack/react-router' {
       path: '/polynomial-regression'
       fullPath: '/polynomial-regression/'
       preLoaderRoute: typeof AppPolynomialRegressionIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/naive-bayes/': {
+      id: '/_app/naive-bayes/'
+      path: '/naive-bayes'
+      fullPath: '/naive-bayes/'
+      preLoaderRoute: typeof AppNaiveBayesIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/logistic-regression/': {
@@ -234,6 +253,7 @@ interface AppRouteChildren {
   AppKNearestNeighborsIndexRoute: typeof AppKNearestNeighborsIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
+  AppNaiveBayesIndexRoute: typeof AppNaiveBayesIndexRoute
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
@@ -246,6 +266,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppKNearestNeighborsIndexRoute: AppKNearestNeighborsIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
+  AppNaiveBayesIndexRoute: AppNaiveBayesIndexRoute,
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
