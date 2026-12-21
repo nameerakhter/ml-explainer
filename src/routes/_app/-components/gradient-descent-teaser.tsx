@@ -3,7 +3,12 @@ import { useState } from 'react'
 
 import { Readout, Value } from '@/components/lesson'
 import { Button } from '@/components/ui/button'
-import { DraggablePoint, Plot, PlotFunction, useStepLoop } from '@/components/viz'
+import {
+  DraggablePoint,
+  Plot,
+  PlotFunction,
+  useStepLoop,
+} from '@/components/viz'
 import { useReducedMotion } from '@/hooks/use-reduced-motion'
 
 const START_W = -2.4
@@ -47,8 +52,12 @@ export default function GradientDescentTeaser() {
     <div className="flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-[0_24px_48px_-32px_color-mix(in_oklab,var(--primary)_45%,transparent)] md:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-0.5">
-          <p className="text-xs font-semibold tracking-wider text-primary uppercase">Try it now</p>
-          <p className="font-display text-lg/snug font-semibold">Drag the ball, then let go</p>
+          <p className="text-xs font-semibold tracking-wider text-primary uppercase">
+            Try it now
+          </p>
+          <p className="font-display text-lg/snug font-semibold">
+            Drag the ball, then let go
+          </p>
         </div>
         <div className="flex gap-1">
           <Button
@@ -146,14 +155,19 @@ export default function GradientDescentTeaser() {
       <Readout>
         {atBottom ? (
           <p>
-            The ball reached the bottom of the valley: loss <Value>{loss(w).toFixed(2)}</Value>.
-            That is the best setting for this knob. Training a model is this, over and over.
+            The ball reached the bottom of the valley: loss{' '}
+            <Value>{loss(w).toFixed(2)}</Value>. That is the best setting for
+            this knob. Training a model is this, over and over.
           </p>
         ) : (
           <p>
             Loss is <Value>{loss(w).toFixed(2)}</Value>. The slope here is{' '}
-            <Value>{currentSlope > 0 ? '+' : ''}{currentSlope.toFixed(2)}</Value>, so downhill is to
-            the {direction}. {playing ? 'Rolling…' : 'Let go or press Roll.'}
+            <Value>
+              {currentSlope > 0 ? '+' : ''}
+              {currentSlope.toFixed(2)}
+            </Value>
+            , so downhill is to the {direction}.{' '}
+            {playing ? 'Rolling…' : 'Let go or press Roll.'}
           </p>
         )}
       </Readout>
@@ -175,9 +189,17 @@ function SlopeArrow({
   const sign = direction === 'left' ? -1 : 1
   const x2 = x1 + sign * length
   return (
-    <g stroke="var(--viz-gradient)" strokeWidth={2.5} strokeLinecap="round" aria-hidden="true">
+    <g
+      stroke="var(--viz-gradient)"
+      strokeWidth={2.5}
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
       <line x1={x1} y1={y1} x2={x2} y2={y1} />
-      <path d={`M${x2 - sign * 7},${y1 - 6} L${x2},${y1} L${x2 - sign * 7},${y1 + 6}`} fill="none" />
+      <path
+        d={`M${x2 - sign * 7},${y1 - 6} L${x2},${y1} L${x2 - sign * 7},${y1 + 6}`}
+        fill="none"
+      />
     </g>
   )
 }

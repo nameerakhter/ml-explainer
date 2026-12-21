@@ -19,7 +19,10 @@ export default function LearningPathMap() {
     <ol className="flex flex-col gap-14">
       {CURRICULUM.map((track, trackIndex) => {
         const live = track.lessons.filter((lesson) => lesson.status === 'live')
-        const done = countCompleted(progress, live.map((lesson) => lesson.slug))
+        const done = countCompleted(
+          progress,
+          live.map((lesson) => lesson.slug),
+        )
         return (
           <li
             key={track.id}
@@ -30,10 +33,15 @@ export default function LearningPathMap() {
               <span className="tabular text-sm text-primary">
                 Track {String(trackIndex + 1).padStart(2, '0')}
               </span>
-              <h3 id={`track-${track.id}`} className="font-display text-2xl/tight font-semibold">
+              <h3
+                id={`track-${track.id}`}
+                className="font-display text-2xl/tight font-semibold"
+              >
                 {track.title}
               </h3>
-              <p className="text-sm/relaxed text-muted-foreground">{track.description}</p>
+              <p className="text-sm/relaxed text-muted-foreground">
+                {track.description}
+              </p>
               <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted-foreground">
                 <span className="tabular">{track.lessons.length} lessons</span>
                 {live.length > 0 ? (
@@ -46,12 +54,18 @@ export default function LearningPathMap() {
             </div>
 
             <ol className="relative flex flex-col">
-              <span aria-hidden="true" className="absolute top-4 bottom-4 left-[11px] w-0.5 rounded-full bg-border" />
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-4  left-[11px] w-0.5 rounded-full bg-border"
+              />
               {track.lessons.map((lesson) => (
                 <LessonNode
                   key={lesson.slug}
                   lesson={lesson}
-                  status={getDisplayStatus(lesson.status, getLessonStatus(progress, lesson.slug))}
+                  status={getDisplayStatus(
+                    lesson.status,
+                    getLessonStatus(progress, lesson.slug),
+                  )}
                 />
               ))}
             </ol>
@@ -76,11 +90,19 @@ function LessonNode({
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className="flex flex-wrap items-baseline gap-x-2 font-medium">
-          <span className={cn(status === 'coming-soon' ? 'text-muted-foreground' : 'group-hover:text-primary')}>
+          <span
+            className={cn(
+              status === 'coming-soon'
+                ? 'text-muted-foreground'
+                : 'group-hover:text-primary',
+            )}
+          >
             {lesson.title}
           </span>
           {status === 'in-progress' || status === 'done' ? (
-            <span className="text-xs font-normal text-muted-foreground">{LESSON_STATUS_LABELS[status]}</span>
+            <span className="text-xs font-normal text-muted-foreground">
+              {LESSON_STATUS_LABELS[status]}
+            </span>
           ) : null}
         </span>
         <span className="text-sm text-muted-foreground">{lesson.question}</span>
@@ -112,7 +134,10 @@ function LessonNode({
           {body}
         </LessonLink>
       ) : (
-        <div className="flex items-start gap-3 py-3 pr-2 sm:pr-3" aria-disabled="true">
+        <div
+          className="flex items-start gap-3 py-3 pr-2 sm:pr-3"
+          aria-disabled="true"
+        >
           {body}
         </div>
       )}

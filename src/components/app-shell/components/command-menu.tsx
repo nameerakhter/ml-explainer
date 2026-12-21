@@ -1,7 +1,17 @@
 import { useNavigate } from '@tanstack/react-router'
-import { BookOpenIcon, ContrastIcon, HomeIcon, MoonIcon, SunIcon } from 'lucide-react'
+import {
+  BookOpenIcon,
+  ContrastIcon,
+  HomeIcon,
+  MoonIcon,
+  SunIcon,
+} from 'lucide-react'
 
-import { getDisplayStatus, lessonPath, LessonStatusDot } from '@/components/lesson'
+import {
+  getDisplayStatus,
+  lessonPath,
+  LessonStatusDot,
+} from '@/components/lesson'
 import {
   CommandDialog,
   CommandEmpty,
@@ -40,24 +50,33 @@ export default function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
     >
       <CommandInput placeholder="Search lessons, questions, terms…" />
       <CommandList className="max-h-[min(60vh,28rem)]">
-        <CommandEmpty>No results. Try a topic like “loss” or “neural”.</CommandEmpty>
+        <CommandEmpty>
+          No results. Try a topic like “loss” or “neural”.
+        </CommandEmpty>
         {CURRICULUM.map((track) => (
           <CommandGroup key={track.id} heading={track.title}>
             {track.lessons.map((lesson) => {
-              const status = getDisplayStatus(lesson.status, getLessonStatus(progress, lesson.slug))
+              const status = getDisplayStatus(
+                lesson.status,
+                getLessonStatus(progress, lesson.slug),
+              )
               return (
                 <CommandItem
                   key={lesson.slug}
                   value={lesson.slug}
                   keywords={[lesson.title, lesson.question, track.title]}
                   disabled={lesson.status !== 'live'}
-                  onSelect={() => run(() => void navigate({ to: lessonPath(lesson.slug) }))}
+                  onSelect={() =>
+                    run(() => void navigate({ to: lessonPath(lesson.slug) }))
+                  }
                   className="items-start gap-3 py-2"
                 >
                   <LessonStatusDot status={status} className="mt-1" />
                   <span className="flex min-w-0 flex-1 flex-col">
                     <span className="truncate">{lesson.title}</span>
-                    <span className="truncate text-xs text-muted-foreground">{lesson.question}</span>
+                    <span className="truncate text-xs text-muted-foreground">
+                      {lesson.question}
+                    </span>
                   </span>
                   {lesson.status !== 'live' ? (
                     <span className="text-xs text-muted-foreground">Soon</span>
@@ -73,7 +92,9 @@ export default function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
               key={entry.id}
               value={`glossary-${entry.id}`}
               keywords={[entry.term, ...(entry.aliases ?? [])]}
-              onSelect={() => run(() => void navigate({ to: '/glossary', hash: entry.id }))}
+              onSelect={() =>
+                run(() => void navigate({ to: '/glossary', hash: entry.id }))
+              }
             >
               <BookOpenIcon />
               <span className="truncate">{entry.term}</span>
@@ -81,7 +102,11 @@ export default function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
           ))}
         </CommandGroup>
         <CommandGroup heading="Pages">
-          <CommandItem value="page-home" keywords={['home', 'start']} onSelect={() => run(() => void navigate({ to: '/' }))}>
+          <CommandItem
+            value="page-home"
+            keywords={['home', 'start']}
+            onSelect={() => run(() => void navigate({ to: '/' }))}
+          >
             <HomeIcon />
             Home
           </CommandItem>
@@ -95,15 +120,27 @@ export default function CommandMenu({ open, onOpenChange }: CommandMenuProps) {
           </CommandItem>
         </CommandGroup>
         <CommandGroup heading="Theme">
-          <CommandItem value="theme-light" keywords={['light', 'theme']} onSelect={() => run(() => setTheme('light'))}>
+          <CommandItem
+            value="theme-light"
+            keywords={['light', 'theme']}
+            onSelect={() => run(() => setTheme('light'))}
+          >
             <SunIcon />
             Light theme
           </CommandItem>
-          <CommandItem value="theme-dark" keywords={['dark', 'theme']} onSelect={() => run(() => setTheme('dark'))}>
+          <CommandItem
+            value="theme-dark"
+            keywords={['dark', 'theme']}
+            onSelect={() => run(() => setTheme('dark'))}
+          >
             <MoonIcon />
             Dark theme
           </CommandItem>
-          <CommandItem value="theme-system" keywords={['system', 'theme']} onSelect={() => run(() => setTheme('system'))}>
+          <CommandItem
+            value="theme-system"
+            keywords={['system', 'theme']}
+            onSelect={() => run(() => setTheme('system'))}
+          >
             <ContrastIcon />
             System theme
           </CommandItem>

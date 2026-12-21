@@ -16,13 +16,20 @@ export default function SiteFooter({ onOpenLessons }: SiteFooterProps) {
             ML Explainer
           </p>
           <p className="max-w-[44ch] leading-relaxed text-muted-foreground">
-            Built for beginners. Learn machine learning by reading short lessons, playing with live
-            models and checking yourself. No sign-up; progress stays in your browser.
+            Built for beginners. Learn machine learning by reading short
+            lessons, playing with live models and checking yourself. No sign-up;
+            progress stays in your browser.
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-col gap-2">
-          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">Learn</p>
-          <button type="button" onClick={onOpenLessons} className="w-fit text-left hover:text-primary">
+          <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+            Learn
+          </p>
+          <button
+            type="button"
+            onClick={onOpenLessons}
+            className="w-fit text-left hover:text-primary"
+          >
             All lessons
           </button>
           <Link to="/glossary" className="w-fit hover:text-primary">
@@ -38,14 +45,31 @@ export default function SiteFooter({ onOpenLessons }: SiteFooterProps) {
           </a>
         </nav>
         <div className="flex flex-col gap-2 text-muted-foreground">
-          <p className="text-xs font-semibold tracking-wider uppercase">Inspired by</p>
-          <a href="https://mlu-explain.github.io/" target="_blank" rel="noopener noreferrer" className="w-fit hover:text-primary">
+          <p className="text-xs font-semibold tracking-wider uppercase">
+            Inspired by
+          </p>
+          <a
+            href="https://mlu-explain.github.io/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-fit hover:text-primary"
+          >
             MLU-Explain
           </a>
-          <a href="https://poloclub.github.io/transformer-explainer/" target="_blank" rel="noopener noreferrer" className="w-fit hover:text-primary">
+          <a
+            href="https://poloclub.github.io/transformer-explainer/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-fit hover:text-primary"
+          >
             Transformer Explainer
           </a>
-          <a href="https://www.nn-visual.com/" target="_blank" rel="noopener noreferrer" className="w-fit hover:text-primary">
+          <a
+            href="https://www.nn-visual.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-fit hover:text-primary"
+          >
             nn-visual
           </a>
         </div>

@@ -37,7 +37,8 @@ export function ThemeProvider({
     () => window.matchMedia(DARK_QUERY).matches,
     () => false,
   )
-  const resolved = theme === 'system' ? (systemIsDark ? 'dark' : 'light') : theme
+  const resolved =
+    theme === 'system' ? (systemIsDark ? 'dark' : 'light') : theme
 
   // Syncs React state to the <html> class (an external system).
   useEffect(() => {

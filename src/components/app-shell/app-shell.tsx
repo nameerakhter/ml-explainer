@@ -18,7 +18,9 @@ type AppShellProps = React.PropsWithChildren
 export default function AppShell({ children }: AppShellProps) {
   const [commandOpen, setCommandOpen] = useState(false)
   const [sheetOpen, setSheetOpen] = useState(false)
-  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  })
   const currentLesson = getLesson(pathname.split('/').filter(Boolean)[0] ?? '')
 
   useHotkeys('mod+k', () => setCommandOpen((open) => !open), {

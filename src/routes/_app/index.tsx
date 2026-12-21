@@ -17,7 +17,11 @@ import { getContinueLesson, useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/_app/')({
-  head: () => ({ meta: [{ title: 'ML Explainer — learn machine learning by playing with it' }] }),
+  head: () => ({
+    meta: [
+      { title: 'ML Explainer — learn machine learning by playing with it' },
+    ],
+  }),
   component: HomePage,
 })
 
@@ -44,7 +48,9 @@ function HomePage() {
   const continueLesson = getContinueLesson(progress)
   const firstLesson = ALL_LESSONS.find((lesson) => lesson.status === 'live')
   const target = continueLesson ?? firstLesson
-  const liveCount = ALL_LESSONS.filter((lesson) => lesson.status === 'live').length
+  const liveCount = ALL_LESSONS.filter(
+    (lesson) => lesson.status === 'live',
+  ).length
 
   return (
     <div className="flex flex-col">
@@ -55,32 +61,43 @@ function HomePage() {
               Free · interactive · for total beginners
             </p>
             <h1 className="font-display text-[2.75rem] leading-[1.02] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-              Learn machine learning by <em className="text-primary">playing</em> with it.
+              Learn machine learning by{' '}
+              <em className="text-primary">playing</em> with it.
             </h1>
             <p className="max-w-[48ch] text-lg/relaxed text-muted-foreground">
-              Start from “what is machine learning?” and work up to neural networks. Drag, slide and
-              break real models, one small idea at a time. High-school algebra is all you need.
+              Start from “what is machine learning?” and work up to neural
+              networks. Drag, slide and break real models, one small idea at a
+              time. High-school algebra is all you need.
             </p>
             <div className="flex flex-wrap items-center gap-3">
               {target ? (
                 <LessonLink
                   slug={target.slug}
-                  className={cn(buttonVariants({ size: 'lg' }), 'h-11 px-5 text-base')}
+                  className={cn(
+                    buttonVariants({ size: 'lg' }),
+                    'h-11 px-5 text-base',
+                  )}
                 >
-                  {continueLesson ? `Continue: ${continueLesson.title}` : 'Start here'}
+                  {continueLesson
+                    ? `Continue: ${continueLesson.title}`
+                    : 'Start here'}
                   <ArrowRightIcon data-icon="inline-end" />
                 </LessonLink>
               ) : null}
               <a
                 href="#path"
-                className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'h-11 px-5 text-base')}
+                className={cn(
+                  buttonVariants({ size: 'lg', variant: 'outline' }),
+                  'h-11 px-5 text-base',
+                )}
               >
                 See the learning path
                 <ArrowDownIcon data-icon="inline-end" />
               </a>
             </div>
             <p className="tabular text-sm text-muted-foreground">
-              {ALL_LESSONS.length} lessons · {CURRICULUM.length} tracks · {liveCount} ready now
+              {ALL_LESSONS.length} lessons · {CURRICULUM.length} tracks ·{' '}
+              {liveCount} ready now
             </p>
           </div>
           <GradientDescentTeaser />
@@ -89,35 +106,55 @@ function HomePage() {
 
       <section aria-labelledby="how-heading" className="border-b">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-14 sm:px-6 xl:px-8">
-          <h2 id="how-heading" className="font-display text-3xl font-semibold tracking-tight">
+          <h2
+            id="how-heading"
+            className="font-display text-3xl font-semibold tracking-tight"
+          >
             How every lesson works
           </h2>
           <ol className="grid gap-4 md:grid-cols-3">
             {STEPS.map((step, index) => (
-              <li key={step.title} className="flex flex-col gap-3 rounded-xl border bg-card p-5">
+              <li
+                key={step.title}
+                className="flex flex-col gap-3 rounded-xl border bg-card p-5"
+              >
                 <div className="flex items-center gap-3">
                   <span className="tabular flex size-8 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">
                     {index + 1}
                   </span>
-                  <step.icon className="size-5 text-primary" aria-hidden="true" />
-                  <span className="font-display text-xl font-semibold">{step.title}</span>
+                  <step.icon
+                    className="size-5 text-primary"
+                    aria-hidden="true"
+                  />
+                  <span className="font-display text-xl font-semibold">
+                    {step.title}
+                  </span>
                 </div>
-                <p className="text-sm/relaxed text-muted-foreground">{step.text}</p>
+                <p className="text-sm/relaxed text-muted-foreground">
+                  {step.text}
+                </p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section id="path" aria-labelledby="path-heading" className="scroll-mt-(--top-bar-height)">
+      <section
+        id="path"
+        aria-labelledby="path-heading"
+        className="scroll-mt-(--top-bar-height)"
+      >
         <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-16 sm:px-6 xl:px-8">
           <div className="flex max-w-2xl flex-col gap-3">
-            <h2 id="path-heading" className="font-display text-4xl font-semibold tracking-tight">
+            <h2
+              id="path-heading"
+              className="font-display text-4xl font-semibold tracking-tight"
+            >
               The learning path
             </h2>
             <p className="text-lg/relaxed text-muted-foreground">
-              Seven tracks, in order. Each lesson answers one question. Lessons marked “coming soon”
-              are being written now.
+              Seven tracks, in order. Each lesson answers one question. Lessons
+              marked “coming soon” are being written now.
             </p>
           </div>
           <LearningPathMap />
