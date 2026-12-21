@@ -20,6 +20,7 @@ import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/mod
 import { Route as AppLossFunctionsIndexRouteImport } from './routes/_app/loss-functions/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
+import { Route as AppKNearestNeighborsIndexRouteImport } from './routes/_app/k-nearest-neighbors/index'
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
 import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
 
@@ -83,6 +84,12 @@ const AppLinearRegressionIndexRoute =
     path: '/linear-regression/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppKNearestNeighborsIndexRoute =
+  AppKNearestNeighborsIndexRouteImport.update({
+    id: '/k-nearest-neighbors/',
+    path: '/k-nearest-neighbors/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppGlossaryIndexRoute = AppGlossaryIndexRouteImport.update({
   id: '/glossary/',
   path: '/glossary/',
@@ -98,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/glossary/': typeof AppGlossaryIndexRoute
+  '/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/loss-functions/': typeof AppLossFunctionsIndexRoute
@@ -112,6 +120,7 @@ export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/data-and-features': typeof AppDataAndFeaturesIndexRoute
   '/glossary': typeof AppGlossaryIndexRoute
+  '/k-nearest-neighbors': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
   '/loss-functions': typeof AppLossFunctionsIndexRoute
@@ -128,6 +137,7 @@ export interface FileRoutesById {
   '/_app/': typeof AppIndexRoute
   '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/_app/glossary/': typeof AppGlossaryIndexRoute
+  '/_app/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/_app/loss-functions/': typeof AppLossFunctionsIndexRoute
@@ -144,6 +154,7 @@ export interface FileRouteTypes {
     | '/'
     | '/data-and-features/'
     | '/glossary/'
+    | '/k-nearest-neighbors/'
     | '/linear-regression/'
     | '/logistic-regression/'
     | '/loss-functions/'
@@ -158,6 +169,7 @@ export interface FileRouteTypes {
     | '/'
     | '/data-and-features'
     | '/glossary'
+    | '/k-nearest-neighbors'
     | '/linear-regression'
     | '/logistic-regression'
     | '/loss-functions'
@@ -173,6 +185,7 @@ export interface FileRouteTypes {
     | '/_app/'
     | '/_app/data-and-features/'
     | '/_app/glossary/'
+    | '/_app/k-nearest-neighbors/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
     | '/_app/loss-functions/'
@@ -267,6 +280,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLinearRegressionIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/k-nearest-neighbors/': {
+      id: '/_app/k-nearest-neighbors/'
+      path: '/k-nearest-neighbors'
+      fullPath: '/k-nearest-neighbors/'
+      preLoaderRoute: typeof AppKNearestNeighborsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/glossary/': {
       id: '/_app/glossary/'
       path: '/glossary'
@@ -288,6 +308,7 @@ interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
+  AppKNearestNeighborsIndexRoute: typeof AppKNearestNeighborsIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
   AppLossFunctionsIndexRoute: typeof AppLossFunctionsIndexRoute
@@ -303,6 +324,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,
+  AppKNearestNeighborsIndexRoute: AppKNearestNeighborsIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
   AppLossFunctionsIndexRoute: AppLossFunctionsIndexRoute,

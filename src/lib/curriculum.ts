@@ -127,7 +127,7 @@ export const CURRICULUM: Track[] = [
         title: 'k-nearest neighbors',
         question: 'Can we predict by asking similar examples?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['data-and-features'],
       },
       {
