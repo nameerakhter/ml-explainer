@@ -15,6 +15,7 @@ import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/i
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
+import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -48,9 +49,15 @@ const AppLinearRegressionIndexRoute =
     path: '/linear-regression/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppDataAndFeaturesIndexRoute = AppDataAndFeaturesIndexRouteImport.update({
+  id: '/data-and-features/',
+  path: '/data-and-features/',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
@@ -58,6 +65,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
+  '/data-and-features': typeof AppDataAndFeaturesIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
@@ -67,6 +75,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
+  '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
@@ -76,6 +85,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/data-and-features/'
     | '/linear-regression/'
     | '/logistic-regression/'
     | '/support-vector-machines/'
@@ -83,6 +93,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/data-and-features'
     | '/linear-regression'
     | '/logistic-regression'
     | '/support-vector-machines'
@@ -91,6 +102,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_app'
     | '/_app/'
+    | '/_app/data-and-features/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
     | '/_app/support-vector-machines/'
@@ -145,11 +157,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLinearRegressionIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/data-and-features/': {
+      id: '/_app/data-and-features/'
+      path: '/data-and-features'
+      fullPath: '/data-and-features/'
+      preLoaderRoute: typeof AppDataAndFeaturesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
@@ -158,6 +178,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
