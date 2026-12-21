@@ -12,15 +12,20 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/index'
+import { Route as AppTrainTestSplitIndexRouteImport } from './routes/_app/train-test-split/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
+import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
+import { Route as AppOverfittingIndexRouteImport } from './routes/_app/overfitting/index'
+import { Route as AppNaiveBayesIndexRouteImport } from './routes/_app/naive-bayes/index'
 import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/models-as-functions/index'
 import { Route as AppLossFunctionsIndexRouteImport } from './routes/_app/loss-functions/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppKNearestNeighborsIndexRouteImport } from './routes/_app/k-nearest-neighbors/index'
+import { Route as AppGradientBoostingIndexRouteImport } from './routes/_app/gradient-boosting/index'
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
 import { Route as AppDecisionTreesIndexRouteImport } from './routes/_app/decision-trees/index'
 import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
@@ -40,6 +45,11 @@ const AppWhatIsMlIndexRoute = AppWhatIsMlIndexRouteImport.update({
   path: '/what-is-ml/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppTrainTestSplitIndexRoute = AppTrainTestSplitIndexRouteImport.update({
+  id: '/train-test-split/',
+  path: '/train-test-split/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSupportVectorMachinesIndexRoute =
   AppSupportVectorMachinesIndexRouteImport.update({
     id: '/support-vector-machines/',
@@ -52,6 +62,11 @@ const AppSlopesAndDerivativesIndexRoute =
     path: '/slopes-and-derivatives/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppRandomForestsIndexRoute = AppRandomForestsIndexRouteImport.update({
+  id: '/random-forests/',
+  path: '/random-forests/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPolynomialRegressionIndexRoute =
   AppPolynomialRegressionIndexRouteImport.update({
     id: '/polynomial-regression/',
@@ -61,6 +76,16 @@ const AppPolynomialRegressionIndexRoute =
 const AppPerceptronIndexRoute = AppPerceptronIndexRouteImport.update({
   id: '/perceptron/',
   path: '/perceptron/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOverfittingIndexRoute = AppOverfittingIndexRouteImport.update({
+  id: '/overfitting/',
+  path: '/overfitting/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNaiveBayesIndexRoute = AppNaiveBayesIndexRouteImport.update({
+  id: '/naive-bayes/',
+  path: '/naive-bayes/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppModelsAsFunctionsIndexRoute =
@@ -92,6 +117,12 @@ const AppKNearestNeighborsIndexRoute =
     path: '/k-nearest-neighbors/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppGradientBoostingIndexRoute =
+  AppGradientBoostingIndexRouteImport.update({
+    id: '/gradient-boosting/',
+    path: '/gradient-boosting/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppGlossaryIndexRoute = AppGlossaryIndexRouteImport.update({
   id: '/glossary/',
   path: '/glossary/',
@@ -120,15 +151,20 @@ export interface FileRoutesByFullPath {
   '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees/': typeof AppDecisionTreesIndexRoute
   '/glossary/': typeof AppGlossaryIndexRoute
+  '/gradient-boosting/': typeof AppGradientBoostingIndexRoute
   '/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/loss-functions/': typeof AppLossFunctionsIndexRoute
   '/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
+  '/naive-bayes/': typeof AppNaiveBayesIndexRoute
+  '/overfitting/': typeof AppOverfittingIndexRoute
   '/perceptron/': typeof AppPerceptronIndexRoute
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
+  '/random-forests/': typeof AppRandomForestsIndexRoute
   '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
+  '/train-test-split/': typeof AppTrainTestSplitIndexRoute
   '/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRoutesByTo {
@@ -137,15 +173,20 @@ export interface FileRoutesByTo {
   '/data-and-features': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees': typeof AppDecisionTreesIndexRoute
   '/glossary': typeof AppGlossaryIndexRoute
+  '/gradient-boosting': typeof AppGradientBoostingIndexRoute
   '/k-nearest-neighbors': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
   '/loss-functions': typeof AppLossFunctionsIndexRoute
   '/models-as-functions': typeof AppModelsAsFunctionsIndexRoute
+  '/naive-bayes': typeof AppNaiveBayesIndexRoute
+  '/overfitting': typeof AppOverfittingIndexRoute
   '/perceptron': typeof AppPerceptronIndexRoute
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
+  '/random-forests': typeof AppRandomForestsIndexRoute
   '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
+  '/train-test-split': typeof AppTrainTestSplitIndexRoute
   '/what-is-ml': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRoutesById {
@@ -156,15 +197,20 @@ export interface FileRoutesById {
   '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/_app/decision-trees/': typeof AppDecisionTreesIndexRoute
   '/_app/glossary/': typeof AppGlossaryIndexRoute
+  '/_app/gradient-boosting/': typeof AppGradientBoostingIndexRoute
   '/_app/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/_app/loss-functions/': typeof AppLossFunctionsIndexRoute
   '/_app/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
+  '/_app/naive-bayes/': typeof AppNaiveBayesIndexRoute
+  '/_app/overfitting/': typeof AppOverfittingIndexRoute
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
+  '/_app/random-forests/': typeof AppRandomForestsIndexRoute
   '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
+  '/_app/train-test-split/': typeof AppTrainTestSplitIndexRoute
   '/_app/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRouteTypes {
@@ -175,15 +221,20 @@ export interface FileRouteTypes {
     | '/data-and-features/'
     | '/decision-trees/'
     | '/glossary/'
+    | '/gradient-boosting/'
     | '/k-nearest-neighbors/'
     | '/linear-regression/'
     | '/logistic-regression/'
     | '/loss-functions/'
     | '/models-as-functions/'
+    | '/naive-bayes/'
+    | '/overfitting/'
     | '/perceptron/'
     | '/polynomial-regression/'
+    | '/random-forests/'
     | '/slopes-and-derivatives/'
     | '/support-vector-machines/'
+    | '/train-test-split/'
     | '/what-is-ml/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -192,15 +243,20 @@ export interface FileRouteTypes {
     | '/data-and-features'
     | '/decision-trees'
     | '/glossary'
+    | '/gradient-boosting'
     | '/k-nearest-neighbors'
     | '/linear-regression'
     | '/logistic-regression'
     | '/loss-functions'
     | '/models-as-functions'
+    | '/naive-bayes'
+    | '/overfitting'
     | '/perceptron'
     | '/polynomial-regression'
+    | '/random-forests'
     | '/slopes-and-derivatives'
     | '/support-vector-machines'
+    | '/train-test-split'
     | '/what-is-ml'
   id:
     | '__root__'
@@ -210,15 +266,20 @@ export interface FileRouteTypes {
     | '/_app/data-and-features/'
     | '/_app/decision-trees/'
     | '/_app/glossary/'
+    | '/_app/gradient-boosting/'
     | '/_app/k-nearest-neighbors/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
     | '/_app/loss-functions/'
     | '/_app/models-as-functions/'
+    | '/_app/naive-bayes/'
+    | '/_app/overfitting/'
     | '/_app/perceptron/'
     | '/_app/polynomial-regression/'
+    | '/_app/random-forests/'
     | '/_app/slopes-and-derivatives/'
     | '/_app/support-vector-machines/'
+    | '/_app/train-test-split/'
     | '/_app/what-is-ml/'
   fileRoutesById: FileRoutesById
 }
@@ -249,6 +310,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppWhatIsMlIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/train-test-split/': {
+      id: '/_app/train-test-split/'
+      path: '/train-test-split'
+      fullPath: '/train-test-split/'
+      preLoaderRoute: typeof AppTrainTestSplitIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/support-vector-machines/': {
       id: '/_app/support-vector-machines/'
       path: '/support-vector-machines'
@@ -263,6 +331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSlopesAndDerivativesIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/random-forests/': {
+      id: '/_app/random-forests/'
+      path: '/random-forests'
+      fullPath: '/random-forests/'
+      preLoaderRoute: typeof AppRandomForestsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/polynomial-regression/': {
       id: '/_app/polynomial-regression/'
       path: '/polynomial-regression'
@@ -275,6 +350,20 @@ declare module '@tanstack/react-router' {
       path: '/perceptron'
       fullPath: '/perceptron/'
       preLoaderRoute: typeof AppPerceptronIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/overfitting/': {
+      id: '/_app/overfitting/'
+      path: '/overfitting'
+      fullPath: '/overfitting/'
+      preLoaderRoute: typeof AppOverfittingIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/naive-bayes/': {
+      id: '/_app/naive-bayes/'
+      path: '/naive-bayes'
+      fullPath: '/naive-bayes/'
+      preLoaderRoute: typeof AppNaiveBayesIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/models-as-functions/': {
@@ -310,6 +399,13 @@ declare module '@tanstack/react-router' {
       path: '/k-nearest-neighbors'
       fullPath: '/k-nearest-neighbors/'
       preLoaderRoute: typeof AppKNearestNeighborsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/gradient-boosting/': {
+      id: '/_app/gradient-boosting/'
+      path: '/gradient-boosting'
+      fullPath: '/gradient-boosting/'
+      preLoaderRoute: typeof AppGradientBoostingIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/glossary/': {
@@ -349,15 +445,20 @@ interface AppRouteChildren {
   AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
   AppDecisionTreesIndexRoute: typeof AppDecisionTreesIndexRoute
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
+  AppGradientBoostingIndexRoute: typeof AppGradientBoostingIndexRoute
   AppKNearestNeighborsIndexRoute: typeof AppKNearestNeighborsIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
   AppLossFunctionsIndexRoute: typeof AppLossFunctionsIndexRoute
   AppModelsAsFunctionsIndexRoute: typeof AppModelsAsFunctionsIndexRoute
+  AppNaiveBayesIndexRoute: typeof AppNaiveBayesIndexRoute
+  AppOverfittingIndexRoute: typeof AppOverfittingIndexRoute
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
+  AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
   AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
+  AppTrainTestSplitIndexRoute: typeof AppTrainTestSplitIndexRoute
   AppWhatIsMlIndexRoute: typeof AppWhatIsMlIndexRoute
 }
 
@@ -367,15 +468,20 @@ const AppRouteChildren: AppRouteChildren = {
   AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
   AppDecisionTreesIndexRoute: AppDecisionTreesIndexRoute,
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,
+  AppGradientBoostingIndexRoute: AppGradientBoostingIndexRoute,
   AppKNearestNeighborsIndexRoute: AppKNearestNeighborsIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
   AppLossFunctionsIndexRoute: AppLossFunctionsIndexRoute,
   AppModelsAsFunctionsIndexRoute: AppModelsAsFunctionsIndexRoute,
+  AppNaiveBayesIndexRoute: AppNaiveBayesIndexRoute,
+  AppOverfittingIndexRoute: AppOverfittingIndexRoute,
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
+  AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,
   AppSlopesAndDerivativesIndexRoute: AppSlopesAndDerivativesIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
+  AppTrainTestSplitIndexRoute: AppTrainTestSplitIndexRoute,
   AppWhatIsMlIndexRoute: AppWhatIsMlIndexRoute,
 }
 

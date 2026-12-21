@@ -135,7 +135,7 @@ export const CURRICULUM: Track[] = [
         title: 'Naive Bayes',
         question: 'How do probabilities help sort email?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['logistic-regression'],
       },
       {
@@ -151,7 +151,7 @@ export const CURRICULUM: Track[] = [
         title: 'Random forests',
         question: 'Why are many trees smarter than one?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['decision-trees'],
       },
       {
@@ -159,7 +159,7 @@ export const CURRICULUM: Track[] = [
         title: 'Gradient boosting',
         question: 'What if each new tree fixes the last one’s mistakes?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['decision-trees', 'gradient-descent'],
       },
       {
@@ -184,7 +184,7 @@ export const CURRICULUM: Track[] = [
         title: 'Train, validation & test sets',
         question: 'Why must we hide some data from the model?',
         minutes: 10,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['linear-regression'],
       },
       {
@@ -192,7 +192,7 @@ export const CURRICULUM: Track[] = [
         title: 'Overfitting & underfitting',
         question: 'Can a model be too good at its homework?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['train-test-split', 'polynomial-regression'],
       },
       {
