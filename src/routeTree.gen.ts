@@ -13,6 +13,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
+import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppKNearestNeighborsIndexRouteImport } from './routes/_app/k-nearest-neighbors/index'
@@ -40,6 +41,11 @@ const AppPolynomialRegressionIndexRoute =
     path: '/polynomial-regression/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppPerceptronIndexRoute = AppPerceptronIndexRouteImport.update({
+  id: '/perceptron/',
+  path: '/perceptron/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppLogisticRegressionIndexRoute =
   AppLogisticRegressionIndexRouteImport.update({
     id: '/logistic-regression/',
@@ -76,6 +82,7 @@ export interface FileRoutesByFullPath {
   '/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/perceptron/': typeof AppPerceptronIndexRoute
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
 }
@@ -86,6 +93,7 @@ export interface FileRoutesByTo {
   '/k-nearest-neighbors': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
+  '/perceptron': typeof AppPerceptronIndexRoute
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
 }
@@ -98,6 +106,7 @@ export interface FileRoutesById {
   '/_app/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
 }
@@ -110,6 +119,7 @@ export interface FileRouteTypes {
     | '/k-nearest-neighbors/'
     | '/linear-regression/'
     | '/logistic-regression/'
+    | '/perceptron/'
     | '/polynomial-regression/'
     | '/support-vector-machines/'
   fileRoutesByTo: FileRoutesByTo
@@ -120,6 +130,7 @@ export interface FileRouteTypes {
     | '/k-nearest-neighbors'
     | '/linear-regression'
     | '/logistic-regression'
+    | '/perceptron'
     | '/polynomial-regression'
     | '/support-vector-machines'
   id:
@@ -131,6 +142,7 @@ export interface FileRouteTypes {
     | '/_app/k-nearest-neighbors/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
+    | '/_app/perceptron/'
     | '/_app/polynomial-regression/'
     | '/_app/support-vector-machines/'
   fileRoutesById: FileRoutesById
@@ -167,6 +179,13 @@ declare module '@tanstack/react-router' {
       path: '/polynomial-regression'
       fullPath: '/polynomial-regression/'
       preLoaderRoute: typeof AppPolynomialRegressionIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/perceptron/': {
+      id: '/_app/perceptron/'
+      path: '/perceptron'
+      fullPath: '/perceptron/'
+      preLoaderRoute: typeof AppPerceptronIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/logistic-regression/': {
@@ -214,6 +233,7 @@ interface AppRouteChildren {
   AppKNearestNeighborsIndexRoute: typeof AppKNearestNeighborsIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
+  AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
 }
@@ -225,6 +245,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppKNearestNeighborsIndexRoute: AppKNearestNeighborsIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
+  AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
 }
