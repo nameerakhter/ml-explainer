@@ -1,4 +1,5 @@
 import * as d3 from 'd3'
+import { useId } from 'react'
 
 import { Axes } from './axes'
 import { VIZ } from './colors'
@@ -44,7 +45,8 @@ export function LossChart({
     .domain([0, top])
     .range([height - MARGIN.bottom, MARGIN.top])
     .nice()
-    .clamp(true)
+  // Clip the curves to the plot area. Clamping each point would flatten a diverging run into a fake plateau.
+  const clipId = useId()
   const line = d3
     .line<number>()
     .x((_, i) => x(i))
@@ -55,6 +57,16 @@ export function LossChart({
     <div ref={ref} className={cn('w-full', className)} style={style}>
       <svg width={width} height={height} role="img" aria-label={label} className="block max-w-full">
         <Axes x={x} y={y} xLabel={xLabel} yLabel="loss" xTicks={5} yTicks={3} formatY={d3.format('~s')} />
+        <defs>
+          <clipPath id={clipId}>
+            <rect
+              x={MARGIN.left}
+              y={MARGIN.top}
+              width={Math.max(0, width - MARGIN.left - MARGIN.right)}
+              height={height - MARGIN.top - MARGIN.bottom}
+            />
+          </clipPath>
+        </defs>
         {floor !== undefined ? (
           <line
             x1={MARGIN.left}
@@ -66,13 +78,13 @@ export function LossChart({
           />
         ) : null}
         {compare && compare.length > 1 ? (
-          <path d={line(compare) ?? ''} fill="none" stroke={VIZ.axis} strokeOpacity={0.6} strokeWidth={1.5} />
+          <path d={line(compare) ?? ''} clipPath={`url(#${clipId})`} fill="none" stroke={VIZ.axis} strokeOpacity={0.6} strokeWidth={1.5} />
         ) : null}
         {losses.length > 1 ? (
-          <path d={line(losses) ?? ''} fill="none" stroke={VIZ.error} strokeWidth={2.5} />
+          <path d={line(losses) ?? ''} clipPath={`url(#${clipId})`} fill="none" stroke={VIZ.error} strokeWidth={2.5} />
         ) : null}
         {Number.isFinite(last) ? (
-          <circle cx={x(losses.length - 1)} cy={y(last)} r={4} fill={VIZ.error} />
+          <circle cx={x(losses.length - 1)} cy={y(Math.min(last, y.domain()[1]))} r={4} fill={VIZ.error} />
         ) : null}
       </svg>
     </div>
