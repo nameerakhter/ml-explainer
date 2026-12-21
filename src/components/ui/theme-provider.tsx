@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from 'react'
+import { createContext, useEffect, useState, useSyncExternalStore } from 'react'
 
 type Theme = 'dark' | 'light' | 'system'
 
@@ -18,6 +18,8 @@ const initialState: ThemeProviderState = {
   setTheme: () => null,
 }
 
+const DARK_QUERY = '(prefers-color-scheme: dark)'
+
 export const ThemeProviderContext =
   createContext<ThemeProviderState>(initialState)
 
@@ -28,31 +30,30 @@ export function ThemeProvider({
   ...props
 }: ThemeProviderProps) {
   const [theme, setTheme] = useState<Theme>(
-    () => (localStorage.getItem(storageKey) as Theme) || defaultTheme,
+    () => (readStoredTheme(storageKey) as Theme) || defaultTheme,
   )
+  const systemIsDark = useSyncExternalStore(
+    subscribeToSystemTheme,
+    () => window.matchMedia(DARK_QUERY).matches,
+    () => false,
+  )
+  const resolved = theme === 'system' ? (systemIsDark ? 'dark' : 'light') : theme
 
+  // Syncs React state to the <html> class (an external system).
   useEffect(() => {
     const root = window.document.documentElement
-
     root.classList.remove('light', 'dark')
-
-    if (theme === 'system') {
-      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
-        .matches
-        ? 'dark'
-        : 'light'
-
-      root.classList.add(systemTheme)
-      return
-    }
-
-    root.classList.add(theme)
-  }, [theme])
+    root.classList.add(resolved)
+  }, [resolved])
 
   const value = {
     theme,
     setTheme: (theme: Theme) => {
-      localStorage.setItem(storageKey, theme)
+      try {
+        localStorage.setItem(storageKey, theme)
+      } catch {
+        // Storage blocked: keep the choice for this visit only.
+      }
       setTheme(theme)
     },
   }
@@ -62,4 +63,18 @@ export function ThemeProvider({
       {children}
     </ThemeProviderContext.Provider>
   )
+}
+
+function subscribeToSystemTheme(onChange: () => void) {
+  const mql = window.matchMedia(DARK_QUERY)
+  mql.addEventListener('change', onChange)
+  return () => mql.removeEventListener('change', onChange)
+}
+
+function readStoredTheme(key: string) {
+  try {
+    return localStorage.getItem(key)
+  } catch {
+    return null
+  }
 }
