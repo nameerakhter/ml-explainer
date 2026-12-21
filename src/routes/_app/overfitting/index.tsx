@@ -92,7 +92,7 @@ function OverfittingPage() {
           </KeyTerm>{' '}
           sets how many times it may bend. Degree 0 is a flat line. Degree 1 is a straight sloped
           line, as in <LessonLink slug="linear-regression" />. Degree 3 can rise and then fall.
-          Degree 12 can wiggle up and down a dozen times. The{' '}
+          Degree 12 can turn up to 11 times. (A degree-d curve has at most d − 1 turns.) The{' '}
           <LessonLink slug="polynomial-regression" /> lesson shows how these curves are built.
         </p>
         <p>
@@ -117,20 +117,20 @@ function OverfittingPage() {
         </MathReveal>
 
         <QuickCheck
-          question="Degree 12 misses the training days by 9 cups. Degree 3 misses them by 27 cups. Which should you use for tomorrow’s order?"
+          question="You hold out a validation set. Degree 12 misses the training days by 9 cups and the validation days by about 900. Degree 3 misses them by 27 and 32. Which should you use for tomorrow’s order?"
           options={[
             {
-              label: 'Degree 12, because its error is lower.',
-              why: 'Its training error is lower, but training error rewards memorizing. On future days degree 12 misses by hundreds of cups.',
+              label: 'Degree 12, because its training error is lower.',
+              why: 'Training error rewards memorizing. On days it did not train on, degree 12 misses by hundreds of cups.',
             },
             {
-              label: 'Degree 3, because its test error is lower.',
+              label: 'Degree 3, because its validation error is lower.',
               correct: true,
-              why: 'The test error estimates how the model does on new days, and that is what tomorrow is.',
+              why: 'The validation days were not used for training, so they show how each degree handles new days. Keep the test set for the final grade.',
             },
             {
               label: 'They are equally good; pick either.',
-              why: 'Their test errors differ hugely: about 32 cups for degree 3 and over 900 for degree 12.',
+              why: 'Their validation errors differ hugely: about 32 cups for degree 3 and about 900 for degree 12.',
             },
           ]}
         />

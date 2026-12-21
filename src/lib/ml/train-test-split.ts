@@ -2,7 +2,7 @@
  * Simulations for the train/validation/test lesson. Pure functions, no React.
  */
 import { NOTEBOOK_DAYS, sampleDays, tempToUnit, type SalesDay } from './datasets/ice-cream-sales'
-import { connectTheDots, rootMeanSquaredError, seededRandom, shuffled, trainTestSplit } from './evaluation'
+import { connectTheDots, rootMeanSquaredError, seededRandom, shuffled, stratifiedSplit } from './evaluation'
 import { evaluatePolynomial, fitPolynomial } from './polynomial-fit'
 
 export type SalesModel = (temp: number) => number
@@ -29,9 +29,16 @@ export function typicalMiss(model: SalesModel, days: readonly SalesDay[]): numbe
   )
 }
 
-/** Split the 40-day notebook into training and test days. */
+/**
+ * Split the 40-day notebook into training and test days.
+ * The split is stratified by temperature, so cold, mild and hot days land in both parts.
+ */
 export function splitNotebook(testFraction: number, seed: number) {
-  const { train, test } = trainTestSplit(NOTEBOOK_DAYS.length, testFraction, seed)
+  const { train, test } = stratifiedSplit(
+    NOTEBOOK_DAYS.map((day) => day.temp),
+    testFraction,
+    seed,
+  )
   return {
     train: train.map((i) => NOTEBOOK_DAYS[i]),
     test: test.map((i) => NOTEBOOK_DAYS[i]),

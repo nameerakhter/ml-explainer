@@ -24,7 +24,7 @@ export default function HomeworkVsExam() {
   const [ref, width] = useChartWidth()
   const [model, setModel] = useState<ModelKind>('smooth')
   const [revealed, setRevealed] = useState(false)
-  const [seed, setSeed] = useState(1)
+  const [seed, setSeed] = useState(10)
   const [seenMemorizer, setSeenMemorizer] = useState(false)
   const [shufflesAfterReveal, setShufflesAfterReveal] = useState(0)
 
