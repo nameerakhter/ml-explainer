@@ -22,6 +22,7 @@ import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
 import { Route as AppPcaIndexRouteImport } from './routes/_app/pca/index'
 import { Route as AppOverfittingIndexRouteImport } from './routes/_app/overfitting/index'
+import { Route as AppOptimizersIndexRouteImport } from './routes/_app/optimizers/index'
 import { Route as AppNaiveBayesIndexRouteImport } from './routes/_app/naive-bayes/index'
 import { Route as AppMultilayerPerceptronIndexRouteImport } from './routes/_app/multilayer-perceptron/index'
 import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/models-as-functions/index'
@@ -109,6 +110,11 @@ const AppPcaIndexRoute = AppPcaIndexRouteImport.update({
 const AppOverfittingIndexRoute = AppOverfittingIndexRouteImport.update({
   id: '/overfitting/',
   path: '/overfitting/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOptimizersIndexRoute = AppOptimizersIndexRouteImport.update({
+  id: '/optimizers/',
+  path: '/optimizers/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppNaiveBayesIndexRoute = AppNaiveBayesIndexRouteImport.update({
@@ -243,6 +249,7 @@ export interface FileRoutesByFullPath {
   '/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/multilayer-perceptron/': typeof AppMultilayerPerceptronIndexRoute
   '/naive-bayes/': typeof AppNaiveBayesIndexRoute
+  '/optimizers/': typeof AppOptimizersIndexRoute
   '/overfitting/': typeof AppOverfittingIndexRoute
   '/pca/': typeof AppPcaIndexRoute
   '/perceptron/': typeof AppPerceptronIndexRoute
@@ -277,6 +284,7 @@ export interface FileRoutesByTo {
   '/models-as-functions': typeof AppModelsAsFunctionsIndexRoute
   '/multilayer-perceptron': typeof AppMultilayerPerceptronIndexRoute
   '/naive-bayes': typeof AppNaiveBayesIndexRoute
+  '/optimizers': typeof AppOptimizersIndexRoute
   '/overfitting': typeof AppOverfittingIndexRoute
   '/pca': typeof AppPcaIndexRoute
   '/perceptron': typeof AppPerceptronIndexRoute
@@ -313,6 +321,7 @@ export interface FileRoutesById {
   '/_app/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/_app/multilayer-perceptron/': typeof AppMultilayerPerceptronIndexRoute
   '/_app/naive-bayes/': typeof AppNaiveBayesIndexRoute
+  '/_app/optimizers/': typeof AppOptimizersIndexRoute
   '/_app/overfitting/': typeof AppOverfittingIndexRoute
   '/_app/pca/': typeof AppPcaIndexRoute
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
@@ -349,6 +358,7 @@ export interface FileRouteTypes {
     | '/models-as-functions/'
     | '/multilayer-perceptron/'
     | '/naive-bayes/'
+    | '/optimizers/'
     | '/overfitting/'
     | '/pca/'
     | '/perceptron/'
@@ -383,6 +393,7 @@ export interface FileRouteTypes {
     | '/models-as-functions'
     | '/multilayer-perceptron'
     | '/naive-bayes'
+    | '/optimizers'
     | '/overfitting'
     | '/pca'
     | '/perceptron'
@@ -418,6 +429,7 @@ export interface FileRouteTypes {
     | '/_app/models-as-functions/'
     | '/_app/multilayer-perceptron/'
     | '/_app/naive-bayes/'
+    | '/_app/optimizers/'
     | '/_app/overfitting/'
     | '/_app/pca/'
     | '/_app/perceptron/'
@@ -526,6 +538,13 @@ declare module '@tanstack/react-router' {
       path: '/overfitting'
       fullPath: '/overfitting/'
       preLoaderRoute: typeof AppOverfittingIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/optimizers/': {
+      id: '/_app/optimizers/'
+      path: '/optimizers'
+      fullPath: '/optimizers/'
+      preLoaderRoute: typeof AppOptimizersIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/naive-bayes/': {
@@ -693,6 +712,7 @@ interface AppRouteChildren {
   AppModelsAsFunctionsIndexRoute: typeof AppModelsAsFunctionsIndexRoute
   AppMultilayerPerceptronIndexRoute: typeof AppMultilayerPerceptronIndexRoute
   AppNaiveBayesIndexRoute: typeof AppNaiveBayesIndexRoute
+  AppOptimizersIndexRoute: typeof AppOptimizersIndexRoute
   AppOverfittingIndexRoute: typeof AppOverfittingIndexRoute
   AppPcaIndexRoute: typeof AppPcaIndexRoute
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
@@ -729,6 +749,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppModelsAsFunctionsIndexRoute: AppModelsAsFunctionsIndexRoute,
   AppMultilayerPerceptronIndexRoute: AppMultilayerPerceptronIndexRoute,
   AppNaiveBayesIndexRoute: AppNaiveBayesIndexRoute,
+  AppOptimizersIndexRoute: AppOptimizersIndexRoute,
   AppOverfittingIndexRoute: AppOverfittingIndexRoute,
   AppPcaIndexRoute: AppPcaIndexRoute,
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,

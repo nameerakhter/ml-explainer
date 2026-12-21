@@ -27,6 +27,13 @@ export const GLOSSARY = {
       'The function a neuron applies to its weighted sum before it passes the result on. A smooth bend here is what lets networks learn curved patterns.',
     lesson: 'activation-functions',
   },
+  adam: {
+    term: 'Adam',
+    definition:
+      'An optimizer that combines momentum with a per-weight step size. It is the usual first choice for training neural networks.',
+    lesson: 'optimizers',
+    aliases: ['Adam optimizer', 'adaptive moment estimation'],
+  },
   'artificial-neuron': {
     term: 'Artificial neuron',
     definition:
@@ -511,6 +518,13 @@ export const GLOSSARY = {
       'How far the average prediction (over many possible training sets) is from the truth. High bias means the model is systematically wrong.',
     lesson: 'bias-variance',
   },
+  momentum: {
+    term: 'Momentum',
+    definition:
+      'An optimizer trick that keeps a running average of past steps, like a ball with inertia. It smooths zigzags and builds speed along a steady slope.',
+    lesson: 'optimizers',
+    aliases: ['SGD with momentum'],
+  },
   mse: {
     term: 'Mean squared error (MSE)',
     definition:
@@ -554,6 +568,13 @@ export const GLOSSARY = {
       'A network built from layers of neurons: the inputs feed a hidden layer, and the last layer gives the answer.',
     lesson: 'multilayer-perceptron',
     aliases: ['MLP', 'multi-layer perceptron'],
+  },
+  optimizer: {
+    term: 'Optimizer',
+    definition:
+      'The rule that turns gradients into weight updates. Plain gradient descent is one optimizer; momentum, RMSProp and Adam are others.',
+    lesson: 'optimizers',
+    aliases: ['optimiser', 'optimization algorithm'],
   },
   overfitting: {
     term: 'Overfitting',
@@ -677,6 +698,13 @@ export const GLOSSARY = {
     definition:
       'A plot of recall against the false-alarm rate, with one point for every possible threshold.',
     lesson: 'classification-metrics',
+  },
+  rmsprop: {
+    term: 'RMSProp',
+    definition:
+      'An optimizer that divides each weight\'s step by the recent size of its gradients. Steep directions get small steps and flat ones get large steps.',
+    lesson: 'optimizers',
+    aliases: ['root mean square propagation'],
   },
   'root-node': {
     term: 'Root node',
