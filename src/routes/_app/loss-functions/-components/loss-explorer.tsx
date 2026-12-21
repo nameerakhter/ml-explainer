@@ -101,6 +101,7 @@ export default function LossExplorer() {
     setW(START.w)
     setB(START.b)
     setCones(ORIGINAL_CONES)
+    setBestWithOutlier(false)
   }
 
   return (
