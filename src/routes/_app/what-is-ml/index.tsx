@@ -71,16 +71,17 @@ function WhatIsMlPage() {
         <TwoWaysDiagram />
 
         <QuickCheck
-          question="What does a machine-learning system need that a normal program does not?"
+          question="What does our ice-cream forecaster need that a normal program does not?"
           options={[
             {
               label: 'A faster computer.',
               feedback: 'Speed helps, but it is not the difference. A slow computer can still learn from examples.',
             },
             {
-              label: 'Examples with the right answers (past days and their real sales).',
+              label: 'Examples to learn from: past days with their real sales.',
               correct: true,
-              feedback: 'The examples are what it learns from. Without past sales, there is nothing to learn.',
+              feedback:
+                'The examples are what it learns from. Most ML you will meet first also needs the right answer in each example, like the real sales. Later on this page you will see a kind that learns without answers.',
             },
             {
               label: 'A programmer who writes the exact rule first.',
@@ -120,7 +121,7 @@ function WhatIsMlPage() {
             <KeyTerm definition="The model's answer for an input it may never have seen. Here: how many cones it expects to sell tomorrow.">
               prediction
             </KeyTerm>{' '}
-            is what the model says about a new day: “Tomorrow is 24 °C, so bring about 107 cones.”
+            is what the model says about a new day: “Tomorrow is 24 °C, so bring about 106 cones.”
           </li>
         </ul>
         <p>
