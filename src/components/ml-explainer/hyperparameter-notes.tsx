@@ -1,3 +1,5 @@
+import { SlidersHorizontalIcon } from 'lucide-react'
+
 import { cn, type WithBasicProps } from '@/lib/utils'
 
 type HyperparameterNote = {
@@ -9,6 +11,7 @@ type HyperparameterNotesProps = WithBasicProps<{
   notes: HyperparameterNote[]
 }>
 
+/** "What each control does" list for a widget. */
 export function HyperparameterNotes({
   notes,
   className,
@@ -16,18 +19,26 @@ export function HyperparameterNotes({
 }: HyperparameterNotesProps) {
   return (
     <div
-      className={cn(
-        'border-border space-y-3 border-t pt-4',
-        className,
-      )}
+      className={cn('flex flex-col gap-3 border-t pt-4', className)}
       style={style}
     >
-      {notes.map((note) => (
-        <div key={note.name} className="space-y-1">
-          <p className="text-foreground text-sm font-medium">{note.name}</p>
-          <p className="text-muted-foreground text-sm/relaxed">{note.text}</p>
-        </div>
-      ))}
+      <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        <SlidersHorizontalIcon className="size-3.5" aria-hidden="true" />
+        What each control does
+      </p>
+      <dl className="grid gap-3 sm:grid-cols-2">
+        {notes.map((note) => (
+          <div
+            key={note.name}
+            className="flex flex-col gap-0.5 rounded-lg bg-muted/50 px-3 py-2.5"
+          >
+            <dt className="text-sm font-semibold">{note.name}</dt>
+            <dd className="text-sm/relaxed text-muted-foreground">
+              {note.text}
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   )
 }
