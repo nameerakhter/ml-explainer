@@ -1,28 +1,19 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import {
-  KeyTerm,
-  LessonLink,
-  LessonPage,
-  MathReveal,
-  QuickCheck,
-  Recap,
-} from '../-track-supervised'
-
 import BendTheLine from './-components/bend-the-line'
 import DegreeExplorer from './-components/degree-explorer'
 import FeatureRecipes from './-components/feature-recipes'
 
-import { ExplainerCallout, ExplainerSection, MathFormula } from '@/components/ml-explainer'
-
-const SECTIONS = [
-  { id: 'question', title: 'A U-shaped question' },
-  { id: 'bend', title: 'Bend the line' },
-  { id: 'trick', title: 'The trick: new features' },
-  { id: 'degree', title: 'How much bend?' },
-  { id: 'engineering', title: 'Feature engineering' },
-  { id: 'recap', title: 'Recap' },
-]
+import {
+  KeyIdea,
+  KeyTerm,
+  LessonLayout,
+  LessonLink,
+  LessonSection,
+  MathReveal,
+  QuickCheck,
+  Analogy,
+} from '@/components/lesson'
 
 export const Route = createFileRoute('/_app/polynomial-regression/')({
   head: () => ({ meta: [{ title: 'Curves & feature engineering — ML Explainer' }] }),
@@ -31,8 +22,17 @@ export const Route = createFileRoute('/_app/polynomial-regression/')({
 
 function PolynomialRegressionPage() {
   return (
-    <LessonPage slug="polynomial-regression" sections={SECTIONS}>
-      <ExplainerSection id="question" title="A U-shaped question">
+    <LessonLayout
+      slug="polynomial-regression"
+      recap={[
+        'explain why a straight line cannot fit U-shaped data',
+        'add x² (and higher powers) as new features so a linear model can draw curves',
+        'say why polynomial regression is still linear: it is a weighted sum of fixed features',
+        'choose a degree, and know that a very high degree fits noise and predicts new data badly',
+        'give examples of feature engineering: products, logs and yes/no flags',
+      ]}
+    >
+      <LessonSection id="question" title="A U-shaped question">
         <p>
           At what speed does your car use the least fuel? Drive very slowly and the engine works hard
           for little distance. Drive very fast and the air pushes back hard. Somewhere in the middle is
@@ -49,21 +49,21 @@ function PolynomialRegressionPage() {
           go down or stay flat. Our data goes down and then up again. So a straight line will miss.
           This lesson shows a surprisingly simple fix.
         </p>
-        <ExplainerCallout variant="analogy" title="A ruler versus a flexible strip">
+        <Analogy title="A ruler versus a flexible strip">
           <p>
             A straight line is like a stiff ruler: you can move it and tilt it, but not bend it. The
             fix in this lesson gives you a strip of plastic that you can also bend. You still only
             turn knobs; there are just more knobs.
           </p>
-        </ExplainerCallout>
-      </ExplainerSection>
+        </Analogy>
+      </LessonSection>
 
-      <ExplainerSection id="bend" title="Bend the line">
+      <LessonSection id="bend" title="Bend the line">
         <p>
           Below, the blue dots are the 12 trips. Your model has three knobs. <strong>Height</strong>{' '}
           moves the curve up and down. <strong>Tilt</strong> rotates it, like the weight in linear
           regression. <strong>Bend</strong> is new: it curves the line into a U or an upside-down U.
-          The dashed pink lines are the misses.
+          The dashed red lines are the misses.
         </p>
 
         <BendTheLine />
@@ -94,9 +94,9 @@ function PolynomialRegressionPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="trick" title="The trick: new features">
+      <LessonSection id="trick" title="The trick: new features">
         <p>
           Here is the surprise. The bend knob did not need a new kind of model. We gave the same
           linear model one more input column: <strong>speed squared</strong>. For a trip at 60 km/h,
@@ -111,31 +111,36 @@ function PolynomialRegressionPage() {
         </p>
         <p>
           Making new input columns from the ones you have is called{' '}
-          <KeyTerm definition="Creating new input columns from existing ones, for example speed² from speed, so a simple model can capture more patterns.">
-            feature engineering
-          </KeyTerm>
+          <KeyTerm id="feature-engineering">feature engineering</KeyTerm>
           . Linear regression with powers of one input (x, x², x³, …) as features has its own name:{' '}
-          <KeyTerm definition="Linear regression where the features are powers of the input: x, x², x³, … up to a chosen degree.">
-            polynomial regression
-          </KeyTerm>
+          <KeyTerm id="polynomial-regression">polynomial regression</KeyTerm>
           .
         </p>
 
-        <MathReveal>
-          <p>With one input x, a polynomial model of degree d is</p>
-          <MathFormula block>{'\\hat{y} = w_0 + w_1 x + w_2 x^2 + \\cdots + w_d x^d'}</MathFormula>
+        <MathReveal
+          steps={[
+            {
+              tex: '\\hat{y} = w_0 + w_1 x + w_2 x^2 + \\cdots + w_d x^d',
+              explain: 'With one input x, a polynomial model of degree d has one weight for each power of x.',
+            },
+            {
+              tex: '\\mathbf{x} = [1, x, x^2, \\ldots, x^d]',
+              explain: 'Write the features of one example as a row. The leading 1 is for the bias.',
+            },
+            {
+              tex: '\\hat{y} = \\mathbf{w}^\\top \\mathbf{x}',
+              explain:
+                'Exactly the linear model from before. It is a curve in x, but a straight (linear) function of the weights. That is why the loss is still a smooth bowl with one bottom, and why the same fitting methods work.',
+            },
+            {
+              tex: 't = \\frac{2\\,(x - x_{\\min})}{x_{\\max} - x_{\\min}} - 1',
+              explain:
+                'A practical detail: 126⁵ is about 32 billion, while 20⁵ is 3.2 million. Columns of such different sizes make fitting unstable. So the code first rescales speed to the range −1 to 1 and then takes powers. The knobs in the widget above use this rescaled speed too.',
+            },
+          ]}
+        >
           <p>
-            Write the features of one example as a row{' '}
-            <MathFormula>{'\\mathbf{x} = [1, x, x^2, \\ldots, x^d]'}</MathFormula>. Then the model is{' '}
-            <MathFormula>{'\\hat{y} = \\mathbf{w}^\\top \\mathbf{x}'}</MathFormula>, exactly the linear
-            model from before. It is a curve in x, but it is still a straight (linear) function of
-            the weights. That is why the loss is still a smooth bowl with one bottom, and why the same
-            fitting methods work.
-          </p>
-          <p>
-            One practical detail: 126⁵ is about 32 billion, while 20⁵ is 3.2 million. Columns with such
-            different sizes make fitting unstable. So the code first rescales speed to the range −1 to
-            1 and then takes powers. The knobs in the widget above use that rescaled speed too.
+            Write the model as a weighted sum of the columns 1, x, x², … The weights are the only thing it learns.
           </p>
         </MathReveal>
 
@@ -158,14 +163,12 @@ function PolynomialRegressionPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="degree" title="How much bend? The degree">
+      <LessonSection id="degree" title="How much bend? The degree">
         <p>
           Why stop at speed²? We can also add speed³, speed⁴ and more. The highest power is the{' '}
-          <KeyTerm definition="The highest power of the input in a polynomial model. Degree 1 is a line, degree 2 a parabola.">
-            degree
-          </KeyTerm>
+          <KeyTerm id="degree">degree</KeyTerm>
           . Degree 1 is a straight line. Degree 2 is a parabola, like your hand-made curve. Each extra
           power adds one more weight, so the curve can make one more turn.
         </p>
@@ -186,9 +189,7 @@ function PolynomialRegressionPage() {
           But look at the curve between the dots: it swings far up and down. Real fuel use does not do
           that. Turn on the new trips, which the model never saw: the high-degree curve misses them
           badly. A model that learns the noise in its training data instead of the real pattern is{' '}
-          <KeyTerm definition="When a model fits its training data so closely, noise included, that it predicts new data badly.">
-            overfitting
-          </KeyTerm>
+          <KeyTerm id="overfitting">overfitting</KeyTerm>
           . The lessons on <LessonLink slug="overfitting">overfitting</LessonLink>,{' '}
           <LessonLink slug="train-test-split">train/test splits</LessonLink> and{' '}
           <LessonLink slug="regularization">regularization</LessonLink> show how to choose the degree
@@ -216,9 +217,9 @@ function PolynomialRegressionPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="engineering" title="Feature engineering beyond powers">
+      <LessonSection id="engineering" title="Feature engineering beyond powers">
         <p>
           Powers of one input are only one recipe. In practice, people who know the problem invent
           features that make the pattern easier for a simple model to see.
@@ -226,34 +227,21 @@ function PolynomialRegressionPage() {
 
         <FeatureRecipes />
 
-        <ExplainerCallout variant="tip" title="Good features beat clever models">
+        <KeyIdea title="Good features beat clever models">
           <p>
             A plain linear model with good features often beats a complex model with poor ones. The
             catch: every new feature is another knob that can overfit, and features with very
             different sizes need rescaling (see{' '}
             <LessonLink slug="feature-scaling">feature scaling</LessonLink>).
           </p>
-        </ExplainerCallout>
+        </KeyIdea>
         <p>
           Later in this track you will meet models that find bends by themselves, without hand-made
           features. <LessonLink slug="decision-trees">Decision trees</LessonLink> cut the input into
           boxes, and <LessonLink slug="gradient-boosting">gradient boosting</LessonLink> builds this
           same fuel curve out of many small steps.
         </p>
-      </ExplainerSection>
-
-      <ExplainerSection id="recap" title="Recap">
-        <Recap
-          items={[
-            'Explain why a straight line cannot fit U-shaped data.',
-            'Add x² (and higher powers) as new features so a linear model can draw curves.',
-            'Say why polynomial regression is still linear: it is a weighted sum of fixed features.',
-            'Choose a degree, and know that a very high degree fits noise and predicts new data badly.',
-            'Give examples of feature engineering: products, logs and yes/no flags.',
-          ]}
-          nextSlug="logistic-regression"
-        />
-      </ExplainerSection>
-    </LessonPage>
+      </LessonSection>
+    </LessonLayout>
   )
 }

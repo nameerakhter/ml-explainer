@@ -1,4 +1,4 @@
-import { ExplainerDiagram } from '@/components/ml-explainer'
+import { Figure } from '@/components/lesson'
 
 const RECIPES = [
   { raw: 'speed = 60', made: 'speed² = 3,600', why: 'lets a line bend into a U' },
@@ -10,7 +10,7 @@ const RECIPES = [
 /** Static table: raw columns on the left, engineered features on the right. */
 export default function FeatureRecipes() {
   return (
-    <ExplainerDiagram
+    <Figure
       title="Feature engineering: make new columns from old ones"
       caption="The model stays a plain weighted sum. Only its inputs change."
     >
@@ -27,13 +27,13 @@ export default function FeatureRecipes() {
             {RECIPES.map((recipe) => (
               <tr key={recipe.made} className="border-border border-b last:border-0">
                 <td className="py-2 pr-3 font-mono text-xs">{recipe.raw}</td>
-                <td className="text-ml-accent py-2 pr-3 font-mono text-xs font-semibold">{recipe.made}</td>
+                <td className="text-primary py-2 pr-3 font-mono text-xs font-semibold">{recipe.made}</td>
                 <td className="text-muted-foreground py-2">{recipe.why}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-    </ExplainerDiagram>
+    </Figure>
   )
 }
