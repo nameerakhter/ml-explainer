@@ -71,6 +71,12 @@ export const GLOSSARY = {
       'The line or surface where a classifier switches from one answer to the other.',
     lesson: 'logistic-regression',
   },
+  degree: {
+    term: 'Degree (of a polynomial)',
+    definition:
+      'The highest power of the input in a polynomial model. Degree 1 is a line, degree 2 a parabola.',
+    lesson: 'polynomial-regression',
+  },
   derivative: {
     term: 'Derivative (slope)',
     definition:
@@ -109,6 +115,12 @@ export const GLOSSARY = {
     definition:
       'One measurable input to a model, such as the size of a house in square feet.',
     lesson: 'data-and-features',
+  },
+  'feature-engineering': {
+    term: 'Feature engineering',
+    definition:
+      'Making new input columns from the ones you have, such as speed² from speed, so a simple model can see more patterns.',
+    lesson: 'polynomial-regression',
   },
   'feature-vector': {
     term: 'Feature vector',
@@ -227,6 +239,12 @@ export const GLOSSARY = {
     definition:
       'A training recipe for one neuron: when it gets an example wrong, nudge the weights and bias toward the right answer.',
     lesson: 'perceptron',
+  },
+  'polynomial-regression': {
+    term: 'Polynomial regression',
+    definition:
+      'Linear regression where the features are powers of the input: x, x², x³ and so on, up to a chosen degree.',
+    lesson: 'polynomial-regression',
   },
   prediction: {
     term: 'Prediction',

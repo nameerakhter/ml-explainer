@@ -111,7 +111,7 @@ export const CURRICULUM: Track[] = [
         title: 'Curves & feature engineering',
         question: 'What if the data is not a straight line?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['linear-regression'],
       },
       {

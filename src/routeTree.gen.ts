@@ -14,6 +14,7 @@ import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
+import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
 import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/models-as-functions/index'
 import { Route as AppLossFunctionsIndexRouteImport } from './routes/_app/loss-functions/index'
@@ -46,6 +47,12 @@ const AppSlopesAndDerivativesIndexRoute =
   AppSlopesAndDerivativesIndexRouteImport.update({
     id: '/slopes-and-derivatives/',
     path: '/slopes-and-derivatives/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppPolynomialRegressionIndexRoute =
+  AppPolynomialRegressionIndexRouteImport.update({
+    id: '/polynomial-regression/',
+    path: '/polynomial-regression/',
     getParentRoute: () => AppRoute,
   } as any)
 const AppPerceptronIndexRoute = AppPerceptronIndexRouteImport.update({
@@ -96,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/loss-functions/': typeof AppLossFunctionsIndexRoute
   '/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/perceptron/': typeof AppPerceptronIndexRoute
+  '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/what-is-ml/': typeof AppWhatIsMlIndexRoute
@@ -109,6 +117,7 @@ export interface FileRoutesByTo {
   '/loss-functions': typeof AppLossFunctionsIndexRoute
   '/models-as-functions': typeof AppModelsAsFunctionsIndexRoute
   '/perceptron': typeof AppPerceptronIndexRoute
+  '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
   '/what-is-ml': typeof AppWhatIsMlIndexRoute
@@ -124,6 +133,7 @@ export interface FileRoutesById {
   '/_app/loss-functions/': typeof AppLossFunctionsIndexRoute
   '/_app/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
+  '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/_app/what-is-ml/': typeof AppWhatIsMlIndexRoute
@@ -139,6 +149,7 @@ export interface FileRouteTypes {
     | '/loss-functions/'
     | '/models-as-functions/'
     | '/perceptron/'
+    | '/polynomial-regression/'
     | '/slopes-and-derivatives/'
     | '/support-vector-machines/'
     | '/what-is-ml/'
@@ -152,6 +163,7 @@ export interface FileRouteTypes {
     | '/loss-functions'
     | '/models-as-functions'
     | '/perceptron'
+    | '/polynomial-regression'
     | '/slopes-and-derivatives'
     | '/support-vector-machines'
     | '/what-is-ml'
@@ -166,6 +178,7 @@ export interface FileRouteTypes {
     | '/_app/loss-functions/'
     | '/_app/models-as-functions/'
     | '/_app/perceptron/'
+    | '/_app/polynomial-regression/'
     | '/_app/slopes-and-derivatives/'
     | '/_app/support-vector-machines/'
     | '/_app/what-is-ml/'
@@ -210,6 +223,13 @@ declare module '@tanstack/react-router' {
       path: '/slopes-and-derivatives'
       fullPath: '/slopes-and-derivatives/'
       preLoaderRoute: typeof AppSlopesAndDerivativesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/polynomial-regression/': {
+      id: '/_app/polynomial-regression/'
+      path: '/polynomial-regression'
+      fullPath: '/polynomial-regression/'
+      preLoaderRoute: typeof AppPolynomialRegressionIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/perceptron/': {
@@ -273,6 +293,7 @@ interface AppRouteChildren {
   AppLossFunctionsIndexRoute: typeof AppLossFunctionsIndexRoute
   AppModelsAsFunctionsIndexRoute: typeof AppModelsAsFunctionsIndexRoute
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
+  AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
   AppWhatIsMlIndexRoute: typeof AppWhatIsMlIndexRoute
@@ -287,6 +308,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppLossFunctionsIndexRoute: AppLossFunctionsIndexRoute,
   AppModelsAsFunctionsIndexRoute: AppModelsAsFunctionsIndexRoute,
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,
+  AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppSlopesAndDerivativesIndexRoute: AppSlopesAndDerivativesIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
   AppWhatIsMlIndexRoute: AppWhatIsMlIndexRoute,
