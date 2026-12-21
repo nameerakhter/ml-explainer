@@ -13,7 +13,7 @@ import LearningPathMap from './-components/learning-path-map'
 import { LessonLink } from '@/components/lesson'
 import { buttonVariants } from '@/components/ui/button'
 import { ALL_LESSONS, CURRICULUM } from '@/lib/curriculum'
-import { getContinueLesson, useProgress } from '@/lib/progress'
+import { getContinueLesson, getLessonStatus, useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/_app/')({
@@ -46,11 +46,21 @@ const STEPS = [
 function HomePage() {
   const progress = useProgress()
   const continueLesson = getContinueLesson(progress)
-  const firstLesson = ALL_LESSONS.find((lesson) => lesson.status === 'live')
-  const target = continueLesson ?? firstLesson
-  const liveCount = ALL_LESSONS.filter(
-    (lesson) => lesson.status === 'live',
-  ).length
+  const liveLessons = ALL_LESSONS.filter((lesson) => lesson.status === 'live')
+  const touched = Object.keys(progress.lessons).length > 0
+  const caughtUp =
+    touched &&
+    !continueLesson &&
+    liveLessons.every(
+      (lesson) => getLessonStatus(progress, lesson.slug) === 'done',
+    )
+  // Caught up: offer a review of the lesson read last, else the newest live one.
+  const reviewLesson = caughtUp
+    ? (liveLessons.find((lesson) => lesson.slug === progress.lastVisited) ??
+      liveLessons[liveLessons.length - 1])
+    : undefined
+  const target = continueLesson ?? reviewLesson ?? liveLessons[0]
+  const liveCount = liveLessons.length
 
   return (
     <div className="flex flex-col">
@@ -80,7 +90,9 @@ function HomePage() {
                 >
                   {continueLesson
                     ? `Continue: ${continueLesson.title}`
-                    : 'Start here'}
+                    : reviewLesson
+                      ? `Review: ${reviewLesson.title}`
+                      : 'Start here'}
                   <ArrowRightIcon data-icon="inline-end" />
                 </LessonLink>
               ) : null}
@@ -98,6 +110,7 @@ function HomePage() {
             <p className="tabular text-sm text-muted-foreground">
               {ALL_LESSONS.length} lessons · {CURRICULUM.length} tracks ·{' '}
               {liveCount} ready now
+              {caughtUp ? ' · You’re caught up' : ''}
             </p>
           </div>
           <GradientDescentTeaser />
