@@ -159,7 +159,7 @@ export const CURRICULUM: Track[] = [
         title: 'Gradient boosting',
         question: 'What if each new tree fixes the last one’s mistakes?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['decision-trees', 'gradient-descent'],
       },
       {
