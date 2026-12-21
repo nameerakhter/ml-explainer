@@ -1,23 +1,13 @@
 import { useState } from 'react'
 
-import {
-  Legend,
-  ParamSlider,
-  PetPlot,
-  petX,
-  petY,
-  Readout,
-  RegionGrid,
-  SWATCH,
-  TryThis,
-  TryThisList,
-} from '../../-track-supervised'
+import { PetRegions, PetScatter } from '../../-supervised-shared/pet-scatter'
 
 import { CriterionToggle } from './criterion-toggle'
 import { PET_BOUNDS, PET_SAMPLES, questionText } from './pet-samples'
 import { TreeDiagram } from './tree-diagram'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout, TryThis, Value } from '@/components/lesson'
+import { ParamSlider, type PlotContextValue } from '@/components/viz'
 import { PET_CLASSES, PETS } from '@/lib/ml/datasets/pets'
 import {
   buildClassTree,
@@ -54,94 +44,108 @@ export default function TreeGrower() {
   const selectedIsLeaf = selected !== null && !selected.split
 
   const bounds = selected ? nodeBounds(tree, selected.id, PET_BOUNDS) : null
-  const [plotBottom, plotTop] = petY.range()
-  const [plotLeft, plotRight] = petX.range()
 
   return (
-    <InteractivePanel
+    <Playground
       title="Grow a tree"
       description="The computer asks the best question, then repeats inside each side. Limit how deep it may go."
-    >
-      <div className="grid gap-5">
-        <div className="grid items-end gap-4 sm:grid-cols-[1fr_auto]">
+      legend={[
+        { label: 'Cat box', color: 'var(--viz-class-a)', shape: 'area' },
+        { label: 'Dog box', color: 'var(--viz-class-b)', shape: 'area' },
+        { label: 'Question (split)', color: 'var(--viz-model)', shape: 'line' },
+        { label: 'Selected node', color: 'var(--foreground)', shape: 'ring' },
+      ]}
+      onReset={() => {
+        setDepth(2)
+        setCriterion('gini')
+        setSelectedId(null)
+      }}
+      readout={
+        <Readout>
+          <p>
+            A depth-{depth} tree with <strong>{leafCount} leaves</strong> (boxes on the map). It labels{' '}
+            <Value>{Math.round(accuracy * 100)}%</Value> of the training pets correctly.{' '}
+            {selected ? (
+              <>
+                Selected {selectedIsLeaf ? 'leaf' : 'question'}: {pathText(tree, selected.id)}. It holds{' '}
+                {selected.counts[0]} cats and {selected.counts[1]} dogs
+                {selectedIsLeaf
+                  ? `, so every pet that lands here is called a ${PET_CLASSES[selected.prediction]} (${Math.round((selected.counts[selected.prediction] / selected.samples) * 100)}% of its pets agree).`
+                  : '.'}
+              </>
+            ) : (
+              'Click a node in the diagram or a spot on the map to see its box.'
+            )}
+          </p>
+        </Readout>
+      }
+      controls={
+        <>
           <ParamSlider
             label="Maximum depth (questions in a row)"
+            description="Deeper trees ask more questions in a row and cut finer boxes."
             value={depth}
             min={1}
             max={MAX_DEPTH}
             step={1}
             onChange={setDepth}
-            valueText={`depth ${depth}`}
+            valueText={(v) => `depth ${v}`}
           />
-          <CriterionToggle value={criterion} onChange={setCriterion} />
-        </div>
-        <Legend
-          items={[
-            { label: 'Cat box', swatch: SWATCH.area('var(--ml-class-0)') },
-            { label: 'Dog box', swatch: SWATCH.area('var(--ml-class-1)') },
-            { label: 'Question (split)', swatch: SWATCH.line('var(--ml-decision-boundary)') },
-            { label: 'Selected node', swatch: SWATCH.ring('var(--foreground)') },
-          ]}
-        />
-        <div className="grid gap-4">
-          <PetPlot
-            label={`Decision regions of a depth-${depth} tree with ${leafCount} leaves. Click the map to select the leaf for that spot.`}
-            pets={PETS}
-            onPick={({ weight, height }) => setSelectedId(findLeaf(tree, [weight, height]).id)}
-            markerProps={(pet) => ({
-              faded: bounds !== null && !inBounds([pet.weight, pet.height], bounds),
-            })}
-            background={
-              <>
-                <RegionGrid columns={64} rows={44} predict={(w, h) => predictClass(tree, [w, h])} />
-                {allNodes.filter((n) => n.split).map((n) => (
-                  <SplitLine key={n.id || 'root'} node={n} tree={tree} />
-                ))}
-              </>
-            }
-          >
-            {bounds ? (
-              <rect
-                x={petX(bounds.min[0])}
-                y={petY(bounds.max[1])}
-                width={petX(bounds.max[0]) - petX(bounds.min[0])}
-                height={petY(bounds.min[1]) - petY(bounds.max[1])}
-                fill="none"
-                stroke="var(--foreground)"
-                strokeWidth={3}
-                pointerEvents="none"
-              />
-            ) : null}
-            <rect x={plotLeft} y={plotTop} width={plotRight - plotLeft} height={plotBottom - plotTop} fill="none" stroke="var(--ml-axis)" pointerEvents="none" />
-          </PetPlot>
-          <TreeDiagram tree={tree} selectedId={selected?.id ?? null} onSelect={setSelectedId} />
-        </div>
-
-        <Readout>
-          A depth-{depth} tree with <strong>{leafCount} leaves</strong> (boxes on the map). It labels{' '}
-          <strong className="font-mono">{Math.round(accuracy * 100)}%</strong> of the training pets correctly.{' '}
-          {selected ? (
-            <>
-              Selected {selectedIsLeaf ? 'leaf' : 'question'}: {pathText(tree, selected.id)}. It holds {selected.counts[0]} cats and{' '}
-              {selected.counts[1]} dogs
-              {selectedIsLeaf
-                ? `, so every pet that lands here is called a ${PET_CLASSES[selected.prediction]} (${Math.round((selected.counts[selected.prediction] / selected.samples) * 100)}% of its pets agree).`
-                : '.'}
-            </>
-          ) : (
-            'Click a node in the diagram or a spot on the map to see its box.'
-          )}
-        </Readout>
-
-        <TryThisList>
+          <div className="self-end">
+            <CriterionToggle value={criterion} onChange={setCriterion} />
+          </div>
+        </>
+      }
+      footer={
+        <>
           <TryThis done={selectedIsLeaf}>Click a leaf in the diagram and find its box on the map.</TryThis>
           <TryThis done={accuracy >= GOAL_ACCURACY && accuracyOneLess < GOAL_ACCURACY}>
             Find the shallowest tree that labels at least {Math.round(GOAL_ACCURACY * 100)}% of the pets correctly.
           </TryThis>
           <TryThis done={accuracy === 1}>Grow the tree until it gets every training pet right. Look at the tiny boxes.</TryThis>
-        </TryThisList>
+        </>
+      }
+    >
+      <div className="grid min-w-0 gap-4">
+        <PetScatter
+          label={`Decision regions of a depth-${depth} tree with ${leafCount} leaves. Click the map to select the leaf for that spot.`}
+          pets={PETS}
+          onPick={({ weight, height }) => setSelectedId(findLeaf(tree, [weight, height]).id)}
+          markerProps={(pet) => ({
+            faded: bounds !== null && !inBounds([pet.weight, pet.height], bounds),
+          })}
+          background={(plot) => (
+            <>
+              <PetRegions resolution={64} predict={(w, h) => predictClass(tree, [w, h])} />
+              <g aria-hidden="true">
+                {allNodes
+                  .filter((n) => n.split)
+                  .map((n) => (
+                    <SplitLine key={n.id || 'root'} node={n} tree={tree} plot={plot} />
+                  ))}
+              </g>
+            </>
+          )}
+        >
+          {(plot) =>
+            bounds ? (
+              <rect
+                x={plot.x(bounds.min[0])}
+                y={plot.y(bounds.max[1])}
+                width={plot.x(bounds.max[0]) - plot.x(bounds.min[0])}
+                height={plot.y(bounds.min[1]) - plot.y(bounds.max[1])}
+                fill="none"
+                stroke="var(--foreground)"
+                strokeWidth={3}
+                pointerEvents="none"
+                aria-hidden="true"
+              />
+            ) : null
+          }
+        </PetScatter>
+        <TreeDiagram tree={tree} selectedId={selected?.id ?? null} onSelect={setSelectedId} />
       </div>
-    </InteractivePanel>
+    </Playground>
   )
 }
 
@@ -161,13 +165,13 @@ function pathText(tree: ClassNode, id: string) {
   return parts.length ? parts.join(' and ') : 'all pets'
 }
 
-function SplitLine({ node, tree }: { node: ClassNode; tree: ClassNode }) {
+function SplitLine({ node, tree, plot }: { node: ClassNode; tree: ClassNode; plot: PlotContextValue }) {
   const b = nodeBounds(tree, node.id, PET_BOUNDS)
   const { feature, threshold } = node.split!
-  const common = { stroke: 'var(--ml-decision-boundary)', strokeWidth: Math.max(1.25, 3.5 - node.depth * 0.6) }
+  const common = { stroke: 'var(--viz-model)', strokeWidth: Math.max(1.25, 3.5 - node.depth * 0.6) }
   return feature === 0 ? (
-    <line x1={petX(threshold)} x2={petX(threshold)} y1={petY(b.min[1])} y2={petY(b.max[1])} {...common} />
+    <line x1={plot.x(threshold)} x2={plot.x(threshold)} y1={plot.y(b.min[1])} y2={plot.y(b.max[1])} {...common} />
   ) : (
-    <line x1={petX(b.min[0])} x2={petX(b.max[0])} y1={petY(threshold)} y2={petY(threshold)} {...common} />
+    <line x1={plot.x(b.min[0])} x2={plot.x(b.max[0])} y1={plot.y(threshold)} y2={plot.y(threshold)} {...common} />
   )
 }
