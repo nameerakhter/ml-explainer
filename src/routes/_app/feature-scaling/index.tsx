@@ -109,7 +109,7 @@ function FeatureScalingPage() {
           <p>
             Scaling changes the numbers you feed in, not the information. A linear model can reach the
             same predictions either way. Only the weights are written in different units. A weight
-            of 5 cups per °C and a weight of 41 cups per standard deviation of temperature (σ ≈ 7.8 °C) say the
+            of about 5.25 cups per °C and a weight of 41 cups per standard deviation of temperature (σ ≈ 7.8 °C) say the
             same thing.
           </p>
         </MathReveal>

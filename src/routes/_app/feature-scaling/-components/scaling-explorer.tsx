@@ -22,7 +22,7 @@ const METHOD_LABEL: Record<ScalingMethod, string> = {
 const DOMAIN: Record<ScalingMethod, [number, number]> = {
   raw: [-2, 40],
   minmax: [-0.1, 1.1],
-  standard: [-3.5, 6],
+  standard: [-3.5, 7.5],
 }
 /** A festival day: far more visitors than any other day. */
 const FESTIVAL = { temp: 24, visitors: 9, sales: 300 }

@@ -56,7 +56,7 @@ export default function DescentExplorer() {
     setPlaying(false)
     setShare(value)
     setStep(0)
-    setSeen((s) => ({ ...s, fast: s.fast || (value >= 0.95 && value <= 1), blown: s.blown || value > 1.02 }))
+    setSeen((s) => ({ ...s, fast: s.fast || (value >= 0.95 && value < 1), blown: s.blown || value > 1.02 }))
   }
 
   function reset() {
@@ -70,7 +70,7 @@ export default function DescentExplorer() {
   const scaledLeft = runs.scaled.remaining[step]
   const rawDone = stepsToFinish(runs.raw.remaining)
   const scaledDone = stepsToFinish(runs.scaled.remaining)
-  const diverged = share > 1.02
+  const diverged = share >= 1
 
   return (
     <Playground
@@ -88,14 +88,14 @@ export default function DescentExplorer() {
           <p>
             {step === 0 ? (
               <>
-                The raw bowl is <Value>{conditionNumber('raw').toFixed(0)}×</Value> longer than it is wide. The
-                standardized bowl is only <Value>{conditionNumber('scaled').toFixed(1)}×</Value>. Press Play to
+                The raw bowl is <Value>{conditionNumber('raw').toFixed(0)}×</Value> steeper one way than the
+                other. The standardized bowl is only <Value>{conditionNumber('scaled').toFixed(1)}×</Value>. Press Play to
                 roll a ball down each one with the same step-size setting.
               </>
             ) : diverged ? (
               <>
-                The step size is too big for both bowls: each step overshoots, so the loss grows instead of
-                shrinking.
+                The step size is at or past the limit for both bowls: each step overshoots, so the loss bounces
+                or grows instead of shrinking.
               </>
             ) : (
               <>
@@ -131,20 +131,20 @@ export default function DescentExplorer() {
           <ParamSlider
             className="sm:col-span-2"
             label="Step size"
-            description="1.0 is the biggest step that does not blow up on each bowl. Above 1.0, both blow up."
+            description="Just under 1.0 is the biggest step that still settles on each bowl. At 1.0 and above, neither bowl settles."
             min={0.05}
             max={1.2}
             step={0.05}
             value={share}
             onChange={changeShare}
-            valueText={(v) => `${v.toFixed(2)} of the largest safe step${v > 1 ? ', too big' : ''}`}
+            valueText={(v) => `${v.toFixed(2)} of the largest safe step${v >= 1 ? ', too big' : ''}`}
           />
         </>
       }
       footer={
         <>
           <TryThis done={seen.played}>Press Play and wait for 30 steps. Which path reaches the × first?</TryThis>
-          <TryThis done={seen.fast}>Push the step size to 0.95 or 1.0. Does the raw path get fast?</TryThis>
+          <TryThis done={seen.fast}>Push the step size to 0.95. Does the raw path get fast?</TryThis>
           <TryThis done={seen.blown}>Push the step size above 1.0. What happens to both paths?</TryThis>
         </>
       }
@@ -156,7 +156,7 @@ export default function DescentExplorer() {
             return (
               <div key={space} className="flex min-w-0 flex-col gap-1">
                 <p className="text-sm font-semibold">
-                  {TITLE[space]} <span className="font-normal text-muted-foreground">· stretch {conditionNumber(space).toFixed(1)}×</span>
+                  {TITLE[space]} <span className="font-normal text-muted-foreground">· {conditionNumber(space).toFixed(1)}× steeper one way</span>
                 </p>
                 <Plot
                   label={`${TITLE[space]}: loss contours and the gradient-descent path after ${step} steps`}

@@ -71,8 +71,8 @@ function BiasVariancePage() {
 
       <LessonSection id="many-summers" title="Many summers">
         <p>
-          Now the real thing. Each “summer” below is a fresh, random 15-day notebook from the same
-          beach. Pick a degree, then add summers. Every summer gets its own faint curve. The bold
+          Now the real thing. Each “summer” below is a fresh 15-day notebook from the same beach.
+          Days are spread evenly across the temperature range, with new luck each time. Pick a degree, then add summers. Every summer gets its own faint curve. The bold
           curve is their average.
         </p>
 
@@ -149,7 +149,7 @@ function BiasVariancePage() {
               tex: '\\mathbb{E}\\big[(y - \\hat{f}(x))^2\\big] = \\underbrace{\\big(\\mathbb{E}[\\hat{f}(x)] - f(x)\\big)^2}_{\\text{bias}^2} + \\underbrace{\\mathbb{E}\\big[(\\hat{f}(x) - \\mathbb{E}[\\hat{f}(x)])^2\\big]}_{\\text{variance}} + \\underbrace{\\sigma^2}_{\\text{noise}}',
               explain: (
                 <>
-                  Let <Tex>{'\\hat{f}(x)'}</Tex> be a model trained on a random notebook. Averaging over notebooks
+                  Let <Tex>{'\\hat{f}(x)'}</Tex> be a model trained on a fresh notebook. Averaging over notebooks
                   and days, the expected squared error splits into three parts.
                 </>
               ),

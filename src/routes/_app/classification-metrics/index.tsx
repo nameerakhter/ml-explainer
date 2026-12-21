@@ -197,8 +197,8 @@ function ClassificationMetricsPage() {
         <RocExplorer />
 
         <p>
-          A model that guesses at random follows the dashed diagonal: every extra spam email caught
-          costs one extra false alarm. A good model bulges into the top-left corner. The{' '}
+          A model that guesses at random follows the dashed diagonal: the share of fine emails it
+          flags equals the share of spam it catches. A good model bulges into the top-left corner. The{' '}
           <KeyTerm id="auc">AUC</KeyTerm>, the area under the curve, sums that up in one number. 1 is
           perfect. 0.5 is guessing.
         </p>

@@ -64,7 +64,7 @@ export default function ChooseDegreeExplorer() {
       footer={
         <>
           <TryThis done={visited.has(2)}>Set k = 2. What happens to the scores of the high degrees?</TryThis>
-          <TryThis done={[5, 10].some((v) => visited.has(v)) && visited.size >= 3}>
+          <TryThis done={visited.has(5) && visited.has(10)}>
             Compare k = 5 and k = 10. Do they pick similar degrees?
           </TryThis>
         </>
