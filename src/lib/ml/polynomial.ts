@@ -9,7 +9,9 @@ export type XYPoint = { x: number; y: number }
 export type Scaler = { min: number; max: number }
 
 export function scaleX(x: number, scaler: Scaler) {
-  return ((x - scaler.min) / (scaler.max - scaler.min)) * 2 - 1
+  const span = scaler.max - scaler.min
+  if (span === 0) return 0
+  return ((x - scaler.min) / span) * 2 - 1
 }
 
 /** One row of the design matrix: [1, t, t², …, t^degree]. */
