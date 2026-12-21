@@ -78,7 +78,7 @@ export const CURRICULUM: Track[] = [
         title: 'Gradient descent',
         question: 'How does a model improve itself, one small step at a time?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['slopes-and-derivatives'],
       },
       {
@@ -86,7 +86,7 @@ export const CURRICULUM: Track[] = [
         title: 'Stochastic & mini-batch gradient descent',
         question: 'How do we learn from millions of examples quickly?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['gradient-descent'],
       },
     ],
@@ -200,7 +200,7 @@ export const CURRICULUM: Track[] = [
         title: 'The bias–variance tradeoff',
         question: 'Why is there always a sweet spot?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['overfitting'],
       },
       {
@@ -208,7 +208,7 @@ export const CURRICULUM: Track[] = [
         title: 'Regularization (L1 & L2)',
         question: 'How do we keep a model simple on purpose?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['overfitting'],
       },
       {
@@ -216,7 +216,7 @@ export const CURRICULUM: Track[] = [
         title: 'Cross-validation',
         question: 'How do we get a fair grade from little data?',
         minutes: 10,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['train-test-split'],
       },
       {
@@ -224,7 +224,7 @@ export const CURRICULUM: Track[] = [
         title: 'Confusion matrix, precision, recall & ROC',
         question: 'Is 99% accuracy always good?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['logistic-regression'],
       },
       {
@@ -232,7 +232,7 @@ export const CURRICULUM: Track[] = [
         title: 'Feature scaling & normalization',
         question: 'Why does the unit of a feature matter?',
         minutes: 10,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['gradient-descent', 'k-nearest-neighbors'],
       },
     ],
@@ -248,7 +248,7 @@ export const CURRICULUM: Track[] = [
         title: 'k-means clustering',
         question: 'How can a computer find groups on its own?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['data-and-features'],
       },
       {

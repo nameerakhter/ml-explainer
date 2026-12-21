@@ -91,7 +91,7 @@ export default function GradientDescentTeaser() {
       <Plot
         label="Loss curve with a ball that rolls downhill"
         xDomain={W_DOMAIN}
-        yDomain={[0, 8]}
+        yDomain={[0, 9]}
         xLabel="model knob (w)"
         yLabel="loss"
         aspectRatio={1.5}
@@ -128,26 +128,33 @@ export default function GradientDescentTeaser() {
                 direction={direction}
               />
             ) : null}
-            <DraggablePoint
-              label="Ball on the loss curve"
-              x={w}
-              y={loss(w)}
-              axis="x"
-              step={0.1}
-              radius={10}
-              constrain={(point) => ({ x: point.x, y: loss(point.x) })}
-              valueText={(point) =>
-                `w ${point.x.toFixed(1)}, loss ${loss(point.x).toFixed(2)}`
-              }
-              onDragStart={() => setPlaying(false)}
-              onChange={(point) => {
-                setTrail([])
-                setW(point.x)
+            {/* Arrow keys count as grabbing the ball: stop the roll so the next tick does not undo the move. */}
+            <g
+              onKeyDownCapture={(event) => {
+                if (event.key.startsWith('Arrow')) setPlaying(false)
               }}
-              onDragEnd={() => {
-                if (!reducedMotion) setPlaying(true)
-              }}
-            />
+            >
+              <DraggablePoint
+                label="Ball on the loss curve"
+                x={w}
+                y={loss(w)}
+                axis="x"
+                step={0.1}
+                radius={10}
+                constrain={(point) => ({ x: point.x, y: loss(point.x) })}
+                valueText={(point) =>
+                  `w ${point.x.toFixed(1)}, loss ${loss(point.x).toFixed(2)}`
+                }
+                onDragStart={() => setPlaying(false)}
+                onChange={(point) => {
+                  setTrail([])
+                  setW(point.x)
+                }}
+                onDragEnd={() => {
+                  if (!reducedMotion) setPlaying(true)
+                }}
+              />
+            </g>
           </>
         )}
       </Plot>
