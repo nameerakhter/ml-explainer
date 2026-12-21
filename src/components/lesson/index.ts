@@ -16,3 +16,9 @@ export { Recap } from './recap'
 export { Scrolly, ScrollyFigure, ScrollyStep, useScrollyStep } from './scrolly'
 export { Tex } from './tex'
 export { TryThis } from './try-this'
+export {
+  getDisplayStatus,
+  LESSON_STATUS_LABELS,
+  LessonStatusDot,
+  type LessonDisplayStatus,
+} from './lesson-status-dot'

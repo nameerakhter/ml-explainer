@@ -1,108 +1,165 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
-import { BrainCircuitIcon, LineChartIcon, SigmaIcon, TrendingUpIcon } from 'lucide-react'
-
+import { createFileRoute } from '@tanstack/react-router'
 import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbPage,
-  BreadcrumbList,
-} from '@/components/ui/breadcrumb'
-import { PageContainer } from '@/components/ui/page-container'
-import { PageHeader } from '@/components/ui/page-header'
+  ArrowDownIcon,
+  ArrowRightIcon,
+  BookOpenTextIcon,
+  CircleHelpIcon,
+  MousePointerClickIcon,
+} from 'lucide-react'
+
+import GradientDescentTeaser from './-components/gradient-descent-teaser'
+import LearningPathMap from './-components/learning-path-map'
+
+import { LessonLink } from '@/components/lesson'
+import { buttonVariants } from '@/components/ui/button'
+import { ALL_LESSONS, CURRICULUM } from '@/lib/curriculum'
+import { getContinueLesson, useProgress } from '@/lib/progress'
+import { cn } from '@/lib/utils'
 
 export const Route = createFileRoute('/_app/')({
-  head: () => ({ meta: [{ title: 'ML Explainer' }] }),
+  head: () => ({
+    meta: [
+      { title: 'ML Explainer — learn machine learning by playing with it' },
+    ],
+  }),
   component: HomePage,
 })
 
-const TOPICS = [
+const STEPS = [
   {
-    title: 'Linear Regression',
-    description:
-      'Continuous prediction with the best-fit line, mean squared error, the normal equation, and R².',
-    href: '/linear-regression',
-    icon: TrendingUpIcon,
-    color: 'from-chart-3/20 to-chart-4/10',
+    icon: BookOpenTextIcon,
+    title: 'Read',
+    text: 'Short sections in plain words. Every new term has a definition one tap away.',
   },
   {
-    title: 'Logistic Regression',
-    description:
-      'Binary classification with probabilities, the sigmoid function, log loss, and gradient descent.',
-    href: '/logistic-regression',
-    icon: LineChartIcon,
-    color: 'from-chart-1/20 to-primary/10',
+    icon: MousePointerClickIcon,
+    title: 'Play',
+    text: 'Drag points, turn knobs and press play. Each widget tells you in words what changed.',
   },
   {
-    title: 'Support Vector Machines',
-    description:
-      'Maximum-margin classifiers, support vectors, soft margin, hinge loss, and the kernel trick.',
-    href: '/support-vector-machines',
-    icon: SigmaIcon,
-    color: 'from-chart-2/20 to-chart-3/10',
+    icon: CircleHelpIcon,
+    title: 'Check',
+    text: 'Small goals and quick questions show you what stuck. No scores, no sign-up.',
   },
 ] as const
 
 function HomePage() {
+  const progress = useProgress()
+  const continueLesson = getContinueLesson(progress)
+  const firstLesson = ALL_LESSONS.find((lesson) => lesson.status === 'live')
+  const target = continueLesson ?? firstLesson
+  const liveCount = ALL_LESSONS.filter(
+    (lesson) => lesson.status === 'live',
+  ).length
+
   return (
-    <PageContainer>
-      <Breadcrumb>
-        <BreadcrumbList>
-          <BreadcrumbItem>
-            <BreadcrumbPage>Home</BreadcrumbPage>
-          </BreadcrumbItem>
-        </BreadcrumbList>
-      </Breadcrumb>
-
-      <PageHeader
-        icon={<BrainCircuitIcon />}
-        title="ML Explainer"
-        description="Visual, interactive introductions to machine learning algorithms"
-      />
-
-      <div className="bg-linear-to-br from-primary/5 via-background to-chart-1/5 border-border rounded-xl border p-6 md:p-8">
-        <h2 className="text-foreground mb-2 text-xl font-semibold">
-          A Visual Introduction To (Almost) Everything You Should Know
-        </h2>
-        <p className="text-muted-foreground max-w-2xl text-sm/relaxed ">
-          Scroll through each topic to learn the core ideas behind classic ML
-          algorithms — with accurate math, interactive charts, and plain-language
-          explanations inspired by{' '}
-          <a
-            href="https://mlu-explain.github.io/linear-regression/"
-            className="text-primary hover:underline"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            MLU-Explain
-          </a>
-          .
-        </p>
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2">
-        {TOPICS.map((topic) => (
-          <Link
-            key={topic.href}
-            to={topic.href}
-            className="group border-border bg-card hover:border-primary/40 block rounded-xl border p-6 transition-colors"
-          >
-            <div
-              className={`mb-4 flex size-12 items-center justify-center rounded-lg bg-linear-to-br ${topic.color}`}
-            >
-              <topic.icon className="text-primary size-6" />
-            </div>
-            <h3 className="text-foreground group-hover:text-primary mb-2 text-lg font-semibold transition-colors">
-              {topic.title}
-            </h3>
-            <p className="text-muted-foreground text-sm/relaxed ">
-              {topic.description}
+    <div className="flex flex-col">
+      <section className="border-b bg-paper">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 md:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 xl:px-8">
+          <div className="flex flex-col gap-6">
+            <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+              Free · interactive · for total beginners
             </p>
-            <span className="text-primary mt-4 inline-block text-sm font-medium">
-              Read explainer →
-            </span>
-          </Link>
-        ))}
-      </div>
-    </PageContainer>
+            <h1 className="font-display text-[2.75rem] leading-[1.02] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
+              Learn machine learning by{' '}
+              <em className="text-primary">playing</em> with it.
+            </h1>
+            <p className="max-w-[48ch] text-lg/relaxed text-muted-foreground">
+              Start from “what is machine learning?” and work up to neural
+              networks. Drag, slide and break real models, one small idea at a
+              time. High-school algebra is all you need.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              {target ? (
+                <LessonLink
+                  slug={target.slug}
+                  className={cn(
+                    buttonVariants({ size: 'lg' }),
+                    'h-11 px-5 text-base',
+                  )}
+                >
+                  {continueLesson
+                    ? `Continue: ${continueLesson.title}`
+                    : 'Start here'}
+                  <ArrowRightIcon data-icon="inline-end" />
+                </LessonLink>
+              ) : null}
+              <a
+                href="#path"
+                className={cn(
+                  buttonVariants({ size: 'lg', variant: 'outline' }),
+                  'h-11 px-5 text-base',
+                )}
+              >
+                See the learning path
+                <ArrowDownIcon data-icon="inline-end" />
+              </a>
+            </div>
+            <p className="tabular text-sm text-muted-foreground">
+              {ALL_LESSONS.length} lessons · {CURRICULUM.length} tracks ·{' '}
+              {liveCount} ready now
+            </p>
+          </div>
+          <GradientDescentTeaser />
+        </div>
+      </section>
+
+      <section aria-labelledby="how-heading" className="border-b">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-14 sm:px-6 xl:px-8">
+          <h2
+            id="how-heading"
+            className="font-display text-3xl font-semibold tracking-tight"
+          >
+            How every lesson works
+          </h2>
+          <ol className="grid gap-4 md:grid-cols-3">
+            {STEPS.map((step, index) => (
+              <li
+                key={step.title}
+                className="flex flex-col gap-3 rounded-xl border bg-card p-5"
+              >
+                <div className="flex items-center gap-3">
+                  <span className="tabular flex size-8 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">
+                    {index + 1}
+                  </span>
+                  <step.icon
+                    className="size-5 text-primary"
+                    aria-hidden="true"
+                  />
+                  <span className="font-display text-xl font-semibold">
+                    {step.title}
+                  </span>
+                </div>
+                <p className="text-sm/relaxed text-muted-foreground">
+                  {step.text}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section
+        id="path"
+        aria-labelledby="path-heading"
+        className="scroll-mt-(--top-bar-height)"
+      >
+        <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-16 sm:px-6 xl:px-8">
+          <div className="flex max-w-2xl flex-col gap-3">
+            <h2
+              id="path-heading"
+              className="font-display text-4xl font-semibold tracking-tight"
+            >
+              The learning path
+            </h2>
+            <p className="text-lg/relaxed text-muted-foreground">
+              Seven tracks, in order. Each lesson answers one question. Lessons
+              marked “coming soon” are being written now.
+            </p>
+          </div>
+          <LearningPathMap />
+        </div>
+      </section>
+    </div>
   )
 }

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
+import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppKMeansIndexRouteImport } from './routes/_app/k-means/index'
@@ -32,6 +33,11 @@ const AppSupportVectorMachinesIndexRoute =
     path: '/support-vector-machines/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppPerceptronIndexRoute = AppPerceptronIndexRouteImport.update({
+  id: '/perceptron/',
+  path: '/perceptron/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppLogisticRegressionIndexRoute =
   AppLogisticRegressionIndexRouteImport.update({
     id: '/logistic-regression/',
@@ -61,6 +67,7 @@ export interface FileRoutesByFullPath {
   '/k-means/': typeof AppKMeansIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/perceptron/': typeof AppPerceptronIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -69,6 +76,7 @@ export interface FileRoutesByTo {
   '/k-means': typeof AppKMeansIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
+  '/perceptron': typeof AppPerceptronIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
 }
 export interface FileRoutesById {
@@ -79,6 +87,7 @@ export interface FileRoutesById {
   '/_app/k-means/': typeof AppKMeansIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
 }
 export interface FileRouteTypes {
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/k-means/'
     | '/linear-regression/'
     | '/logistic-regression/'
+    | '/perceptron/'
     | '/support-vector-machines/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -97,6 +107,7 @@ export interface FileRouteTypes {
     | '/k-means'
     | '/linear-regression'
     | '/logistic-regression'
+    | '/perceptron'
     | '/support-vector-machines'
   id:
     | '__root__'
@@ -106,6 +117,7 @@ export interface FileRouteTypes {
     | '/_app/k-means/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
+    | '/_app/perceptron/'
     | '/_app/support-vector-machines/'
   fileRoutesById: FileRoutesById
 }
@@ -134,6 +146,13 @@ declare module '@tanstack/react-router' {
       path: '/support-vector-machines'
       fullPath: '/support-vector-machines/'
       preLoaderRoute: typeof AppSupportVectorMachinesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/perceptron/': {
+      id: '/_app/perceptron/'
+      path: '/perceptron'
+      fullPath: '/perceptron/'
+      preLoaderRoute: typeof AppPerceptronIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/logistic-regression/': {
@@ -173,6 +192,7 @@ interface AppRouteChildren {
   AppKMeansIndexRoute: typeof AppKMeansIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
+  AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
 }
 
@@ -182,6 +202,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppKMeansIndexRoute: AppKMeansIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
+  AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
 }
 
