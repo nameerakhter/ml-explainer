@@ -31,6 +31,7 @@ import { Route as AppGradientBoostingIndexRouteImport } from './routes/_app/grad
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
 import { Route as AppDecisionTreesIndexRouteImport } from './routes/_app/decision-trees/index'
 import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
+import { Route as AppBiasVarianceIndexRouteImport } from './routes/_app/bias-variance/index'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -150,9 +151,15 @@ const AppDataAndFeaturesIndexRoute = AppDataAndFeaturesIndexRouteImport.update({
   path: '/data-and-features/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppBiasVarianceIndexRoute = AppBiasVarianceIndexRouteImport.update({
+  id: '/bias-variance/',
+  path: '/bias-variance/',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/bias-variance/': typeof AppBiasVarianceIndexRoute
   '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees/': typeof AppDecisionTreesIndexRoute
   '/glossary/': typeof AppGlossaryIndexRoute
@@ -176,6 +183,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
+  '/bias-variance': typeof AppBiasVarianceIndexRoute
   '/data-and-features': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees': typeof AppDecisionTreesIndexRoute
   '/glossary': typeof AppGlossaryIndexRoute
@@ -201,6 +209,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
+  '/_app/bias-variance/': typeof AppBiasVarianceIndexRoute
   '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/_app/decision-trees/': typeof AppDecisionTreesIndexRoute
   '/_app/glossary/': typeof AppGlossaryIndexRoute
@@ -226,6 +235,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/bias-variance/'
     | '/data-and-features/'
     | '/decision-trees/'
     | '/glossary/'
@@ -249,6 +259,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/bias-variance'
     | '/data-and-features'
     | '/decision-trees'
     | '/glossary'
@@ -273,6 +284,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_app'
     | '/_app/'
+    | '/_app/bias-variance/'
     | '/_app/data-and-features/'
     | '/_app/decision-trees/'
     | '/_app/glossary/'
@@ -455,11 +467,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDataAndFeaturesIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/bias-variance/': {
+      id: '/_app/bias-variance/'
+      path: '/bias-variance'
+      fullPath: '/bias-variance/'
+      preLoaderRoute: typeof AppBiasVarianceIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppBiasVarianceIndexRoute: typeof AppBiasVarianceIndexRoute
   AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
   AppDecisionTreesIndexRoute: typeof AppDecisionTreesIndexRoute
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
@@ -484,6 +504,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppBiasVarianceIndexRoute: AppBiasVarianceIndexRoute,
   AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
   AppDecisionTreesIndexRoute: AppDecisionTreesIndexRoute,
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,
