@@ -128,7 +128,11 @@ function DataAndFeaturesPage() {
           What about a word with more than two choices, like the flavour of the day (vanilla, chocolate, mint)? You
           could write 1, 2, 3 — but then the model thinks mint is “three times” vanilla, which makes no sense.
           Instead, give each flavour its own yes/no column: <em>is vanilla</em>, <em>is chocolate</em>,{' '}
-          <em>is mint</em>. Exactly one of them is 1. This is called <strong>one-hot encoding</strong>.
+          <em>is mint</em>. Exactly one of them is 1. This is called{' '}
+          <KeyTerm definition="Turning a choice from a list into one yes/no column per option. Exactly one column is 1; the rest are 0. Mint becomes [0, 0, 1].">
+            one-hot encoding
+          </KeyTerm>
+          .
         </p>
         <MathReveal>
           <p>
@@ -144,6 +148,25 @@ function DataAndFeaturesPage() {
             <MathFormula>{'n = 12'}</MathFormula>.
           </p>
         </MathReveal>
+        <QuickCheck
+          question="The flavour of the day is chocolate. With the columns is vanilla, is chocolate, is mint, how does the computer see it?"
+          options={[
+            {
+              label: '2',
+              feedback:
+                'That numbers the flavours 1, 2, 3. The model would then treat chocolate as “twice” vanilla, which means nothing.',
+            },
+            {
+              label: '[0, 1, 0]',
+              correct: true,
+              feedback: 'One column per flavour, and only the chocolate column is 1. That is one-hot encoding.',
+            },
+            {
+              label: '[1, 1, 0]',
+              feedback: 'Two columns are 1 here. A day has exactly one flavour, so exactly one column must be 1.',
+            },
+          ]}
+        />
       </ExplainerSection>
 
       <ExplainerSection id="choosing" title="Choosing good features">
