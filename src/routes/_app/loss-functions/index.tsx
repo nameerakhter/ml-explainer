@@ -1,25 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { KeyTerm } from '../-start-here-kit/key-term'
-import { LessonPage } from '../-start-here-kit/lesson-page'
-import { MathReveal } from '../-start-here-kit/math-reveal'
-import { LessonLink } from '../-start-here-kit/prose'
-import { QuickCheck } from '../-start-here-kit/quick-check'
-import { Recap } from '../-start-here-kit/recap'
-
 import LossExplorer from './-components/loss-explorer'
 
-import { ExplainerCallout, ExplainerSection, MathFormula } from '@/components/ml-explainer'
-
-const SECTIONS = [
-  { id: 'question', title: 'A question to start' },
-  { id: 'one-miss', title: 'One day, one miss' },
-  { id: 'one-number', title: 'Many misses, one number' },
-  { id: 'play', title: 'Measure the misses' },
-  { id: 'squared', title: 'Why square the misses?' },
-  { id: 'landscape', title: 'Loss depends on the knobs' },
-  { id: 'recap', title: 'Recap' },
-]
+import {
+  KeyTerm,
+  LessonLayout,
+  LessonLink,
+  LessonSection,
+  MathReveal,
+  Note,
+  QuickCheck,
+  Tex,
+} from '@/components/lesson'
 
 export const Route = createFileRoute('/_app/loss-functions/')({
   head: () => ({ meta: [{ title: 'Measuring mistakes: loss — ML Explainer' }] }),
@@ -28,36 +20,44 @@ export const Route = createFileRoute('/_app/loss-functions/')({
 
 function LossFunctionsPage() {
   return (
-    <LessonPage slug="loss-functions" sections={SECTIONS}>
-      <ExplainerSection id="question" title="A question to start">
+    <LessonLayout
+      slug="loss-functions"
+      recap={[
+        'Compute an error: prediction minus real value.',
+        'Explain why raw errors cannot be averaged, and how MAE and MSE fix that.',
+        'Say why MSE punishes one big miss more than several small ones.',
+        'See training as “find the knob values with the lowest loss”.',
+      ]}
+    >
+      <LessonSection id="question" title="A question to start">
         <p>
           How would you grade a weather forecaster? One wrong forecast proves nothing. You would compare their
           forecasts with what really happened over many days, and boil it down to one score. Lower score, better
           forecaster.
         </p>
         <p>
-          A model needs exactly that. In the <LessonLink to="models-as-functions">last lesson</LessonLink> you
+          A model needs exactly that. In the <LessonLink slug="models-as-functions">last lesson</LessonLink> you
           judged the line by eye. A computer has no eyes. It needs <strong>one number that says how wrong the model
           is</strong>. That number is called the loss.
         </p>
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="one-miss" title="One day, one miss">
+      <LessonSection id="one-miss" title="One day, one miss">
         <p>
           Start with a single day. Your model says that on Wednesday the 26th (25 °C) you will sell 112 cones. You
           really sold 101. The model missed by 11 cones: you carried 11 cones too many.
         </p>
         <p>
           That gap is called the{' '}
-          <KeyTerm definition="The prediction minus the real value, for one example. Positive means the model guessed too high; negative means too low.">
+          <KeyTerm id="error">
             error
           </KeyTerm>{' '}
           (some books say residual). We write it as prediction minus real value: 112 − 101 = +11. A positive error means
           the model guessed too high. A negative error means it guessed too low.
         </p>
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="one-number" title="Many misses, one number">
+      <LessonSection id="one-number" title="Many misses, one number">
         <p>
           You have 12 days, so 12 errors. How do you turn them into one score? The obvious idea — average them — has a
           trap. Say the model is 30 cones too high on one day and 30 too low on another. The average error is 0, as if
@@ -76,35 +76,35 @@ function LossFunctionsPage() {
         </ul>
         <p>
           A recipe like this — a way to turn all the errors into one score — is called a{' '}
-          <KeyTerm definition="A formula that turns a model's errors on the examples into one number. Lower is better. Training tries to make it as small as possible.">
+          <KeyTerm id="loss-function">
             loss function
           </KeyTerm>
           . Its result is the{' '}
-          <KeyTerm definition="The score a loss function gives a model. Lower means the model's predictions are closer to the real answers.">
+          <KeyTerm id="loss">
             loss
           </KeyTerm>
           . Lower loss, better model. A loss of 0 would mean every prediction is exactly right.
         </p>
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="play" title="Measure the misses">
+      <LessonSection id="play" title="Measure the misses">
         <p>
-          Each pink vertical line below is one day’s miss. In MSE mode, each miss also gets a square: its area grows with the
+          Each red vertical line below is one day’s miss. In MSE mode, each miss also gets a square: its area grows with the
           square of the miss, so you can <em>see</em> what MSE adds up. Move the knobs to shrink the squares. Then drag
           a day far away and watch what one big miss does.
         </p>
 
         <LossExplorer />
 
-        <ExplainerCallout variant="note" title="About the squares">
+        <Note title="About the squares">
           <p>
             The squares are drawn in screen space, so each square’s side is the same length as its red miss line. That
             makes area track “miss × miss”. It is a picture of the idea, not a second chart with its own scale.
           </p>
-        </ExplainerCallout>
-      </ExplainerSection>
+        </Note>
+      </LessonSection>
 
-      <ExplainerSection id="squared" title="Why square the misses?">
+      <LessonSection id="squared" title="Why square the misses?">
         <p>
           Squaring has a strong effect: one miss of 40 cones costs 1,600, while four misses of 10 cost only 400 in
           total. MSE hates big misses. That is often what you want. For the cart, being 40 cones short once might mean
@@ -136,26 +136,45 @@ function LossFunctionsPage() {
             },
           ]}
         />
-        <MathReveal>
+        <MathReveal
+          steps={[
+            {
+              tex: '\\text{MAE} = \\frac{1}{n}\\sum_{i=1}^{n} \\lvert \\hat{y}_i - y_i \\rvert',
+              explain: 'MAE: drop the sign of each miss, then average.',
+            },
+            {
+              tex: '\\text{MSE} = \\frac{1}{n}\\sum_{i=1}^{n} (\\hat{y}_i - y_i)^2',
+              explain: 'MSE: square each miss, then average.',
+            },
+            {
+              tex: '\\hat{y}_i = b + w\\,(t_i - 20)',
+              explain: (
+                <>
+                  For our line, the prediction for day <Tex>{'i'}</Tex> comes from the two knobs and that day’s
+                  temperature <Tex>{'t_i'}</Tex>.
+                </>
+              ),
+            },
+            {
+              tex: 'L(w, b) = \\frac{1}{12}\\sum_{i=1}^{12} \\big(b + w\\,(t_i - 20) - y_i\\big)^2',
+              explain: (
+                <>
+                  So the MSE depends on the two knobs. MSE is in “cones squared”, which is hard to picture. Taking its
+                  square root gives the <strong>RMSE</strong>, back in cones. The best line for our 12 days has an MSE
+                  of about 59, so an RMSE of about 7.7 cones.
+                </>
+              ),
+            },
+          ]}
+        >
           <p>
-            With <MathFormula>{'n'}</MathFormula> examples, real values <MathFormula>{'y_i'}</MathFormula> and
-            predictions <MathFormula>{'\\hat{y}_i'}</MathFormula>:
-          </p>
-          <MathFormula block>{'\\text{MAE} = \\frac{1}{n}\\sum_{i=1}^{n} \\lvert \\hat{y}_i - y_i \\rvert \\qquad \\text{MSE} = \\frac{1}{n}\\sum_{i=1}^{n} (\\hat{y}_i - y_i)^2'}</MathFormula>
-          <p>
-            For our line, <MathFormula>{'\\hat{y}_i = b + w\\,(t_i - 20)'}</MathFormula>, so the MSE depends on the two
-            knobs:
-          </p>
-          <MathFormula block>{'L(w, b) = \\frac{1}{12}\\sum_{i=1}^{12} \\big(b + w\\,(t_i - 20) - y_i\\big)^2'}</MathFormula>
-          <p>
-            MSE is in “cones squared”, which is hard to picture. Taking its square root gives the{' '}
-            <strong>RMSE</strong>, back in cones. The best line for our 12 days has an MSE of about 59, so an RMSE of
-            about 7.7 cones.
+            With <Tex>{'n'}</Tex> examples, real values <Tex>{'y_i'}</Tex> and predictions{' '}
+            <Tex>{'\\hat{y}_i'}</Tex>, both scores turn the misses into one average.
           </p>
         </MathReveal>
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="landscape" title="Loss depends on the knobs">
+      <LessonSection id="landscape" title="Loss depends on the knobs">
         <p>
           Look at the small chart under the widget again. For every value of <span className="font-mono">w</span>,
           there is a loss. Together they make a curve shaped like a valley. Your model is the dot on that curve.
@@ -183,19 +202,7 @@ function LossFunctionsPage() {
             },
           ]}
         />
-      </ExplainerSection>
-
-      <ExplainerSection id="recap" title="Recap">
-        <Recap
-          items={[
-            'Compute an error: prediction minus real value.',
-            'Explain why raw errors cannot be averaged, and how MAE and MSE fix that.',
-            'Say why MSE punishes one big miss more than several small ones.',
-            'See training as “find the knob values with the lowest loss”.',
-          ]}
-          next="slopes-and-derivatives"
-        />
-      </ExplainerSection>
-    </LessonPage>
+      </LessonSection>
+    </LessonLayout>
   )
 }
