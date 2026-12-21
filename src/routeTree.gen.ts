@@ -19,6 +19,7 @@ import { Route as AppLossFunctionsIndexRouteImport } from './routes/_app/loss-fu
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppGradientDescentIndexRouteImport } from './routes/_app/gradient-descent/index'
+import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
 import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
 
 const AppRoute = AppRouteImport.update({
@@ -75,6 +76,11 @@ const AppGradientDescentIndexRoute = AppGradientDescentIndexRouteImport.update({
   path: '/gradient-descent/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppGlossaryIndexRoute = AppGlossaryIndexRouteImport.update({
+  id: '/glossary/',
+  path: '/glossary/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDataAndFeaturesIndexRoute = AppDataAndFeaturesIndexRouteImport.update({
   id: '/data-and-features/',
   path: '/data-and-features/',
@@ -84,6 +90,7 @@ const AppDataAndFeaturesIndexRoute = AppDataAndFeaturesIndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
+  '/glossary/': typeof AppGlossaryIndexRoute
   '/gradient-descent/': typeof AppGradientDescentIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
@@ -96,6 +103,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/data-and-features': typeof AppDataAndFeaturesIndexRoute
+  '/glossary': typeof AppGlossaryIndexRoute
   '/gradient-descent': typeof AppGradientDescentIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
@@ -110,6 +118,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
+  '/_app/glossary/': typeof AppGlossaryIndexRoute
   '/_app/gradient-descent/': typeof AppGradientDescentIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/data-and-features/'
+    | '/glossary/'
     | '/gradient-descent/'
     | '/linear-regression/'
     | '/logistic-regression/'
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/data-and-features'
+    | '/glossary'
     | '/gradient-descent'
     | '/linear-regression'
     | '/logistic-regression'
@@ -149,6 +160,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_app/'
     | '/_app/data-and-features/'
+    | '/_app/glossary/'
     | '/_app/gradient-descent/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
@@ -235,6 +247,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGradientDescentIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/glossary/': {
+      id: '/_app/glossary/'
+      path: '/glossary'
+      fullPath: '/glossary/'
+      preLoaderRoute: typeof AppGlossaryIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/data-and-features/': {
       id: '/_app/data-and-features/'
       path: '/data-and-features'
@@ -248,6 +267,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
+  AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
   AppGradientDescentIndexRoute: typeof AppGradientDescentIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
@@ -261,6 +281,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
+  AppGlossaryIndexRoute: AppGlossaryIndexRoute,
   AppGradientDescentIndexRoute: AppGradientDescentIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
