@@ -1,9 +1,10 @@
 import { useState } from 'react'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout } from '@/components/lesson'
+import { ParamSlider, Plot } from '@/components/viz'
 import { type ActivationName } from '@/lib/ml/activations'
 import { chainGradients } from '@/lib/ml/gradient-flow'
-import { Legend, ParamSlider, Readout, Segmented, TryThis } from '@/routes/_app/perceptron/-components/kit'
+import { Segmented, TryThis } from '@/routes/_app/perceptron/-components/kit'
 
 type ChainActivation = Extract<ActivationName, 'sigmoid' | 'tanh' | 'relu'>
 
@@ -13,24 +14,17 @@ const OPTIONS: { value: ChainActivation; label: string }[] = [
   { value: 'relu', label: 'ReLU' },
 ]
 
-const WIDTH = 520
-const HEIGHT = 220
-const LEFT = 44
-const BOTTOM = 30
+/** The chart shows 10^MIN_EXP … 10^0. Smaller gradients are drawn as a thin bar at the floor. */
 const MIN_EXP = -10
 
-/** Figure 3: how much of the learning signal reaches each layer of a deep chain. */
+/** How much of the learning signal reaches each layer of a deep chain. */
 export default function VanishingTeaser() {
   const [activation, setActivation] = useState<ChainActivation>('sigmoid')
   const [depth, setDepth] = useState(4)
   const { relativeGradient } = chainGradients(activation, depth)
   const first = relativeGradient[0]
 
-  const barWidth = (WIDTH - LEFT - 10) / depth
-  const yOf = (v: number) => {
-    const exp = Math.max(MIN_EXP, Math.log10(Math.max(v, 1e-12)))
-    return 10 + ((0 - exp) / (0 - MIN_EXP)) * (HEIGHT - BOTTOM - 10)
-  }
+  const exponent = (v: number) => Math.max(MIN_EXP, Math.log10(Math.max(v, 1e-12)))
 
   const ratioText =
     first >= 0.999
@@ -40,48 +34,41 @@ export default function VanishingTeaser() {
         : `about ${(1 / first).toLocaleString('en-US', { maximumSignificantDigits: 2 })} times smaller than`
 
   return (
-    <InteractivePanel
-      title="Figure 3 · How much learning signal reaches the first layer?"
-      description="A chain of one-neuron layers, every weight 1. Bars show the gradient at each layer, compared with the last layer. The scale is logarithmic: each grid line is 10 times smaller."
-    >
-      <div className="grid gap-5">
-        <Legend items={[{ label: 'gradient reaching this layer (last layer = 1)', swatch: <rect x="3" y="2" width="10" height="12" fill="var(--ml-accent)" /> }]} />
-        <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label={`Gradient per layer. The first layer receives ${first.toExponential(1)} of the last layer's gradient.`} className="h-auto w-full">
-          {[0, -2, -4, -6, -8, -10].map((exp) => (
-            <g key={exp}>
-              <line x1={LEFT} x2={WIDTH - 10} y1={yOf(10 ** exp)} y2={yOf(10 ** exp)} stroke="var(--ml-grid)" strokeOpacity={0.6} />
-              <text x={LEFT - 6} y={yOf(10 ** exp) + 3} textAnchor="end" className="fill-muted-foreground text-[12px]">
-                {exp === 0 ? '1' : `1e${exp}`}
-              </text>
-            </g>
-          ))}
-          {relativeGradient.map((g, k) => (
-            <rect
-              key={k}
-              x={LEFT + k * barWidth + barWidth * 0.15}
-              y={yOf(g)}
-              width={barWidth * 0.7}
-              height={Math.max(1, HEIGHT - BOTTOM - yOf(g))}
-              fill="var(--ml-accent)"
-            />
-          ))}
-          <text x={LEFT} y={HEIGHT - 8} className="fill-muted-foreground text-[12px]">
-            ← first layer (input side)
-          </text>
-          <text x={WIDTH - 10} y={HEIGHT - 8} textAnchor="end" className="fill-muted-foreground text-[12px]">
-            last layer (output side) →
-          </text>
-        </svg>
+    <Playground
+      title="How much learning signal reaches the first layer?"
+      description="A chain of one-neuron layers, every weight 1. Bars show the gradient at each layer, compared with the last layer. The scale is logarithmic: each grid line is 100 times smaller."
+      onReset={() => {
+        setActivation('sigmoid')
+        setDepth(4)
+      }}
+      legend={[{ label: 'gradient reaching this layer (last layer = 1)', color: 'var(--viz-gradient)', shape: 'square' }]}
+      readout={
         <Readout>
-          With {depth} {OPTIONS.find((o) => o.value === activation)?.label} layers, the first layer gets a gradient{' '}
-          <strong>{ratioText}</strong> the last layer’s ({first.toExponential(1)}).
-          {first < 1e-4 ? ' Its weights will barely move, so the first layers learn very slowly.' : ''}
-          {activation === 'relu' ? ' ReLU’s slope is exactly 1 for positive inputs, so the signal passes through unchanged.' : ''}
+          <p>
+            With {depth} {OPTIONS.find((o) => o.value === activation)?.label} layers, the first layer gets a gradient{' '}
+            <strong>{ratioText}</strong> the last layer’s ({first.toExponential(1)}).
+            {first < 1e-4 ? ' Its weights will barely move, so the first layers learn very slowly.' : ''}
+            {activation === 'relu' ? ' ReLU’s slope is exactly 1 for positive inputs, so the signal passes through unchanged.' : ''}
+          </p>
         </Readout>
-        <div className="grid gap-4 sm:grid-cols-2">
+      }
+      controls={
+        <>
           <Segmented label="Activation in every layer" value={activation} options={OPTIONS} onChange={setActivation} />
-          <ParamSlider label="Number of layers" value={depth} min={2} max={20} step={1} format={(v) => v.toFixed(0)} onChange={setDepth} />
-        </div>
+          <ParamSlider
+            label="Number of layers"
+            value={depth}
+            min={2}
+            max={20}
+            step={1}
+            description="How many layers the signal travels back through."
+            format={(v) => v.toFixed(0)}
+            valueText={(v) => `${v.toFixed(0)} layers`}
+            onChange={setDepth}
+          />
+        </>
+      }
+      footer={
         <TryThis
           goals={[
             {
@@ -96,7 +83,35 @@ export default function VanishingTeaser() {
             },
           ]}
         />
-      </div>
-    </InteractivePanel>
+      }
+    >
+      <Plot
+        xDomain={[0.5, depth + 0.5]}
+        yDomain={[MIN_EXP, 0.4]}
+        xLabel="layer (1 = input side, last = output side)"
+        yLabel="gradient (log scale)"
+        yTicks={5}
+        xTickFormat={(v) => (Number.isInteger(v) ? String(v) : '')}
+        yTickFormat={(v) => (v === 0 ? '1' : `1e${v}`)}
+        label={`Gradient per layer. The first layer receives ${first.toExponential(1)} of the last layer's gradient.`}
+        aspectRatio={2}
+      >
+        {({ x, y }) =>
+          relativeGradient.map((g, k) => {
+            const top = y(exponent(g))
+            return (
+              <rect
+                key={k}
+                x={x(k + 1 - 0.35)}
+                y={top}
+                width={x(k + 1 + 0.35) - x(k + 1 - 0.35)}
+                height={Math.max(1, y(MIN_EXP) - top)}
+                fill="var(--viz-gradient)"
+              />
+            )
+          })
+        }
+      </Plot>
+    </Playground>
   )
 }

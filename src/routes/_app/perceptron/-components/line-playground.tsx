@@ -1,12 +1,11 @@
-import { Legend, Readout, SWATCH } from './kit'
 import KnobSliders from './knob-sliders'
 import PerceptronPlot from './perceptron-plot'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout } from '@/components/lesson'
 import type { LabeledPoint } from '@/lib/ml/datasets/types'
 import { countMistakes, type PerceptronParams } from '@/lib/ml/perceptron'
 
-type LinePlaygroundProps = React.PropsWithChildren<{
+type LinePlaygroundProps = {
   title: string
   description: string
   data: LabeledPoint[]
@@ -17,7 +16,11 @@ type LinePlaygroundProps = React.PropsWithChildren<{
   names: [string, string]
   classNames: [string, string]
   showArrow?: boolean
-}>
+  /** Extra controls after the three knob sliders. */
+  extraControls?: React.ReactNode
+  /** `TryThis` goals. */
+  footer?: React.ReactNode
+}
 
 /** Turn the three knobs and watch the neuron's line move over the data. */
 export default function LinePlayground({
@@ -31,48 +34,54 @@ export default function LinePlayground({
   names,
   classNames,
   showArrow,
-  children,
+  extraControls,
+  footer,
 }: LinePlaygroundProps) {
   const mistakes = countMistakes(params, data)
   const lineVisible = Math.hypot(params.w1, params.w2) > 1e-6
 
   return (
-    <InteractivePanel title={title} description={description}>
-      <div className="grid gap-5">
-        <Legend
-          items={[
-            { label: classNames[0], swatch: SWATCH.class0 },
-            { label: classNames[1], swatch: SWATCH.class1 },
-            { label: 'the neuron’s line (sum = 0)', swatch: SWATCH.line('var(--ml-decision-boundary)') },
-            { label: `side it calls “${classNames[1]}”`, swatch: SWATCH.area('var(--ml-class-1)', 0.3) },
-            {
-              label: 'wrong side',
-              swatch: <circle cx="8" cy="8" r="6" fill="none" stroke="var(--foreground)" strokeWidth={1.5} strokeDasharray="2 2" />,
-            },
-          ]}
-        />
-        <div className="mx-auto w-full max-w-md">
-          <PerceptronPlot
-            data={data}
-            params={params}
-            xDomain={xDomain}
-            yDomain={yDomain}
-            xLabel={`${names[0]} (x₁)`}
-            yLabel={`${names[1]} (x₂)`}
-            ariaLabel={`Scatter plot of ${data.length} points with the neuron's boundary line. ${mistakes} on the wrong side.`}
-            showArrow={showArrow}
-          />
-        </div>
+    <Playground
+      title={title}
+      description={description}
+      legend={[
+        { label: classNames[0], color: 'var(--viz-class-a)', shape: 'circle' },
+        { label: classNames[1], color: 'var(--viz-class-b)', shape: 'triangle' },
+        { label: 'the neuron’s line (sum = 0)', color: 'var(--viz-model)', shape: 'line' },
+        { label: `side it calls “${classNames[1]}”`, color: 'var(--viz-class-b)', shape: 'area' },
+        { label: 'wrong side', color: 'var(--foreground)', shape: 'ring' },
+      ]}
+      readout={
         <Readout>
-          {!lineVisible
-            ? 'Both weights are 0, so the neuron ignores the inputs. There is no line: the bias alone decides, and every point gets the same answer.'
-            : mistakes === 0
-              ? `Every one of the ${data.length} points is on the correct side. The line separates the two groups.`
-              : `${data.length - mistakes} of ${data.length} points are on the correct side. ${mistakes} ${mistakes === 1 ? 'is' : 'are'} on the wrong side (dashed rings).`}
+          <p>
+            {!lineVisible
+              ? 'Both weights are 0, so the neuron ignores the inputs. There is no line: the bias alone decides, and every point gets the same answer.'
+              : mistakes === 0
+                ? `Every one of the ${data.length} points is on the correct side. The line separates the two groups.`
+                : `${data.length - mistakes} of ${data.length} points are on the correct side. ${mistakes} ${mistakes === 1 ? 'is' : 'are'} on the wrong side (dashed rings).`}
+          </p>
         </Readout>
-        <KnobSliders params={params} onChange={onChange} names={names} />
-        {children}
+      }
+      controls={
+        <>
+          <KnobSliders params={params} onChange={onChange} names={names} />
+          {extraControls}
+        </>
+      }
+      footer={footer}
+    >
+      <div className="mx-auto w-full max-w-md">
+        <PerceptronPlot
+          data={data}
+          params={params}
+          xDomain={xDomain}
+          yDomain={yDomain}
+          xLabel={`${names[0]} (x₁)`}
+          yLabel={`${names[1]} (x₂)`}
+          label={`Scatter plot of ${data.length} points with the neuron's boundary line. ${mistakes} on the wrong side.`}
+          showArrow={showArrow}
+        />
       </div>
-    </InteractivePanel>
+    </Playground>
   )
 }
