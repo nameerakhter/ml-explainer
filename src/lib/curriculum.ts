@@ -305,7 +305,7 @@ export const CURRICULUM: Track[] = [
         title: 'Backpropagation & the chain rule',
         question: 'How does blame flow backwards through a network?',
         minutes: 20,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['multilayer-perceptron', 'gradient-descent'],
       },
       {

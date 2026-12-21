@@ -16,6 +16,7 @@ import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron
 import { Route as AppMultilayerPerceptronIndexRouteImport } from './routes/_app/multilayer-perceptron/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
+import { Route as AppBackpropagationIndexRouteImport } from './routes/_app/backpropagation/index'
 import { Route as AppActivationFunctionsIndexRouteImport } from './routes/_app/activation-functions/index'
 
 const AppRoute = AppRouteImport.update({
@@ -56,6 +57,11 @@ const AppLinearRegressionIndexRoute =
     path: '/linear-regression/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppBackpropagationIndexRoute = AppBackpropagationIndexRouteImport.update({
+  id: '/backpropagation/',
+  path: '/backpropagation/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppActivationFunctionsIndexRoute =
   AppActivationFunctionsIndexRouteImport.update({
     id: '/activation-functions/',
@@ -66,6 +72,7 @@ const AppActivationFunctionsIndexRoute =
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/activation-functions/': typeof AppActivationFunctionsIndexRoute
+  '/backpropagation/': typeof AppBackpropagationIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/multilayer-perceptron/': typeof AppMultilayerPerceptronIndexRoute
@@ -75,6 +82,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/activation-functions': typeof AppActivationFunctionsIndexRoute
+  '/backpropagation': typeof AppBackpropagationIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
   '/multilayer-perceptron': typeof AppMultilayerPerceptronIndexRoute
@@ -86,6 +94,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/activation-functions/': typeof AppActivationFunctionsIndexRoute
+  '/_app/backpropagation/': typeof AppBackpropagationIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/_app/multilayer-perceptron/': typeof AppMultilayerPerceptronIndexRoute
@@ -97,6 +106,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/activation-functions/'
+    | '/backpropagation/'
     | '/linear-regression/'
     | '/logistic-regression/'
     | '/multilayer-perceptron/'
@@ -106,6 +116,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/activation-functions'
+    | '/backpropagation'
     | '/linear-regression'
     | '/logistic-regression'
     | '/multilayer-perceptron'
@@ -116,6 +127,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_app/'
     | '/_app/activation-functions/'
+    | '/_app/backpropagation/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
     | '/_app/multilayer-perceptron/'
@@ -178,6 +190,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLinearRegressionIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/backpropagation/': {
+      id: '/_app/backpropagation/'
+      path: '/backpropagation'
+      fullPath: '/backpropagation/'
+      preLoaderRoute: typeof AppBackpropagationIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/activation-functions/': {
       id: '/_app/activation-functions/'
       path: '/activation-functions'
@@ -191,6 +210,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppActivationFunctionsIndexRoute: typeof AppActivationFunctionsIndexRoute
+  AppBackpropagationIndexRoute: typeof AppBackpropagationIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
   AppMultilayerPerceptronIndexRoute: typeof AppMultilayerPerceptronIndexRoute
@@ -201,6 +221,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppActivationFunctionsIndexRoute: AppActivationFunctionsIndexRoute,
+  AppBackpropagationIndexRoute: AppBackpropagationIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
   AppMultilayerPerceptronIndexRoute: AppMultilayerPerceptronIndexRoute,
