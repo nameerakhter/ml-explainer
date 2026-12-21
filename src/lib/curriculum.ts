@@ -313,7 +313,7 @@ export const CURRICULUM: Track[] = [
         title: 'Momentum, RMSProp & Adam',
         question: 'Can we roll downhill smarter?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['stochastic-gradient-descent'],
       },
       {

@@ -16,6 +16,7 @@ import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app
 import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
+import { Route as AppOptimizersIndexRouteImport } from './routes/_app/optimizers/index'
 import { Route as AppMultilayerPerceptronIndexRouteImport } from './routes/_app/multilayer-perceptron/index'
 import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/models-as-functions/index'
 import { Route as AppLossFunctionsIndexRouteImport } from './routes/_app/loss-functions/index'
@@ -63,6 +64,11 @@ const AppPolynomialRegressionIndexRoute =
 const AppPerceptronIndexRoute = AppPerceptronIndexRouteImport.update({
   id: '/perceptron/',
   path: '/perceptron/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppOptimizersIndexRoute = AppOptimizersIndexRouteImport.update({
+  id: '/optimizers/',
+  path: '/optimizers/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppMultilayerPerceptronIndexRoute =
@@ -140,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/loss-functions/': typeof AppLossFunctionsIndexRoute
   '/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/multilayer-perceptron/': typeof AppMultilayerPerceptronIndexRoute
+  '/optimizers/': typeof AppOptimizersIndexRoute
   '/perceptron/': typeof AppPerceptronIndexRoute
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/loss-functions': typeof AppLossFunctionsIndexRoute
   '/models-as-functions': typeof AppModelsAsFunctionsIndexRoute
   '/multilayer-perceptron': typeof AppMultilayerPerceptronIndexRoute
+  '/optimizers': typeof AppOptimizersIndexRoute
   '/perceptron': typeof AppPerceptronIndexRoute
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
@@ -180,6 +188,7 @@ export interface FileRoutesById {
   '/_app/loss-functions/': typeof AppLossFunctionsIndexRoute
   '/_app/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/_app/multilayer-perceptron/': typeof AppMultilayerPerceptronIndexRoute
+  '/_app/optimizers/': typeof AppOptimizersIndexRoute
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
@@ -201,6 +210,7 @@ export interface FileRouteTypes {
     | '/loss-functions/'
     | '/models-as-functions/'
     | '/multilayer-perceptron/'
+    | '/optimizers/'
     | '/perceptron/'
     | '/polynomial-regression/'
     | '/slopes-and-derivatives/'
@@ -220,6 +230,7 @@ export interface FileRouteTypes {
     | '/loss-functions'
     | '/models-as-functions'
     | '/multilayer-perceptron'
+    | '/optimizers'
     | '/perceptron'
     | '/polynomial-regression'
     | '/slopes-and-derivatives'
@@ -240,6 +251,7 @@ export interface FileRouteTypes {
     | '/_app/loss-functions/'
     | '/_app/models-as-functions/'
     | '/_app/multilayer-perceptron/'
+    | '/_app/optimizers/'
     | '/_app/perceptron/'
     | '/_app/polynomial-regression/'
     | '/_app/slopes-and-derivatives/'
@@ -300,6 +312,13 @@ declare module '@tanstack/react-router' {
       path: '/perceptron'
       fullPath: '/perceptron/'
       preLoaderRoute: typeof AppPerceptronIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/optimizers/': {
+      id: '/_app/optimizers/'
+      path: '/optimizers'
+      fullPath: '/optimizers/'
+      preLoaderRoute: typeof AppOptimizersIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/multilayer-perceptron/': {
@@ -395,6 +414,7 @@ interface AppRouteChildren {
   AppLossFunctionsIndexRoute: typeof AppLossFunctionsIndexRoute
   AppModelsAsFunctionsIndexRoute: typeof AppModelsAsFunctionsIndexRoute
   AppMultilayerPerceptronIndexRoute: typeof AppMultilayerPerceptronIndexRoute
+  AppOptimizersIndexRoute: typeof AppOptimizersIndexRoute
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
@@ -415,6 +435,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppLossFunctionsIndexRoute: AppLossFunctionsIndexRoute,
   AppModelsAsFunctionsIndexRoute: AppModelsAsFunctionsIndexRoute,
   AppMultilayerPerceptronIndexRoute: AppMultilayerPerceptronIndexRoute,
+  AppOptimizersIndexRoute: AppOptimizersIndexRoute,
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppSlopesAndDerivativesIndexRoute: AppSlopesAndDerivativesIndexRoute,
