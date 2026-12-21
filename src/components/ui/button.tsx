@@ -121,7 +121,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         ) : (
           iconPosition === 'left' && iconElement
         )}
-        {children ? <span>{children}</span> : null}
+        {children ? <span className="contents">{children}</span> : null}
         {iconPosition === 'right' && iconElement}
       </BaseButton>
     )
