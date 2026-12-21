@@ -191,8 +191,8 @@ function DataAndFeaturesPage() {
         </ol>
         <Note title="One feature at a time can hide things">
           <p>
-            In the chart, weekend showed almost no pattern on its own. But our hidden recipe for these numbers adds
-            about 12 cones on weekends! The effect is hidden because temperature moves sales much more. A model that
+            In the chart, weekend showed only a weak pattern on its own. But our hidden recipe for these numbers adds
+            about 12 cones on weekends! The effect looks small because temperature moves sales much more. A model that
             uses several features together can untangle this. Looking at one feature at a time is a good start, not
             the full story.
           </p>
