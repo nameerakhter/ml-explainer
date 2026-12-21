@@ -1,6 +1,6 @@
 import * as d3 from 'd3'
 import { Plus, RotateCcw } from 'lucide-react'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 
 import { Axes } from '../../-start-here-kit/axes'
 import { VIZ } from '../../-start-here-kit/colors'
@@ -61,9 +61,10 @@ export default function RulesVsLearning() {
     `V${y(rule.high)}`,
     `H${x(t1)}`,
   ].join('')
-  const clampCones = (c: number) => Math.max(CONES_DOMAIN[0], Math.min(CONES_DOMAIN[1], c))
-  const learnedY0 = clampCones(predictLine(t0, learned.w, learned.b, REFERENCE_TEMPERATURE))
-  const learnedY1 = clampCones(predictLine(t1, learned.w, learned.b, REFERENCE_TEMPERATURE))
+  const learnedY0 = predictLine(t0, learned.w, learned.b, REFERENCE_TEMPERATURE)
+  const learnedY1 = predictLine(t1, learned.w, learned.b, REFERENCE_TEMPERATURE)
+  // Clip the learned line to the plot area. Clamping each endpoint would bend its slope.
+  const clipId = useId()
 
   const addDay = (day: XY) => setAdded((days) => [...days, day])
 
@@ -108,6 +109,16 @@ export default function RulesVsLearning() {
             className="block max-w-full cursor-crosshair touch-manipulation"
             onClick={handleChartClick}
           >
+            <defs>
+              <clipPath id={clipId}>
+                <rect
+                  x={MARGIN.left}
+                  y={MARGIN.top}
+                  width={Math.max(0, width - MARGIN.left - MARGIN.right)}
+                  height={HEIGHT - MARGIN.top - MARGIN.bottom}
+                />
+              </clipPath>
+            </defs>
             <Axes x={x} y={y} xLabel="Temperature (°C)" yLabel="Cones sold" />
             <path d={rulePath} fill="none" stroke={VIZ.gradient} strokeWidth={2.5} strokeDasharray="6 4" />
             {revealed ? (
@@ -119,6 +130,7 @@ export default function RulesVsLearning() {
                 stroke={VIZ.model}
                 strokeWidth={3}
                 strokeLinecap="round"
+                clipPath={`url(#${clipId})`}
               />
             ) : null}
             {ICE_CREAM_POINTS.map((p, i) => (

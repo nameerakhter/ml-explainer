@@ -57,19 +57,21 @@ export function QuickCheck({ question, options, className, style }: QuickCheckPr
           )
         })}
       </div>
-      {pickedOption ? (
-        <div aria-live="polite" className="mt-3 flex items-start gap-2 text-sm/relaxed">
-          {pickedOption.correct ? (
-            <CheckCircle2 aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
-          ) : (
-            <XCircle aria-hidden className="text-destructive mt-0.5 size-4 shrink-0" />
-          )}
-          <div>
-            <span className="font-semibold">{pickedOption.correct ? 'Yes. ' : 'Not quite. '}</span>
-            {pickedOption.feedback}
+      <div aria-live="polite" className="mt-3 text-sm/relaxed empty:mt-0">
+        {pickedOption ? (
+          <div className="flex items-start gap-2">
+            {pickedOption.correct ? (
+              <CheckCircle2 aria-hidden className="text-primary mt-0.5 size-4 shrink-0" />
+            ) : (
+              <XCircle aria-hidden className="text-destructive mt-0.5 size-4 shrink-0" />
+            )}
+            <div>
+              <span className="font-semibold">{pickedOption.correct ? 'Yes. ' : 'Not quite. '}</span>
+              {pickedOption.feedback}
+            </div>
           </div>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
     </div>
   )
 }
