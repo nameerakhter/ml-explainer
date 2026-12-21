@@ -32,6 +32,7 @@ import { Route as AppGradientBoostingIndexRouteImport } from './routes/_app/grad
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
 import { Route as AppDecisionTreesIndexRouteImport } from './routes/_app/decision-trees/index'
 import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
+import { Route as AppCrossValidationIndexRouteImport } from './routes/_app/cross-validation/index'
 import { Route as AppBiasVarianceIndexRouteImport } from './routes/_app/bias-variance/index'
 
 const AppRoute = AppRouteImport.update({
@@ -157,6 +158,11 @@ const AppDataAndFeaturesIndexRoute = AppDataAndFeaturesIndexRouteImport.update({
   path: '/data-and-features/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCrossValidationIndexRoute = AppCrossValidationIndexRouteImport.update({
+  id: '/cross-validation/',
+  path: '/cross-validation/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppBiasVarianceIndexRoute = AppBiasVarianceIndexRouteImport.update({
   id: '/bias-variance/',
   path: '/bias-variance/',
@@ -166,6 +172,7 @@ const AppBiasVarianceIndexRoute = AppBiasVarianceIndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/bias-variance/': typeof AppBiasVarianceIndexRoute
+  '/cross-validation/': typeof AppCrossValidationIndexRoute
   '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees/': typeof AppDecisionTreesIndexRoute
   '/glossary/': typeof AppGlossaryIndexRoute
@@ -191,6 +198,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/bias-variance': typeof AppBiasVarianceIndexRoute
+  '/cross-validation': typeof AppCrossValidationIndexRoute
   '/data-and-features': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees': typeof AppDecisionTreesIndexRoute
   '/glossary': typeof AppGlossaryIndexRoute
@@ -218,6 +226,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/bias-variance/': typeof AppBiasVarianceIndexRoute
+  '/_app/cross-validation/': typeof AppCrossValidationIndexRoute
   '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/_app/decision-trees/': typeof AppDecisionTreesIndexRoute
   '/_app/glossary/': typeof AppGlossaryIndexRoute
@@ -245,6 +254,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bias-variance/'
+    | '/cross-validation/'
     | '/data-and-features/'
     | '/decision-trees/'
     | '/glossary/'
@@ -270,6 +280,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/bias-variance'
+    | '/cross-validation'
     | '/data-and-features'
     | '/decision-trees'
     | '/glossary'
@@ -296,6 +307,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_app/'
     | '/_app/bias-variance/'
+    | '/_app/cross-validation/'
     | '/_app/data-and-features/'
     | '/_app/decision-trees/'
     | '/_app/glossary/'
@@ -486,6 +498,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDataAndFeaturesIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/cross-validation/': {
+      id: '/_app/cross-validation/'
+      path: '/cross-validation'
+      fullPath: '/cross-validation/'
+      preLoaderRoute: typeof AppCrossValidationIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/bias-variance/': {
       id: '/_app/bias-variance/'
       path: '/bias-variance'
@@ -499,6 +518,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppBiasVarianceIndexRoute: typeof AppBiasVarianceIndexRoute
+  AppCrossValidationIndexRoute: typeof AppCrossValidationIndexRoute
   AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
   AppDecisionTreesIndexRoute: typeof AppDecisionTreesIndexRoute
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
@@ -525,6 +545,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppBiasVarianceIndexRoute: AppBiasVarianceIndexRoute,
+  AppCrossValidationIndexRoute: AppCrossValidationIndexRoute,
   AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
   AppDecisionTreesIndexRoute: AppDecisionTreesIndexRoute,
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,

@@ -216,7 +216,7 @@ export const CURRICULUM: Track[] = [
         title: 'Cross-validation',
         question: 'How do we get a fair grade from little data?',
         minutes: 10,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['train-test-split'],
       },
       {
