@@ -111,7 +111,7 @@ export const CURRICULUM: Track[] = [
         title: 'Curves & feature engineering',
         question: 'What if the data is not a straight line?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['linear-regression'],
       },
       {
@@ -127,7 +127,7 @@ export const CURRICULUM: Track[] = [
         title: 'k-nearest neighbors',
         question: 'Can we predict by asking similar examples?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['data-and-features'],
       },
       {
@@ -143,7 +143,7 @@ export const CURRICULUM: Track[] = [
         title: 'Decision trees',
         question: 'Can a model play 20 questions?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['data-and-features'],
       },
       {
