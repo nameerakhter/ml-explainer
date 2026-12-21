@@ -1,23 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { KeyTerm } from '../-start-here-kit/key-term'
-import { LessonPage } from '../-start-here-kit/lesson-page'
-import { MathReveal } from '../-start-here-kit/math-reveal'
-import { LessonLink } from '../-start-here-kit/prose'
-import { QuickCheck } from '../-start-here-kit/quick-check'
-import { Recap } from '../-start-here-kit/recap'
-
 import DataExplorer from './-components/data-explorer'
 
-import { ExplainerCallout, ExplainerSection, MathFormula } from '@/components/ml-explainer'
-
-const SECTIONS = [
-  { id: 'question', title: 'A question to start' },
-  { id: 'notebook', title: 'Your notebook is a dataset' },
-  { id: 'numbers', title: 'Everything becomes a number' },
-  { id: 'choosing', title: 'Choosing good features' },
-  { id: 'recap', title: 'Recap' },
-]
+import {
+  Analogy,
+  KeyTerm,
+  LessonLayout,
+  LessonLink,
+  LessonSection,
+  MathReveal,
+  Note,
+  QuickCheck,
+  Tex,
+} from '@/components/lesson'
 
 export const Route = createFileRoute('/_app/data-and-features/')({
   head: () => ({ meta: [{ title: 'Data, features & labels — ML Explainer' }] }),
@@ -26,8 +21,16 @@ export const Route = createFileRoute('/_app/data-and-features/')({
 
 function DataAndFeaturesPage() {
   return (
-    <LessonPage slug="data-and-features" sections={SECTIONS}>
-      <ExplainerSection id="question" title="A question to start">
+    <LessonLayout
+      slug="data-and-features"
+      recap={[
+        'Read a dataset: rows are examples, input columns are features, and the answer column is the label.',
+        'Turn yes/no answers into 1 and 0, and categories into one-hot columns.',
+        'See one example as a feature vector, like [22, 9, 0, 1] → 105.',
+        'Judge a feature: does it carry information, and will you know it in time?',
+      ]}
+    >
+      <LessonSection id="question" title="A question to start">
         <p>
           A music app suggests a song you end up loving. It never “hears” the song the way you do. What it sees is
           numbers: how fast the song is, how loud, how long, how often people skip it, how often people like you play
@@ -36,19 +39,16 @@ function DataAndFeaturesPage() {
         <p>
           A computer can only learn from numbers. So before any learning happens, someone has to turn the world into
           a table of numbers. This lesson shows how — with the notes from our{' '}
-          <LessonLink to="what-is-ml">ice-cream cart</LessonLink>.
+          <LessonLink slug="what-is-ml">ice-cream cart</LessonLink>.
         </p>
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="notebook" title="Your notebook is a dataset">
+      <LessonSection id="notebook" title="Your notebook is a dataset">
         <p>
           You did not only write down the temperature. Your notebook has a few more things for each day: hours of
           sunshine, whether it rained, whether it was a weekend, and the cones you sold. Written as a table, that
           notebook is a{' '}
-          <KeyTerm definition="A table of examples. Each row is one example; each column is one measured thing.">
-            dataset
-          </KeyTerm>
-          .
+          <KeyTerm id="dataset">dataset</KeyTerm>.
         </p>
         <ul className="list-disc space-y-3 pl-6">
           <li>
@@ -56,17 +56,11 @@ function DataAndFeaturesPage() {
           </li>
           <li>
             Each column you use as an input is a{' '}
-            <KeyTerm definition="One measurable input the model can use, like temperature or 'is it raining'. Also called an input variable.">
-              feature
-            </KeyTerm>
-            : temperature, sunshine, rain, weekend.
+            <KeyTerm id="feature">feature</KeyTerm>: temperature, sunshine, rain, weekend.
           </li>
           <li>
             The column you want to predict is the{' '}
-            <KeyTerm definition="The answer the model should learn to predict. Here: cones sold. Also called the target.">
-              label
-            </KeyTerm>
-            : cones sold. It is the “right answer” for each example.
+            <KeyTerm id="label">label</KeyTerm>: cones sold. It is the “right answer” for each example.
           </li>
         </ul>
         <p>
@@ -99,9 +93,9 @@ function DataAndFeaturesPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="numbers" title="Everything becomes a number">
+      <LessonSection id="numbers" title="Everything becomes a number">
         <p>
           Temperature and sunshine are numbers already. “Did it rain?” is a yes-or-no answer. The usual trick: write{' '}
           <strong>1 for yes and 0 for no</strong>. Now rain is a number too, and the chart above can put it on an
@@ -112,40 +106,49 @@ function DataAndFeaturesPage() {
           numbers for the features, and one number for the label. For Saturday the 1st that is{' '}
           <span className="font-mono">[22, 9, 0, 1]</span> → <span className="font-mono">105</span>. That list of
           numbers is called a{' '}
-          <KeyTerm definition="The list of feature values for one example, in a fixed order. For one day: [temperature, sunshine, rain, weekend].">
-            feature vector
-          </KeyTerm>
-          .
+          <KeyTerm id="feature-vector">feature vector</KeyTerm>.
         </p>
-        <ExplainerCallout variant="analogy" title="A form with fixed boxes">
+        <Analogy title="A form with fixed boxes">
           <p>
             Think of a paper form: box 1 is the temperature, box 2 the sunshine hours, box 3 rain, box 4 weekend.
             Every day fills in the same boxes in the same order. The model reads the boxes by position, so the order
             must never change.
           </p>
-        </ExplainerCallout>
+        </Analogy>
         <p>
           What about a word with more than two choices, like the flavour of the day (vanilla, chocolate, mint)? You
           could write 1, 2, 3 — but then the model thinks mint is “three times” vanilla, which makes no sense.
           Instead, give each flavour its own yes/no column: <em>is vanilla</em>, <em>is chocolate</em>,{' '}
           <em>is mint</em>. Exactly one of them is 1. This is called{' '}
-          <KeyTerm definition="Turning a choice from a list into one yes/no column per option. Exactly one column is 1; the rest are 0. Mint becomes [0, 0, 1].">
-            one-hot encoding
-          </KeyTerm>
-          .
+          <KeyTerm id="one-hot-encoding">one-hot encoding</KeyTerm>.
         </p>
-        <MathReveal>
+        <MathReveal
+          steps={[
+            {
+              tex: 'x = [\\,x_1,\\ x_2,\\ x_3,\\ x_4\\,]',
+              explain: (
+                <>
+                  <Tex>{'x_1'}</Tex> is the temperature, <Tex>{'x_2'}</Tex> the sunshine hours, <Tex>{'x_3'}</Tex> rain
+                  and <Tex>{'x_4'}</Tex> weekend.
+                </>
+              ),
+            },
+            {
+              tex: 'x = [\\,22,\\ 9,\\ 0,\\ 1\\,], \\qquad y = 105',
+              explain: 'For Saturday the 1st.',
+            },
+            {
+              tex: '(x^{(1)}, y^{(1)}), \\dots, (x^{(n)}, y^{(n)})',
+              explain: (
+                <>
+                  With <Tex>{'n'}</Tex> days, the whole dataset is this list of pairs. Here <Tex>{'n = 12'}</Tex>.
+                </>
+              ),
+            },
+          ]}
+        >
           <p>
-            Data scientists write the features of one example as <MathFormula>{'x'}</MathFormula> and its label as{' '}
-            <MathFormula>{'y'}</MathFormula>. For Saturday the 1st:
-          </p>
-          <MathFormula block>{'x = [\\,x_1,\\ x_2,\\ x_3,\\ x_4\\,] = [\\,22,\\ 9,\\ 0,\\ 1\\,], \\qquad y = 105'}</MathFormula>
-          <p>
-            <MathFormula>{'x_1'}</MathFormula> is the temperature, <MathFormula>{'x_2'}</MathFormula> the sunshine
-            hours, <MathFormula>{'x_3'}</MathFormula> rain and <MathFormula>{'x_4'}</MathFormula> weekend. With{' '}
-            <MathFormula>{'n'}</MathFormula> days, the whole dataset is the list of pairs{' '}
-            <MathFormula>{'(x^{(1)}, y^{(1)}), \\dots, (x^{(n)}, y^{(n)})'}</MathFormula>. Here{' '}
-            <MathFormula>{'n = 12'}</MathFormula>.
+            Data scientists write the features of one example as <Tex>{'x'}</Tex> and its label as <Tex>{'y'}</Tex>.
           </p>
         </MathReveal>
         <QuickCheck
@@ -167,9 +170,9 @@ function DataAndFeaturesPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="choosing" title="Choosing good features">
+      <LessonSection id="choosing" title="Choosing good features">
         <p>Picking features is a big part of real machine-learning work. Three rules of thumb:</p>
         <ol className="list-decimal space-y-3 pl-6">
           <li>
@@ -186,14 +189,14 @@ function DataAndFeaturesPage() {
             a similar story. Keeping both is fine, but the second one adds less than you would expect.
           </li>
         </ol>
-        <ExplainerCallout variant="note" title="One feature at a time can hide things">
+        <Note title="One feature at a time can hide things">
           <p>
             In the chart, weekend showed almost no pattern on its own. But our hidden recipe for these numbers adds
             about 12 cones on weekends! The effect is hidden because temperature moves sales much more. A model that
             uses several features together can untangle this. Looking at one feature at a time is a good start, not
             the full story.
           </p>
-        </ExplainerCallout>
+        </Note>
         <QuickCheck
           question="Which of these can NOT be a feature for your 8 am decision about how many cones to bring?"
           options={[
@@ -212,19 +215,8 @@ function DataAndFeaturesPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="recap" title="Recap">
-        <Recap
-          items={[
-            'Read a dataset: rows are examples, input columns are features, and the answer column is the label.',
-            'Turn yes/no answers into 1 and 0, and categories into one-hot columns.',
-            'See one example as a feature vector, like [22, 9, 0, 1] → 105.',
-            'Judge a feature: does it carry information, and will you know it in time?',
-          ]}
-          next="models-as-functions"
-        />
-      </ExplainerSection>
-    </LessonPage>
+    </LessonLayout>
   )
 }
