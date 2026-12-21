@@ -16,6 +16,7 @@ import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/lo
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppKMeansIndexRouteImport } from './routes/_app/k-means/index'
 import { Route as AppHierarchicalClusteringAndDbscanIndexRouteImport } from './routes/_app/hierarchical-clustering-and-dbscan/index'
+import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -55,9 +56,15 @@ const AppHierarchicalClusteringAndDbscanIndexRoute =
     path: '/hierarchical-clustering-and-dbscan/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppGlossaryIndexRoute = AppGlossaryIndexRouteImport.update({
+  id: '/glossary/',
+  path: '/glossary/',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/glossary/': typeof AppGlossaryIndexRoute
   '/hierarchical-clustering-and-dbscan/': typeof AppHierarchicalClusteringAndDbscanIndexRoute
   '/k-means/': typeof AppKMeansIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
+  '/glossary': typeof AppGlossaryIndexRoute
   '/hierarchical-clustering-and-dbscan': typeof AppHierarchicalClusteringAndDbscanIndexRoute
   '/k-means': typeof AppKMeansIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
+  '/_app/glossary/': typeof AppGlossaryIndexRoute
   '/_app/hierarchical-clustering-and-dbscan/': typeof AppHierarchicalClusteringAndDbscanIndexRoute
   '/_app/k-means/': typeof AppKMeansIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
@@ -86,6 +95,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/glossary/'
     | '/hierarchical-clustering-and-dbscan/'
     | '/k-means/'
     | '/linear-regression/'
@@ -94,6 +104,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/glossary'
     | '/hierarchical-clustering-and-dbscan'
     | '/k-means'
     | '/linear-regression'
@@ -103,6 +114,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_app'
     | '/_app/'
+    | '/_app/glossary/'
     | '/_app/hierarchical-clustering-and-dbscan/'
     | '/_app/k-means/'
     | '/_app/linear-regression/'
@@ -165,11 +177,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppHierarchicalClusteringAndDbscanIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/glossary/': {
+      id: '/_app/glossary/'
+      path: '/glossary'
+      fullPath: '/glossary/'
+      preLoaderRoute: typeof AppGlossaryIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
   AppHierarchicalClusteringAndDbscanIndexRoute: typeof AppHierarchicalClusteringAndDbscanIndexRoute
   AppKMeansIndexRoute: typeof AppKMeansIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
@@ -179,6 +199,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppGlossaryIndexRoute: AppGlossaryIndexRoute,
   AppHierarchicalClusteringAndDbscanIndexRoute:
     AppHierarchicalClusteringAndDbscanIndexRoute,
   AppKMeansIndexRoute: AppKMeansIndexRoute,

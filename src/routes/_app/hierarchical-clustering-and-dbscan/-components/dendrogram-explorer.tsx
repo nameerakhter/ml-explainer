@@ -1,10 +1,11 @@
 import * as d3 from 'd3'
 import { useRef, useState } from 'react'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout, TryThis, Value } from '@/components/lesson'
 import { Button } from '@/components/ui/button'
-import { Label } from '@/components/ui/label'
-import { Slider } from '@/components/ui/slider'
+import { ParamSlider, Plot, usePlot } from '@/components/viz'
+import { ClusterPoint } from '@/lib/ml/cluster-marks'
+import { clusterColor } from '@/lib/ml/cluster-style'
 import {
   agglomerative,
   clusterCountAt,
@@ -14,20 +15,6 @@ import {
   type Merge,
 } from '@/lib/ml/clustering'
 import { FOOD_STALLS } from '@/lib/ml/datasets/unsupervised'
-import {
-  ClusterMark,
-  clusterColor,
-  DEFAULT_SCALES,
-  PlotFrame,
-  swatches,
-} from '@/routes/_app/k-means/-components/cluster-plot'
-import {
-  Legend,
-  Num,
-  Readout,
-  TryThis,
-} from '@/routes/_app/k-means/-components/lesson-kit'
-
 const N = FOOD_STALLS.length
 const LINKAGES: { id: Linkage; label: string }[] = [
   { id: 'average', label: 'Average' },
@@ -58,8 +45,6 @@ const TREES: Record<Linkage, Tree> = Object.fromEntries(
 const W = 400
 const H = 320
 const M = { top: 14, right: 12, bottom: 74, left: 40 }
-
-const { x: mapX, y: mapY } = DEFAULT_SCALES
 
 /**
  * Cluster label per point, renumbered so colors follow the leaf order.
@@ -148,90 +133,111 @@ export default function DendrogramExplorer() {
   )
 
   return (
-    <InteractivePanel
+    <Playground
       title="Build the family tree of food stalls"
       description="14 food stalls on a festival map. Drag the cut line on the tree (or use the slider) and watch the groups on the map."
-    >
-      <div className="grid gap-4">
-        <Legend
-          items={[
-            { label: 'Food stall, colored by group', swatch: swatches.cluster(0) },
-            { label: 'Stall on its own', swatch: swatches.unassigned },
-            { label: 'Merge (two groups join)', swatch: swatches.line('var(--ml-axis)') },
-            { label: 'Cut line', swatch: swatches.line('var(--ml-class-1)', true) },
-          ]}
-        />
-
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-muted-foreground text-xs">Linkage:</span>
-          {LINKAGES.map((option) => (
+      onReset={() => update(0)}
+      legend={[
+        { label: 'Food stall, colored by group', color: 'var(--viz-class-a)', shape: 'circle' },
+        { label: 'Stall on its own', color: 'var(--viz-axis)', shape: 'circle' },
+        { label: 'Merge (two groups join)', color: 'var(--viz-axis)', shape: 'line' },
+        { label: 'Cut line', color: 'var(--viz-class-b)', shape: 'dashed' },
+      ]}
+      readout={
+        <Readout>
+          <p>
+            Cutting at <Value>{height.toFixed(2)}</Value> gives <Value>{count}</Value>{' '}
+            {count === 1 ? 'group' : 'groups'}
+            {count <= 6 ? (
+              <>
+                :{' '}
+                {groups.map((names, c) => (
+                  <span key={c}>
+                    {c > 0 ? '; ' : ''}
+                    <strong>{names.length === 1 ? `${names[0]} alone` : names.join(', ')}</strong>
+                  </span>
+                ))}
+                .
+              </>
+            ) : (
+              '.'
+            )}{' '}
+            {nextMerge ? (
+              <>
+                Next, at <Value>{nextMerge.height.toFixed(2)}</Value>, the two
+                closest groups ({describe(nextMerge, tree.merges)}) join.
+              </>
+            ) : (
+              <>Every stall is now in one group.</>
+            )}
+          </p>
+        </Readout>
+      }
+      controls={
+        <>
+          <ParamSlider
+            label="Cut height"
+            value={height}
+            onChange={(value) => update(value)}
+            min={0}
+            max={yMax}
+            step={0.01}
+            valueText={(value) =>
+              `Cut at ${value.toFixed(2)}, ${clusterCountAt(N, tree.merges, value)} groups`
+            }
+            description="Everything joined below the line becomes one group."
+          />
+          <div className="flex flex-wrap items-end gap-2">
+            <span className="text-xs text-muted-foreground">Linkage:</span>
+            {LINKAGES.map((option) => (
+              <Button
+                key={option.id}
+                size="sm"
+                variant={linkage === option.id ? 'default' : 'secondary'}
+                aria-pressed={linkage === option.id}
+                onClick={() => changeLinkage(option.id)}
+              >
+                {option.label}
+              </Button>
+            ))}
             <Button
-              key={option.id}
+              variant="outline"
               size="sm"
-              variant={linkage === option.id ? 'default' : 'secondary'}
-              aria-pressed={linkage === option.id}
-              onClick={() => changeLinkage(option.id)}
+              disabled={!nextMerge}
+              onClick={() => nextMerge && update(nextMerge.height + 0.001)}
             >
-              {option.label}
+              Next merge
             </Button>
-          ))}
-        </div>
-
+          </div>
+        </>
+      }
+      footer={
+        <>
+          <TryThis done={seen.five}>
+            Cut the tree so there are 5 groups. Which stall is left on its own?
+          </TryThis>
+          <TryThis done={seen.two}>
+            Raise the cut until there are only 2 groups. Which food courts join first?
+          </TryThis>
+          <TryThis done={seen.single}>
+            Switch to single linkage and find 5 groups again. Are the merge heights higher or lower?
+          </TryThis>
+        </>
+      }
+    >
         <div className="grid items-start gap-4 md:grid-cols-2">
-          <PlotFrame
+          <Plot
             label={`Festival map with ${count} groups of food stalls`}
             xLabel="Map position east (×10 m)"
             yLabel="Map position north (×10 m)"
+            xDomain={[0, 10]}
+            yDomain={[0, 10]}
+            aspectRatio={1}
+            minHeight={260}
+            maxHeight={420}
           >
-            {Array.from({ length: colorCount }, (_, c) => {
-              const members = FOOD_STALLS.filter((_, i) => labels[i] === c)
-              const pts = members.map((p) => [mapX(p.x), mapY(p.y)] as [number, number])
-              const hull = pts.length >= 3 ? d3.polygonHull(pts) : null
-              if (hull) {
-                return (
-                  <path
-                    key={`h${c}`}
-                    d={`M${hull.join('L')}Z`}
-                    fill={clusterColor(c)}
-                    fillOpacity={0.12}
-                    stroke={clusterColor(c)}
-                    strokeOpacity={0.6}
-                    strokeWidth={14}
-                    strokeLinejoin="round"
-                  />
-                )
-              }
-              if (pts.length === 2) {
-                return (
-                  <line
-                    key={`h${c}`}
-                    x1={pts[0][0]}
-                    y1={pts[0][1]}
-                    x2={pts[1][0]}
-                    y2={pts[1][1]}
-                    stroke={clusterColor(c)}
-                    strokeOpacity={0.3}
-                    strokeWidth={14}
-                    strokeLinecap="round"
-                  />
-                )
-              }
-              return null
-            })}
-            {FOOD_STALLS.map((stall, i) => (
-              <g key={stall.name}>
-                <ClusterMark cx={mapX(stall.x)} cy={mapY(stall.y)} cluster={labels[i]} area={70} />
-                <text
-                  x={mapX(stall.x)}
-                  y={mapY(stall.y) - 9}
-                  textAnchor="middle"
-                  className="fill-foreground text-[10px]"
-                >
-                  {stall.name}
-                </text>
-              </g>
-            ))}
-          </PlotFrame>
+            <StallMap labels={labels} colorCount={colorCount} />
+          </Plot>
 
           <svg
             ref={svgRef}
@@ -260,7 +266,7 @@ export default function DendrogramExplorer() {
           >
             {yScale.ticks(5).map((tick) => (
               <g key={tick}>
-                <line x1={M.left} x2={W - M.right} y1={yScale(tick)} y2={yScale(tick)} stroke="var(--ml-grid)" />
+                <line x1={M.left} x2={W - M.right} y1={yScale(tick)} y2={yScale(tick)} stroke="var(--viz-grid)" />
                 <text x={M.left - 6} y={yScale(tick)} dy="0.32em" textAnchor="end" className="fill-muted-foreground font-mono text-[10px]">
                   {tick}
                 </text>
@@ -272,7 +278,7 @@ export default function DendrogramExplorer() {
 
             {tree.merges.map((merge, i) => {
               const below = merge.height <= height
-              const color = below ? clusterColor(labels[firstLeaf(merge, tree.merges)]) : 'var(--ml-axis)'
+              const color = below ? clusterColor(labels[firstLeaf(merge, tree.merges)]) : 'var(--viz-axis)'
               const xa = nodeX[merge.a]
               const xb = nodeX[merge.b]
               const ya = nodeY[merge.a]
@@ -310,7 +316,7 @@ export default function DendrogramExplorer() {
                 x2={W - M.right}
                 y1={yScale(height)}
                 y2={yScale(height)}
-                stroke="var(--ml-class-1)"
+                stroke="var(--viz-class-b)"
                 strokeWidth={2.5}
                 strokeDasharray="6 4"
               />
@@ -321,7 +327,7 @@ export default function DendrogramExplorer() {
                 height={18}
                 rx={9}
                 fill="var(--card)"
-                stroke="var(--ml-class-1)"
+                stroke="var(--viz-class-b)"
                 strokeWidth={1.5}
               />
               <text
@@ -329,94 +335,71 @@ export default function DendrogramExplorer() {
                 y={yScale(height) - 13}
                 dy="0.32em"
                 textAnchor="middle"
-                className="fill-ml-class-1 font-mono text-[11px] font-semibold"
+                className="fill-viz-class-b font-mono text-[11px] font-semibold"
               >
                 {count} {count === 1 ? 'group' : 'groups'}
               </text>
             </g>
           </svg>
         </div>
+    </Playground>
+  )
+}
 
-        <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
-          <div className="space-y-2">
-            <Label htmlFor="cut-height">
-              Cut height: <Num>{height.toFixed(2)}</Num>
-            </Label>
-            <Slider
-              id="cut-height"
-              min={0}
-              max={yMax}
-              step={0.01}
-              value={[height]}
-              onValueChange={([value]) => update(value)}
-              aria-valuetext={`Cut at ${height.toFixed(2)}, ${count} groups`}
+/** Festival map: group hulls, stalls and names. Lives inside `<Plot>`. */
+function StallMap({ labels, colorCount }: { labels: number[]; colorCount: number }) {
+  const { x: mapX, y: mapY } = usePlot()
+  return (
+    <>
+      {Array.from({ length: colorCount }, (_, c) => {
+        const members = FOOD_STALLS.filter((_, i) => labels[i] === c)
+        const pts = members.map((p) => [mapX(p.x), mapY(p.y)] as [number, number])
+        const hull = pts.length >= 3 ? d3.polygonHull(pts) : null
+        if (hull) {
+          return (
+            <path
+              key={`h${c}`}
+              d={`M${hull.join('L')}Z`}
+              fill={clusterColor(c)}
+              fillOpacity={0.12}
+              stroke={clusterColor(c)}
+              strokeOpacity={0.6}
+              strokeWidth={14}
+              strokeLinejoin="round"
             />
-          </div>
-          <div className="flex gap-2">
-            <Button
-              variant="outline"
-              size="sm"
-              disabled={!nextMerge}
-              onClick={() => nextMerge && update(nextMerge.height + 0.001)}
-            >
-              Next merge
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => update(0)}>
-              Reset
-            </Button>
-          </div>
-        </div>
-
-        <Readout>
-          <p>
-            Cutting at <Num>{height.toFixed(2)}</Num> gives <Num>{count}</Num>{' '}
-            {count === 1 ? 'group' : 'groups'}
-            {count <= 6 ? (
-              <>
-                :{' '}
-                {groups.map((names, c) => (
-                  <span key={c}>
-                    {c > 0 ? '; ' : ''}
-                    <strong>{names.length === 1 ? `${names[0]} alone` : names.join(', ')}</strong>
-                  </span>
-                ))}
-                .
-              </>
-            ) : (
-              '.'
-            )}{' '}
-            {nextMerge ? (
-              <>
-                Next, at <Num>{nextMerge.height.toFixed(2)}</Num>, the two
-                closest groups ({describe(nextMerge, tree.merges)}) join.
-              </>
-            ) : (
-              <>Every stall is now in one group.</>
-            )}
-          </p>
-        </Readout>
-
-        <TryThis
-          goals={[
-            {
-              id: 'five',
-              done: seen.five,
-              text: 'Cut the tree so there are 5 groups. Which stall is left on its own?',
-            },
-            {
-              id: 'two',
-              done: seen.two,
-              text: 'Raise the cut until there are only 2 groups. Which food courts join first?',
-            },
-            {
-              id: 'single',
-              done: seen.single,
-              text: 'Switch to single linkage and find 5 groups again. Are the merge heights higher or lower?',
-            },
-          ]}
-        />
-      </div>
-    </InteractivePanel>
+          )
+        }
+        if (pts.length === 2) {
+          return (
+            <line
+              key={`h${c}`}
+              x1={pts[0][0]}
+              y1={pts[0][1]}
+              x2={pts[1][0]}
+              y2={pts[1][1]}
+              stroke={clusterColor(c)}
+              strokeOpacity={0.3}
+              strokeWidth={14}
+              strokeLinecap="round"
+            />
+          )
+        }
+        return null
+      })}
+      {FOOD_STALLS.map((stall, i) => (
+        <g key={stall.name}>
+          <ClusterPoint x={stall.x} y={stall.y} cluster={labels[i]} radius={4.8} />
+          <text
+            x={mapX(stall.x)}
+            y={mapY(stall.y) - 9}
+            textAnchor="middle"
+            className="fill-foreground text-[10px]"
+          >
+            {stall.name}
+          </text>
+        </g>
+      ))}
+    </>
   )
 }
 

@@ -1,16 +1,9 @@
 import { useState } from 'react'
 
-import {
-  CentroidMark,
-  ClusterMark,
-  DEFAULT_SCALES,
-  PlotFrame,
-  swatches,
-} from './cluster-plot'
-import { Legend, Num, Readout } from './lesson-kit'
-
-import { ExplainerDiagram } from '@/components/ml-explainer'
+import { Figure, Readout, Value } from '@/components/lesson'
 import { Button } from '@/components/ui/button'
+import { Plot, usePlot } from '@/components/viz'
+import { CentroidMark, ClusterPoint, clusterLegend } from '@/lib/ml/cluster-marks'
 import {
   bestKMeans,
   createRng,
@@ -27,13 +20,57 @@ import {
   KMEANS_START_PRESETS,
 } from '@/lib/ml/datasets/unsupervised'
 
-const { x: xScale, y: yScale } = DEFAULT_SCALES
+/** Square 0–10 scatter used by every figure here. */
+function ScatterPlot({
+  label,
+  xLabel,
+  yLabel,
+  children,
+}: React.PropsWithChildren<{ label: string; xLabel: string; yLabel: string }>) {
+  return (
+    <Plot
+      label={label}
+      xLabel={xLabel}
+      yLabel={yLabel}
+      xDomain={[0, 10]}
+      yDomain={[0, 10]}
+      aspectRatio={1}
+      minHeight={200}
+      maxHeight={400}
+    >
+      {children}
+    </Plot>
+  )
+}
+
+/** Dashed ring that marks where a seed started. */
+function SeedRing({ x: dataX, y: dataY }: { x: number; y: number }) {
+  const { x, y } = usePlot()
+  return (
+    <circle
+      cx={x(dataX)}
+      cy={y(dataY)}
+      r={9}
+      fill="none"
+      stroke="var(--viz-axis)"
+      strokeWidth={2}
+      strokeDasharray="3 3"
+    />
+  )
+}
 
 /** Hook figure: the same customers with and without answers. */
 export function LabelsVsNoLabels() {
   return (
-    <ExplainerDiagram
+    <Figure
       title="Same customers, two situations"
+      legend={[
+        clusterLegend(0, 'Type A'),
+        clusterLegend(1, 'Type B'),
+        clusterLegend(2, 'Type C'),
+        clusterLegend(3, 'Type D'),
+        { label: 'No type known', color: 'var(--viz-axis)', shape: 'circle' },
+      ]}
       caption="Left: someone told us each customer's type (supervised). Right: we only have the numbers (unsupervised)."
     >
       <div className="grid gap-4 sm:grid-cols-2">
@@ -41,32 +78,32 @@ export function LabelsVsNoLabels() {
           <figcaption className="text-foreground text-sm font-medium">
             With labels: learn to predict them
           </figcaption>
-          <PlotFrame
+          <ScatterPlot
             label="Customers colored by a known type"
             xLabel="Visits per month"
             yLabel="Spend per order"
           >
             {CUSTOMERS.map((p, i) => (
-              <ClusterMark key={i} cx={xScale(p.x)} cy={yScale(p.y)} cluster={CUSTOMER_LABELS[i]} />
+              <ClusterPoint key={i} x={p.x} y={p.y} cluster={CUSTOMER_LABELS[i]} />
             ))}
-          </PlotFrame>
+          </ScatterPlot>
         </figure>
         <figure className="space-y-2">
           <figcaption className="text-foreground text-sm font-medium">
             No labels: find the groups yourself
           </figcaption>
-          <PlotFrame
+          <ScatterPlot
             label="The same customers, all gray, no types"
             xLabel="Visits per month"
             yLabel="Spend per order"
           >
             {CUSTOMERS.map((p, i) => (
-              <ClusterMark key={i} cx={xScale(p.x)} cy={yScale(p.y)} cluster={-1} />
+              <ClusterPoint key={i} x={p.x} y={p.y} cluster={-1} />
             ))}
-          </PlotFrame>
+          </ScatterPlot>
         </figure>
       </div>
-    </ExplainerDiagram>
+    </Figure>
   )
 }
 
@@ -121,56 +158,45 @@ export function StartComparison() {
     })
 
   return (
-    <ExplainerDiagram
+    <Figure
       title="Same data, three starts"
+      legend={[
+        { label: 'Where a seed started', color: 'var(--viz-axis)', shape: 'ring' },
+        { label: 'Where it ended', color: 'var(--viz-class-a)', shape: 'ring' },
+      ]}
       caption="Each panel runs k-means with 4 centroids until it stops. Lower score is better."
     >
       <div className="grid gap-4">
-        <Legend
-          items={[
-            { label: 'Where a seed started', swatch: swatches.ring('var(--ml-axis)') },
-            { label: 'Where it ended', swatch: swatches.centroid },
-          ]}
-        />
         <div className="grid gap-4 sm:grid-cols-3">
           {PRESET_RESULTS.map((result) => {
             const isBest = result.inertia <= BEST * 1.02
             return (
               <figure key={result.id} className="space-y-1">
-                <PlotFrame
+                <ScatterPlot
                   label={`${result.label}: final score ${result.inertia.toFixed(0)}`}
                   xLabel="Visits"
                   yLabel="Spend"
                 >
                   {CUSTOMERS.map((p, i) => (
-                    <ClusterMark
+                    <ClusterPoint
                       key={i}
-                      cx={xScale(p.x)}
-                      cy={yScale(p.y)}
+                      x={p.x}
+                      y={p.y}
                       cluster={result.assignment[i]}
                     />
                   ))}
                   {result.centroids.map((c, i) => (
-                    <circle
-                      key={`s${i}`}
-                      cx={xScale(c.x)}
-                      cy={yScale(c.y)}
-                      r={9}
-                      fill="none"
-                      stroke="var(--ml-axis)"
-                      strokeWidth={2}
-                      strokeDasharray="3 3"
-                    />
+                    <SeedRing key={`s${i}`} x={c.x} y={c.y} />
                   ))}
                   {result.final.map((c, i) => (
-                    <CentroidMark key={`f${i}`} cx={xScale(c.x)} cy={yScale(c.y)} cluster={i} animate={false} />
+                    <CentroidMark key={`f${i}`} x={c.x} y={c.y} cluster={i} animate={false} />
                   ))}
-                </PlotFrame>
+                </ScatterPlot>
                 <figcaption className="text-sm/snug">
                   <span className="text-foreground font-medium">{result.label}</span>
                   <br />
                   <span className="text-muted-foreground">
-                    Score <Num>{result.inertia.toFixed(1)}</Num> after{' '}
+                    Score <Value>{result.inertia.toFixed(1)}</Value> after{' '}
                     {result.rounds} {result.rounds === 1 ? 'round' : 'rounds'} — {isBest ? 'best possible' : 'stuck'}
                   </span>
                 </figcaption>
@@ -188,22 +214,22 @@ export function StartComparison() {
           {stats ? (
             <p>
               Out of {TRIALS} runs with 4 groups: purely random seeds got stuck{' '}
-              <Num>{Math.round(stats.random * 100)}%</Num> of the time. k-means++
-              seeds got stuck <Num>{Math.round(stats.plusplus * 100)}%</Num> of the
+              <Value>{Math.round(stats.random * 100)}%</Value> of the time. k-means++
+              seeds got stuck <Value>{Math.round(stats.plusplus * 100)}%</Value> of the
               time. Keeping the best of 10 k-means++ runs got stuck{' '}
-              <Num>{Math.round(stats.best10 * 100)}%</Num> of the time.
+              <Value>{Math.round(stats.best10 * 100)}%</Value> of the time.
             </p>
           ) : (
             <p>
               The middle and right panels stopped with a score about{' '}
-              <Num>{(PRESET_RESULTS[1].inertia / BEST).toFixed(1)}×</Num> worse than
+              <Value>{(PRESET_RESULTS[1].inertia / BEST).toFixed(1)}×</Value> worse than
               the left one. How often does this happen with random seeds? Press the
               button to find out.
             </p>
           )}
         </Readout>
       </div>
-    </ExplainerDiagram>
+    </Figure>
   )
 }
 
@@ -217,36 +243,34 @@ const MOONS_AGREE = (() => {
 export function MoonsFailure() {
   const wrong = KMEANS_MOONS.length - MOONS_AGREE
   return (
-    <ExplainerDiagram
+    <Figure
       title="k-means on curved groups"
+      legend={[
+        clusterLegend(0, 'Group k-means chose'),
+        clusterLegend(1, 'Other group'),
+        { label: 'Centroid', color: 'var(--viz-class-a)', shape: 'ring' },
+      ]}
       caption="Two half-moon shapes. Your eye sees two curved groups. k-means (k = 2) sees two round ones."
     >
       <div className="grid gap-3">
-        <Legend
-          items={[
-            { label: 'Group k-means chose', swatch: swatches.cluster(0) },
-            { label: 'Other group', swatch: swatches.cluster(1) },
-            { label: 'Centroid', swatch: swatches.centroid },
-          ]}
-        />
         <div className="mx-auto w-full max-w-sm">
-          <PlotFrame label="Half-moon data split by k-means along one straight diagonal border" xLabel="Feature 1" yLabel="Feature 2">
+          <ScatterPlot label="Half-moon data split by k-means along one straight diagonal border" xLabel="Feature 1" yLabel="Feature 2">
             {KMEANS_MOONS.map((p, i) => (
-              <ClusterMark key={i} cx={xScale(p.x)} cy={yScale(p.y)} cluster={MOONS.assignment[i]} />
+              <ClusterPoint key={i} x={p.x} y={p.y} cluster={MOONS.assignment[i]} />
             ))}
             {MOONS.centroids.map((c, i) => (
-              <CentroidMark key={i} cx={xScale(c.x)} cy={yScale(c.y)} cluster={i} animate={false} />
+              <CentroidMark key={i} x={c.x} y={c.y} cluster={i} animate={false} />
             ))}
-          </PlotFrame>
+          </ScatterPlot>
         </div>
         <Readout>
           <p>
-            k-means put <Num>{wrong}</Num> of {KMEANS_MOONS.length} points in the
+            k-means put <Value>{wrong}</Value> of {KMEANS_MOONS.length} points in the
             wrong moon. Its border is always a straight line halfway between two
             centroids, so it cannot follow a curve.
           </p>
         </Readout>
       </div>
-    </ExplainerDiagram>
+    </Figure>
   )
 }
