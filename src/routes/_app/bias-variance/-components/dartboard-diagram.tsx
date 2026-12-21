@@ -1,4 +1,4 @@
-import { ExplainerDiagram } from '@/components/ml-explainer'
+import { Figure } from '@/components/lesson'
 import { gaussian, seededRandom } from '@/lib/ml/evaluation'
 
 const BOARDS = [
@@ -17,14 +17,14 @@ function Board({ offset, spread, seed }: { offset: number; spread: number; seed:
   return (
     <svg viewBox="0 0 120 120" className="mx-auto h-auto w-full max-w-36" aria-hidden>
       {[54, 40, 26, 12].map((r, i) => (
-        <circle key={r} cx={60} cy={60} r={r} fill={i % 2 === 0 ? 'var(--muted)' : 'var(--card)'} stroke="var(--ml-grid)" />
+        <circle key={r} cx={60} cy={60} r={r} fill={i % 2 === 0 ? 'var(--muted)' : 'var(--card)'} stroke="var(--viz-grid)" />
       ))}
-      <circle cx={60} cy={60} r={4} fill="var(--ml-axis)" />
+      <circle cx={60} cy={60} r={4} fill="var(--viz-axis)" />
       {throws.map((t, i) => (
         <path
           key={i}
           d={`M${t.x - 4} ${t.y - 4} L${t.x + 4} ${t.y + 4} M${t.x + 4} ${t.y - 4} L${t.x - 4} ${t.y + 4}`}
-          stroke="var(--ml-class-1)"
+          stroke="var(--viz-error)"
           strokeWidth={2.2}
           strokeLinecap="round"
         />
@@ -35,21 +35,25 @@ function Board({ offset, spread, seed }: { offset: number; spread: number; seed:
 
 export default function DartboardDiagram() {
   return (
-    <ExplainerDiagram
+    <Figure
       title="Four dart players"
+      legend={[
+        { label: 'One throw (one model, one dataset)', color: 'var(--viz-error)', shape: 'cross' },
+        { label: 'Bullseye (the true answer)', color: 'var(--viz-axis)', shape: 'circle' },
+      ]}
       caption="The bullseye is the true answer. Each × is one throw, like one model trained on one dataset."
     >
       <div className="grid grid-cols-2 gap-4">
         {BOARDS.map((board) => (
-          <figure key={board.title} className="space-y-2 text-center">
+          <div key={board.title} className="flex flex-col gap-2 text-center">
             <Board offset={board.offset} spread={board.spread} seed={board.seed} />
-            <figcaption>
-              <p className="text-foreground text-sm font-semibold">{board.title}</p>
-              <p className="text-muted-foreground text-xs/relaxed">{board.text}</p>
-            </figcaption>
-          </figure>
+            <div>
+              <p className="text-sm font-semibold">{board.title}</p>
+              <p className="text-xs/relaxed text-muted-foreground">{board.text}</p>
+            </div>
+          </div>
         ))}
       </div>
-    </ExplainerDiagram>
+    </Figure>
   )
 }
