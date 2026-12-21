@@ -47,6 +47,13 @@ export const GLOSSARY = {
       'Bootstrap aggregating: train many models on different bootstrap samples and combine them by voting or averaging.',
     lesson: 'random-forests',
   },
+  'batch-normalization': {
+    term: 'Batch normalization',
+    definition:
+      'A step inside a network that rescales each layer’s numbers to mean 0 and spread 1 over the current mini-batch, then lets the network stretch and shift them. It keeps signals at a healthy size and makes training steadier.',
+    lesson: 'training-deep-networks',
+    aliases: ['batch norm', 'batchnorm'],
+  },
   'batch-size': {
     term: 'Batch size',
     definition:
@@ -174,6 +181,13 @@ export const GLOSSARY = {
     lesson: 'gradient-descent',
     aliases: ['diverging'],
   },
+  dropout: {
+    term: 'Dropout',
+    definition:
+      'While training, switch off a random share of hidden neurons at every step, so no neuron can rely on another. At test time all neurons are on.',
+    lesson: 'training-deep-networks',
+    aliases: ['dropout rate'],
+  },
   'early-stopping': {
     term: 'Early stopping',
     definition:
@@ -204,6 +218,13 @@ export const GLOSSARY = {
       'One recorded case the computer can learn from, such as one day with its temperature and its sales.',
     lesson: 'what-is-ml',
     aliases: ['sample', 'data point'],
+  },
+  'exploding-gradients': {
+    term: 'Exploding gradients',
+    definition:
+      'The learning signal grows as it travels back through many layers, so the steps become huge and training jumps around or breaks. Weights that start too large cause it.',
+    lesson: 'training-deep-networks',
+    aliases: ['exploding gradient'],
   },
   feature: {
     term: 'Feature',
@@ -240,6 +261,13 @@ export const GLOSSARY = {
     definition:
       'A rule that turns each input into exactly one output. Same input, same output, every time.',
     lesson: 'models-as-functions',
+  },
+  'generalization-gap': {
+    term: 'Generalization gap',
+    definition:
+      'The test loss minus the training loss. A big gap means the model fits its training data much better than new data.',
+    lesson: 'training-deep-networks',
+    aliases: ['train-test gap', 'gap'],
   },
   'gini-impurity': {
     term: 'Gini impurity',
@@ -709,6 +737,13 @@ export const GLOSSARY = {
       'A number that says how much one input matters. In a line, the weight is the slope.',
     lesson: 'models-as-functions',
     aliases: ['w', 'coefficient'],
+  },
+  'weight-initialization': {
+    term: 'Weight initialization',
+    definition:
+      'How the weights are set before training starts. Too small and the signal fades away; too large and it blows up. A good start keeps it about the same size in every layer.',
+    lesson: 'training-deep-networks',
+    aliases: ['initialization', 'init', 'starting weights', 'initial weights'],
   },
   xor: {
     term: 'XOR (exclusive or)',
