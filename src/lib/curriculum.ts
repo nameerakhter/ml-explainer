@@ -248,7 +248,7 @@ export const CURRICULUM: Track[] = [
         title: 'k-means clustering',
         question: 'How can a computer find groups on its own?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['data-and-features'],
       },
       {
