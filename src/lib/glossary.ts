@@ -34,6 +34,12 @@ export const GLOSSARY = {
     lesson: 'perceptron',
     aliases: ['neuron', 'perceptron'],
   },
+  bagging: {
+    term: 'Bagging',
+    definition:
+      'Bootstrap aggregating: train many models on different bootstrap samples and combine them by voting or averaging.',
+    lesson: 'random-forests',
+  },
   'batch-size': {
     term: 'Batch size',
     definition:
@@ -46,6 +52,18 @@ export const GLOSSARY = {
       'A number the model adds at the end. It shifts the prediction up or down without changing the slope.',
     lesson: 'models-as-functions',
     aliases: ['intercept', 'b'],
+  },
+  boosting: {
+    term: 'Boosting',
+    definition:
+      'Building a model as a sum of many small models, added one at a time. Each new one is trained to fix the errors of the sum so far.',
+    lesson: 'gradient-boosting',
+  },
+  'bootstrap-sample': {
+    term: 'Bootstrap sample',
+    definition:
+      'A sample of the same size as the data, drawn at random with replacement. Some examples appear several times, others not at all.',
+    lesson: 'random-forests',
   },
   classification: {
     term: 'Classification',
@@ -95,6 +113,12 @@ export const GLOSSARY = {
       'How fast a value changes when you nudge its input a little. Its sign tells you which way is uphill.',
     lesson: 'slopes-and-derivatives',
     aliases: ['slope'],
+  },
+  'early-stopping': {
+    term: 'Early stopping',
+    definition:
+      'Stopping training when the error on held-out data stops improving, before the model starts to overfit.',
+    lesson: 'gradient-boosting',
   },
   entropy: {
     term: 'Entropy',
@@ -170,6 +194,12 @@ export const GLOSSARY = {
       'The list of slopes of the loss for every knob of the model. It points uphill, so training steps the other way.',
     lesson: 'gradient-descent',
   },
+  'gradient-boosting': {
+    term: 'Gradient boosting',
+    definition:
+      'Boosting where each new small tree is fitted to the negative gradient of the loss. With squared error, that is the residuals.',
+    lesson: 'gradient-boosting',
+  },
   'gradient-descent': {
     term: 'Gradient descent',
     definition:
@@ -231,6 +261,12 @@ export const GLOSSARY = {
       'How big each downhill step is. Too small is slow; too big overshoots and can blow up.',
     lesson: 'gradient-descent',
   },
+  likelihood: {
+    term: 'Likelihood',
+    definition:
+      'How likely the evidence is if a class is true. For spam: how often a word appears in spam, or in normal email.',
+    lesson: 'naive-bayes',
+  },
   'local-minimum': {
     term: 'Local minimum',
     definition:
@@ -282,11 +318,23 @@ export const GLOSSARY = {
     lesson: 'loss-functions',
     aliases: ['MSE'],
   },
+  'naive-bayes': {
+    term: 'Naive Bayes',
+    definition:
+      'A classifier that multiplies the prior chance of each class by how likely each observed feature is in that class, assuming the features are independent.',
+    lesson: 'naive-bayes',
+  },
   'one-hot-encoding': {
     term: 'One-hot encoding',
     definition:
       'Turning a choice from a list into one yes/no column per option. Exactly one column is 1; the rest are 0.',
     lesson: 'data-and-features',
+  },
+  'out-of-bag': {
+    term: 'Out-of-bag',
+    definition:
+      "The examples that were not drawn into a tree's bootstrap sample. That tree never saw them, so they can test it fairly.",
+    lesson: 'random-forests',
   },
   overfitting: {
     term: 'Overfitting',
@@ -312,10 +360,22 @@ export const GLOSSARY = {
       'Linear regression where the features are powers of the input: x, x², x³ and so on, up to a chosen degree.',
     lesson: 'polynomial-regression',
   },
+  posterior: {
+    term: 'Posterior',
+    definition:
+      'What you believe after seeing the evidence. For spam: the chance that this email is spam, given its words.',
+    lesson: 'naive-bayes',
+  },
   prediction: {
     term: 'Prediction',
     definition: 'The output of a model for one input.',
     lesson: 'what-is-ml',
+  },
+  prior: {
+    term: 'Prior',
+    definition:
+      'What you believe before seeing the evidence. For spam: the share of all email that is spam.',
+    lesson: 'naive-bayes',
   },
   probability: {
     term: 'Probability',
@@ -329,10 +389,22 @@ export const GLOSSARY = {
       'A group in which every example has the same label.',
     lesson: 'decision-trees',
   },
+  'random-forest': {
+    term: 'Random forest',
+    definition:
+      'Many decision trees, each grown on a bootstrap sample and limited to a random subset of features at each split. It predicts by majority vote.',
+    lesson: 'random-forests',
+  },
   regression: {
     term: 'Regression',
     definition: 'Predicting a number, such as a price or a temperature.',
     lesson: 'linear-regression',
+  },
+  'regression-tree': {
+    term: 'Regression tree',
+    definition:
+      'A decision tree whose leaves hold numbers (the average target of the training examples in that leaf) instead of class labels.',
+    lesson: 'gradient-boosting',
   },
   regularization: {
     term: 'Regularization',
@@ -371,12 +443,24 @@ export const GLOSSARY = {
       'An S-shaped function that squashes any number into the range 0 to 1, so it reads as a probability.',
     lesson: 'logistic-regression',
   },
+  smoothing: {
+    term: 'Smoothing',
+    definition:
+      'Adding a small count (often 1) to every word in every class, so no word gets a probability of exactly 0.',
+    lesson: 'naive-bayes',
+  },
   'step-function': {
     term: 'Step function',
     definition:
       'A function that outputs 1 when its input is 0 or more, and 0 otherwise. It makes a hard yes-or-no call.',
     lesson: 'perceptron',
     aliases: ['threshold', 'heaviside'],
+  },
+  stump: {
+    term: 'Stump',
+    definition:
+      'A decision tree with only one question, so it has two leaves.',
+    lesson: 'gradient-boosting',
   },
   'supervised-learning': {
     term: 'Supervised learning',
