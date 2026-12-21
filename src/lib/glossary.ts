@@ -291,6 +291,12 @@ export const GLOSSARY = {
       'The chance that two random picks from a group have different labels. 0 means the group is pure.',
     lesson: 'decision-trees',
   },
+  'forward-pass': {
+    term: 'Forward pass',
+    definition:
+      'Running an input through the network layer by layer, from the inputs to the output, to get a prediction.',
+    lesson: 'multilayer-perceptron',
+  },
   gradient: {
     term: 'Gradient',
     definition:
@@ -320,6 +326,12 @@ export const GLOSSARY = {
     definition:
       'An algorithm that picks the best option for the current step only, without planning ahead.',
     lesson: 'decision-trees',
+  },
+  'hidden-layer': {
+    term: 'Hidden layer',
+    definition:
+      'A layer of neurons between the inputs and the output. Each of its neurons draws its own line, and the next layer combines them.',
+    lesson: 'multilayer-perceptron',
   },
   'hidden-neuron': {
     term: 'Hidden neuron',
@@ -501,6 +513,13 @@ export const GLOSSARY = {
     definition:
       "The examples that were not drawn into a tree's bootstrap sample. That tree never saw them, so they can test it fairly.",
     lesson: 'random-forests',
+  },
+  'multilayer-perceptron': {
+    term: 'Multilayer perceptron (MLP)',
+    definition:
+      'A network built from layers of neurons: the inputs feed a hidden layer, and the last layer gives the answer.',
+    lesson: 'multilayer-perceptron',
+    aliases: ['MLP', 'multi-layer perceptron'],
   },
   overfitting: {
     term: 'Overfitting',
@@ -763,6 +782,13 @@ export const GLOSSARY = {
     definition:
       'How much the predictions change when the model is trained on a different sample of data. High variance means the model depends a lot on luck.',
     lesson: 'bias-variance',
+  },
+  'universal-approximation': {
+    term: 'Universal approximation theorem',
+    definition:
+      'A proof that one hidden layer can match almost any smooth function if it has enough neurons. It does not say how to find the weights.',
+    lesson: 'multilayer-perceptron',
+    aliases: ['universal approximation'],
   },
   'vanishing-gradients': {
     term: 'Vanishing gradients',

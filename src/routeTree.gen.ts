@@ -23,6 +23,7 @@ import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron
 import { Route as AppPcaIndexRouteImport } from './routes/_app/pca/index'
 import { Route as AppOverfittingIndexRouteImport } from './routes/_app/overfitting/index'
 import { Route as AppNaiveBayesIndexRouteImport } from './routes/_app/naive-bayes/index'
+import { Route as AppMultilayerPerceptronIndexRouteImport } from './routes/_app/multilayer-perceptron/index'
 import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/models-as-functions/index'
 import { Route as AppLossFunctionsIndexRouteImport } from './routes/_app/loss-functions/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
@@ -114,6 +115,12 @@ const AppNaiveBayesIndexRoute = AppNaiveBayesIndexRouteImport.update({
   path: '/naive-bayes/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppMultilayerPerceptronIndexRoute =
+  AppMultilayerPerceptronIndexRouteImport.update({
+    id: '/multilayer-perceptron/',
+    path: '/multilayer-perceptron/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppModelsAsFunctionsIndexRoute =
   AppModelsAsFunctionsIndexRouteImport.update({
     id: '/models-as-functions/',
@@ -227,6 +234,7 @@ export interface FileRoutesByFullPath {
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/loss-functions/': typeof AppLossFunctionsIndexRoute
   '/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
+  '/multilayer-perceptron/': typeof AppMultilayerPerceptronIndexRoute
   '/naive-bayes/': typeof AppNaiveBayesIndexRoute
   '/overfitting/': typeof AppOverfittingIndexRoute
   '/pca/': typeof AppPcaIndexRoute
@@ -259,6 +267,7 @@ export interface FileRoutesByTo {
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
   '/loss-functions': typeof AppLossFunctionsIndexRoute
   '/models-as-functions': typeof AppModelsAsFunctionsIndexRoute
+  '/multilayer-perceptron': typeof AppMultilayerPerceptronIndexRoute
   '/naive-bayes': typeof AppNaiveBayesIndexRoute
   '/overfitting': typeof AppOverfittingIndexRoute
   '/pca': typeof AppPcaIndexRoute
@@ -293,6 +302,7 @@ export interface FileRoutesById {
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/_app/loss-functions/': typeof AppLossFunctionsIndexRoute
   '/_app/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
+  '/_app/multilayer-perceptron/': typeof AppMultilayerPerceptronIndexRoute
   '/_app/naive-bayes/': typeof AppNaiveBayesIndexRoute
   '/_app/overfitting/': typeof AppOverfittingIndexRoute
   '/_app/pca/': typeof AppPcaIndexRoute
@@ -327,6 +337,7 @@ export interface FileRouteTypes {
     | '/logistic-regression/'
     | '/loss-functions/'
     | '/models-as-functions/'
+    | '/multilayer-perceptron/'
     | '/naive-bayes/'
     | '/overfitting/'
     | '/pca/'
@@ -359,6 +370,7 @@ export interface FileRouteTypes {
     | '/logistic-regression'
     | '/loss-functions'
     | '/models-as-functions'
+    | '/multilayer-perceptron'
     | '/naive-bayes'
     | '/overfitting'
     | '/pca'
@@ -392,6 +404,7 @@ export interface FileRouteTypes {
     | '/_app/logistic-regression/'
     | '/_app/loss-functions/'
     | '/_app/models-as-functions/'
+    | '/_app/multilayer-perceptron/'
     | '/_app/naive-bayes/'
     | '/_app/overfitting/'
     | '/_app/pca/'
@@ -508,6 +521,13 @@ declare module '@tanstack/react-router' {
       path: '/naive-bayes'
       fullPath: '/naive-bayes/'
       preLoaderRoute: typeof AppNaiveBayesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/multilayer-perceptron/': {
+      id: '/_app/multilayer-perceptron/'
+      path: '/multilayer-perceptron'
+      fullPath: '/multilayer-perceptron/'
+      preLoaderRoute: typeof AppMultilayerPerceptronIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/models-as-functions/': {
@@ -651,6 +671,7 @@ interface AppRouteChildren {
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
   AppLossFunctionsIndexRoute: typeof AppLossFunctionsIndexRoute
   AppModelsAsFunctionsIndexRoute: typeof AppModelsAsFunctionsIndexRoute
+  AppMultilayerPerceptronIndexRoute: typeof AppMultilayerPerceptronIndexRoute
   AppNaiveBayesIndexRoute: typeof AppNaiveBayesIndexRoute
   AppOverfittingIndexRoute: typeof AppOverfittingIndexRoute
   AppPcaIndexRoute: typeof AppPcaIndexRoute
@@ -685,6 +706,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
   AppLossFunctionsIndexRoute: AppLossFunctionsIndexRoute,
   AppModelsAsFunctionsIndexRoute: AppModelsAsFunctionsIndexRoute,
+  AppMultilayerPerceptronIndexRoute: AppMultilayerPerceptronIndexRoute,
   AppNaiveBayesIndexRoute: AppNaiveBayesIndexRoute,
   AppOverfittingIndexRoute: AppOverfittingIndexRoute,
   AppPcaIndexRoute: AppPcaIndexRoute,
