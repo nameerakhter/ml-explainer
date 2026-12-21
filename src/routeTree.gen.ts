@@ -14,6 +14,7 @@ import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
+import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
 import { Route as AppNaiveBayesIndexRouteImport } from './routes/_app/naive-bayes/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
@@ -48,6 +49,11 @@ const AppPolynomialRegressionIndexRoute =
     path: '/polynomial-regression/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppPerceptronIndexRoute = AppPerceptronIndexRouteImport.update({
+  id: '/perceptron/',
+  path: '/perceptron/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppNaiveBayesIndexRoute = AppNaiveBayesIndexRouteImport.update({
   id: '/naive-bayes/',
   path: '/naive-bayes/',
@@ -97,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/naive-bayes/': typeof AppNaiveBayesIndexRoute
+  '/perceptron/': typeof AppPerceptronIndexRoute
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/random-forests/': typeof AppRandomForestsIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
@@ -110,6 +117,7 @@ export interface FileRoutesByTo {
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
   '/naive-bayes': typeof AppNaiveBayesIndexRoute
+  '/perceptron': typeof AppPerceptronIndexRoute
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/random-forests': typeof AppRandomForestsIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
@@ -125,6 +133,7 @@ export interface FileRoutesById {
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/_app/naive-bayes/': typeof AppNaiveBayesIndexRoute
+  '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/random-forests/': typeof AppRandomForestsIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
@@ -140,6 +149,7 @@ export interface FileRouteTypes {
     | '/linear-regression/'
     | '/logistic-regression/'
     | '/naive-bayes/'
+    | '/perceptron/'
     | '/polynomial-regression/'
     | '/random-forests/'
     | '/support-vector-machines/'
@@ -153,6 +163,7 @@ export interface FileRouteTypes {
     | '/linear-regression'
     | '/logistic-regression'
     | '/naive-bayes'
+    | '/perceptron'
     | '/polynomial-regression'
     | '/random-forests'
     | '/support-vector-machines'
@@ -167,6 +178,7 @@ export interface FileRouteTypes {
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
     | '/_app/naive-bayes/'
+    | '/_app/perceptron/'
     | '/_app/polynomial-regression/'
     | '/_app/random-forests/'
     | '/_app/support-vector-machines/'
@@ -211,6 +223,13 @@ declare module '@tanstack/react-router' {
       path: '/polynomial-regression'
       fullPath: '/polynomial-regression/'
       preLoaderRoute: typeof AppPolynomialRegressionIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/perceptron/': {
+      id: '/_app/perceptron/'
+      path: '/perceptron'
+      fullPath: '/perceptron/'
+      preLoaderRoute: typeof AppPerceptronIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/naive-bayes/': {
@@ -274,6 +293,7 @@ interface AppRouteChildren {
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
   AppNaiveBayesIndexRoute: typeof AppNaiveBayesIndexRoute
+  AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
@@ -288,6 +308,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
   AppNaiveBayesIndexRoute: AppNaiveBayesIndexRoute,
+  AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
