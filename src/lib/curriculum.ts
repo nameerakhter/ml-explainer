@@ -62,7 +62,7 @@ export const CURRICULUM: Track[] = [
         title: 'Measuring mistakes: loss',
         question: 'How does a model know it is wrong?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['models-as-functions'],
       },
       {
