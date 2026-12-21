@@ -1,4 +1,4 @@
-import { ExplainerDiagram } from '@/components/ml-explainer'
+import { Figure } from '@/components/lesson'
 
 const TOTAL = 100
 const SPAM = 40
@@ -9,18 +9,18 @@ const HAM_WITH_WORD = 3
 export default function NaturalFrequencies() {
   const withWord = SPAM_WITH_WORD + HAM_WITH_WORD
   return (
-    <ExplainerDiagram
+    <Figure
       title="Bayes’ rule, with counts instead of formulas"
       caption="An imagined inbox of 100 emails. Read it from top to bottom."
     >
       <div className="grid gap-3 text-center text-sm">
         <div className="bg-muted mx-auto rounded-lg px-4 py-2 font-medium">{TOTAL} emails</div>
         <div className="grid grid-cols-2 gap-3">
-          <div className="border-ml-class-1/50 bg-ml-class-1/10 rounded-lg border px-3 py-2">
+          <div className="border-viz-class-b/50 bg-viz-class-b/10 rounded-lg border px-3 py-2">
             <p className="font-semibold">▲ {SPAM} spam</p>
             <p className="text-muted-foreground text-xs">the prior: 40% of email is spam</p>
           </div>
-          <div className="border-ml-class-0/50 bg-ml-class-0/10 rounded-lg border px-3 py-2">
+          <div className="border-viz-class-a/50 bg-viz-class-a/10 rounded-lg border px-3 py-2">
             <p className="font-semibold">● {TOTAL - SPAM} normal</p>
             <p className="text-muted-foreground text-xs">60% is normal</p>
           </div>
@@ -41,6 +41,6 @@ export default function NaturalFrequencies() {
           <strong>{Math.round((SPAM_WITH_WORD / withWord) * 100)}%</strong>.
         </div>
       </div>
-    </ExplainerDiagram>
+    </Figure>
   )
 }

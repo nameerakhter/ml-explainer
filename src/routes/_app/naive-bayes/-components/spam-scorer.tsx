@@ -1,14 +1,13 @@
 import { useId, useState } from 'react'
 
-import { ParamSlider, Readout, TryThis, TryThisList } from '../../-track-supervised'
-
 import { DATA_PRIOR, MODEL, tokens, WORDS_BY_SPAMMINESS } from './model'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout, TryThis, Value } from '@/components/lesson'
 import { Button } from '@/components/ui/button'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { ParamSlider } from '@/components/viz'
 import { classify, type WordEvidence } from '@/lib/ml/naive-bayes'
 import { cn } from '@/lib/utils'
 
@@ -46,11 +45,65 @@ export default function SpamScorer() {
   const strongest = [...known].sort((a, b) => Math.abs(Math.log(b.ratio)) - Math.abs(Math.log(a.ratio)))[0]
 
   return (
-    <InteractivePanel
+    <Playground
       title="Score an email"
       description="Each known word multiplies the odds of spam up or down. Words the model never saw are skipped."
+      onReset={() => {
+        setText('Claim your free prize now')
+        setPrior(DATA_PRIOR)
+        setSmoothing(true)
+      }}
+      readout={
+        <Readout>
+          <p>
+            {words.length === 0 ? (
+              'Type an email above.'
+            ) : p === null ? (
+              'Without smoothing, this email has a word that never appeared in spam and another that never appeared in normal email. Both chances are 0, so the model cannot decide at all.'
+            ) : (
+              <>
+                Starting from <Value>{percent(prior)}</Value> spam, the {known.length} known{' '}
+                {known.length === 1 ? 'word moves' : 'words move'} the chance to <Value>{percent(p)}</Value>, so this email
+                goes to the <strong>{p >= 0.5 ? 'spam folder' : 'inbox'}</strong>.
+                {strongest ? ` The strongest clue is “${strongest.word}” (${ratioText(strongest)}).` : ''}
+                {sawZero ? ' Without smoothing, one unseen word decides everything on its own.' : ''}
+              </>
+            )}
+          </p>
+        </Readout>
+      }
+      controls={
+        <>
+          <ParamSlider
+            label="Share of all email that is spam (prior)"
+            description="What you believe before reading a single word."
+            value={prior}
+            min={0.05}
+            max={0.95}
+            step={0.05}
+            onChange={setPrior}
+            format={(v) => `${Math.round(v * 100)}%`}
+            valueText={(v) => `${Math.round(v * 100)} percent of email is spam`}
+          />
+          <div className="flex items-center gap-2 self-end pb-1">
+            <Checkbox id="nb-smoothing" checked={smoothing} onCheckedChange={(c) => setSmoothing(c === true)} />
+            <Label htmlFor="nb-smoothing" className="text-sm">
+              Smoothing (+1 to every count)
+            </Label>
+          </div>
+        </>
+      }
+      footer={
+        <>
+          <TryThis done={hasFree && p !== null && p < 0.5}>Write an email that contains “free” but still lands in the inbox.</TryThis>
+          <TryThis done={sawZero}>Turn smoothing off and use a word that never appears in normal email (like “click”).</TryThis>
+          <TryThis done={prior < DATA_PRIOR && p !== null && p < 0.5 && words.includes('win') && words.includes('money')}>
+            Score “Win money”, then lower the prior until it moves to the inbox.
+          </TryThis>
+        </>
+      }
     >
-      <div className="grid gap-5">
+      <div className="flex min-w-0 flex-col gap-5">
         <div className="grid gap-2">
           <Label htmlFor={inputId}>Email text</Label>
           <Input id={inputId} value={text} onChange={(event) => setText(event.target.value)} placeholder="Type an email…" />
@@ -62,14 +115,14 @@ export default function SpamScorer() {
             ))}
           </div>
           <details className="text-sm">
-            <summary className="text-muted-foreground cursor-pointer text-xs">Add a known word</summary>
+            <summary className="cursor-pointer text-xs text-muted-foreground">Add a known word</summary>
             <div className="mt-2 flex flex-wrap gap-1">
               {WORDS_BY_SPAMMINESS.map((w) => (
                 <button
                   key={w}
                   type="button"
                   onClick={() => setText((t) => `${t.trim()} ${w}`.trim())}
-                  className="border-border hover:bg-muted cursor-pointer rounded-full border px-2 py-0.5 font-mono text-xs"
+                  className="cursor-pointer rounded-full border border-border px-2 py-0.5 font-mono text-xs hover:bg-muted"
                 >
                   + {w}
                 </button>
@@ -78,31 +131,13 @@ export default function SpamScorer() {
           </details>
         </div>
 
-        <div className="grid gap-4 sm:grid-cols-[1fr_auto]">
-          <ParamSlider
-            label="Share of all email that is spam (prior)"
-            value={prior}
-            min={0.05}
-            max={0.95}
-            step={0.05}
-            onChange={setPrior}
-            display={`${Math.round(prior * 100)}%`}
-          />
-          <div className="flex items-end gap-2 pb-1">
-            <Checkbox id="nb-smoothing" checked={smoothing} onCheckedChange={(c) => setSmoothing(c === true)} />
-            <Label htmlFor="nb-smoothing" className="text-sm">
-              Smoothing (+1 to every count)
-            </Label>
-          </div>
-        </div>
-
-        <div className="grid gap-1.5" aria-label="Evidence for each word">
+        <div className="grid gap-1.5" role="group" aria-label="Evidence for each word">
           <LedgerRow label="Start (prior)" detail={`${percent(prior)} spam`} logRatio={Math.log(prior / (1 - prior))} />
           {known.map((e, i) => (
             <LedgerRow key={`${e.word}-${i}`} label={e.word} detail={ratioText(e)} logRatio={Math.log(e.ratio)} />
           ))}
           {unknown.length > 0 ? (
-            <p className="text-muted-foreground font-mono text-xs">
+            <p className="font-mono text-xs text-muted-foreground">
               skipped (never seen in training): {unknown.map((e) => e.word).join(', ')}
             </p>
           ) : null}
@@ -111,44 +146,20 @@ export default function SpamScorer() {
         <div className="grid gap-1">
           <div className="flex items-baseline justify-between text-sm">
             <span className="font-medium">Chance of spam</span>
-            <span className="font-mono text-lg font-semibold tabular-nums">{p === null ? 'undefined' : percent(p)}</span>
+            <span className="tabular text-lg font-semibold">{p === null ? 'undefined' : percent(p)}</span>
           </div>
-          <div className="bg-ml-class-0/30 relative h-3 overflow-hidden rounded-full" aria-hidden>
-            <div className="bg-ml-class-1 absolute inset-y-0 left-0" style={{ width: `${(p ?? 0) * 100}%` }} />
-            <div className="bg-foreground absolute inset-y-0 left-1/2 w-0.5" />
+          <div className="relative h-3 overflow-hidden rounded-full bg-viz-class-a/30" aria-hidden="true">
+            <div className="absolute inset-y-0 left-0 bg-viz-class-b" style={{ width: `${(p ?? 0) * 100}%` }} />
+            <div className="absolute inset-y-0 left-1/2 w-0.5 bg-foreground" />
           </div>
-          <div className="text-muted-foreground flex justify-between text-xs">
+          <div className="flex justify-between text-xs text-muted-foreground">
             <span>● inbox</span>
             <span>50%</span>
             <span>spam folder ▲</span>
           </div>
         </div>
-
-        <Readout>
-          {words.length === 0 ? (
-            'Type an email above.'
-          ) : p === null ? (
-            'Without smoothing, this email has a word that never appeared in spam and another that never appeared in normal email. Both chances are 0, so the model cannot decide at all.'
-          ) : (
-            <>
-              Starting from <strong>{percent(prior)}</strong> spam, the {known.length} known{' '}
-              {known.length === 1 ? 'word moves' : 'words move'} the chance to <strong>{percent(p)}</strong>, so this email
-              goes to the <strong>{p >= 0.5 ? 'spam folder' : 'inbox'}</strong>.
-              {strongest ? ` The strongest clue is “${strongest.word}” (${ratioText(strongest)}).` : ''}
-              {sawZero ? ' Without smoothing, one unseen word decides everything on its own.' : ''}
-            </>
-          )}
-        </Readout>
-
-        <TryThisList>
-          <TryThis done={hasFree && p !== null && p < 0.5}>Write an email that contains “free” but still lands in the inbox.</TryThis>
-          <TryThis done={sawZero}>Turn smoothing off and use a word that never appears in normal email (like “click”).</TryThis>
-          <TryThis done={prior < DATA_PRIOR && p !== null && p < 0.5 && words.includes('win') && words.includes('money')}>
-            Score “Win money”, then lower the prior until it moves to the inbox.
-          </TryThis>
-        </TryThisList>
       </div>
-    </InteractivePanel>
+    </Playground>
   )
 }
 
@@ -161,11 +172,11 @@ function LedgerRow({ label, detail, logRatio }: { label: string; detail: string;
       <div className="bg-muted relative h-3 rounded-sm" aria-hidden>
         <div className="bg-border absolute inset-y-0 left-1/2 w-px" />
         <div
-          className={cn('absolute inset-y-0 rounded-sm', towardSpam ? 'bg-ml-class-1 left-1/2' : 'bg-ml-class-0 right-1/2')}
+          className={cn('absolute inset-y-0 rounded-sm', towardSpam ? 'bg-viz-class-b left-1/2' : 'bg-viz-class-a right-1/2')}
           style={{ width: `${width}%` }}
         />
       </div>
-      <span className={cn('font-mono tabular-nums', towardSpam ? 'text-ml-class-1' : 'text-ml-class-0')}>{detail}</span>
+      <span className={cn('font-mono tabular-nums', towardSpam ? 'text-viz-class-b' : 'text-viz-class-a')}>{detail}</span>
     </div>
   )
 }
