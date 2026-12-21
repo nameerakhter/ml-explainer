@@ -18,6 +18,8 @@ const BUDGET = 20 * DAY_COUNT
 /** Examples added per animation tick, so every batch size runs at the same "speed in examples". */
 const EXAMPLES_PER_TICK = 60
 const CLOSE = MIN_LOSS * 1.05
+/** "Settled" = the last epoch of the budget averages within 10% of the best loss. */
+const SETTLED = MIN_LOSS * 1.1
 const W_DOMAIN: [number, number] = [-2, 12]
 const B_DOMAIN: [number, number] = [0, 160]
 const LOSS_CAP = 1200
@@ -42,7 +44,7 @@ function lossD(points: Step2D[], x: (v: number) => number, y: (v: number) => num
 }
 
 export default function BatchRace() {
-  const [size, setSize] = useState<Size>(10)
+  const [size, setSize] = useState<Size>(1)
   const [rate, setRate] = useState(0.01)
   const [seed, setSeed] = useState(1)
   const [budget, setBudget] = useState(0)
@@ -64,6 +66,9 @@ export default function BatchRace() {
   const firstClose = path.find((p) => p.loss < CLOSE)
   const reachedClose = firstClose !== undefined && firstClose.examplesSeen <= budget
   const epochs = current.examplesSeen / DAY_COUNT
+  // One lucky step near the bottom is not enough: average the loss over the last epoch of the budget.
+  const lastEpoch = shown.filter((p) => p.examplesSeen > BUDGET - DAY_COUNT)
+  const lastEpochLoss = lastEpoch.length ? lastEpoch.reduce((sum, p) => sum + p.loss, 0) / lastEpoch.length : Infinity
 
   const advance = (examples: number) => {
     const next = Math.min(BUDGET, budget + examples)
@@ -103,9 +108,11 @@ export default function BatchRace() {
       description="Every run may read 6,000 examples (20 passes over the 300 days). Pick a batch size, press Play, and see how far each one gets."
       onReset={() => {
         restart()
-        setSize(10)
+        setSize(1)
         setRate(0.01)
         setSeed(1)
+        setRanFullBatch(false)
+        setBlewUpSingle(false)
       }}
       legend={[
         { label: 'Loss for each (w, b): darker is worse', color: 'var(--viz-error)', shape: 'area' },
@@ -128,7 +135,7 @@ export default function BatchRace() {
             <Value>{current.w.toFixed(2)}</Value>, b = <Value>{current.b.toFixed(1)}</Value>, with loss{' '}
             <Value>{formatCount(current.loss)}</Value> (the best possible is {formatCount(MIN_LOSS)}). {status}
             {reachedClose && firstClose && current.loss >= CLOSE
-              ? ` It first came within 5% of the best after ${formatCount(firstClose.examplesSeen)} examples.`
+              ? ` It passed within 5% of the best after ${formatCount(firstClose.examplesSeen)} examples, but did not stay there.`
               : ''}
             </p>
           </Readout>
@@ -188,8 +195,8 @@ export default function BatchRace() {
       }
       footer={
         <>
-          <TryThis done={firstClose !== undefined && reachedClose && firstClose.examplesSeen <= 2000}>
-            Get within 5% of the best loss after reading fewer than 2,000 examples.
+          <TryThis done={budget >= BUDGET && !flewOff && lastEpochLoss < SETTLED}>
+            Find a batch size whose last epoch of the budget averages within 10% of the best loss.
           </TryThis>
           <TryThis done={ranFullBatch}>
             Run the full batch (300) to the end of the budget. How close does it get?

@@ -16,7 +16,8 @@ const TRUE_SLOPE = mseGradient(MANY_DAYS, AT.w, AT.b, REFERENCE_TEMPERATURE).dw
 const SIZES = [1, 5, 20, 100] as const
 type Size = (typeof SIZES)[number]
 const MAX_DRAWS = 40
-const SLOPE_DOMAIN: [number, number] = [-1200, 800]
+/** Wide enough for every single-day slope (they run from about −1,720 to +480). */
+const SLOPE_DOMAIN: [number, number] = [-1800, 600]
 
 function estimate(size: Size, index: number) {
   return batchSlope(MANY_DAYS, AT, size, size * 1000 + index + 1, REFERENCE_TEMPERATURE)
