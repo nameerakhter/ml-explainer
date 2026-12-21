@@ -1,10 +1,9 @@
 import * as d3 from 'd3'
 import { useState } from 'react'
 
-import { Legend, Num, Readout, TryThis, useChartWidth } from '../../train-test-split/-track-kit'
+import { LabeledSlider, Legend, Num, Readout, TryThis, useChartWidth } from '../../train-test-split/-track-kit'
 
 import { InteractivePanel } from '@/components/ml-explainer'
-import { Slider } from '@/components/ui/slider'
 import {
   BEST_WEIGHTS,
   bowlContour,
@@ -94,12 +93,19 @@ export default function ConstraintShapesExplorer() {
           </div>
         </div>
 
-        <div className="space-y-2">
-          <label htmlFor="budget" className="block text-sm font-medium">
-            Budget (smaller = stronger penalty): <Num>{budget.toFixed(1)}</Num>
-          </label>
-          <Slider id="budget" min={0.2} max={3.2} step={0.1} value={[budget]} onValueChange={([value]) => change(value)} />
-        </div>
+        <LabeledSlider
+          label={
+            <>
+              Budget (smaller = stronger penalty): <Num>{budget.toFixed(1)}</Num>
+            </>
+          }
+          min={0.2}
+          max={3.2}
+          step={0.1}
+          value={budget}
+          onChange={change}
+          valueText={(v) => `budget ${v.toFixed(1)}`}
+        />
 
         <Readout>
           {inside ? (

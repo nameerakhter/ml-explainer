@@ -1,10 +1,9 @@
 import * as d3 from 'd3'
 import { useId, useMemo, useState } from 'react'
 
-import { Axes, Legend, Num, Readout, TryThis, useChartWidth } from '../../train-test-split/-track-kit'
+import { Axes, LabeledSlider, Legend, Num, Readout, TryThis, useChartWidth } from '../../train-test-split/-track-kit'
 
 import { InteractivePanel } from '@/components/ml-explainer'
-import { Slider } from '@/components/ui/slider'
 import { SMALL_TRAIN_DAYS, TEMP_MAX, TEMP_MIN, trueSales } from '@/lib/ml/datasets/ice-cream-sales'
 import { LAMBDA_EXPONENTS, regularizationPath, REG_DEGREE, type Penalty } from '@/lib/ml/regularization'
 import { cn } from '@/lib/utils'
@@ -127,19 +126,20 @@ export default function LambdaExplorer() {
         </div>
 
         <div className="space-y-2">
-          <label htmlFor="lambda" className="block text-sm font-medium">
-            Penalty strength λ: <Num>{formatLambda(exponent)}</Num>
-          </label>
-          <Slider
-            id="lambda"
+          <LabeledSlider
+            label={
+              <>
+                Penalty strength λ: <Num>{formatLambda(exponent)}</Num>
+              </>
+            }
             min={0}
             max={LAMBDA_EXPONENTS.length - 1}
-            step={1}
-            value={[index]}
-            onValueChange={([value]) => {
+            value={index}
+            onChange={(value) => {
               setIndex(value)
               update(penalty, value)
             }}
+            valueText={(v) => `lambda ${formatLambda(LAMBDA_EXPONENTS[v]).replace('^', ' to the power ')}`}
           />
           <div className="text-muted-foreground flex justify-between text-xs">
             <span>tiny (free to wiggle)</span>
