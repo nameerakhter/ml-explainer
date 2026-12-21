@@ -1,10 +1,9 @@
 import * as d3 from 'd3'
 import { useMemo, useState } from 'react'
 
-import { Axes, Legend, Num, Readout, TryThis, useChartWidth } from '../-track-kit'
+import { Axes, LabeledSlider, Legend, Num, Readout, TryThis, useChartWidth } from '../-track-kit'
 
 import { InteractivePanel } from '@/components/ml-explainer'
-import { Slider } from '@/components/ui/slider'
 import { PEEK_MAX_MODELS, simulatePeeking } from '@/lib/ml/train-test-split'
 
 const HEIGHT = 260
@@ -62,20 +61,18 @@ export default function PeekingExplorer() {
           </svg>
         </div>
 
-        <div className="space-y-2">
-          <label htmlFor="models-tried" className="block text-sm font-medium">
-            Models you try before picking one: <Num>{models}</Num>
-          </label>
-          <Slider
-            id="models-tried"
-            min={1}
-            max={PEEK_MAX_MODELS}
-            step={1}
-            value={[models]}
-            onValueChange={([value]) => change(value)}
-            aria-valuetext={`${models} models`}
-          />
-        </div>
+        <LabeledSlider
+          label={
+            <>
+              Models you try before picking one: <Num>{models}</Num>
+            </>
+          }
+          min={1}
+          max={PEEK_MAX_MODELS}
+          value={models}
+          onChange={change}
+          valueText={(v) => `${v} ${v === 1 ? 'model' : 'models'}`}
+        />
 
         <Readout>
           {models === 1 ? (

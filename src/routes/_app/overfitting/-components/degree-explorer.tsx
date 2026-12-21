@@ -1,11 +1,10 @@
 import * as d3 from 'd3'
 import { useId, useMemo, useState } from 'react'
 
-import { Axes, Legend, Num, Readout, SquareMark, TryThis, useChartWidth } from '../../train-test-split/-track-kit'
+import { Axes, LabeledSlider, Legend, Num, Readout, SquareMark, TryThis, useChartWidth } from '../../train-test-split/-track-kit'
 
 import { InteractivePanel } from '@/components/ml-explainer'
 import { Checkbox } from '@/components/ui/checkbox'
-import { Slider } from '@/components/ui/slider'
 import { FUTURE_DAYS, SMALL_TRAIN_DAYS, TEMP_MAX, TEMP_MIN, trueSales } from '@/lib/ml/datasets/ice-cream-sales'
 import { fitAllDegrees, fitZone, MAX_DEGREE, type FitZone } from '@/lib/ml/overfitting'
 import { cn } from '@/lib/utils'
@@ -96,12 +95,19 @@ export default function DegreeExplorer() {
         </div>
 
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <div className="min-w-56 flex-1 space-y-2">
-            <label htmlFor="degree" className="block text-sm font-medium">
-              Degree (how many bends the curve may make): <Num>{degree}</Num>
-            </label>
-            <Slider id="degree" min={0} max={MAX_DEGREE} step={1} value={[degree]} onValueChange={([value]) => change(value)} />
-          </div>
+          <LabeledSlider
+            className="min-w-56 flex-1"
+            label={
+              <>
+                Degree (higher = more bends allowed): <Num>{degree}</Num>
+              </>
+            }
+            min={0}
+            max={MAX_DEGREE}
+            value={degree}
+            onChange={change}
+            valueText={(v) => `degree ${v}`}
+          />
           <label className="flex items-center gap-2 text-sm">
             <Checkbox checked={showFuture} onCheckedChange={(checked) => setShowFuture(checked === true)} />
             Show future days
