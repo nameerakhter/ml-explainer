@@ -59,6 +59,12 @@ export const GLOSSARY = {
     lesson: 'models-as-functions',
     aliases: ['intercept', 'b'],
   },
+  'border-point': {
+    term: 'Border point',
+    definition:
+      "In DBSCAN, a point that is not core itself but lies within eps of a core point. It joins that core point's cluster.",
+    lesson: 'hierarchical-clustering-and-dbscan',
+  },
   centroid: {
     term: 'Centroid',
     definition:
@@ -93,6 +99,18 @@ export const GLOSSARY = {
     definition:
       'A group of data points that are closer to each other than to points in other groups.',
     lesson: 'k-means',
+  },
+  'core-point': {
+    term: 'Core point',
+    definition:
+      'In DBSCAN, a point with at least minPts points (itself included) within distance eps.',
+    lesson: 'hierarchical-clustering-and-dbscan',
+  },
+  dbscan: {
+    term: 'DBSCAN',
+    definition:
+      'Density-Based Spatial Clustering of Applications with Noise. It grows clusters from points that have many close neighbors, and marks isolated points as noise.',
+    lesson: 'hierarchical-clustering-and-dbscan',
   },
   'confusion-matrix': {
     term: 'Confusion matrix',
@@ -130,6 +148,12 @@ export const GLOSSARY = {
     definition:
       'The line or surface where a classifier switches from one answer to the other.',
     lesson: 'logistic-regression',
+  },
+  dendrogram: {
+    term: 'Dendrogram',
+    definition:
+      'A tree diagram that shows every merge in hierarchical clustering. The height of each join is the distance at which the two groups merged.',
+    lesson: 'hierarchical-clustering-and-dbscan',
   },
   'decision-regions': {
     term: 'Decision regions',
@@ -266,6 +290,12 @@ export const GLOSSARY = {
       'A way to train a model: measure the slope of the loss, take a small step downhill, repeat.',
     lesson: 'gradient-descent',
   },
+  'hierarchical-clustering': {
+    term: 'Hierarchical clustering',
+    definition:
+      'Clustering that builds a tree of nested groups. The common bottom-up version starts with every point alone and repeatedly merges the two closest groups.',
+    lesson: 'hierarchical-clustering-and-dbscan',
+  },
   'greedy-algorithm': {
     term: 'Greedy algorithm',
     definition:
@@ -341,6 +371,12 @@ export const GLOSSARY = {
       'How big each downhill step is. Too small is slow; too big overshoots and can blow up.',
     lesson: 'gradient-descent',
   },
+  linkage: {
+    term: 'Linkage',
+    definition:
+      'The rule that hierarchical clustering uses to measure the distance between two groups, such as the closest pair (single), the farthest pair (complete), or the average of all pairs.',
+    lesson: 'hierarchical-clustering-and-dbscan',
+  },
   likelihood: {
     term: 'Likelihood',
     definition:
@@ -409,6 +445,12 @@ export const GLOSSARY = {
       'The average of the squared misses. Squaring makes big misses count much more than small ones.',
     lesson: 'loss-functions',
     aliases: ['MSE'],
+  },
+  'noise-point': {
+    term: 'Noise point',
+    definition:
+      'In DBSCAN, a point that is neither core nor within eps of any core point. It belongs to no cluster.',
+    lesson: 'hierarchical-clustering-and-dbscan',
   },
   'naive-bayes': {
     term: 'Naive Bayes',

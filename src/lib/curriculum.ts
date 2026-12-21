@@ -256,7 +256,7 @@ export const CURRICULUM: Track[] = [
         title: 'Hierarchical clustering & DBSCAN',
         question: 'What if groups are not round, or we do not know how many?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['k-means'],
       },
       {
