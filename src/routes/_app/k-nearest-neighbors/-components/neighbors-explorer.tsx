@@ -63,7 +63,7 @@ export default function NeighborsExplorer() {
             { label: 'Cat', swatch: SWATCH.class0 },
             { label: 'Dog', swatch: SWATCH.class1 },
             { label: 'Mystery animal', swatch: <MysteryMarker x={8} y={8} size={6} color="var(--foreground)" /> },
-            { label: 'Neighbor circle', swatch: SWATCH.ring('var(--ml-accent)') },
+            { label: 'Search area', swatch: SWATCH.ring('var(--ml-accent)') },
           ]}
         />
         <PetPlot
@@ -152,7 +152,7 @@ export default function NeighborsExplorer() {
           the votes).
           {cats === dogs ? ' It is a tie, so the single closest neighbor decides.' : ''}
           {rawUnits
-            ? ' Distances now use raw kg and cm: 1 cm counts as much as 1 kg, so height gets much more say than weight. Notice the tall, thin neighbor ellipse.'
+            ? ' Distances now use raw kg and cm: 1 cm counts as much as 1 kg, so height gets much more say than weight. Notice the search area is now a wide, flat ellipse: it reaches only a short way up and down.'
             : ''}
         </Readout>
 
