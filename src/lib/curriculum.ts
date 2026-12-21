@@ -86,7 +86,7 @@ export const CURRICULUM: Track[] = [
         title: 'Stochastic & mini-batch gradient descent',
         question: 'How do we learn from millions of examples quickly?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['gradient-descent'],
       },
     ],
