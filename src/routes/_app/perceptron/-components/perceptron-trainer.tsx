@@ -1,9 +1,10 @@
 import { useState } from 'react'
 
-import { Legend, LossChart, ParamSlider, Readout, StepControls, SWATCH, TryThis, useRafRunner } from './kit'
+import { TryThis, useRafRunner } from './kit'
 import PerceptronPlot from './perceptron-plot'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout, Stat } from '@/components/lesson'
+import { LossChart, ParamSlider, StepControls } from '@/components/viz'
 import type { LabeledPoint } from '@/lib/ml/datasets/types'
 import { perceptronOutput, perceptronUpdate, type PerceptronParams } from '@/lib/ml/perceptron'
 
@@ -80,7 +81,7 @@ function advance(state: TrainerState, data: LabeledPoint[]) {
   }
 }
 
-/** Figure 3: the perceptron learning rule, one fix at a time. */
+/** The perceptron learning rule, one fix at a time. */
 export default function PerceptronTrainer({ data, start }: PerceptronTrainerProps) {
   const [state] = useState(() => initialState(start, 0.5, 500))
   const runner = useRafRunner(() => {
@@ -107,103 +108,78 @@ export default function PerceptronTrainer({ data, start }: PerceptronTrainerProp
   const passes = state.history.length
 
   return (
-    <InteractivePanel
-      title="Figure 3 · The perceptron learns by fixing mistakes"
-      description="Press Play, or Step through one fix at a time. Each fix nudges the knobs toward the mango it got wrong."
-    >
-      <div className="grid gap-5">
-        <Legend
-          items={[
-            { label: 'not ripe', swatch: SWATCH.class0 },
-            { label: 'ripe', swatch: SWATCH.class1 },
-            { label: 'mango being fixed', swatch: <circle cx="8" cy="8" r="6" fill="none" stroke="var(--ml-margin)" strokeWidth={3} /> },
-          ]}
-        />
-        <div className="grid items-start gap-5 md:grid-cols-[1fr_1fr]">
-          <PerceptronPlot
-            data={data}
-            params={params}
-            xDomain={[0, 1]}
-            yDomain={[0, 1]}
-            xLabel="softness (x₁)"
-            yLabel="sweetness (x₂)"
-            ariaLabel={`Perceptron training. ${mistakesNow} mangoes on the wrong side.`}
-            showArrow
-            highlight={last?.index ?? null}
-          />
-          <div className="grid gap-4">
-            <LossChart
-              ariaLabel="Mistakes in each pass over the data"
-              series={[{ id: 'mistakes', label: 'mistakes', color: 'var(--ml-loss)', values: state.history }]}
-              yLabel="mistakes per pass"
-              xLabel="pass through all mangoes"
-              maxSteps={8}
-              yMax={data.length}
-            />
-            <div className="bg-muted/40 grid grid-cols-3 gap-2 rounded-lg p-3 text-center font-mono text-sm tabular-nums">
-              <div>
-                <p className="text-muted-foreground font-sans text-xs">w₁</p>
-                {fmt(params.w1)}
-              </div>
-              <div>
-                <p className="text-muted-foreground font-sans text-xs">w₂</p>
-                {fmt(params.w2)}
-              </div>
-              <div>
-                <p className="text-muted-foreground font-sans text-xs">b</p>
-                {fmt(params.b)}
-              </div>
-            </div>
-          </div>
-        </div>
+    <Playground
+      title="The perceptron learns by fixing mistakes"
+      description="Press Play, or fix one mistake at a time. Each fix nudges the knobs toward the mango it got wrong."
+      legend={[
+        { label: 'not ripe', color: 'var(--viz-class-a)', shape: 'circle' },
+        { label: 'ripe', color: 'var(--viz-class-b)', shape: 'triangle' },
+        { label: 'mango being fixed', color: 'var(--viz-highlight)', shape: 'ring' },
+      ]}
+      readout={
         <Readout>
-          {state.converged ? (
-            <>
-              Pass {passes} had zero mistakes, so the rule stops. The perceptron found a line that sorts all {data.length} mangoes.
-            </>
-          ) : last ? (
-            <>
-              Mango #{last.index + 1} is <strong>{last.label === 1 ? 'ripe' : 'not ripe'}</strong>, but the neuron said the opposite.
-              The rule {last.label === 1 ? 'adds' : 'subtracts'} η × its features: w₁ {fmt(last.before.w1)} → {fmt(last.after.w1)}, w₂{' '}
-              {fmt(last.before.w2)} → {fmt(last.after.w2)}, b {fmt(last.before.b)} → {fmt(last.after.b)}. {mistakesNow} on the wrong side
-              now.
-            </>
-          ) : (
-            <>The neuron starts with poor knobs: {mistakesNow} mangoes are on the wrong side. Press “Fix next mistake” to fix the first one.</>
-          )}
+          <p>
+            {state.converged ? (
+              <>
+                Pass {passes} had zero mistakes, so the rule stops. The perceptron found a line that sorts all {data.length}{' '}
+                mangoes.
+              </>
+            ) : last ? (
+              <>
+                Mango #{last.index + 1} is <strong>{last.label === 1 ? 'ripe' : 'not ripe'}</strong>, but the neuron said the
+                opposite. The rule {last.label === 1 ? 'adds' : 'subtracts'} η × its features: w₁ {fmt(last.before.w1)} →{' '}
+                {fmt(last.after.w1)}, w₂ {fmt(last.before.w2)} → {fmt(last.after.w2)}, b {fmt(last.before.b)} →{' '}
+                {fmt(last.after.b)}. {mistakesNow} on the wrong side now.
+              </>
+            ) : (
+              <>
+                The neuron starts with poor knobs: {mistakesNow} mangoes are on the wrong side. Press “Step” to fix the first
+                one.
+              </>
+            )}
+          </p>
         </Readout>
-        <StepControls
-          playing={runner.isPlaying()}
-          onToggle={runner.toggle}
-          onStep={step}
-          onReset={reset}
-          stepLabel="Fix next mistake"
-        />
-        <div className="grid gap-4 sm:grid-cols-2">
+      }
+      controls={
+        <>
+          <StepControls
+            className="sm:col-span-2"
+            playing={runner.isPlaying()}
+            onPlayingChange={(next) => (next ? runner.play() : runner.pause())}
+            onStep={step}
+            onReset={reset}
+            finished={state.converged}
+          />
           <ParamSlider
-            label="Learning rate η (size of each nudge)"
+            label="Learning rate η"
+            description="The size of each nudge. A big η moves the line a lot per fix."
             value={state.learningRate}
             min={0.05}
             max={1}
             step={0.05}
+            valueText={(v) => `${v.toFixed(2)}, ${v <= 0.2 ? 'small nudges' : v <= 0.6 ? 'medium nudges' : 'big nudges'}`}
             onChange={(value) => {
               state.learningRate = value
               runner.notify()
             }}
           />
           <ParamSlider
-            label="Speed (fixes per second)"
+            label="Speed"
+            description="How many fixes per second Play makes."
             value={1000 / state.delayMs}
             min={1}
             max={12}
             step={1}
-            format={(v) => v.toFixed(0)}
+            format={(v) => `${v.toFixed(0)}/s`}
+            valueText={(v) => `${v.toFixed(0)} fixes per second`}
             onChange={(value) => {
               state.delayMs = 1000 / value
               runner.notify()
             }}
           />
-        </div>
+        </>
+      }
+      footer={
         <TryThis
           goals={[
             { id: 'converge', label: 'Let the rule run until a pass has zero mistakes.', done: state.converged },
@@ -214,7 +190,35 @@ export default function PerceptronTrainer({ data, start }: PerceptronTrainerProp
             },
           ]}
         />
+      }
+    >
+      <div className="grid items-start gap-5 md:grid-cols-2">
+        <PerceptronPlot
+          data={data}
+          params={params}
+          xDomain={[0, 1]}
+          yDomain={[0, 1]}
+          xLabel="softness (x₁)"
+          yLabel="sweetness (x₂)"
+          label={`Perceptron training. ${mistakesNow} mangoes on the wrong side.`}
+          showArrow
+          highlight={last?.index ?? null}
+        />
+        <div className="grid gap-4">
+          <LossChart
+            label="Mistakes per pass over all mangoes"
+            values={state.history}
+            maxSteps={8}
+            yDomain={[0, data.length]}
+            format={(v) => v.toFixed(0)}
+          />
+          <div className="grid grid-cols-3 gap-2">
+            <Stat label="w₁" value={fmt(params.w1)} />
+            <Stat label="w₂" value={fmt(params.w2)} />
+            <Stat label="b" value={fmt(params.b)} />
+          </div>
+        </div>
       </div>
-    </InteractivePanel>
+    </Playground>
   )
 }

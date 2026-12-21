@@ -1,17 +1,10 @@
-import * as d3 from 'd3'
 import { useState } from 'react'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout } from '@/components/lesson'
 import { Checkbox } from '@/components/ui/checkbox'
+import { ParamSlider, Plot, PlotFunction } from '@/components/viz'
 import { ACTIVATIONS, type ActivationName } from '@/lib/ml/activations'
-import {
-  Legend,
-  ParamSlider,
-  Plot2D,
-  Readout,
-  Segmented,
-  TryThis,
-} from '@/routes/_app/perceptron/-components/kit'
+import { Segmented, TryThis } from '@/routes/_app/perceptron/-components/kit'
 
 type GalleryName = Exclude<ActivationName, 'linear'>
 
@@ -33,7 +26,7 @@ const NOTES: Record<GalleryName, string> = {
 
 const fmt = (v: number) => (v < 0 ? `−${Math.abs(v).toFixed(3)}` : v.toFixed(3))
 
-/** Figure 2: one activation at a time, with its slope. */
+/** One activation at a time, with its slope. */
 export default function ActivationGallery() {
   const [name, setName] = useState<GalleryName>('sigmoid')
   const [z, setZ] = useState(1.5)
@@ -43,78 +36,63 @@ export default function ActivationGallery() {
   const value = act.f(z)
   const slope = act.df(z)
 
-  const zs = d3.range(-5, 5.001, 0.02)
-
   return (
-    <InteractivePanel
-      title="Figure 2 · Five bends and their slopes"
+    <Playground
+      title="Five bends and their slopes"
       description="Pick a function. Slide the input z to read its output and its slope at that point."
-    >
-      <div className="grid gap-5">
-        <Segmented
-          label="Activation function"
-          value={name}
-          options={OPTIONS}
-          onChange={(next) => {
-            setName(next)
-            setVisited(new Set([...visited, next]))
-          }}
-        />
-        <Legend
-          items={[
-            { label: 'output f(z)', swatch: <line x1="1" y1="8" x2="15" y2="8" stroke="var(--ml-decision-boundary)" strokeWidth={3} /> },
-            { label: 'slope f′(z)', swatch: <line x1="1" y1="8" x2="15" y2="8" stroke="var(--ml-loss)" strokeWidth={2} strokeDasharray="4 3" /> },
-            { label: 'your input z', swatch: <circle cx="8" cy="8" r="5" fill="var(--ml-margin)" stroke="var(--foreground)" /> },
-          ]}
-        />
-        <Plot2D xDomain={[-5, 5]} yDomain={[-1.5, 3]} width={520} height={300} xLabel="input z" yLabel="output" ariaLabel={`${act.label} function. At z = ${z.toFixed(2)} the output is ${value.toFixed(3)} and the slope is ${slope.toFixed(3)}.`}>
-          {({ x, y }) => {
-            const line = d3
-              .line<number>()
-              .x((v) => x(v))
-            const fPath = name === 'step'
-              ? `M${x(-5)},${y(0)} L${x(0)},${y(0)} M${x(0)},${y(1)} L${x(5)},${y(1)}`
-              : (line.y((v) => y(act.f(v)))(zs) ?? '')
-            const dfPath = name === 'step'
-              ? `M${x(-5)},${y(0)} L${x(5)},${y(0)}`
-              : (line.y((v) => y(act.df(v)))(zs) ?? '')
-            return (
-              <>
-                <line x1={x(-5)} x2={x(5)} y1={y(0)} y2={y(0)} stroke="var(--ml-axis)" strokeOpacity={0.6} />
-                <line x1={x(0)} x2={x(0)} y1={y(-1.5)} y2={y(3)} stroke="var(--ml-axis)" strokeOpacity={0.6} />
-                {showSlope ? <path d={dfPath} fill="none" stroke="var(--ml-loss)" strokeWidth={2} strokeDasharray="6 4" /> : null}
-                <path d={fPath} fill="none" stroke="var(--ml-decision-boundary)" strokeWidth={3} />
-                {showSlope && name !== 'step' ? (
-                  <line
-                    x1={x(z - 0.8)}
-                    x2={x(z + 0.8)}
-                    y1={y(value - 0.8 * slope)}
-                    y2={y(value + 0.8 * slope)}
-                    stroke="var(--foreground)"
-                    strokeWidth={1.5}
-                  />
-                ) : null}
-                <circle cx={x(z)} cy={y(value)} r={6} fill="var(--ml-margin)" stroke="var(--foreground)" strokeWidth={1.5} />
-              </>
-            )
-          }}
-        </Plot2D>
-        <ParamSlider label="Input z" value={z} min={-5} max={5} step={0.05} onChange={setZ} />
-        <label className="flex items-center gap-2 text-sm">
-          <Checkbox checked={showSlope} onCheckedChange={(checked) => setShowSlope(checked === true)} />
-          Show the slope (the derivative)
-        </label>
+      onReset={() => {
+        setName('sigmoid')
+        setZ(1.5)
+        setShowSlope(true)
+      }}
+      legend={[
+        { label: 'output f(z)', color: 'var(--viz-model)', shape: 'line' },
+        { label: 'slope f′(z)', color: 'var(--viz-gradient)', shape: 'dashed' },
+        { label: 'your input z', color: 'var(--viz-highlight)', shape: 'circle' },
+      ]}
+      readout={
         <Readout>
-          <span className="font-mono">
+          <p className="tabular">
             {act.label}({z.toFixed(2)}) = {fmt(value)} · slope = {fmt(slope)}
-          </span>
-          <br />
-          {NOTES[name]}
-          {name !== 'step' && name !== 'relu' && Math.abs(slope) < 0.01
-            ? ' Here the curve is almost flat, so a small nudge to z barely changes the output.'
-            : ''}
-          {name === 'relu' && z < 0 ? ' Here the input is negative, so ReLU outputs 0 and its slope is 0.' : ''}
+          </p>
+          <p>
+            {NOTES[name]}
+            {name !== 'step' && name !== 'relu' && Math.abs(slope) < 0.01
+              ? ' Here the curve is almost flat, so a small nudge to z barely changes the output.'
+              : ''}
+            {name === 'relu' && z < 0 ? ' Here the input is negative, so ReLU outputs 0 and its slope is 0.' : ''}
+          </p>
         </Readout>
+      }
+      controls={
+        <>
+          <Segmented
+            className="sm:col-span-2"
+            label="Activation function"
+            value={name}
+            options={OPTIONS}
+            onChange={(next) => {
+              setName(next)
+              setVisited(new Set([...visited, next]))
+            }}
+          />
+          <ParamSlider
+            label="Input z"
+            value={z}
+            min={-5}
+            max={5}
+            step={0.05}
+            description="The sum that goes into the activation function."
+            valueText={(v) => `z is ${v.toFixed(2)}, output ${act.f(v).toFixed(3)}, slope ${act.df(v).toFixed(3)}`}
+            onChange={setZ}
+          />
+          <label className="flex items-center gap-2 self-end text-sm">
+            <Checkbox checked={showSlope} onCheckedChange={(checked) => setShowSlope(checked === true)} />
+            Show the slope (the derivative)
+          </label>
+        </>
+      }
+      footer={
         <TryThis
           goals={[
             {
@@ -130,7 +108,42 @@ export default function ActivationGallery() {
             },
           ]}
         />
-      </div>
-    </InteractivePanel>
+      }
+    >
+      <Plot
+        xDomain={[-5, 5]}
+        yDomain={[-1.5, 3]}
+        xLabel="input z"
+        yLabel="output"
+        label={`${act.label} function. At z = ${z.toFixed(2)} the output is ${value.toFixed(3)} and the slope is ${slope.toFixed(3)}.`}
+      >
+        {({ x, y }) => (
+          <>
+            <line x1={x(-5)} x2={x(5)} y1={y(0)} y2={y(0)} stroke="var(--viz-axis)" strokeOpacity={0.6} />
+            <line x1={x(0)} x2={x(0)} y1={y(-1.5)} y2={y(3)} stroke="var(--viz-axis)" strokeOpacity={0.6} />
+            {showSlope ? <PlotFunction fn={act.df} color="var(--viz-gradient)" strokeWidth={2} dashed samples={250} /> : null}
+            {name === 'step' ? (
+              <>
+                <PlotFunction fn={() => 0} domain={[-5, 0]} color="var(--viz-model)" strokeWidth={3} />
+                <PlotFunction fn={() => 1} domain={[0, 5]} color="var(--viz-model)" strokeWidth={3} />
+              </>
+            ) : (
+              <PlotFunction fn={act.f} color="var(--viz-model)" strokeWidth={3} samples={250} />
+            )}
+            {showSlope && name !== 'step' ? (
+              <line
+                x1={x(z - 0.8)}
+                x2={x(z + 0.8)}
+                y1={y(value - 0.8 * slope)}
+                y2={y(value + 0.8 * slope)}
+                stroke="var(--foreground)"
+                strokeWidth={1.5}
+              />
+            ) : null}
+            <circle cx={x(z)} cy={y(value)} r={6} fill="var(--viz-highlight)" stroke="var(--foreground)" strokeWidth={1.5} />
+          </>
+        )}
+      </Plot>
+    </Playground>
   )
 }
