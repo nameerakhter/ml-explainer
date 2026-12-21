@@ -4,7 +4,7 @@ import { useId, useState } from 'react'
 import { BEHAVIOR_WORDS, formatRate, isZigzag, LossTrace, PresetButtons } from './shared'
 
 import { Playground, Readout, TryThis, Value } from '@/components/lesson'
-import { ParamSlider, Plot, StepControls, useStepLoop } from '@/components/viz'
+import { DraggablePoint, ParamSlider, Plot, StepControls, useStepLoop } from '@/components/viz'
 import { ICE_CREAM_POINTS, REFERENCE_TEMPERATURE } from '@/lib/ml/datasets/ice-cream'
 import { describeLearningRate, descendLine } from '@/lib/ml/gradient-descent'
 import { fitLine, meanSquaredError, mseGradient } from '@/lib/ml/simple-line'
@@ -20,8 +20,8 @@ const LEVELS = [65, 80, 110, 160, 250, 400, 650, 1000, 1600, 2500, 4000, 6500]
 const PRESETS = [
   { label: 'Too small', value: 0.002 },
   { label: 'Just right', value: 0.02 },
-  { label: 'Zig-zag', value: 0.034 },
-  { label: 'Too big', value: 0.037 },
+  { label: 'Zig-zags', value: 0.034 },
+  { label: 'Flies off', value: 0.037 },
 ]
 /** Curvature of the bowl in the steep w direction. It sets the largest safe learning rate. */
 const W_CURVATURE = 2 * d3.mean(ICE_CREAM_POINTS, (p) => (p.x - REFERENCE_TEMPERATURE) ** 2)!
@@ -58,15 +58,16 @@ export default function Bowl2D() {
   const [start, setStart] = useState(START)
   const [rate, setRate] = useState(DEFAULT_RATE)
   const [steps, setSteps] = useState(0)
-  const [movedStart, setMovedStart] = useState(false)
   const markerId = `${useId().replace(/:/g, '')}-arrow`
 
   const { path, current, offChart, settled } = simulate(start, rate, steps)
   const gradient = mseGradient(ICE_CREAM_POINTS, current.w, current.b, REFERENCE_TEMPERATURE)
   const nearBottom = current.loss < MIN_LOSS * 1.05
-  const zigzag = !offChart && isZigzag(path.map((p) => p.w), 4)
-  const finished = offChart || settled || steps >= MAX_STEPS
   const behavior = describeLearningRate(rate, W_CURVATURE)
+  // Small sign flips also happen at safe rates; only call it a zig-zag when each step overshoots by a lot.
+  const zigzag = !offChart && behavior === 'zigzag' && isZigzag(path.map((p) => p.w), 4)
+  const finished = offChart || settled || steps >= MAX_STEPS
+  const movedStart = Math.abs(start.w - START.w) >= 2 || Math.abs(start.b - START.b) >= 20
   const next = { w: current.w - rate * gradient.dw, b: current.b - rate * gradient.db }
 
   /** Takes one step. Returns false when the run is over (off the map, settled, or out of steps). */
@@ -133,7 +134,7 @@ export default function Bowl2D() {
   return (
     <Playground
       title="Two knobs: a ball in a bowl"
-      description="A map of the loss for every (w, b). Tap the map to choose a start. Then press Play."
+      description="A map of the loss for every (w, b). Tap the map, or move the start point with the arrow keys. Then press Play."
       onReset={resetAll}
       legend={[
         { label: 'Contour: same loss along each ring', color: 'var(--viz-error)', shape: 'ring' },
@@ -191,8 +192,9 @@ export default function Bowl2D() {
         <>
           <TryThis done={nearBottom}>Get within 5% of the lowest loss.</TryThis>
           <TryThis done={zigzag && steps > 6}>Find a learning rate where the path zig-zags across the valley.</TryThis>
-          <TryThis done={movedStart && nearBottom}>
-            Tap the map to start from a different corner, and reach the bottom again.
+          <TryThis done={movedStart && steps > 0 && nearBottom}>
+            Move the start to a different corner (tap the map, or focus the start point and use the arrow keys), and
+            reach the bottom again.
           </TryThis>
         </>
       }
@@ -247,7 +249,6 @@ export default function Bowl2D() {
                   const w = Math.round(point.x * 10) / 10
                   const b = Math.round(point.y)
                   if (!inside(w, b)) return
-                  setMovedStart(true)
                   reset({ w, b })
                 }}
               />
@@ -301,15 +302,30 @@ export default function Bowl2D() {
                   stroke="var(--background)"
                   strokeWidth={1.5}
                 />
-                <circle
-                  cx={x(clampW(current.w))}
-                  cy={y(clampB(current.b))}
-                  r={8}
-                  fill="var(--primary)"
-                  stroke="var(--background)"
-                  strokeWidth={2}
-                />
+                {steps > 0 ? (
+                  <circle
+                    cx={x(clampW(current.w))}
+                    cy={y(clampB(current.b))}
+                    r={8}
+                    fill="var(--primary)"
+                    stroke="var(--background)"
+                    strokeWidth={2}
+                  />
+                ) : null}
               </g>
+              <DraggablePoint
+                label="Start point"
+                x={start.w}
+                y={start.b}
+                step={[0.5, 5]}
+                radius={steps > 0 ? 6 : 8}
+                color={steps > 0 ? 'var(--viz-gradient)' : 'var(--primary)'}
+                valueText={(p) => `start at w ${p.x.toFixed(1)}, b ${p.y.toFixed(0)}`}
+                onChange={(p) => {
+                  if (playing) return
+                  reset({ w: Math.round(p.x * 10) / 10, b: Math.round(p.y) })
+                }}
+              />
             </>
           )
         }}

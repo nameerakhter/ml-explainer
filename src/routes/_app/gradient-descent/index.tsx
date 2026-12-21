@@ -28,7 +28,7 @@ function GradientDescentPage() {
       slug="gradient-descent"
       recap={[
         'Run gradient descent by hand: new value = old value − learning rate × slope.',
-        'Recognize a learning rate that is too small, just right, too big, or diverging.',
+        'Recognize a learning rate that is too small, just right, zig-zagging, or flying off (diverging).',
         'Explain why gradient descent can stop in a local minimum.',
         'Read a contour map of a two-knob loss and the path the ball takes across it.',
       ]}
@@ -151,11 +151,11 @@ function GradientDescentPage() {
             handful of steps is enough.
           </li>
           <li>
-            <strong>Too big (0.03):</strong> each step overshoots the bottom and lands on the other wall. The ball
+            <strong>Zig-zags (0.03):</strong> each step overshoots the bottom and lands on the other wall. The ball
             zig-zags, and still gets there, but wastefully.
           </li>
           <li>
-            <strong>Way too big (0.04):</strong> each jump overshoots by <em>more</em> than the last. The loss goes up
+            <strong>Flies off (0.04):</strong> each jump overshoots by <em>more</em> than the last. The loss goes up
             instead of down, and the ball flies away. This is called{' '}
             <KeyTerm id="divergence">diverging</KeyTerm>
             .
@@ -200,7 +200,8 @@ function GradientDescentPage() {
           Real models turn all their knobs at once. With our two knobs, the loss becomes a bowl. Seen from above, it
           is a map with rings: every point on one ring has the same loss, like the height lines on a hiking map. The
           ball now moves in two directions each step: <span className="font-mono">w</span> by its own slope and{' '}
-          <span className="font-mono">b</span> by its own slope. Together that is a step against the gradient.
+          <span className="font-mono">b</span> by its own slope. The two slopes together are called the{' '}
+          <KeyTerm id="gradient">gradient</KeyTerm>, so each step goes against the gradient.
         </p>
 
         <Bowl2D />
@@ -230,7 +231,8 @@ function GradientDescentPage() {
             },
             {
               tex: '\\frac{\\partial L}{\\partial w} = \\frac{2}{n}\\sum_{i} (\\hat{y}_i - y_i)(t_i - 20), \\qquad \\frac{\\partial L}{\\partial b} = \\frac{2}{n}\\sum_{i} (\\hat{y}_i - y_i)',
-              explain: 'For our mean squared error the two slopes are these.',
+              explain:
+                'For our mean squared error the two slopes are these. Here t_i is the temperature on day i, y_i the cones really sold, and ŷ_i the model’s prediction for that day.',
             },
             {
               tex: 'w_{new} - w^* = (1 - \\eta c)\\,(w - w^*), \\qquad c \\approx 56.3',
