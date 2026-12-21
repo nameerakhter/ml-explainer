@@ -1,3 +1,5 @@
+import { useCallback, useState } from 'react'
+
 import { getBias, getWeight, type Network } from '@/lib/ml/nn'
 import { cn, type WithBasicProps } from '@/lib/utils'
 
@@ -17,11 +19,16 @@ type NetworkDiagramProps = WithBasicProps<{
   showValues?: boolean
   /** Scale for edge widths: a weight of this size or more gets the thickest line. */
   weightScale?: number
-  width?: number
+  /** Height in pixels. The width follows the container, so the text keeps its size on phones. */
   height?: number
 }>
 
-const sign = (v: number) => (v >= 0 ? 'var(--ml-class-1)' : 'var(--ml-class-0)')
+const DEFAULT_WIDTH = 520
+/** Space left and right of the node columns, for the input values and the output percentage. */
+const PAD_X = 70
+
+/** Positive = class B color (orange), negative = class A color (blue). */
+const sign = (v: number) => (v >= 0 ? 'var(--viz-class-b)' : 'var(--viz-class-a)')
 const fmt = (v: number) => (v < 0 ? `−${Math.abs(v).toFixed(2)}` : v.toFixed(2))
 
 /**
@@ -37,14 +44,25 @@ export default function NetworkDiagram({
   onToggle,
   showValues = false,
   weightScale = 3,
-  width = 520,
   height = 260,
   className,
   style,
 }: NetworkDiagramProps) {
+  const [width, setWidth] = useState(DEFAULT_WIDTH)
+  // Measure the container so the SVG draws at real pixel size: text stays 12px on a phone.
+  const measureRef = useCallback((node: HTMLDivElement | null) => {
+    if (!node) return
+    const observer = new ResizeObserver(([entry]) => {
+      const next = Math.round(entry.contentRect.width)
+      if (next > 0) setWidth(next)
+    })
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
   const sizes = net.config.sizes
   const columns = sizes.length
-  const padX = 66
+  const padX = PAD_X
   const padTop = 24
   const padBottom = 30
   const colX = (c: number) => padX + (c * (width - 2 * padX)) / (columns - 1)
@@ -90,7 +108,7 @@ export default function NetworkDiagram({
     for (let unit = 0; unit < sizes[c]; unit++) {
       const a = activations[c]?.[unit] ?? 0
       const brightness = isOutput ? Math.abs(a - 0.5) * 2 : Math.min(1, Math.abs(a))
-      const color = isOutput ? (a >= 0.5 ? 'var(--ml-class-1)' : 'var(--ml-class-0)') : sign(a)
+      const color = isOutput ? (a >= 0.5 ? 'var(--viz-class-b)' : 'var(--viz-class-a)') : sign(a)
       const cx = colX(c)
       const cy = rowY(c, unit)
       const isSelected = selected?.layer === c && selected.unit === unit
@@ -98,7 +116,7 @@ export default function NetworkDiagram({
       const label = isInput
         ? `${inputLabels[unit] ?? `input ${unit + 1}`} = ${fmt(a)}`
         : isOutput
-          ? `output: ${(a * 100).toFixed(0)}% chance of class 1`
+          ? `output: ${(a * 100).toFixed(0)}% chance the light is on`
           : `hidden layer ${c}, neuron ${unit + 1}: activation ${fmt(a)}, bias ${fmt(getBias(net, c - 1, unit))}`
       nodes.push(
         <g
@@ -133,14 +151,14 @@ export default function NetworkDiagram({
             cy={cy}
             r={radius}
             fill="none"
-            stroke={isSelected ? 'var(--ml-margin)' : 'var(--foreground)'}
+            stroke={isSelected ? 'var(--viz-highlight)' : 'var(--foreground)'}
             strokeOpacity={isSelected ? 1 : 0.5}
             strokeWidth={isSelected ? 3.5 : 1.25}
           />
           {isInput || isOutput || showValues ? (
             <text
               x={isInput ? cx - radius - 6 : isOutput ? cx + radius + 6 : cx}
-              y={isInput || isOutput || !showValues ? cy + 4 : cy + 4}
+              y={cy + 4}
               textAnchor={isInput ? 'end' : isOutput ? 'start' : 'middle'}
               className="fill-foreground font-mono text-[12px]"
             >
@@ -153,20 +171,16 @@ export default function NetworkDiagram({
   }
 
   return (
-    <svg
-      viewBox={`0 0 ${width} ${height}`}
-      role="group"
-      aria-label="Network diagram"
-      className={cn('h-auto w-full select-none', className)}
-      style={style}
-    >
-      {edges}
-      {nodes}
-      {sizes.map((_, c) => (
-        <text key={`c${c}`} x={colX(c)} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-[12px]">
-          {c === 0 ? 'inputs' : c === columns - 1 ? 'output' : columns > 3 ? `hidden ${c}` : 'hidden layer'}
-        </text>
-      ))}
-    </svg>
+    <div ref={measureRef} className={cn('w-full min-w-0', className)} style={style}>
+      <svg width={width} height={height} role="group" aria-label="Network diagram" className="block max-w-full select-none">
+        {edges}
+        {nodes}
+        {sizes.map((_, c) => (
+          <text key={`c${c}`} x={colX(c)} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-[12px]">
+            {c === 0 ? 'inputs' : c === columns - 1 ? 'output' : columns > 3 ? `hidden ${c}` : 'hidden layer'}
+          </text>
+        ))}
+      </svg>
+    </div>
   )
 }

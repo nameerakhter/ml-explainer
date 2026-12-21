@@ -3,10 +3,10 @@ import { useState } from 'react'
 import NetworkDiagram from './network-diagram'
 import { Switch } from './switch'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout, Value } from '@/components/lesson'
 import { activationsFor, createNetwork, type Network } from '@/lib/ml/nn'
 import { createRng } from '@/lib/ml/random'
-import { Legend, Readout, SWATCH, TryThis } from '@/routes/_app/perceptron/-components/kit'
+import { TryThis } from '@/routes/_app/perceptron/-components/kit'
 
 /** XOR by hand: an OR neuron, an AND neuron, and an output that says "OR but not AND". */
 function handBuiltXor(): Network {
@@ -25,7 +25,7 @@ const NET = handBuiltXor()
 
 const fmt = (v: number) => v.toFixed(2)
 
-/** Figure 3: flip the two switches and watch the hand-built network compute XOR. */
+/** Flip the two switches and watch the hand-built network compute XOR. */
 export default function HandBuiltXor() {
   const [a, setA] = useState(false)
   const [b, setB] = useState(false)
@@ -45,22 +45,40 @@ export default function HandBuiltXor() {
   }
 
   return (
-    <InteractivePanel
-      title="Figure 3 · A hand-built XOR network"
+    <Playground
+      title="A hand-built XOR network"
       description="Nobody trained these weights: we chose them. Flip the switches and follow the numbers."
-    >
-      <div className="grid gap-5">
-        <Legend
-          items={[
-            { label: 'positive weight', swatch: SWATCH.line('var(--ml-class-1)') },
-            { label: 'negative weight', swatch: SWATCH.line('var(--ml-class-0)') },
-            { label: 'bright node = neuron is firing (close to 1)', swatch: <circle cx="8" cy="8" r="6" fill="var(--ml-class-1)" /> },
-          ]}
-        />
-        <div className="flex flex-wrap gap-6">
+      legend={[
+        { label: 'positive weight', color: 'var(--viz-class-b)', shape: 'line' },
+        { label: 'negative weight', color: 'var(--viz-class-a)', shape: 'line' },
+        { label: 'bright node = neuron is firing (close to 1)', color: 'var(--viz-class-b)', shape: 'circle' },
+      ]}
+      readout={
+        <Readout>
+          <p>
+            Switch A is {a ? 'up' : 'down'}, switch B is {b ? 'up' : 'down'}. The OR neuron outputs{' '}
+            <Value>{fmt(orNeuron)}</Value> and the AND neuron outputs <Value>{fmt(andNeuron)}</Value>. The output neuron
+            computes 10 × {fmt(orNeuron)} − 10 × {fmt(andNeuron)} − 5 = <Value>{z.toFixed(2)}</Value>, and the sigmoid turns
+            that into <Value>{(out * 100).toFixed(0)}%</Value>: the light is {out >= 0.5 ? 'on' : 'off'}.
+          </p>
+        </Readout>
+      }
+      controls={
+        <>
           <Switch label="Switch A (x₁)" checked={a} onChange={(v) => flip('a', v)} />
           <Switch label="Switch B (x₂)" checked={b} onChange={(v) => flip('b', v)} />
-        </div>
+        </>
+      }
+      footer={
+        <TryThis
+          goals={[
+            { id: 'one', label: 'Turn the light on.', done: out >= 0.5 },
+            { id: 'all', label: 'Try all four switch positions. When are both hidden neurons firing?', done: seen.size === 4 },
+          ]}
+        />
+      }
+    >
+      <div className="grid gap-4">
         <div className="mx-auto w-full max-w-lg">
           <NetworkDiagram net={NET} activations={acts} inputLabels={['A', 'B']} showValues weightScale={10} height={220} />
         </div>
@@ -72,19 +90,7 @@ export default function HandBuiltXor() {
             Bottom hidden neuron = <strong>AND</strong>: σ(10A + 10B − 15)
           </p>
         </div>
-        <Readout>
-          Switch A is {a ? 'up' : 'down'}, switch B is {b ? 'up' : 'down'}. The OR neuron outputs <strong>{fmt(orNeuron)}</strong>{' '}
-          and the AND neuron outputs <strong>{fmt(andNeuron)}</strong>. The output neuron computes 10 × {fmt(orNeuron)} − 10 ×{' '}
-          {fmt(andNeuron)} − 5 = {z.toFixed(2)}, and the sigmoid turns that into <strong>{(out * 100).toFixed(0)}%</strong>: the
-          light is {out >= 0.5 ? 'on' : 'off'}.
-        </Readout>
-        <TryThis
-          goals={[
-            { id: 'one', label: 'Turn the light on.', done: out >= 0.5 },
-            { id: 'all', label: 'Try all four switch positions. When are both hidden neurons firing?', done: seen.size === 4 },
-          ]}
-        />
       </div>
-    </InteractivePanel>
+    </Playground>
   )
 }

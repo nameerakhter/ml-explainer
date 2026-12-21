@@ -78,6 +78,12 @@ export const GLOSSARY = {
       'One measurable input to a model, such as the size of a house in square feet.',
     lesson: 'data-and-features',
   },
+  'forward-pass': {
+    term: 'Forward pass',
+    definition:
+      'Running an input through the network layer by layer, from the inputs to the output, to get a prediction.',
+    lesson: 'multilayer-perceptron',
+  },
   gradient: {
     term: 'Gradient',
     definition:
@@ -89,6 +95,12 @@ export const GLOSSARY = {
     definition:
       'A way to train a model: measure the slope of the loss, take a small step downhill, repeat.',
     lesson: 'gradient-descent',
+  },
+  'hidden-layer': {
+    term: 'Hidden layer',
+    definition:
+      'A layer of neurons between the inputs and the output. Each of its neurons draws its own line, and the next layer combines them.',
+    lesson: 'multilayer-perceptron',
   },
   'hidden-neuron': {
     term: 'Hidden neuron',
@@ -116,6 +128,13 @@ export const GLOSSARY = {
       'How big each downhill step is. Too small is slow; too big overshoots and can blow up.',
     lesson: 'gradient-descent',
   },
+  'local-minimum': {
+    term: 'Local minimum',
+    definition:
+      'A valley in the loss that is not the deepest one. Gradient descent can get stuck there because every step from it goes uphill.',
+    lesson: 'multilayer-perceptron',
+    aliases: ['local minima'],
+  },
   loss: {
     term: 'Loss',
     definition:
@@ -142,6 +161,13 @@ export const GLOSSARY = {
       'The average of the squared misses. Squaring makes big misses count much more than small ones.',
     lesson: 'loss-functions',
     aliases: ['MSE'],
+  },
+  'multilayer-perceptron': {
+    term: 'Multilayer perceptron (MLP)',
+    definition:
+      'A network built from layers of neurons: the inputs feed a hidden layer, and the last layer gives the answer.',
+    lesson: 'multilayer-perceptron',
+    aliases: ['MLP', 'multi-layer perceptron'],
   },
   overfitting: {
     term: 'Overfitting',
@@ -224,6 +250,13 @@ export const GLOSSARY = {
     definition:
       'When a model is too simple to capture the pattern, so it is wrong even on its training data.',
     lesson: 'overfitting',
+  },
+  'universal-approximation': {
+    term: 'Universal approximation theorem',
+    definition:
+      'A proof that one hidden layer can match almost any smooth function if it has enough neurons. It does not say how to find the weights.',
+    lesson: 'multilayer-perceptron',
+    aliases: ['universal approximation'],
   },
   'vanishing-gradients': {
     term: 'Vanishing gradients',
