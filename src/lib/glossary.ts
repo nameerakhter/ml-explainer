@@ -28,16 +28,34 @@ export const GLOSSARY = {
     lesson: 'models-as-functions',
     aliases: ['intercept', 'b'],
   },
+  'bias-variance-tradeoff': {
+    term: 'Bias–variance tradeoff',
+    definition:
+      'Making a model more flexible lowers bias but raises variance. The best model balances the two.',
+    lesson: 'bias-variance',
+  },
   classification: {
     term: 'Classification',
     definition: 'Predicting a category, such as spam or not spam.',
     lesson: 'logistic-regression',
+  },
+  'data-leakage': {
+    term: 'Data leakage',
+    definition:
+      'When information from the test set (or the future) sneaks into training, so test scores look better than real-world results.',
+    lesson: 'train-test-split',
   },
   'decision-boundary': {
     term: 'Decision boundary',
     definition:
       'The line or surface where a classifier switches from one answer to the other.',
     lesson: 'logistic-regression',
+  },
+  degree: {
+    term: 'Degree',
+    definition:
+      'The highest power in a polynomial. A higher degree lets the curve bend more times.',
+    lesson: 'overfitting',
   },
   derivative: {
     term: 'Derivative (slope)',
@@ -58,6 +76,12 @@ export const GLOSSARY = {
       'One measurable input to a model, such as the size of a house in square feet.',
     lesson: 'data-and-features',
   },
+  'feature-selection': {
+    term: 'Feature selection',
+    definition:
+      'Keeping only some features, for example by setting the other weights to exactly zero.',
+    lesson: 'regularization',
+  },
   gradient: {
     term: 'Gradient',
     definition:
@@ -75,6 +99,12 @@ export const GLOSSARY = {
     definition:
       'A setting you choose before training, such as the learning rate. The model does not learn it.',
     lesson: 'gradient-descent',
+  },
+  'irreducible-noise': {
+    term: 'Irreducible noise',
+    definition:
+      'The part of the error that comes from luck in the data itself. No model can remove it.',
+    lesson: 'bias-variance',
   },
   label: {
     term: 'Label',
@@ -109,12 +139,24 @@ export const GLOSSARY = {
       'A function with adjustable knobs (parameters) that turns inputs into a prediction.',
     lesson: 'models-as-functions',
   },
+  'model-bias': {
+    term: 'Bias (in error)',
+    definition:
+      'How far the average prediction (over many possible training sets) is from the truth. High bias means the model is systematically wrong.',
+    lesson: 'bias-variance',
+  },
   mse: {
     term: 'Mean squared error (MSE)',
     definition:
       'The average of the squared misses. Squaring makes big misses count much more than small ones.',
     lesson: 'loss-functions',
     aliases: ['MSE'],
+  },
+  noise: {
+    term: 'Noise',
+    definition:
+      'Random variation in the data that does not repeat, such as a one-off festival boosting sales.',
+    lesson: 'overfitting',
   },
   overfitting: {
     term: 'Overfitting',
@@ -127,6 +169,18 @@ export const GLOSSARY = {
     definition:
       'A knob inside the model that training adjusts, such as a weight or a bias.',
     lesson: 'models-as-functions',
+  },
+  'penalty-strength': {
+    term: 'Penalty strength (λ)',
+    definition:
+      'How strongly large weights are penalized. λ = 0 means no penalty; a huge λ forces all weights towards zero.',
+    lesson: 'regularization',
+  },
+  polynomial: {
+    term: 'Polynomial',
+    definition:
+      'A curve built from powers of the input: 1, x, x², x³, … The highest power is its degree.',
+    lesson: 'overfitting',
   },
   prediction: {
     term: 'Prediction',
@@ -162,11 +216,23 @@ export const GLOSSARY = {
       'An S-shaped function that squashes any number into the range 0 to 1, so it reads as a probability.',
     lesson: 'logistic-regression',
   },
+  stratify: {
+    term: 'Stratify',
+    definition:
+      'Splitting so that each group (here: cold, mild and hot days) appears in the same share in every part.',
+    lesson: 'train-test-split',
+  },
   'support-vector': {
     term: 'Support vector',
     definition:
       'A training point that sits on the edge of the margin. Only these points decide where an SVM draws its line.',
     lesson: 'support-vector-machines',
+  },
+  'test-error': {
+    term: 'Test error',
+    definition:
+      'Error measured on the test set. It estimates how the model will do on new data.',
+    lesson: 'train-test-split',
   },
   'test-set': {
     term: 'Test set',
@@ -174,9 +240,21 @@ export const GLOSSARY = {
       'Examples hidden from the model during training, used once at the end to check how well it works on new data.',
     lesson: 'train-test-split',
   },
+  'training-error': {
+    term: 'Training error',
+    definition:
+      'Error measured on the training set. It shows how well the model fits what it has already seen.',
+    lesson: 'train-test-split',
+  },
   'training-set': {
     term: 'Training set',
     definition: 'The examples the model learns from.',
+    lesson: 'train-test-split',
+  },
+  'typical-miss': {
+    term: 'Typical miss (RMSE)',
+    definition:
+      'Roughly how far off a model is on a typical example. It is the square root of the average squared miss, and its short name is RMSE.',
     lesson: 'train-test-split',
   },
   underfitting: {
@@ -184,6 +262,18 @@ export const GLOSSARY = {
     definition:
       'When a model is too simple to capture the pattern, so it is wrong even on its training data.',
     lesson: 'overfitting',
+  },
+  'validation-set': {
+    term: 'Validation set',
+    definition:
+      'Examples held out from training and used to compare models or settings. The final grade still comes from a separate test set.',
+    lesson: 'train-test-split',
+  },
+  variance: {
+    term: 'Variance (in error)',
+    definition:
+      'How much the predictions change when the model is trained on a different sample of data. High variance means the model depends a lot on luck.',
+    lesson: 'bias-variance',
   },
   weight: {
     term: 'Weight',
