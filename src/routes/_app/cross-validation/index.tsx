@@ -148,11 +148,11 @@ function CrossValidationPage() {
         </p>
 
         <QuickCheck
-          question="Cross-validation says degree 3 has the lowest score, 31 cups. You report 'my model will miss by 31 cups on new days.' What is the catch?"
+          question="Cross-validation says degree 5 has the lowest score, 30 cups. You report 'my model will miss by 30 cups on new days.' What is the catch?"
           options={[
             {
               label:
-                'You picked the best of many candidates, so 31 is a little too rosy. Keep a final test set for the honest grade.',
+                'You picked the best of many candidates, so 30 is a little too rosy. Keep a final test set for the honest grade.',
               correct: true,
               feedback:
                 'This is the peeking problem from the train/test lesson again. The winner partly won by luck on the folds. Grade the final model once on a test set that played no part in the choice.',
