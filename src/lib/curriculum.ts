@@ -38,7 +38,7 @@ export const CURRICULUM: Track[] = [
         title: 'What is machine learning?',
         question: 'How can a computer learn from examples instead of rules?',
         minutes: 10,
-        status: 'planned',
+        status: 'live',
         prerequisites: [],
       },
       {
