@@ -22,7 +22,7 @@ export function Tex({ children, block = false, className, style }: TexProps) {
     return (
       <div
         className={cn(
-          'overflow-x-auto rounded-lg border bg-paper p-4 text-center text-foreground [contain:inline-size]',
+          'overflow-x-auto rounded-lg border bg-paper p-4 text-center text-foreground contain-[inline-size]',
           className,
         )}
         style={style}
