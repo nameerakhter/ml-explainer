@@ -1,23 +1,12 @@
 import { useState } from 'react'
 
-import {
-  Legend,
-  ParamSlider,
-  PetPlot,
-  petToPoint,
-  petX,
-  petY,
-  Readout,
-  RegionGrid,
-  SWATCH,
-  TryThis,
-  TryThisList,
-} from '../../-track-supervised'
+import { PET_LEGEND, PetRegions, PetScatter, petToPoint } from '../../-supervised-shared/pet-scatter'
 
 import { SCALED } from './neighbors-explorer'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout, TryThis, Value } from '@/components/lesson'
 import { Button } from '@/components/ui/button'
+import { ParamSlider } from '@/components/viz'
 import { type Pet, PET_RANGES, PETS } from '@/lib/ml/datasets/pets'
 import { knnPredict, trainingAccuracy } from '@/lib/ml/knn'
 
@@ -77,94 +66,60 @@ export default function RegionsExplorer() {
           : 'The borders are smooth. Lone animals in the wrong zone get outvoted.'
 
   return (
-    <InteractivePanel
+    <Playground
       title="Decision regions"
       description="Each spot on the map is colored by what kNN would answer there. Click to add your own animals."
-    >
-      <div className="grid gap-5">
-        <Legend
-          items={[
-            { label: 'Cat region', swatch: SWATCH.area('var(--ml-class-0)') },
-            { label: 'Dog region', swatch: SWATCH.area('var(--ml-class-1)') },
-            { label: 'Cat', swatch: SWATCH.class0 },
-            { label: 'Dog', swatch: SWATCH.class1 },
-          ]}
-        />
-        <PetPlot
-          label={`Decision regions of k-nearest neighbors with k = ${k}. ${story} Use arrow keys to move a cursor and Enter to add a ${addLabel === 1 ? 'dog' : 'cat'} there.${cursor ? ` Cursor at ${cursor.weight.toFixed(1)} kg and ${cursor.height.toFixed(1)} cm.` : ''}`}
-          pets={pets}
-          onPick={addPet}
-          focusable
-          onKeyDown={(event) => {
-            const step = event.shiftKey ? 2 : 0.5
-            const moves: Record<string, [number, number]> = {
-              ArrowLeft: [-step, 0],
-              ArrowRight: [step, 0],
-              ArrowUp: [0, step],
-              ArrowDown: [0, -step],
-            }
-            const delta = moves[event.key]
-            if (delta) {
-              event.preventDefault()
-              moveCursor(...delta)
-            } else if ((event.key === 'Enter' || event.key === ' ') && cursor) {
-              event.preventDefault()
-              addPet(cursor)
-            }
-          }}
-          onBlur={() => setCursor(null)}
-          markerProps={(_, index) => ({ highlighted: index >= PETS.length })}
-          background={
-            <RegionGrid
-              columns={56}
-              rows={40}
-              predict={(weight, height) => knnPredict(points, { x: weight, y: height }, k, SCALED)}
-            />
-          }
-        >
-          {cursor ? (
-            <g aria-hidden="true" stroke="var(--foreground)" strokeWidth={1.5}>
-              <circle cx={petX(cursor.weight)} cy={petY(cursor.height)} r={9} fill="none" />
-              <line x1={petX(cursor.weight) - 14} x2={petX(cursor.weight) + 14} y1={petY(cursor.height)} y2={petY(cursor.height)} />
-              <line x1={petX(cursor.weight)} x2={petX(cursor.weight)} y1={petY(cursor.height) - 14} y2={petY(cursor.height) + 14} />
-            </g>
-          ) : null}
-        </PetPlot>
-
-        <ParamSlider
-          label="k (how many neighbors vote)"
-          value={k}
-          min={1}
-          max={maxK}
-          step={1}
-          onChange={setK}
-          valueText={`k equals ${k}`}
-        />
-
-        <div className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-muted-foreground">A click adds a:</span>
-          <Button size="sm" variant={addLabel === 0 ? 'default' : 'outline'} aria-pressed={addLabel === 0} onClick={() => setAddLabel(0)}>
-            ● Cat
-          </Button>
-          <Button size="sm" variant={addLabel === 1 ? 'default' : 'outline'} aria-pressed={addLabel === 1} onClick={() => setAddLabel(1)}>
-            ▲ Dog
-          </Button>
-          <Button size="sm" variant="ghost" disabled={added.length === 0} onClick={() => setAdded((list) => list.slice(0, -1))}>
-            Undo
-          </Button>
-          <Button size="sm" variant="ghost" disabled={added.length === 0} onClick={() => setAdded([])}>
-            Remove my animals
-          </Button>
-        </div>
-
+      legend={[
+        { label: 'Cat region', color: 'var(--viz-class-a)', shape: 'area' },
+        { label: 'Dog region', color: 'var(--viz-class-b)', shape: 'area' },
+        ...PET_LEGEND,
+      ]}
+      onReset={() => {
+        setK(1)
+        setAdded([])
+        setCursor(null)
+      }}
+      readout={
         <Readout>
-          k = <strong className="font-mono">{k}</strong>. {story} On the animals it already knows, the model is right{' '}
-          <strong className="font-mono">{Math.round(accuracy * 100)}%</strong> of the time
-          {k === 1 ? ' (each animal is its own nearest neighbor, so this is always 100%)' : ''}.
-          {added.length > 0 ? ` You added ${added.length} ${added.length === 1 ? 'animal' : 'animals'}.` : ''}
+          <p>
+            k = <Value>{k}</Value>. {story} On the animals it already knows, the model is right{' '}
+            <Value>{Math.round(accuracy * 100)}%</Value> of the time
+            {k === 1 ? ' (each animal is its own nearest neighbor, so this is always 100%)' : ''}.
+            {added.length > 0 ? ` You added ${added.length} ${added.length === 1 ? 'animal' : 'animals'}.` : ''}
+          </p>
         </Readout>
-
-        <TryThisList>
+      }
+      controls={
+        <>
+          <ParamSlider
+            label="k (how many neighbors vote)"
+            description="Small k gives jagged borders. Large k gives smooth ones."
+            value={k}
+            min={1}
+            max={maxK}
+            step={1}
+            onChange={setK}
+            valueText={(v) => `k equals ${v}`}
+          />
+          <div className="flex flex-wrap items-center gap-2 self-end text-sm">
+            <span className="text-muted-foreground">A click adds a:</span>
+            <Button size="sm" variant={addLabel === 0 ? 'default' : 'outline'} aria-pressed={addLabel === 0} onClick={() => setAddLabel(0)}>
+              ● Cat
+            </Button>
+            <Button size="sm" variant={addLabel === 1 ? 'default' : 'outline'} aria-pressed={addLabel === 1} onClick={() => setAddLabel(1)}>
+              ▲ Dog
+            </Button>
+            <Button size="sm" variant="ghost" disabled={added.length === 0} onClick={() => setAdded((list) => list.slice(0, -1))}>
+              Undo
+            </Button>
+            <Button size="sm" variant="ghost" disabled={added.length === 0} onClick={() => setAdded([])}>
+              Remove my animals
+            </Button>
+          </div>
+        </>
+      }
+      footer={
+        <>
           <TryThis done={k === 1 && islands.length > 0 && islandStillWins}>
             With k = 1, add a dog deep inside the cat zone. A small dog island appears.
           </TryThis>
@@ -172,8 +127,46 @@ export default function RegionsExplorer() {
             Now raise k until your island disappears.
           </TryThis>
           <TryThis done={k === maxK}>Push k all the way to {maxK}. What happens to the map?</TryThis>
-        </TryThisList>
-      </div>
-    </InteractivePanel>
+        </>
+      }
+    >
+      <PetScatter
+        label={`Decision regions of k-nearest neighbors with k = ${k}. ${story} Click to add a ${addLabel === 1 ? 'dog' : 'cat'}. Or use arrow keys to move a cursor and Enter to add one there.${cursor ? ` Cursor at ${cursor.weight.toFixed(1)} kg and ${cursor.height.toFixed(1)} cm.` : ''}`}
+        pets={pets}
+        onPick={addPet}
+        onKeyDown={(event) => {
+          const step = event.shiftKey ? 2 : 0.5
+          const moves: Record<string, [number, number]> = {
+            ArrowLeft: [-step, 0],
+            ArrowRight: [step, 0],
+            ArrowUp: [0, step],
+            ArrowDown: [0, -step],
+          }
+          const delta = moves[event.key]
+          if (delta) {
+            event.preventDefault()
+            moveCursor(...delta)
+          } else if ((event.key === 'Enter' || event.key === ' ') && cursor) {
+            event.preventDefault()
+            addPet(cursor)
+          }
+        }}
+        onBlur={() => setCursor(null)}
+        markerProps={(_, index) => ({ highlighted: index >= PETS.length })}
+        background={() => (
+          <PetRegions predict={(weight, height) => knnPredict(points, { x: weight, y: height }, k, SCALED)} />
+        )}
+      >
+        {(plot) =>
+          cursor ? (
+            <g aria-hidden="true" pointerEvents="none" stroke="var(--foreground)" strokeWidth={1.5}>
+              <circle cx={plot.x(cursor.weight)} cy={plot.y(cursor.height)} r={9} fill="none" />
+              <line x1={plot.x(cursor.weight) - 14} x2={plot.x(cursor.weight) + 14} y1={plot.y(cursor.height)} y2={plot.y(cursor.height)} />
+              <line x1={plot.x(cursor.weight)} x2={plot.x(cursor.weight)} y1={plot.y(cursor.height) - 14} y2={plot.y(cursor.height) + 14} />
+            </g>
+          ) : null
+        }
+      </PetScatter>
+    </Playground>
   )
 }
