@@ -27,7 +27,6 @@ export function LessonSection({
   return (
     <section
       id={id}
-      aria-labelledby={`${id}-heading`}
       className={cn('flex scroll-mt-28 flex-col gap-6', className)}
       style={style}
     >
@@ -43,8 +42,9 @@ export function LessonSection({
         {title}
         <a
           href={`#${id}`}
-          aria-label={`Link to section: ${title}`}
-          className="ml-2 align-middle font-sans text-lg text-muted-foreground opacity-0 transition-opacity group-hover/heading:opacity-100 focus-visible:opacity-100"
+          aria-hidden="true"
+          tabIndex={-1}
+          className="ml-2 align-middle font-sans text-lg text-muted-foreground opacity-0 transition-opacity group-hover/heading:opacity-100"
         >
           #
         </a>

@@ -76,11 +76,9 @@ export function ParamSlider({
         value={[value]}
         disabled={disabled}
         onValueChange={([next]) => onChange(next)}
-        thumbProps={{
-          'aria-labelledby': labelId,
-          'aria-describedby': description ? descriptionId : undefined,
-          'aria-valuetext': valueText ? valueText(value) : display,
-        }}
+        aria-labelledby={labelId}
+        aria-describedby={description ? descriptionId : undefined}
+        aria-valuetext={valueText ? valueText(value) : display}
       />
       {description ? (
         <p id={descriptionId} className="text-xs/relaxed text-muted-foreground">

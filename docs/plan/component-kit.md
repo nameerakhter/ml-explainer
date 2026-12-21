@@ -154,6 +154,7 @@ One per major section. Every wrong option explains why it is wrong.
 <KeyTerm id="learning-rate">step size</KeyTerm>
 ```
 `id` is typed from `src/lib/glossary.ts`. Add new terms there (alphabetical, 1–2 sentences).
+Mouse: opens on hover. Keyboard: opens on focus, Esc closes, Enter pins it and moves focus inside. Touch: tap toggles.
 
 ### Callouts
 ```tsx
@@ -174,6 +175,7 @@ One per major section. Every wrong option explains why it is wrong.
 </Scrolly>
 ```
 The figure pins (right on desktop, top on phones) and gets the active step index.
+On phones the steps scroll under the figure; a step turns active 50–60% down the screen.
 Use it for 3–6 steps. For free exploration use `Playground`.
 
 ### Others
@@ -229,6 +231,10 @@ Mouse, touch, pen and keyboard (arrows; Shift = 10×). Big invisible hit area.
 ### `ParamSlider`
 See the Playground example. Always give `description` and, when the number means
 something, a `valueText` in words.
+
+Use `ParamSlider`, not the raw `Slider`. If you must use `Slider`, name it with
+`aria-labelledby` (or `aria-label`) and set `aria-valuetext` or `getAriaValueText`.
+These go to the thumb, the focusable element. `<Label htmlFor>` cannot name a slider.
 
 ### `StepControls` + `useStepLoop`
 ```tsx
