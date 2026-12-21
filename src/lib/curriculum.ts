@@ -208,7 +208,7 @@ export const CURRICULUM: Track[] = [
         title: 'Regularization (L1 & L2)',
         question: 'How do we keep a model simple on purpose?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['overfitting'],
       },
       {
