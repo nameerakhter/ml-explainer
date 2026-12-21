@@ -1,26 +1,17 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import {
-  KeyTerm,
-  LessonLink,
-  LessonPage,
-  MathReveal,
-  QuickCheck,
-  Recap,
-} from '../-track-supervised'
-
 import BoostingStepper from './-components/boosting-stepper'
 
-import { ExplainerCallout, ExplainerSection, MathFormula } from '@/components/ml-explainer'
-
-const SECTIONS = [
-  { id: 'question', title: 'Fix the last mistake' },
-  { id: 'rounds', title: 'Round by round' },
-  { id: 'rate', title: 'Small steps win' },
-  { id: 'gradient', title: 'Why “gradient”?' },
-  { id: 'practice', title: 'Boosting in practice' },
-  { id: 'recap', title: 'Recap' },
-]
+import {
+  Analogy,
+  KeyTerm,
+  LessonLayout,
+  LessonLink,
+  LessonSection,
+  MathReveal,
+  Note,
+  QuickCheck,
+} from '@/components/lesson'
 
 export const Route = createFileRoute('/_app/gradient-boosting/')({
   head: () => ({ meta: [{ title: 'Gradient boosting — ML Explainer' }] }),
@@ -29,17 +20,24 @@ export const Route = createFileRoute('/_app/gradient-boosting/')({
 
 function GradientBoostingPage() {
   return (
-    <LessonPage slug="gradient-boosting" sections={SECTIONS}>
-      <ExplainerSection id="question" title="Fix the last mistake">
+    <LessonLayout
+      slug="gradient-boosting"
+      recap={[
+        'describe boosting: start from the average, then add small trees one at a time',
+        'explain that each new tree is fitted to the residuals of the model so far',
+        'use the learning rate and the number of rounds together, and stop early to avoid overfitting',
+        'explain the name: for squared error, the residuals are the downhill direction (the negative gradient)',
+        'compare boosting with random forests: added in sequence versus voting side by side',
+      ]}
+    >
+      <LessonSection id="question" title="Fix the last mistake">
         <p>
           A golfer’s first shot rarely lands in the hole. It lands somewhere close. The second shot does
           not start over from the tee: it only has to cover the distance that is left. Each shot is
           smaller and fixes what the previous ones missed.
         </p>
         <p>
-          <KeyTerm definition="Building a model as a sum of many small models, added one at a time, where each new one is trained to fix the errors of the sum so far.">
-            Boosting
-          </KeyTerm>{' '}
+          <KeyTerm id="boosting">Boosting</KeyTerm>{' '}
           builds a model the same way. In{' '}
           <LessonLink slug="random-forests">random forests</LessonLink>, trees grow side by side and
           vote, and none of them knows about the others. In boosting, trees are added one after another,
@@ -49,25 +47,21 @@ function GradientBoostingPage() {
           We return to the car from{' '}
           <LessonLink slug="polynomial-regression">curves &amp; feature engineering</LessonLink>: fuel use
           at different speeds. This time we predict a number, so each tree is a{' '}
-          <KeyTerm definition="A decision tree whose leaves hold numbers (the average target of the training examples in that leaf) instead of class labels.">
-            regression tree
-          </KeyTerm>
+          <KeyTerm id="regression-tree">regression tree</KeyTerm>
           : its leaves hold numbers instead of “cat” or “dog”. The simplest one is a{' '}
-          <KeyTerm definition="A decision tree with only one question, so it has two leaves.">
-            stump
-          </KeyTerm>
+          <KeyTerm id="stump">stump</KeyTerm>
           , a tree with only one question.
         </p>
-        <ExplainerCallout variant="analogy" title="Editing a draft">
+        <Analogy title="Editing a draft">
           <p>
             Your first draft of an essay is rough. A friend marks what is wrong. You fix only those
             parts. Then another friend reads the new version and marks what is still wrong. After many
             small rounds of edits, the essay is good, even though no single editor did much.
           </p>
-        </ExplainerCallout>
-      </ExplainerSection>
+        </Analogy>
+      </LessonSection>
 
-      <ExplainerSection id="rounds" title="Round by round">
+      <LessonSection id="rounds" title="Round by round">
         <p>
           Start with the simplest guess: the average fuel use, the same for every speed. Then repeat
           three steps:
@@ -76,9 +70,7 @@ function GradientBoostingPage() {
           <li>
             Compute what is still wrong for each training trip: actual fuel minus the model’s
             prediction. These leftovers are called{' '}
-            <KeyTerm definition="The error that is left for each example: actual value minus predicted value.">
-              residuals
-            </KeyTerm>
+            <KeyTerm id="residual">residuals</KeyTerm>
             .
           </li>
           <li>Grow a small tree that predicts those residuals from speed.</li>
@@ -118,14 +110,12 @@ function GradientBoostingPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="rate" title="Small steps win">
+      <LessonSection id="rate" title="Small steps win">
         <p>
           Why add only a fraction of each tree? The{' '}
-          <KeyTerm definition="In boosting, the fraction of each new tree's prediction that is added to the model. Smaller values learn more slowly but usually generalize better.">
-            learning rate
-          </KeyTerm>{' '}
+          <KeyTerm id="learning-rate">learning rate</KeyTerm>{' '}
           plays the same role as in <LessonLink slug="gradient-descent">gradient descent</LessonLink>:
           it sets the step size. With a rate of 1.00, each tree fixes its residuals in full. The
           training error drops very fast, then the model starts to chase the noise in single trips.
@@ -136,19 +126,17 @@ function GradientBoostingPage() {
           tree can bend the model around one odd trip. You need more rounds, but the result usually
           predicts new data better. In practice people pick a small rate and stop adding trees when the
           error on held-out data stops improving. This is called{' '}
-          <KeyTerm definition="Stopping training when the error on held-out data stops improving, before the model starts to overfit.">
-            early stopping
-          </KeyTerm>
+          <KeyTerm id="early-stopping">early stopping</KeyTerm>
           . Unlike a random forest, a boosted model <em>can</em> overfit if you add too many trees.
         </p>
-        <ExplainerCallout variant="note" title="Honest numbers">
+        <Note title="Honest numbers">
           <p>
             Our car has only 12 training trips and one smooth curve. Here the degree-3 polynomial from
             the earlier lesson predicts new trips better (error about 0.04) than any boosted model of
             steps (about 0.26 at best). Boosting shines on large tables with many features and messy,
             uneven patterns, where nobody knows the right formula in advance.
           </p>
-        </ExplainerCallout>
+        </Note>
 
         <QuickCheck
           question="You lower the learning rate from 1.00 to 0.10. What else should you change?"
@@ -168,9 +156,9 @@ function GradientBoostingPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="gradient" title="Why “gradient”?">
+      <LessonSection id="gradient" title="Why “gradient”?">
         <p>
           In gradient descent, you nudge each weight a small step downhill on the loss. Gradient
           boosting does the same, but the thing it nudges is the list of predictions itself. For squared
@@ -179,28 +167,31 @@ function GradientBoostingPage() {
           smooth approximation of that downhill direction, which also works for speeds that are not in
           the training data.
         </p>
-        <MathReveal>
+        <MathReveal
+          steps={[
+            {
+              tex: 'F_0(x) = \\bar{y}',
+              explain: 'The model after m rounds is F_m(x). It starts as the average of all the targets.',
+            },
+            {
+              tex: '-\\frac{\\partial L}{\\partial F(x_i)} = y_i - F(x_i) = r_i \\quad \\text{(the residual)}',
+              explain:
+                'With squared error L = ½(y − F(x))², the negative gradient with respect to the prediction is exactly the residual.',
+            },
+            {
+              tex: 'F_m(x) = F_{m-1}(x) + \\eta \\, h_m(x)',
+              explain:
+                'Each round fits a small tree h_m to the pairs (x_i, r_i) and takes a step of size η (the learning rate). For other losses (for example log loss for yes/no answers), the trees are fitted to that loss’s negative gradient instead. That is where the name comes from.',
+            },
+          ]}
+        >
           <p>
-            Write the model after m rounds as <MathFormula>{'F_m(x)'}</MathFormula>, starting from{' '}
-            <MathFormula>{'F_0(x) = \\bar{y}'}</MathFormula>. With squared error{' '}
-            <MathFormula>{'L = \\tfrac{1}{2}(y - F(x))^2'}</MathFormula>, the negative gradient with
-            respect to the prediction is
-          </p>
-          <MathFormula block>{'-\\frac{\\partial L}{\\partial F(x_i)} = y_i - F(x_i) = r_i \\quad \\text{(the residual)}'}</MathFormula>
-          <p>
-            Each round fits a small tree <MathFormula>{'h_m'}</MathFormula> to the pairs{' '}
-            <MathFormula>{'(x_i, r_i)'}</MathFormula> and takes a step of size η (the learning rate):
-          </p>
-          <MathFormula block>{'F_m(x) = F_{m-1}(x) + \\eta \\, h_m(x)'}</MathFormula>
-          <p>
-            For other losses (for example log loss for yes/no answers, as in{' '}
-            <LessonLink slug="logistic-regression">logistic regression</LessonLink>), the trees are fitted
-            to that loss’s negative gradient instead. That is where the name comes from.
+            Each round: compute the residuals, fit a small tree to them, and add a fraction of it to the model.
           </p>
         </MathReveal>
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="practice" title="Boosting in practice">
+      <LessonSection id="practice" title="Boosting in practice">
         <ul className="list-disc space-y-3 pl-6">
           <li>
             <strong>Popular libraries:</strong> XGBoost, LightGBM and CatBoost are fast implementations
@@ -217,20 +208,7 @@ function GradientBoostingPage() {
             held-out set (see <LessonLink slug="cross-validation">cross-validation</LessonLink>).
           </li>
         </ul>
-      </ExplainerSection>
-
-      <ExplainerSection id="recap" title="Recap">
-        <Recap
-          items={[
-            'Describe boosting: start from the average, then add small trees one at a time.',
-            'Explain that each new tree is fitted to the residuals of the model so far.',
-            'Use the learning rate and the number of rounds together, and stop early to avoid overfitting.',
-            'Explain the name: for squared error, the residuals are the downhill direction (the negative gradient).',
-            'Compare boosting with random forests: added in sequence versus voting side by side.',
-          ]}
-          nextSlug="support-vector-machines"
-        />
-      </ExplainerSection>
-    </LessonPage>
+      </LessonSection>
+    </LessonLayout>
   )
 }

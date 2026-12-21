@@ -34,6 +34,12 @@ export const GLOSSARY = {
     lesson: 'models-as-functions',
     aliases: ['intercept', 'b'],
   },
+  boosting: {
+    term: 'Boosting',
+    definition:
+      'Building a model as a sum of many small models, added one at a time. Each new one is trained to fix the errors of the sum so far.',
+    lesson: 'gradient-boosting',
+  },
   'bootstrap-sample': {
     term: 'Bootstrap sample',
     definition:
@@ -76,6 +82,12 @@ export const GLOSSARY = {
     lesson: 'slopes-and-derivatives',
     aliases: ['slope'],
   },
+  'early-stopping': {
+    term: 'Early stopping',
+    definition:
+      'Stopping training when the error on held-out data stops improving, before the model starts to overfit.',
+    lesson: 'gradient-boosting',
+  },
   entropy: {
     term: 'Entropy',
     definition:
@@ -117,6 +129,12 @@ export const GLOSSARY = {
     definition:
       'The list of slopes of the loss for every knob of the model. It points uphill, so training steps the other way.',
     lesson: 'gradient-descent',
+  },
+  'gradient-boosting': {
+    term: 'Gradient boosting',
+    definition:
+      'Boosting where each new small tree is fitted to the negative gradient of the loss. With squared error, that is the residuals.',
+    lesson: 'gradient-boosting',
   },
   'gradient-descent': {
     term: 'Gradient descent',
@@ -258,6 +276,12 @@ export const GLOSSARY = {
     definition: 'Predicting a number, such as a price or a temperature.',
     lesson: 'linear-regression',
   },
+  'regression-tree': {
+    term: 'Regression tree',
+    definition:
+      'A decision tree whose leaves hold numbers (the average target of the training examples in that leaf) instead of class labels.',
+    lesson: 'gradient-boosting',
+  },
   regularization: {
     term: 'Regularization',
     definition:
@@ -281,6 +305,12 @@ export const GLOSSARY = {
     definition:
       'An S-shaped function that squashes any number into the range 0 to 1, so it reads as a probability.',
     lesson: 'logistic-regression',
+  },
+  stump: {
+    term: 'Stump',
+    definition:
+      'A decision tree with only one question, so it has two leaves.',
+    lesson: 'gradient-boosting',
   },
   'support-vector': {
     term: 'Support vector',
