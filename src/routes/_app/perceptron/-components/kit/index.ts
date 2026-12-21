@@ -1,6 +1,5 @@
 export { decisionGrid, default as DecisionMap, type Scales } from './decision-map'
 export { default as LossChart, type LossSeries } from './loss-chart'
 export { default as Segmented } from './segmented'
-export { default as StepControls } from './step-controls'
 export { default as TryThis, type TryThisGoal } from './try-this'
 export { useRafRunner } from './use-raf-runner'

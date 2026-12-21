@@ -143,6 +143,13 @@ export const GLOSSARY = {
       'A table of examples. Each row is one example; each column is one measured thing.',
     lesson: 'data-and-features',
   },
+  'dead-neuron': {
+    term: 'Dead neuron',
+    definition:
+      'A ReLU neuron whose input is always negative, so it outputs 0 and has slope 0. It gets no learning signal and stays stuck.',
+    lesson: 'activation-functions',
+    aliases: ['dead relu'],
+  },
   'decision-boundary': {
     term: 'Decision boundary',
     definition:
@@ -313,6 +320,13 @@ export const GLOSSARY = {
     definition:
       'An algorithm that picks the best option for the current step only, without planning ahead.',
     lesson: 'decision-trees',
+  },
+  'hidden-neuron': {
+    term: 'Hidden neuron',
+    definition:
+      'A neuron between the input and the output of a network. Its result goes to the next layer, not to the user.',
+    lesson: 'activation-functions',
+    aliases: ['hidden unit'],
   },
   hyperparameter: {
     term: 'Hyperparameter',
@@ -743,6 +757,19 @@ export const GLOSSARY = {
     definition:
       'Examples held out from training and used to compare models or settings. The final grade still comes from a separate test set.',
     lesson: 'train-test-split',
+  },
+  'model-variance': {
+    term: 'Variance (in error)',
+    definition:
+      'How much the predictions change when the model is trained on a different sample of data. High variance means the model depends a lot on luck.',
+    lesson: 'bias-variance',
+  },
+  'vanishing-gradients': {
+    term: 'Vanishing gradients',
+    definition:
+      'The learning signal shrinks as it travels back through many layers, so the first layers barely learn. Small activation slopes multiplied together cause it.',
+    lesson: 'activation-functions',
+    aliases: ['vanishing gradient'],
   },
   weight: {
     term: 'Weight',

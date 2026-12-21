@@ -39,6 +39,7 @@ import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-
 import { Route as AppCrossValidationIndexRouteImport } from './routes/_app/cross-validation/index'
 import { Route as AppClassificationMetricsIndexRouteImport } from './routes/_app/classification-metrics/index'
 import { Route as AppBiasVarianceIndexRouteImport } from './routes/_app/bias-variance/index'
+import { Route as AppActivationFunctionsIndexRouteImport } from './routes/_app/activation-functions/index'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -200,9 +201,16 @@ const AppBiasVarianceIndexRoute = AppBiasVarianceIndexRouteImport.update({
   path: '/bias-variance/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppActivationFunctionsIndexRoute =
+  AppActivationFunctionsIndexRouteImport.update({
+    id: '/activation-functions/',
+    path: '/activation-functions/',
+    getParentRoute: () => AppRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/activation-functions/': typeof AppActivationFunctionsIndexRoute
   '/bias-variance/': typeof AppBiasVarianceIndexRoute
   '/classification-metrics/': typeof AppClassificationMetricsIndexRoute
   '/cross-validation/': typeof AppCrossValidationIndexRoute
@@ -234,6 +242,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
+  '/activation-functions': typeof AppActivationFunctionsIndexRoute
   '/bias-variance': typeof AppBiasVarianceIndexRoute
   '/classification-metrics': typeof AppClassificationMetricsIndexRoute
   '/cross-validation': typeof AppCrossValidationIndexRoute
@@ -267,6 +276,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
+  '/_app/activation-functions/': typeof AppActivationFunctionsIndexRoute
   '/_app/bias-variance/': typeof AppBiasVarianceIndexRoute
   '/_app/classification-metrics/': typeof AppClassificationMetricsIndexRoute
   '/_app/cross-validation/': typeof AppCrossValidationIndexRoute
@@ -300,6 +310,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/activation-functions/'
     | '/bias-variance/'
     | '/classification-metrics/'
     | '/cross-validation/'
@@ -331,6 +342,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/activation-functions'
     | '/bias-variance'
     | '/classification-metrics'
     | '/cross-validation'
@@ -363,6 +375,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_app'
     | '/_app/'
+    | '/_app/activation-functions/'
     | '/_app/bias-variance/'
     | '/_app/classification-metrics/'
     | '/_app/cross-validation/'
@@ -609,11 +622,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppBiasVarianceIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/activation-functions/': {
+      id: '/_app/activation-functions/'
+      path: '/activation-functions'
+      fullPath: '/activation-functions/'
+      preLoaderRoute: typeof AppActivationFunctionsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppActivationFunctionsIndexRoute: typeof AppActivationFunctionsIndexRoute
   AppBiasVarianceIndexRoute: typeof AppBiasVarianceIndexRoute
   AppClassificationMetricsIndexRoute: typeof AppClassificationMetricsIndexRoute
   AppCrossValidationIndexRoute: typeof AppCrossValidationIndexRoute
@@ -646,6 +667,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppActivationFunctionsIndexRoute: AppActivationFunctionsIndexRoute,
   AppBiasVarianceIndexRoute: AppBiasVarianceIndexRoute,
   AppClassificationMetricsIndexRoute: AppClassificationMetricsIndexRoute,
   AppCrossValidationIndexRoute: AppCrossValidationIndexRoute,

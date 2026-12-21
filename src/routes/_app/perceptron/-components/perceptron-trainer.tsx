@@ -1,10 +1,10 @@
 import { useState } from 'react'
 
-import { StepControls, TryThis, useRafRunner } from './kit'
+import { TryThis, useRafRunner } from './kit'
 import PerceptronPlot from './perceptron-plot'
 
 import { Playground, Readout, Stat } from '@/components/lesson'
-import { LossChart, ParamSlider } from '@/components/viz'
+import { LossChart, ParamSlider, StepControls } from '@/components/viz'
 import type { LabeledPoint } from '@/lib/ml/datasets/types'
 import { perceptronOutput, perceptronUpdate, type PerceptronParams } from '@/lib/ml/perceptron'
 
@@ -133,8 +133,8 @@ export default function PerceptronTrainer({ data, start }: PerceptronTrainerProp
               </>
             ) : (
               <>
-                The neuron starts with poor knobs: {mistakesNow} mangoes are on the wrong side. Press “Fix next mistake” to fix
-                the first one.
+                The neuron starts with poor knobs: {mistakesNow} mangoes are on the wrong side. Press “Step” to fix the first
+                one.
               </>
             )}
           </p>
@@ -145,10 +145,10 @@ export default function PerceptronTrainer({ data, start }: PerceptronTrainerProp
           <StepControls
             className="sm:col-span-2"
             playing={runner.isPlaying()}
-            onToggle={runner.toggle}
+            onPlayingChange={(next) => (next ? runner.play() : runner.pause())}
             onStep={step}
             onReset={reset}
-            stepLabel="Fix next mistake"
+            finished={state.converged}
           />
           <ParamSlider
             label="Learning rate η"
