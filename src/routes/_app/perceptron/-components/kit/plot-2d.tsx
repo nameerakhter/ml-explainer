@@ -1,4 +1,5 @@
 import * as d3 from 'd3'
+import { useId } from 'react'
 
 import { cn, type WithBasicProps } from '@/lib/utils'
 
@@ -36,6 +37,7 @@ export default function Plot2D({
   className,
   style,
 }: Plot2DProps) {
+  const clipId = `plot-clip-${useId().replace(/:/g, '')}`
   const x = d3.scaleLinear().domain(xDomain).range([MARGIN.left, width - MARGIN.right])
   const y = d3.scaleLinear().domain(yDomain).range([height - MARGIN.bottom, MARGIN.top])
   const xTicks = x.ticks(ticks)
@@ -50,7 +52,7 @@ export default function Plot2D({
       style={style}
     >
       <defs>
-        <clipPath id={`plot-clip-${width}-${height}`}>
+        <clipPath id={clipId}>
           <rect x={MARGIN.left} y={MARGIN.top} width={width - MARGIN.left - MARGIN.right} height={height - MARGIN.top - MARGIN.bottom} />
         </clipPath>
       </defs>
@@ -60,7 +62,7 @@ export default function Plot2D({
       {yTicks.map((t) => (
         <line key={`gy${t}`} x1={MARGIN.left} x2={width - MARGIN.right} y1={y(t)} y2={y(t)} stroke="var(--ml-grid)" strokeOpacity={0.6} />
       ))}
-      <g clipPath={`url(#plot-clip-${width}-${height})`}>{children({ x, y })}</g>
+      <g clipPath={`url(#${clipId})`}>{children({ x, y })}</g>
       <line x1={MARGIN.left} x2={width - MARGIN.right} y1={height - MARGIN.bottom} y2={height - MARGIN.bottom} stroke="var(--ml-axis)" />
       <line x1={MARGIN.left} x2={MARGIN.left} y1={MARGIN.top} y2={height - MARGIN.bottom} stroke="var(--ml-axis)" />
       {xTicks.map((t) => (

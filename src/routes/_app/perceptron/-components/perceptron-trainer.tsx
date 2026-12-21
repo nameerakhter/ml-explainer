@@ -85,7 +85,7 @@ export default function PerceptronTrainer({ data, start }: PerceptronTrainerProp
   const [state] = useState(() => initialState(start, 0.5, 500))
   const runner = useRafRunner(() => {
     const now = performance.now()
-    if (now - state.lastTime < state.delayMs) return true
+    if (now - state.lastTime < state.delayMs) return 'idle'
     state.lastTime = now
     advance(state, data)
     return !state.converged
@@ -138,7 +138,7 @@ export default function PerceptronTrainer({ data, start }: PerceptronTrainerProp
               yLabel="mistakes per pass"
               xLabel="pass through all mangoes"
               maxSteps={8}
-              yMax={data.length / 2}
+              yMax={data.length}
             />
             <div className="bg-muted/40 grid grid-cols-3 gap-2 rounded-lg p-3 text-center font-mono text-sm tabular-nums">
               <div>
@@ -169,7 +169,7 @@ export default function PerceptronTrainer({ data, start }: PerceptronTrainerProp
               now.
             </>
           ) : (
-            <>The neuron starts with poor knobs: {mistakesNow} mangoes are on the wrong side. Press Step to fix the first mistake.</>
+            <>The neuron starts with poor knobs: {mistakesNow} mangoes are on the wrong side. Press “Fix next mistake” to fix the first one.</>
           )}
         </Readout>
         <StepControls
