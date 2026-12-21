@@ -200,7 +200,7 @@ export const CURRICULUM: Track[] = [
         title: 'The bias–variance tradeoff',
         question: 'Why is there always a sweet spot?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['overfitting'],
       },
       {
