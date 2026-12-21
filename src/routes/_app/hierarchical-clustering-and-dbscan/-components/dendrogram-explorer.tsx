@@ -345,7 +345,7 @@ export default function DendrogramExplorer() {
             <Slider
               id="cut-height"
               min={0}
-              max={Math.ceil(yMax * 10) / 10}
+              max={yMax}
               step={0.01}
               value={[height]}
               onValueChange={([value]) => update(value)}

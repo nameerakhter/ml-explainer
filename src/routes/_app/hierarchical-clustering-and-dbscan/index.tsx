@@ -91,10 +91,11 @@ function HierarchicalDbscanPage() {
             alone. And nobody tells you in advance how many crowds there are.
           </p>
           <p>
-            In <LessonLink slug="k-means">k-means</LessonLink> you saw three
-            weak spots: you must choose k first, every group is assumed to be
-            round, and every point must join a group (even a lone wanderer).
-            This lesson covers two methods that fix some of these:
+            In <LessonLink slug="k-means">k-means</LessonLink> you saw two
+            weak spots: you must choose k first, and every group is assumed to
+            be round. There is a third: k-means puts every point in some group,
+            even a lone wanderer far from everyone else. This lesson covers two
+            methods that fix some of these:
           </p>
           <ul className="list-disc space-y-2 pl-6">
             <li>
@@ -332,6 +333,28 @@ function HierarchicalDbscanPage() {
             the border points they reach. Because the chain can bend, a
             cluster can take any shape.
           </p>
+
+          <QuickCheck
+            question="minPts is 5. A ping has 4 pings within eps, itself included. One of the others is a core point. What role does this ping get?"
+            options={[
+              {
+                text: 'Core point',
+                feedback:
+                  'A core point needs at least minPts = 5 pings within eps, itself included. This one has only 4.',
+              },
+              {
+                text: 'Border point',
+                correct: true,
+                feedback:
+                  'It is not dense enough to be core, but a core point is within its reach. So it joins that core point’s cluster as a border point.',
+              },
+              {
+                text: 'Noise point',
+                feedback:
+                  'Noise is only for pings that no core point reaches. This ping has a core point within eps.',
+              },
+            ]}
+          />
         </ExplainerSection>
 
         <ExplainerSection id="dbscan-play" title="Tune eps and minPts">
@@ -399,6 +422,28 @@ function HierarchicalDbscanPage() {
               never do.
             </p>
           </MathReveal>
+
+          <QuickCheck
+            question="DBSCAN put every ping into one giant cluster. Which change is most likely to split it into real crowds?"
+            options={[
+              {
+                text: 'Lower eps',
+                correct: true,
+                feedback:
+                  'A smaller reach stops the circles from bridging the gaps between crowds, so the chains of core points break apart.',
+              },
+              {
+                text: 'Raise eps',
+                feedback:
+                  'A bigger reach bridges even more gaps. Everything stays in one cluster.',
+              },
+              {
+                text: 'Lower minPts',
+                feedback:
+                  'A lower minPts makes it easier to be a core point, so even more pings connect. That keeps everything merged.',
+              },
+            ]}
+          />
         </ExplainerSection>
 
         <ExplainerSection id="which-one" title="Which method when?">
