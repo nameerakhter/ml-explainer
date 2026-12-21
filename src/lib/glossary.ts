@@ -77,6 +77,12 @@ export const GLOSSARY = {
       'The areas of the input space that a classifier assigns to each class.',
     lesson: 'k-nearest-neighbors',
   },
+  'decision-tree': {
+    term: 'Decision tree',
+    definition:
+      'A model that predicts by asking a sequence of yes/no questions about the features, like a flowchart. A leaf gives the prediction.',
+    lesson: 'decision-trees',
+  },
   degree: {
     term: 'Degree (of a polynomial)',
     definition:
@@ -89,6 +95,12 @@ export const GLOSSARY = {
       'How fast a value changes when you nudge its input a little. Its sign tells you which way is uphill.',
     lesson: 'slopes-and-derivatives',
     aliases: ['slope'],
+  },
+  entropy: {
+    term: 'Entropy',
+    definition:
+      'Roughly, the average number of yes/no questions needed to learn the label of a pick from the group. 0 means the group is pure.',
+    lesson: 'decision-trees',
   },
   divergence: {
     term: 'Divergence',
@@ -134,6 +146,12 @@ export const GLOSSARY = {
       'Rescaling features to similar ranges, so no feature dominates only because of its units.',
     lesson: 'feature-scaling',
   },
+  'gini-impurity': {
+    term: 'Gini impurity',
+    definition:
+      'The chance that two random picks from a group have different labels. 0 means the group is pure.',
+    lesson: 'decision-trees',
+  },
   'feature-vector': {
     term: 'Feature vector',
     definition:
@@ -158,11 +176,23 @@ export const GLOSSARY = {
       'A way to train a model: measure the slope of the loss, take a small step downhill, repeat.',
     lesson: 'gradient-descent',
   },
+  'greedy-algorithm': {
+    term: 'Greedy algorithm',
+    definition:
+      'An algorithm that picks the best option for the current step only, without planning ahead.',
+    lesson: 'decision-trees',
+  },
   hyperparameter: {
     term: 'Hyperparameter',
     definition:
       'A setting you choose before training, such as the learning rate. The model does not learn it.',
     lesson: 'gradient-descent',
+  },
+  'information-gain': {
+    term: 'Gain (information gain)',
+    definition:
+      "How much a split lowers the impurity: the parent's impurity minus the size-weighted impurity of the two sides.",
+    lesson: 'decision-trees',
   },
   'k-nearest-neighbors': {
     term: 'k-nearest neighbors (kNN)',
@@ -188,6 +218,12 @@ export const GLOSSARY = {
     definition:
       'A model that does no work at training time and only stores the data. It computes everything when asked for a prediction.',
     lesson: 'k-nearest-neighbors',
+  },
+  leaf: {
+    term: 'Leaf',
+    definition:
+      'An end node of a tree. It holds the training examples that reached it and predicts their most common label.',
+    lesson: 'decision-trees',
   },
   'learning-rate': {
     term: 'Learning rate',
@@ -287,6 +323,12 @@ export const GLOSSARY = {
       'A number from 0 to 1 that says how likely something is. 0.9 means "9 times out of 10".',
     lesson: 'logistic-regression',
   },
+  'pure-group': {
+    term: 'Pure group',
+    definition:
+      'A group in which every example has the same label.',
+    lesson: 'decision-trees',
+  },
   regression: {
     term: 'Regression',
     definition: 'Predicting a number, such as a price or a temperature.',
@@ -309,6 +351,12 @@ export const GLOSSARY = {
     definition:
       'The gap between the true value and the prediction for one example.',
     lesson: 'linear-regression',
+  },
+  'root-node': {
+    term: 'Root node',
+    definition:
+      'The first node of a tree. It holds all training examples and asks the first question.',
+    lesson: 'decision-trees',
   },
   sgd: {
     term: 'Stochastic gradient descent (SGD)',

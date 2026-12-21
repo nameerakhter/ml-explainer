@@ -22,6 +22,7 @@ import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/lo
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppKNearestNeighborsIndexRouteImport } from './routes/_app/k-nearest-neighbors/index'
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
+import { Route as AppDecisionTreesIndexRouteImport } from './routes/_app/decision-trees/index'
 import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
 
 const AppRoute = AppRouteImport.update({
@@ -95,6 +96,11 @@ const AppGlossaryIndexRoute = AppGlossaryIndexRouteImport.update({
   path: '/glossary/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppDecisionTreesIndexRoute = AppDecisionTreesIndexRouteImport.update({
+  id: '/decision-trees/',
+  path: '/decision-trees/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDataAndFeaturesIndexRoute = AppDataAndFeaturesIndexRouteImport.update({
   id: '/data-and-features/',
   path: '/data-and-features/',
@@ -104,6 +110,7 @@ const AppDataAndFeaturesIndexRoute = AppDataAndFeaturesIndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
+  '/decision-trees/': typeof AppDecisionTreesIndexRoute
   '/glossary/': typeof AppGlossaryIndexRoute
   '/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
@@ -119,6 +126,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/data-and-features': typeof AppDataAndFeaturesIndexRoute
+  '/decision-trees': typeof AppDecisionTreesIndexRoute
   '/glossary': typeof AppGlossaryIndexRoute
   '/k-nearest-neighbors': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
@@ -136,6 +144,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
+  '/_app/decision-trees/': typeof AppDecisionTreesIndexRoute
   '/_app/glossary/': typeof AppGlossaryIndexRoute
   '/_app/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
@@ -153,6 +162,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/data-and-features/'
+    | '/decision-trees/'
     | '/glossary/'
     | '/k-nearest-neighbors/'
     | '/linear-regression/'
@@ -168,6 +178,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/data-and-features'
+    | '/decision-trees'
     | '/glossary'
     | '/k-nearest-neighbors'
     | '/linear-regression'
@@ -184,6 +195,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_app/'
     | '/_app/data-and-features/'
+    | '/_app/decision-trees/'
     | '/_app/glossary/'
     | '/_app/k-nearest-neighbors/'
     | '/_app/linear-regression/'
@@ -294,6 +306,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGlossaryIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/decision-trees/': {
+      id: '/_app/decision-trees/'
+      path: '/decision-trees'
+      fullPath: '/decision-trees/'
+      preLoaderRoute: typeof AppDecisionTreesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/data-and-features/': {
       id: '/_app/data-and-features/'
       path: '/data-and-features'
@@ -307,6 +326,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
+  AppDecisionTreesIndexRoute: typeof AppDecisionTreesIndexRoute
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
   AppKNearestNeighborsIndexRoute: typeof AppKNearestNeighborsIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
@@ -323,6 +343,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
+  AppDecisionTreesIndexRoute: AppDecisionTreesIndexRoute,
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,
   AppKNearestNeighborsIndexRoute: AppKNearestNeighborsIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
