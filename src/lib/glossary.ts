@@ -94,6 +94,12 @@ export const GLOSSARY = {
       'One measurable input to a model, such as the size of a house in square feet.',
     lesson: 'data-and-features',
   },
+  'feature-scaling': {
+    term: 'Feature scaling',
+    definition:
+      'Rewriting each feature on a common scale before training, so no feature dominates just because its numbers are bigger.',
+    lesson: 'feature-scaling',
+  },
   'feature-selection': {
     term: 'Feature selection',
     definition:
@@ -156,6 +162,12 @@ export const GLOSSARY = {
       'Getting a computer to find a rule from examples, instead of a person writing the rule by hand.',
     lesson: 'what-is-ml',
     aliases: ['ML'],
+  },
+  'min-max-scaling': {
+    term: 'Min–max scaling',
+    definition:
+      'Scaling a feature so its smallest value becomes 0 and its largest becomes 1.',
+    lesson: 'feature-scaling',
   },
   model: {
     term: 'Model',
@@ -257,6 +269,12 @@ export const GLOSSARY = {
     definition:
       'An S-shaped function that squashes any number into the range 0 to 1, so it reads as a probability.',
     lesson: 'logistic-regression',
+  },
+  'standardization': {
+    term: 'Standardization',
+    definition:
+      'Scaling a feature so it has mean 0 and standard deviation 1: subtract the mean, then divide by the standard deviation.',
+    lesson: 'feature-scaling',
   },
   stratify: {
     term: 'Stratify',
