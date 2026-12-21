@@ -14,6 +14,7 @@ import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/index'
 import { Route as AppTrainTestSplitIndexRouteImport } from './routes/_app/train-test-split/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
+import { Route as AppStochasticGradientDescentIndexRouteImport } from './routes/_app/stochastic-gradient-descent/index'
 import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
 import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
@@ -54,6 +55,12 @@ const AppSupportVectorMachinesIndexRoute =
   AppSupportVectorMachinesIndexRouteImport.update({
     id: '/support-vector-machines/',
     path: '/support-vector-machines/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppStochasticGradientDescentIndexRoute =
+  AppStochasticGradientDescentIndexRouteImport.update({
+    id: '/stochastic-gradient-descent/',
+    path: '/stochastic-gradient-descent/',
     getParentRoute: () => AppRoute,
   } as any)
 const AppSlopesAndDerivativesIndexRoute =
@@ -162,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/random-forests/': typeof AppRandomForestsIndexRoute
   '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
+  '/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/train-test-split/': typeof AppTrainTestSplitIndexRoute
   '/what-is-ml/': typeof AppWhatIsMlIndexRoute
@@ -184,6 +192,7 @@ export interface FileRoutesByTo {
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/random-forests': typeof AppRandomForestsIndexRoute
   '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
+  '/stochastic-gradient-descent': typeof AppStochasticGradientDescentIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
   '/train-test-split': typeof AppTrainTestSplitIndexRoute
   '/what-is-ml': typeof AppWhatIsMlIndexRoute
@@ -208,6 +217,7 @@ export interface FileRoutesById {
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/random-forests/': typeof AppRandomForestsIndexRoute
   '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
+  '/_app/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/_app/train-test-split/': typeof AppTrainTestSplitIndexRoute
   '/_app/what-is-ml/': typeof AppWhatIsMlIndexRoute
@@ -232,6 +242,7 @@ export interface FileRouteTypes {
     | '/polynomial-regression/'
     | '/random-forests/'
     | '/slopes-and-derivatives/'
+    | '/stochastic-gradient-descent/'
     | '/support-vector-machines/'
     | '/train-test-split/'
     | '/what-is-ml/'
@@ -254,6 +265,7 @@ export interface FileRouteTypes {
     | '/polynomial-regression'
     | '/random-forests'
     | '/slopes-and-derivatives'
+    | '/stochastic-gradient-descent'
     | '/support-vector-machines'
     | '/train-test-split'
     | '/what-is-ml'
@@ -277,6 +289,7 @@ export interface FileRouteTypes {
     | '/_app/polynomial-regression/'
     | '/_app/random-forests/'
     | '/_app/slopes-and-derivatives/'
+    | '/_app/stochastic-gradient-descent/'
     | '/_app/support-vector-machines/'
     | '/_app/train-test-split/'
     | '/_app/what-is-ml/'
@@ -321,6 +334,13 @@ declare module '@tanstack/react-router' {
       path: '/support-vector-machines'
       fullPath: '/support-vector-machines/'
       preLoaderRoute: typeof AppSupportVectorMachinesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/stochastic-gradient-descent/': {
+      id: '/_app/stochastic-gradient-descent/'
+      path: '/stochastic-gradient-descent'
+      fullPath: '/stochastic-gradient-descent/'
+      preLoaderRoute: typeof AppStochasticGradientDescentIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/slopes-and-derivatives/': {
@@ -456,6 +476,7 @@ interface AppRouteChildren {
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
   AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
+  AppStochasticGradientDescentIndexRoute: typeof AppStochasticGradientDescentIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
   AppTrainTestSplitIndexRoute: typeof AppTrainTestSplitIndexRoute
   AppWhatIsMlIndexRoute: typeof AppWhatIsMlIndexRoute
@@ -479,6 +500,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,
   AppSlopesAndDerivativesIndexRoute: AppSlopesAndDerivativesIndexRoute,
+  AppStochasticGradientDescentIndexRoute:
+    AppStochasticGradientDescentIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
   AppTrainTestSplitIndexRoute: AppTrainTestSplitIndexRoute,
   AppWhatIsMlIndexRoute: AppWhatIsMlIndexRoute,
