@@ -19,6 +19,7 @@ import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/lo
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
 import { Route as AppCrossValidationIndexRouteImport } from './routes/_app/cross-validation/index'
+import { Route as AppClassificationMetricsIndexRouteImport } from './routes/_app/classification-metrics/index'
 import { Route as AppBiasVarianceIndexRouteImport } from './routes/_app/bias-variance/index'
 
 const AppRoute = AppRouteImport.update({
@@ -73,6 +74,12 @@ const AppCrossValidationIndexRoute = AppCrossValidationIndexRouteImport.update({
   path: '/cross-validation/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppClassificationMetricsIndexRoute =
+  AppClassificationMetricsIndexRouteImport.update({
+    id: '/classification-metrics/',
+    path: '/classification-metrics/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppBiasVarianceIndexRoute = AppBiasVarianceIndexRouteImport.update({
   id: '/bias-variance/',
   path: '/bias-variance/',
@@ -82,6 +89,7 @@ const AppBiasVarianceIndexRoute = AppBiasVarianceIndexRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/bias-variance/': typeof AppBiasVarianceIndexRoute
+  '/classification-metrics/': typeof AppClassificationMetricsIndexRoute
   '/cross-validation/': typeof AppCrossValidationIndexRoute
   '/glossary/': typeof AppGlossaryIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
@@ -94,6 +102,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/bias-variance': typeof AppBiasVarianceIndexRoute
+  '/classification-metrics': typeof AppClassificationMetricsIndexRoute
   '/cross-validation': typeof AppCrossValidationIndexRoute
   '/glossary': typeof AppGlossaryIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
@@ -108,6 +117,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/bias-variance/': typeof AppBiasVarianceIndexRoute
+  '/_app/classification-metrics/': typeof AppClassificationMetricsIndexRoute
   '/_app/cross-validation/': typeof AppCrossValidationIndexRoute
   '/_app/glossary/': typeof AppGlossaryIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
@@ -122,6 +132,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/bias-variance/'
+    | '/classification-metrics/'
     | '/cross-validation/'
     | '/glossary/'
     | '/linear-regression/'
@@ -134,6 +145,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/bias-variance'
+    | '/classification-metrics'
     | '/cross-validation'
     | '/glossary'
     | '/linear-regression'
@@ -147,6 +159,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_app/'
     | '/_app/bias-variance/'
+    | '/_app/classification-metrics/'
     | '/_app/cross-validation/'
     | '/_app/glossary/'
     | '/_app/linear-regression/'
@@ -233,6 +246,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCrossValidationIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/classification-metrics/': {
+      id: '/_app/classification-metrics/'
+      path: '/classification-metrics'
+      fullPath: '/classification-metrics/'
+      preLoaderRoute: typeof AppClassificationMetricsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/bias-variance/': {
       id: '/_app/bias-variance/'
       path: '/bias-variance'
@@ -246,6 +266,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppBiasVarianceIndexRoute: typeof AppBiasVarianceIndexRoute
+  AppClassificationMetricsIndexRoute: typeof AppClassificationMetricsIndexRoute
   AppCrossValidationIndexRoute: typeof AppCrossValidationIndexRoute
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
@@ -259,6 +280,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppBiasVarianceIndexRoute: AppBiasVarianceIndexRoute,
+  AppClassificationMetricsIndexRoute: AppClassificationMetricsIndexRoute,
   AppCrossValidationIndexRoute: AppCrossValidationIndexRoute,
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
