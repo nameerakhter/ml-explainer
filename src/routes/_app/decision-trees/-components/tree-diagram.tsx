@@ -1,6 +1,6 @@
 import * as d3 from 'd3'
 
-import { CLASS_COLORS } from '../../-track-supervised'
+import { PET_COLORS } from '../../-supervised-shared/pet-scatter'
 
 import { questionText } from './pet-samples'
 
@@ -88,7 +88,7 @@ export function TreeDiagram({ tree, selectedId, onSelect }: TreeDiagramProps) {
                 width={NODE_W}
                 height={NODE_H}
                 rx={8}
-                fill={isLeaf ? CLASS_COLORS[node.prediction === 1 ? 1 : 0] : 'var(--card)'}
+                fill={isLeaf ? PET_COLORS[node.prediction === 1 ? 1 : 0] : 'var(--card)'}
                 fillOpacity={isLeaf ? 0.18 : 1}
                 stroke={selected ? 'var(--foreground)' : onPath(node.id) ? 'var(--foreground)' : 'var(--border)'}
                 strokeWidth={selected ? 2.5 : onPath(node.id) ? 1.75 : 1.25}

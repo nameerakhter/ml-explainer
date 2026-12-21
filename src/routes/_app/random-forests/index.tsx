@@ -1,26 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import {
-  KeyTerm,
-  LessonLink,
-  LessonPage,
-  MathReveal,
-  QuickCheck,
-  Recap,
-} from '../-track-supervised'
-
 import BootstrapDraw from './-components/bootstrap-draw'
 import ForestVote from './-components/forest-vote'
 
-import { ExplainerCallout, ExplainerSection, MathFormula } from '@/components/ml-explainer'
-
-const SECTIONS = [
-  { id: 'question', title: 'Wisdom of the crowd' },
-  { id: 'bootstrap', title: 'Different data for each tree' },
-  { id: 'vote', title: 'The forest votes' },
-  { id: 'why', title: 'Why it works' },
-  { id: 'recap', title: 'Recap' },
-]
+import {
+  Analogy,
+  KeyTerm,
+  LessonLayout,
+  LessonLink,
+  LessonSection,
+  MathReveal,
+  Note,
+  QuickCheck,
+} from '@/components/lesson'
 
 export const Route = createFileRoute('/_app/random-forests/')({
   head: () => ({ meta: [{ title: 'Random forests — ML Explainer' }] }),
@@ -29,8 +21,17 @@ export const Route = createFileRoute('/_app/random-forests/')({
 
 function RandomForestsPage() {
   return (
-    <LessonPage slug="random-forests" sections={SECTIONS}>
-      <ExplainerSection id="question" title="Wisdom of the crowd">
+    <LessonLayout
+      slug="random-forests"
+      recap={[
+        'draw a bootstrap sample and explain why about 37% of the data is left out of it',
+        'describe a random forest: many trees on bootstrap samples, random features at each split, majority vote',
+        'explain why the vote is more reliable than one tree: random mistakes cancel out',
+        'use out-of-bag pets as a free estimate of accuracy on new data',
+        'say why random features matter: they make the trees less alike',
+      ]}
+    >
+      <LessonSection id="question" title="Wisdom of the crowd">
         <p>
           At a country fair, visitors guess the weight of an ox. Most single guesses are far off. But
           the average of hundreds of guesses lands remarkably close to the real weight. The errors
@@ -42,21 +43,21 @@ function RandomForestsPage() {
           tree. A tree is like one guesser at the fair: often right, sometimes wildly wrong. This lesson
           asks: what if we grow many different trees on our cats and dogs, and let them vote?
         </p>
-        <ExplainerCallout variant="analogy" title="Asking a panel, not one expert">
+        <Analogy title="Asking a panel, not one expert">
           <p>
             One doctor can misread a scan. A panel of doctors, each of whom trained at a different
             hospital, rarely makes the same mistake at the same time. Their majority opinion is more
             reliable than any single one, as long as they do not all think alike.
           </p>
-        </ExplainerCallout>
+        </Analogy>
         <p>
           That last condition is the hard part. If we train 50 trees on the same pets with the same
           rules, we get 50 copies of the same tree. Their vote is no better than one. We need trees that
           are each good, but different.
         </p>
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="bootstrap" title="Different data for each tree">
+      <LessonSection id="bootstrap" title="Different data for each tree">
         <p>
           The first trick: give each tree a slightly different training set. We do not have more pets,
           so we resample the ones we have. Pick a pet at random, write it down, put it back, and repeat
@@ -68,32 +69,29 @@ function RandomForestsPage() {
 
         <p>
           A sample drawn this way is a{' '}
-          <KeyTerm definition="A sample of the same size as the data, drawn at random with replacement. Some examples appear several times, others not at all.">
-            bootstrap sample
-          </KeyTerm>
+          <KeyTerm id="bootstrap-sample">bootstrap sample</KeyTerm>
           . On average it holds about 63% of the different pets, and leaves about 37% out. The pets left
           out are called{' '}
-          <KeyTerm definition="The examples that were not drawn into a tree's bootstrap sample. That tree never saw them, so they can test it fairly.">
-            out-of-bag
-          </KeyTerm>{' '}
+          <KeyTerm id="out-of-bag">out-of-bag</KeyTerm>{' '}
           for that tree. Training many models on bootstrap samples and combining their votes is called{' '}
-          <KeyTerm definition="Bootstrap aggregating: train many models on different bootstrap samples and combine them by voting or averaging.">
-            bagging
-          </KeyTerm>{' '}
+          <KeyTerm id="bagging">bagging</KeyTerm>{' '}
           (from <strong>b</strong>ootstrap <strong>agg</strong>regat<strong>ing</strong>).
         </p>
 
-        <MathReveal>
-          <p>
-            With n pets, the chance that one particular pet is not chosen in one pick is{' '}
-            <MathFormula>{'1 - \\tfrac{1}{n}'}</MathFormula>. The picks are independent, so the chance it
-            is never chosen in n picks is
-          </p>
-          <MathFormula block>{'\\left(1 - \\frac{1}{n}\\right)^n \\approx e^{-1} \\approx 0.37 \\quad \\text{for large } n'}</MathFormula>
-          <p>
-            For our 39 pets it is (38/39)³⁹ ≈ 0.363. So about 36% of the pets are out of bag for each
-            tree, and about 64% are in its sample.
-          </p>
+        <MathReveal
+          steps={[
+            {
+              tex: '1 - \\tfrac{1}{n}',
+              explain: 'With n pets, this is the chance that one particular pet is not chosen in one pick.',
+            },
+            {
+              tex: '\\left(1 - \\frac{1}{n}\\right)^n \\approx e^{-1} \\approx 0.37 \\quad \\text{for large } n',
+              explain:
+                'The picks are independent, so the chance the pet is never chosen in n picks is this. For our 39 pets it is (38/39)³⁹ ≈ 0.363. So about 36% of the pets are out of bag for each tree, and about 64% are in its sample.',
+            },
+          ]}
+        >
+          <p>Each pick is a coin flip with a small chance of choosing your pet. Ask how likely it is to be missed every time.</p>
         </MathReveal>
 
         <QuickCheck
@@ -114,18 +112,16 @@ function RandomForestsPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="vote" title="The forest votes">
+      <LessonSection id="vote" title="The forest votes">
         <p>
           The second trick: at each split, a tree may only look at a random subset of the features. Our
           pets have just two features, so each question is drawn from one randomly chosen feature,
           weight or height. This stops every tree from asking the same strong first question, so the
           trees disagree more, and the vote becomes more useful. A bagged forest of trees with this
           extra randomness is a{' '}
-          <KeyTerm definition="Many decision trees, each grown on a bootstrap sample and limited to a random subset of features at each split. It predicts by majority vote (or by averaging, for numbers).">
-            random forest
-          </KeyTerm>
+          <KeyTerm id="random-forest">random forest</KeyTerm>
           .
         </p>
 
@@ -144,16 +140,16 @@ function RandomForestsPage() {
           on this data. Turn off random features (plain bagging) and the trees agree more with each
           other, and the forest score usually drops.
         </p>
-        <ExplainerCallout variant="note" title="Honest numbers">
+        <Note title="Honest numbers">
           <p>
             With only 39 pets, the scores jump around when you grow a new forest. The gain from a forest
             is real but modest here, a few percentage points. On large, real datasets with many
             features, random forests are among the most reliable models you can use without much tuning.
           </p>
-        </ExplainerCallout>
-      </ExplainerSection>
+        </Note>
+      </LessonSection>
 
-      <ExplainerSection id="why" title="Why it works">
+      <LessonSection id="why" title="Why it works">
         <p>
           Each deep tree makes two kinds of mistakes. Some are systematic: the whole method gets the
           same region wrong. Others are random: a tree draws a box around a pet that happened to be in
@@ -163,17 +159,17 @@ function RandomForestsPage() {
           of error their proper names.
         </p>
 
-        <MathReveal label="Show the math (averaging)">
-          <p>
-            Suppose each tree’s prediction has random spread (variance) σ², and any two trees are
-            correlated by ρ. The average of B trees has variance
-          </p>
-          <MathFormula block>{'\\rho\\,\\sigma^2 + \\frac{1-\\rho}{B}\\,\\sigma^2'}</MathFormula>
-          <p>
-            More trees (larger B) shrink the second term towards 0. The first term only shrinks if the
-            trees are less alike (smaller ρ), which is exactly what bootstrap samples and random features
-            do. That is why adding trees never makes a forest overfit more; it only stops helping.
-          </p>
+        <MathReveal
+          label="Show the math (averaging)"
+          steps={[
+            {
+              tex: '\\rho\\,\\sigma^2 + \\frac{1-\\rho}{B}\\,\\sigma^2',
+              explain:
+                'Suppose each tree’s prediction has random spread (variance) σ², and any two trees are correlated by ρ. The average of B trees has this variance. More trees (larger B) shrink the second term towards 0. The first term only shrinks if the trees are less alike (smaller ρ), which is exactly what bootstrap samples and random features do. That is why adding trees never makes a forest overfit more; it only stops helping.',
+            },
+          ]}
+        >
+          <p>Averaging many noisy but different trees cancels their random mistakes.</p>
         </MathReveal>
 
         <ul className="list-disc space-y-3 pl-6">
@@ -214,20 +210,7 @@ function RandomForestsPage() {
           Bagging grows trees side by side, independently. The next lesson grows trees one after
           another, where each new tree tries to fix the mistakes of the ones before it.
         </p>
-      </ExplainerSection>
-
-      <ExplainerSection id="recap" title="Recap">
-        <Recap
-          items={[
-            'Draw a bootstrap sample and explain why about 37% of the data is left out of it.',
-            'Describe a random forest: many trees on bootstrap samples, random features at each split, majority vote.',
-            'Explain why the vote is more reliable than one tree: random mistakes cancel out.',
-            'Use out-of-bag pets as a free estimate of accuracy on new data.',
-            'Say why random features matter: they make the trees less alike.',
-          ]}
-          nextSlug="gradient-boosting"
-        />
-      </ExplainerSection>
-    </LessonPage>
+      </LessonSection>
+    </LessonLayout>
   )
 }
