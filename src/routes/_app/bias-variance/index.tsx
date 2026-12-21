@@ -61,7 +61,7 @@ function BiasVariancePage() {
             Bias
           </KeyTerm>{' '}
           is aiming at the wrong spot: even the average of all the throws misses the bullseye.{' '}
-          <KeyTerm id="variance">
+          <KeyTerm id="model-variance">
             Variance
           </KeyTerm>{' '}
           is the shaky hand: throws land far from each other, so any single throw can be far off

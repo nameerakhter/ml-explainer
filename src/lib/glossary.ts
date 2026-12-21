@@ -87,6 +87,12 @@ export const GLOSSARY = {
     lesson: 'models-as-functions',
     aliases: ['intercept', 'b'],
   },
+  'border-point': {
+    term: 'Border point',
+    definition:
+      "In DBSCAN, a point that is not core itself but lies within eps of a core point. It joins that core point's cluster.",
+    lesson: 'hierarchical-clustering-and-dbscan',
+  },
   centroid: {
     term: 'Centroid',
     definition:
@@ -127,6 +133,18 @@ export const GLOSSARY = {
     definition:
       'A group of data points that are closer to each other than to points in other groups.',
     lesson: 'k-means',
+  },
+  'core-point': {
+    term: 'Core point',
+    definition:
+      'In DBSCAN, a point with at least minPts points (itself included) within distance eps.',
+    lesson: 'hierarchical-clustering-and-dbscan',
+  },
+  dbscan: {
+    term: 'DBSCAN',
+    definition:
+      'Density-Based Spatial Clustering of Applications with Noise. It grows clusters from points that have many close neighbors, and marks isolated points as noise.',
+    lesson: 'hierarchical-clustering-and-dbscan',
   },
   'confusion-matrix': {
     term: 'Confusion matrix',
@@ -179,6 +197,12 @@ export const GLOSSARY = {
       'The line or surface where a classifier switches from one answer to the other.',
     lesson: 'logistic-regression',
   },
+  dendrogram: {
+    term: 'Dendrogram',
+    definition:
+      'A tree diagram that shows every merge in hierarchical clustering. The height of each join is the distance at which the two groups merged.',
+    lesson: 'hierarchical-clustering-and-dbscan',
+  },
   'decision-regions': {
     term: 'Decision regions',
     definition:
@@ -203,6 +227,12 @@ export const GLOSSARY = {
       'How fast a value changes when you nudge its input a little. Its sign tells you which way is uphill.',
     lesson: 'slopes-and-derivatives',
     aliases: ['slope'],
+  },
+  'dimensionality-reduction': {
+    term: 'Dimensionality reduction',
+    definition:
+      'Turning data with many features into data with fewer features, while keeping as much of the useful information as possible.',
+    lesson: 'pca',
   },
   elbow: {
     term: 'Elbow',
@@ -241,6 +271,12 @@ export const GLOSSARY = {
     definition:
       'One full pass of the training algorithm over every example in the training set.',
     lesson: 'stochastic-gradient-descent',
+  },
+  'explained-variance-ratio': {
+    term: 'Explained variance ratio',
+    definition:
+      'The share of the total variance that one principal component holds: its eigenvalue divided by the sum of all eigenvalues.',
+    lesson: 'pca',
   },
   error: {
     term: 'Error',
@@ -348,6 +384,12 @@ export const GLOSSARY = {
       'A way to train a model: measure the slope of the loss, take a small step downhill, repeat.',
     lesson: 'gradient-descent',
   },
+  'hierarchical-clustering': {
+    term: 'Hierarchical clustering',
+    definition:
+      'Clustering that builds a tree of nested groups. The common bottom-up version starts with every point alone and repeatedly merges the two closest groups.',
+    lesson: 'hierarchical-clustering-and-dbscan',
+  },
   'greedy-algorithm': {
     term: 'Greedy algorithm',
     definition:
@@ -436,6 +478,12 @@ export const GLOSSARY = {
       'How big each downhill step is. Too small is slow; too big overshoots and can blow up.',
     lesson: 'gradient-descent',
   },
+  linkage: {
+    term: 'Linkage',
+    definition:
+      'The rule that hierarchical clustering uses to measure the distance between two groups, such as the closest pair (single), the farthest pair (complete), or the average of all pairs.',
+    lesson: 'hierarchical-clustering-and-dbscan',
+  },
   likelihood: {
     term: 'Likelihood',
     definition:
@@ -511,6 +559,12 @@ export const GLOSSARY = {
       'The average of the squared misses. Squaring makes big misses count much more than small ones.',
     lesson: 'loss-functions',
     aliases: ['MSE'],
+  },
+  'noise-point': {
+    term: 'Noise point',
+    definition:
+      'In DBSCAN, a point that is neither core nor within eps of any core point. It belongs to no cluster.',
+    lesson: 'hierarchical-clustering-and-dbscan',
   },
   'naive-bayes': {
     term: 'Naive Bayes',
@@ -602,6 +656,12 @@ export const GLOSSARY = {
     term: 'Prediction',
     definition: 'The output of a model for one input.',
     lesson: 'what-is-ml',
+  },
+  'principal-component': {
+    term: 'Principal component',
+    definition:
+      'A direction in feature space found by PCA. The first one has the most variance; each next one has the most variance left while staying at a right angle to the ones before.',
+    lesson: 'pca',
   },
   prior: {
     term: 'Prior',
@@ -795,13 +855,19 @@ export const GLOSSARY = {
       'Learning from examples with no answers given, to find groups or patterns.',
     lesson: 'what-is-ml',
   },
+  variance: {
+    term: 'Variance',
+    definition:
+      'The average squared distance of the values from their mean. A large variance means the values are spread out.',
+    lesson: 'pca',
+  },
   'validation-set': {
     term: 'Validation set',
     definition:
       'Examples held out from training and used to compare models or settings. The final grade still comes from a separate test set.',
     lesson: 'train-test-split',
   },
-  variance: {
+  'model-variance': {
     term: 'Variance (in error)',
     definition:
       'How much the predictions change when the model is trained on a different sample of data. High variance means the model depends a lot on luck.',
