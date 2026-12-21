@@ -53,6 +53,12 @@ export const GLOSSARY = {
     lesson: 'models-as-functions',
     aliases: ['intercept', 'b'],
   },
+  'bias-variance-tradeoff': {
+    term: 'Bias–variance tradeoff',
+    definition:
+      'Making a model more flexible lowers bias but raises variance. The best model balances the two.',
+    lesson: 'bias-variance',
+  },
   boosting: {
     term: 'Boosting',
     definition:
@@ -76,6 +82,12 @@ export const GLOSSARY = {
       'Training has converged when more steps no longer change the loss in a useful way.',
     lesson: 'gradient-descent',
     aliases: ['converged'],
+  },
+  'data-leakage': {
+    term: 'Data leakage',
+    definition:
+      'When information from the test set (or the future) sneaks into training, so test scores look better than real-world results.',
+    lesson: 'train-test-split',
   },
   dataset: {
     term: 'Dataset',
@@ -114,6 +126,13 @@ export const GLOSSARY = {
     lesson: 'slopes-and-derivatives',
     aliases: ['slope'],
   },
+  divergence: {
+    term: 'Divergence',
+    definition:
+      'When training gets worse each step instead of better, usually because the learning rate is too big. The loss grows and grows.',
+    lesson: 'gradient-descent',
+    aliases: ['diverging'],
+  },
   'early-stopping': {
     term: 'Early stopping',
     definition:
@@ -125,13 +144,6 @@ export const GLOSSARY = {
     definition:
       'Roughly, the average number of yes/no questions needed to learn the label of a pick from the group. 0 means the group is pure.',
     lesson: 'decision-trees',
-  },
-  divergence: {
-    term: 'Divergence',
-    definition:
-      'When training gets worse each step instead of better, usually because the learning rate is too big. The loss grows and grows.',
-    lesson: 'gradient-descent',
-    aliases: ['diverging'],
   },
   epoch: {
     term: 'Epoch',
@@ -170,11 +182,11 @@ export const GLOSSARY = {
       'Rescaling features to similar ranges, so no feature dominates only because of its units.',
     lesson: 'feature-scaling',
   },
-  'gini-impurity': {
-    term: 'Gini impurity',
+  'feature-selection': {
+    term: 'Feature selection',
     definition:
-      'The chance that two random picks from a group have different labels. 0 means the group is pure.',
-    lesson: 'decision-trees',
+      'Keeping only some features, for example by setting the other weights to exactly zero.',
+    lesson: 'regularization',
   },
   'feature-vector': {
     term: 'Feature vector',
@@ -187,6 +199,12 @@ export const GLOSSARY = {
     definition:
       'A rule that turns each input into exactly one output. Same input, same output, every time.',
     lesson: 'models-as-functions',
+  },
+  'gini-impurity': {
+    term: 'Gini impurity',
+    definition:
+      'The chance that two random picks from a group have different labels. 0 means the group is pure.',
+    lesson: 'decision-trees',
   },
   gradient: {
     term: 'Gradient',
@@ -224,17 +242,23 @@ export const GLOSSARY = {
       "How much a split lowers the impurity: the parent's impurity minus the size-weighted impurity of the two sides.",
     lesson: 'decision-trees',
   },
-  'k-nearest-neighbors': {
-    term: 'k-nearest neighbors (kNN)',
+  'irreducible-noise': {
+    term: 'Irreducible noise',
     definition:
-      'A model that labels a new example by finding the k most similar known examples and taking a majority vote of their labels.',
-    lesson: 'k-nearest-neighbors',
+      'The part of the error that comes from luck in the data itself. No model can remove it.',
+    lesson: 'bias-variance',
   },
   iteration: {
     term: 'Step (iteration)',
     definition: 'One update of the knobs: measure the slope once, step once.',
     lesson: 'gradient-descent',
     aliases: ['step'],
+  },
+  'k-nearest-neighbors': {
+    term: 'k-nearest neighbors (kNN)',
+    definition:
+      'A model that labels a new example by finding the k most similar known examples and taking a majority vote of their labels.',
+    lesson: 'k-nearest-neighbors',
   },
   label: {
     term: 'Label',
@@ -311,6 +335,12 @@ export const GLOSSARY = {
       'A function with adjustable knobs (parameters) that turns inputs into a prediction.',
     lesson: 'models-as-functions',
   },
+  'model-bias': {
+    term: 'Bias (in error)',
+    definition:
+      'How far the average prediction (over many possible training sets) is from the truth. High bias means the model is systematically wrong.',
+    lesson: 'bias-variance',
+  },
   mse: {
     term: 'Mean squared error (MSE)',
     definition:
@@ -323,6 +353,12 @@ export const GLOSSARY = {
     definition:
       'A classifier that multiplies the prior chance of each class by how likely each observed feature is in that class, assuming the features are independent.',
     lesson: 'naive-bayes',
+  },
+  noise: {
+    term: 'Noise',
+    definition:
+      'Random variation in the data that does not repeat, such as a one-off festival boosting sales.',
+    lesson: 'overfitting',
   },
   'one-hot-encoding': {
     term: 'One-hot encoding',
@@ -348,11 +384,23 @@ export const GLOSSARY = {
       'A knob inside the model that training adjusts, such as a weight or a bias.',
     lesson: 'models-as-functions',
   },
+  'penalty-strength': {
+    term: 'Penalty strength (λ)',
+    definition:
+      'How strongly large weights are penalized. λ = 0 means no penalty; a huge λ forces all weights towards zero.',
+    lesson: 'regularization',
+  },
   'perceptron-learning-rule': {
     term: 'Perceptron learning rule',
     definition:
       'A training recipe for one neuron: when it gets an example wrong, nudge the weights and bias toward the right answer.',
     lesson: 'perceptron',
+  },
+  polynomial: {
+    term: 'Polynomial',
+    definition:
+      'A curve built from powers of the input: 1, x, x², x³, … The highest power is its degree.',
+    lesson: 'overfitting',
   },
   'polynomial-regression': {
     term: 'Polynomial regression',
@@ -456,6 +504,12 @@ export const GLOSSARY = {
     lesson: 'perceptron',
     aliases: ['threshold', 'heaviside'],
   },
+  stratify: {
+    term: 'Stratify',
+    definition:
+      'Splitting so that each group (here: cold, mild and hot days) appears in the same share in every part.',
+    lesson: 'train-test-split',
+  },
   stump: {
     term: 'Stump',
     definition:
@@ -481,6 +535,12 @@ export const GLOSSARY = {
     lesson: 'slopes-and-derivatives',
     aliases: ['tangent'],
   },
+  'test-error': {
+    term: 'Test error',
+    definition:
+      'Error measured on the test set. It estimates how the model will do on new data.',
+    lesson: 'train-test-split',
+  },
   'test-set': {
     term: 'Test set',
     definition:
@@ -493,9 +553,21 @@ export const GLOSSARY = {
       "Adjusting a model's knobs so its answers match the examples better.",
     lesson: 'what-is-ml',
   },
+  'training-error': {
+    term: 'Training error',
+    definition:
+      'Error measured on the training set. It shows how well the model fits what it has already seen.',
+    lesson: 'train-test-split',
+  },
   'training-set': {
     term: 'Training set',
     definition: 'The examples the model learns from.',
+    lesson: 'train-test-split',
+  },
+  'typical-miss': {
+    term: 'Typical miss (RMSE)',
+    definition:
+      'Roughly how far off a model is on a typical example. It is the square root of the average squared miss, and its short name is RMSE.',
     lesson: 'train-test-split',
   },
   underfitting: {
@@ -509,6 +581,18 @@ export const GLOSSARY = {
     definition:
       'Learning from examples with no answers given, to find groups or patterns.',
     lesson: 'what-is-ml',
+  },
+  'validation-set': {
+    term: 'Validation set',
+    definition:
+      'Examples held out from training and used to compare models or settings. The final grade still comes from a separate test set.',
+    lesson: 'train-test-split',
+  },
+  variance: {
+    term: 'Variance (in error)',
+    definition:
+      'How much the predictions change when the model is trained on a different sample of data. High variance means the model depends a lot on luck.',
+    lesson: 'bias-variance',
   },
   weight: {
     term: 'Weight',

@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/index'
+import { Route as AppTrainTestSplitIndexRouteImport } from './routes/_app/train-test-split/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
 import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
@@ -40,6 +41,11 @@ const AppIndexRoute = AppIndexRouteImport.update({
 const AppWhatIsMlIndexRoute = AppWhatIsMlIndexRouteImport.update({
   id: '/what-is-ml/',
   path: '/what-is-ml/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTrainTestSplitIndexRoute = AppTrainTestSplitIndexRouteImport.update({
+  id: '/train-test-split/',
+  path: '/train-test-split/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSupportVectorMachinesIndexRoute =
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/random-forests/': typeof AppRandomForestsIndexRoute
   '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
+  '/train-test-split/': typeof AppTrainTestSplitIndexRoute
   '/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRoutesByTo {
@@ -162,6 +169,7 @@ export interface FileRoutesByTo {
   '/random-forests': typeof AppRandomForestsIndexRoute
   '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
+  '/train-test-split': typeof AppTrainTestSplitIndexRoute
   '/what-is-ml': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRoutesById {
@@ -183,6 +191,7 @@ export interface FileRoutesById {
   '/_app/random-forests/': typeof AppRandomForestsIndexRoute
   '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
+  '/_app/train-test-split/': typeof AppTrainTestSplitIndexRoute
   '/_app/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRouteTypes {
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/random-forests/'
     | '/slopes-and-derivatives/'
     | '/support-vector-machines/'
+    | '/train-test-split/'
     | '/what-is-ml/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -223,6 +233,7 @@ export interface FileRouteTypes {
     | '/random-forests'
     | '/slopes-and-derivatives'
     | '/support-vector-machines'
+    | '/train-test-split'
     | '/what-is-ml'
   id:
     | '__root__'
@@ -243,6 +254,7 @@ export interface FileRouteTypes {
     | '/_app/random-forests/'
     | '/_app/slopes-and-derivatives/'
     | '/_app/support-vector-machines/'
+    | '/_app/train-test-split/'
     | '/_app/what-is-ml/'
   fileRoutesById: FileRoutesById
 }
@@ -271,6 +283,13 @@ declare module '@tanstack/react-router' {
       path: '/what-is-ml'
       fullPath: '/what-is-ml/'
       preLoaderRoute: typeof AppWhatIsMlIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/train-test-split/': {
+      id: '/_app/train-test-split/'
+      path: '/train-test-split'
+      fullPath: '/train-test-split/'
+      preLoaderRoute: typeof AppTrainTestSplitIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/support-vector-machines/': {
@@ -398,6 +417,7 @@ interface AppRouteChildren {
   AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
   AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
+  AppTrainTestSplitIndexRoute: typeof AppTrainTestSplitIndexRoute
   AppWhatIsMlIndexRoute: typeof AppWhatIsMlIndexRoute
 }
 
@@ -418,6 +438,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,
   AppSlopesAndDerivativesIndexRoute: AppSlopesAndDerivativesIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
+  AppTrainTestSplitIndexRoute: AppTrainTestSplitIndexRoute,
   AppWhatIsMlIndexRoute: AppWhatIsMlIndexRoute,
 }
 

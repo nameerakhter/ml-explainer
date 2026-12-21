@@ -184,7 +184,7 @@ export const CURRICULUM: Track[] = [
         title: 'Train, validation & test sets',
         question: 'Why must we hide some data from the model?',
         minutes: 10,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['linear-regression'],
       },
       {
