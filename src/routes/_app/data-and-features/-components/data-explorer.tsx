@@ -1,14 +1,7 @@
-import * as d3 from 'd3'
 import { useState } from 'react'
 
-import { Axes } from '../../-start-here-kit/axes'
-import { VIZ } from '../../-start-here-kit/colors'
-import { Legend } from '../../-start-here-kit/legend'
-import { Num, Readout } from '../../-start-here-kit/readout'
-import { TryThis } from '../../-start-here-kit/try-this'
-import { useChartWidth } from '../../-start-here-kit/use-chart-width'
-
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout, TryThis, Value } from '@/components/lesson'
+import { Plot } from '@/components/viz'
 import { ICE_CREAM_DAYS, type IceCreamDay } from '@/lib/ml/datasets/ice-cream'
 import { correlation } from '@/lib/ml/simple-line'
 import { cn } from '@/lib/utils'
@@ -31,8 +24,7 @@ const FEATURES: FeatureInfo[] = [
   { key: 'dayOfMonth', name: 'Day of month', axis: 'Day of the month', binary: false, domain: [0, 31] },
 ]
 
-const HEIGHT = 280
-const MARGIN = { top: 28, right: 16, bottom: 44, left: 44 }
+const CONES_DOMAIN: [number, number] = [0, 160]
 
 function featureValue(day: IceCreamDay, key: FeatureKey) {
   return Number(day[key])
@@ -62,8 +54,8 @@ function describeFeature(feature: FeatureInfo) {
       r,
       text: (
         <>
-          {label[0]} days sold <Num>{yes.toFixed(0)}</Num> cones on average; {label[1]} days sold{' '}
-          <Num>{no.toFixed(0)}</Num>.{' '}
+          {label[0]} days sold <Value>{yes.toFixed(0)}</Value> cones on average; {label[1]} days sold{' '}
+          <Value>{no.toFixed(0)}</Value>.{' '}
           {Math.abs(r) > 0.5 ? (
             <>On its own, {feature.name.toLowerCase()} shows {strengthWords(r)}.</>
           ) : (
@@ -107,7 +99,6 @@ const COLUMNS: { key: FeatureKey; head: string }[] = [
 ]
 
 export default function DataExplorer() {
-  const [ref, width] = useChartWidth()
   const [featureKey, setFeatureKey] = useState<FeatureKey>('rain')
   const [selectedId, setSelectedId] = useState<number | null>(null)
   const [visited, setVisited] = useState<FeatureKey[]>([])
@@ -116,189 +107,177 @@ export default function DataExplorer() {
   const selected = ICE_CREAM_DAYS.find((d) => d.id === selectedId) ?? null
   const description = describeFeature(feature)
 
-  const x = d3.scaleLinear().domain(feature.domain).range([MARGIN.left, width - MARGIN.right])
-  const y = d3.scaleLinear().domain([0, 160]).range([HEIGHT - MARGIN.bottom, MARGIN.top])
   // Spread out dots that share the same 0/1 value so they do not hide each other.
   const jitter = (day: IceCreamDay) => (feature.binary ? ((day.id % 5) - 2) * 0.06 : 0)
+
+  const reset = () => {
+    setFeatureKey('rain')
+    setSelectedId(null)
+    setVisited([])
+  }
 
   const pickFeature = (key: FeatureKey) => {
     setFeatureKey(key)
     if (!visited.includes(key)) setVisited([...visited, key])
   }
 
+
   return (
-    <InteractivePanel
+    <Playground
       title="Your notebook, as data"
       description="Pick a row to find that day in the chart. Pick a feature to put it on the chart's x-axis."
-    >
-      <div className="space-y-5">
-        <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
-          <div className="border-border max-h-96 overflow-auto rounded-lg border">
-            <table className="w-full text-sm">
-              <caption className="sr-only">Twelve days of ice-cream sales. Select a row to highlight it.</caption>
-              <thead className="bg-muted/60 sticky top-0">
-                <tr className="text-muted-foreground text-left text-xs">
-                  <th scope="col" className="p-2  font-medium">Day</th>
-                  {COLUMNS.map((column) => (
-                    <th
-                      key={column.key}
-                      scope="col"
-                      className={cn(
-                        'p-2  text-right font-medium',
-                        column.key === featureKey && 'text-foreground underline decoration-2 underline-offset-4',
-                      )}
-                    >
-                      {column.head}
-                    </th>
-                  ))}
-                  <th scope="col" className="bg-primary/10 text-foreground p-2  text-right font-semibold">
-                    Cones
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {ICE_CREAM_DAYS.map((day) => {
-                  const isSelected = day.id === selectedId
-                  return (
-                    <tr
-                      key={day.id}
-                      className={cn(
-                        'border-border hover:bg-muted/50 cursor-pointer border-t',
-                        isSelected && 'bg-ml-margin/25 hover:bg-ml-margin/30',
-                      )}
-                      onClick={() => setSelectedId(isSelected ? null : day.id)}
-                    >
-                      <th scope="row" className="px-2 py-1.5 text-left font-normal whitespace-nowrap">
-                        <button
-                          type="button"
-                          className="focus-visible:ring-ring/50 rounded-sm outline-none focus-visible:ring-3"
-                          aria-pressed={isSelected}
-                          onClick={(event) => {
-                            event.stopPropagation()
-                            setSelectedId(isSelected ? null : day.id)
-                          }}
-                        >
-                          {day.label}
-                        </button>
-                      </th>
-                      {COLUMNS.map((column) => (
-                        <td
-                          key={column.key}
-                          className={cn(
-                            'px-2 py-1.5 text-right font-mono tabular-nums',
-                            column.key === featureKey && 'bg-muted font-semibold',
-                          )}
-                        >
-                          {formatCell(day, column.key)}
-                        </td>
-                      ))}
-                      <td className="bg-primary/5 px-2 py-1.5 text-right font-mono font-semibold tabular-nums">
-                        {day.cones}
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="min-w-0 space-y-3">
-            <div role="radiogroup" aria-label="Feature on the x-axis" className="flex flex-wrap gap-1.5">
-              {FEATURES.map((f) => (
-                <button
-                  key={f.key}
-                  type="button"
-                  role="radio"
-                  aria-checked={f.key === featureKey}
-                  onClick={() => pickFeature(f.key)}
-                  className={cn(
-                    'border-border focus-visible:ring-ring/50 min-h-9 rounded-full border px-3 text-sm outline-none focus-visible:ring-3',
-                    f.key === featureKey ? 'bg-primary text-primary-foreground border-primary' : 'hover:bg-muted',
-                  )}
-                >
-                  {f.name}
-                </button>
-              ))}
-            </div>
-            <Legend
-              items={[
-                { label: 'One day', color: VIZ.data, shape: 'dot' },
-                { label: 'Selected day', color: VIZ.highlight, shape: 'ring' },
-              ]}
-            />
-            <div ref={ref}>
-              <svg
-                width={width}
-                height={HEIGHT}
-                role="img"
-                aria-label={`Cones sold against ${feature.name.toLowerCase()} for 12 days.`}
-                className="block max-w-full"
-              >
-                <Axes
-                  x={x}
-                  y={y}
-                  xLabel={feature.axis}
-                  yLabel="Cones sold (label)"
-                  xTicks={feature.binary ? 2 : 6}
-                  formatX={(v) => (feature.binary ? (v === 0 || v === 1 ? String(v) : '') : String(v))}
-                />
-                {ICE_CREAM_DAYS.map((day) => {
-                  const isSelected = day.id === selectedId
-                  return (
-                    <circle
-                      key={day.id}
-                      cx={x(featureValue(day, feature.key) + jitter(day))}
-                      cy={y(day.cones)}
-                      r={isSelected ? 9 : 6}
-                      fill={VIZ.data}
-                      fillOpacity={selected && !isSelected ? 0.5 : 0.9}
-                      stroke={isSelected ? VIZ.highlight : 'none'}
-                      strokeWidth={4}
-                      className="cursor-pointer transition-[r] duration-200"
-                      onClick={() => setSelectedId(isSelected ? null : day.id)}
-                    />
-                  )
-                })}
-              </svg>
-            </div>
-          </div>
-        </div>
-
+      onReset={reset}
+      legend={[
+        { label: 'One day', color: 'var(--viz-data)', shape: 'circle' },
+        { label: 'Selected day', color: 'var(--viz-highlight)', shape: 'ring' },
+      ]}
+      readout={
         <Readout>
           <p>{description.text}</p>
           {selected ? (
             <p className="mt-2">
               <strong>{selected.label}</strong> as numbers: features{' '}
-              <span className="font-mono tabular-nums">
+              <Value>
                 [{selected.temperature}, {selected.sunshineHours}, {Number(selected.rain)}, {Number(selected.weekend)}]
-              </span>{' '}
-              (temperature, sunshine, rain, weekend) → label <Num>{selected.cones}</Num> cones.
+              </Value>{' '}
+              (temperature, sunshine, rain, weekend) → label <Value>{selected.cones}</Value> cones.
             </p>
           ) : (
             <p className="text-muted-foreground mt-2">Select a day in the table to see it as a list of numbers.</p>
           )}
         </Readout>
+      }
+      footer={
+        <>
+          <TryThis done={visited.includes('temperature') && visited.includes('sunshineHours')}>
+            Find two features that each show a strong pattern with sales.
+          </TryThis>
+          <TryThis done={visited.includes('dayOfMonth')}>
+            Find a feature that tells you almost nothing about sales.
+          </TryThis>
+          <TryThis done={selectedId === 12}>Select the hottest day in the table, then find its dot.</TryThis>
+        </>
+      }
+    >
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+        <div className="border-border max-h-96 overflow-auto rounded-lg border">
+          <table className="w-full text-sm">
+            <caption className="sr-only">Twelve days of ice-cream sales. Select a row to highlight it.</caption>
+            <thead className="bg-muted/60 sticky top-0">
+              <tr className="text-muted-foreground text-left text-xs">
+                <th scope="col" className="p-2 font-medium">
+                  Day
+                </th>
+                {COLUMNS.map((column) => (
+                  <th
+                    key={column.key}
+                    scope="col"
+                    className={cn(
+                      'p-2 text-right font-medium',
+                      column.key === featureKey && 'text-foreground underline decoration-2 underline-offset-4',
+                    )}
+                  >
+                    {column.head}
+                  </th>
+                ))}
+                <th scope="col" className="bg-primary/10 text-foreground p-2 text-right font-semibold">
+                  Cones
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {ICE_CREAM_DAYS.map((day) => {
+                const isSelected = day.id === selectedId
+                return (
+                  <tr
+                    key={day.id}
+                    className={cn(
+                      'border-border hover:bg-muted/50 cursor-pointer border-t',
+                      isSelected && 'bg-viz-highlight/25 hover:bg-viz-highlight/30',
+                    )}
+                    onClick={() => setSelectedId(isSelected ? null : day.id)}
+                  >
+                    <th scope="row" className="px-2 py-1.5 text-left font-normal whitespace-nowrap">
+                      <button
+                        type="button"
+                        className="focus-visible:ring-ring/50 rounded-sm outline-none focus-visible:ring-3"
+                        aria-pressed={isSelected}
+                        onClick={(event) => {
+                          event.stopPropagation()
+                          setSelectedId(isSelected ? null : day.id)
+                        }}
+                      >
+                        {day.label}
+                      </button>
+                    </th>
+                    {COLUMNS.map((column) => (
+                      <td
+                        key={column.key}
+                        className={cn(
+                          'tabular px-2 py-1.5 text-right',
+                          column.key === featureKey && 'bg-muted font-semibold',
+                        )}
+                      >
+                        {formatCell(day, column.key)}
+                      </td>
+                    ))}
+                    <td className="tabular bg-primary/5 px-2 py-1.5 text-right font-semibold">{day.cones}</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </div>
 
-        <TryThis
-          goals={[
-            {
-              id: 'strong',
-              label: 'Find two features that each show a strong pattern with sales.',
-              done: visited.includes('temperature') && visited.includes('sunshineHours'),
-            },
-            {
-              id: 'none',
-              label: 'Find a feature that tells you almost nothing about sales.',
-              done: visited.includes('dayOfMonth'),
-            },
-            {
-              id: 'hottest',
-              label: 'Select the hottest day in the table, then find its dot.',
-              done: selectedId === 12,
-            },
-          ]}
-        />
+        <div className="flex min-w-0 flex-col gap-3">
+          <div role="radiogroup" aria-label="Feature on the x-axis" className="flex flex-wrap gap-1.5">
+            {FEATURES.map((f) => (
+              <button
+                key={f.key}
+                type="button"
+                role="radio"
+                aria-checked={f.key === featureKey}
+                onClick={() => pickFeature(f.key)}
+                className={cn(
+                  'border-border focus-visible:ring-ring/50 min-h-9 rounded-full border px-3 text-sm outline-none focus-visible:ring-3',
+                  f.key === featureKey ? 'bg-primary text-primary-foreground border-primary' : 'hover:bg-muted',
+                )}
+              >
+                {f.name}
+              </button>
+            ))}
+          </div>
+          <Plot
+            label={`Cones sold against ${feature.name.toLowerCase()} for 12 days.`}
+            xDomain={feature.domain}
+            yDomain={CONES_DOMAIN}
+            xLabel={feature.axis}
+            yLabel="Cones sold (label)"
+            xTicks={feature.binary ? 2 : 6}
+            xTickFormat={(v) => (feature.binary ? (v === 0 || v === 1 ? String(v) : '') : String(v))}
+          >
+            {({ x, y }) =>
+              ICE_CREAM_DAYS.map((day) => {
+                const isSelected = day.id === selectedId
+                return (
+                  <circle
+                    key={day.id}
+                    cx={x(featureValue(day, feature.key) + jitter(day))}
+                    cy={y(day.cones)}
+                    r={isSelected ? 9 : 6}
+                    fill="var(--viz-data)"
+                    fillOpacity={selected && !isSelected ? 0.5 : 0.9}
+                    stroke={isSelected ? 'var(--viz-highlight)' : 'none'}
+                    strokeWidth={4}
+                    className="cursor-pointer transition-[r] duration-200"
+                    onClick={() => setSelectedId(isSelected ? null : day.id)}
+                  />
+                )
+              })
+            }
+          </Plot>
+        </div>
       </div>
-    </InteractivePanel>
+    </Playground>
   )
 }

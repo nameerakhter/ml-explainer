@@ -1,24 +1,18 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { KeyTerm } from '../-start-here-kit/key-term'
-import { LessonPage } from '../-start-here-kit/lesson-page'
-import { LessonLink } from '../-start-here-kit/prose'
-import { QuickCheck } from '../-start-here-kit/quick-check'
-import { Recap } from '../-start-here-kit/recap'
-
 import RulesVsLearning from './-components/rules-vs-learning'
 import TwoWaysDiagram from './-components/two-ways-diagram'
 
-import { ExplainerCallout, ExplainerSection } from '@/components/ml-explainer'
-
-const SECTIONS = [
-  { id: 'question', title: 'A question to start' },
-  { id: 'rules', title: 'Rules vs. examples' },
-  { id: 'words', title: 'The words for it' },
-  { id: 'kinds', title: 'Kinds of machine learning' },
-  { id: 'limits', title: 'What it cannot do' },
-  { id: 'recap', title: 'Recap' },
-]
+import {
+  Analogy,
+  Example,
+  KeyTerm,
+  LessonLayout,
+  LessonLink,
+  LessonSection,
+  Note,
+  QuickCheck,
+} from '@/components/lesson'
 
 export const Route = createFileRoute('/_app/what-is-ml/')({
   head: () => ({ meta: [{ title: 'What is machine learning? — ML Explainer' }] }),
@@ -27,8 +21,22 @@ export const Route = createFileRoute('/_app/what-is-ml/')({
 
 function WhatIsMlPage() {
   return (
-    <LessonPage slug="what-is-ml" sections={SECTIONS}>
-      <ExplainerSection id="question" title="A question to start">
+    <LessonLayout
+      slug="what-is-ml"
+      recap={[
+        'Explain the difference between writing a rule and learning one from examples.',
+        'Use the words example, model, training and prediction.',
+        'Tell regression (predict a number) from classification (predict a category).',
+        'Name two limits: a model only knows its data, and bad data makes a bad model.',
+      ]}
+      credits={
+        <p>
+          Want to skip ahead? The finished version of our ice-cream model is{' '}
+          <LessonLink slug="linear-regression">linear regression</LessonLink>.
+        </p>
+      }
+    >
+      <LessonSection id="question" title="A question to start">
         <p>
           Your phone can find every photo of your dog. Nobody wrote a rule like “a dog has four legs and floppy
           ears.” That rule would fail on the first dog that sits down. Instead, the phone <em>learned</em> what dogs
@@ -39,16 +47,16 @@ function WhatIsMlPage() {
           itself.</strong> In this lesson you will try both ways — writing a rule by hand, and letting a computer learn
           one — and see why the second way wins.
         </p>
-        <ExplainerCallout variant="example" title="Our running example: an ice-cream cart">
+        <Example title="Our running example: an ice-cream cart">
           <p>
             You sell ice cream from a cart in the park. Every morning you must decide how many cones to bring. Bring
             too few and you sell out by noon. Bring too many and they melt. You kept notes for 12 days: the
             temperature, and how many cones you sold. We will use this cart for the whole “Start here” track.
           </p>
-        </ExplainerCallout>
-      </ExplainerSection>
+        </Example>
+      </LessonSection>
 
-      <ExplainerSection id="rules" title="Rules vs. examples">
+      <LessonSection id="rules" title="Rules vs. examples">
         <p>
           First, be the programmer. Write a rule for tomorrow with the three sliders: “if it is warmer than some
           temperature, bring this many cones; otherwise bring that many.” The readout tells you how far your rule
@@ -89,38 +97,30 @@ function WhatIsMlPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="words" title="The words for it">
+      <LessonSection id="words" title="The words for it">
         <p>Machine learning uses a few words again and again. Here they are, with the ice-cream cart:</p>
         <ul className="list-disc space-y-3 pl-6">
           <li>
             An{' '}
-            <KeyTerm definition="One recorded case the computer can learn from. Here: one day, with its temperature and its sales.">
-              example
-            </KeyTerm>{' '}
+            <KeyTerm id="example">example</KeyTerm>{' '}
             is one day in your notes: 27 °C, 128 cones sold.
           </li>
           <li>
             A{' '}
-            <KeyTerm definition="The rule the computer builds. It takes an input (like a temperature) and gives an output (like a number of cones).">
-              model
-            </KeyTerm>{' '}
+            <KeyTerm id="model">model</KeyTerm>{' '}
             is the rule the computer ends up with — the green line in the chart. You give it a temperature; it gives
             you a number of cones.
           </li>
           <li>
-            <KeyTerm definition="The process of adjusting a model so its answers match the examples better.">
-              Training
-            </KeyTerm>{' '}
+            <KeyTerm id="training">Training</KeyTerm>{' '}
             is the search for a good model. The computer tries a rule, checks how wrong it is on the examples, and
             adjusts it.
           </li>
           <li>
             A{' '}
-            <KeyTerm definition="The model's answer for an input it may never have seen. Here: how many cones it expects to sell tomorrow.">
-              prediction
-            </KeyTerm>{' '}
+            <KeyTerm id="prediction">prediction</KeyTerm>{' '}
             is what the model says about a new day: “Tomorrow is 24 °C, so bring about 106 cones.”
           </li>
         </ul>
@@ -129,37 +129,31 @@ function WhatIsMlPage() {
           can adjust? How does it measure how wrong it is? And how does it know which way to adjust? By lesson 6 you
           will watch it happen step by step.
         </p>
-        <ExplainerCallout variant="analogy" title="Learning to throw darts">
+        <Analogy title="Learning to throw darts">
           <p>
             Nobody learns darts from a rulebook about arm angles. You throw, see where the dart lands, and adjust a
             little. After many throws, you hit the board. Training a model works the same way: try, measure the
             miss, adjust a little, repeat.
           </p>
-        </ExplainerCallout>
-      </ExplainerSection>
+        </Analogy>
+      </LessonSection>
 
-      <ExplainerSection id="kinds" title="Kinds of machine learning">
+      <LessonSection id="kinds" title="Kinds of machine learning">
         <p>There are three big families. You will meet all three on this site.</p>
         <ul className="list-disc space-y-3 pl-6">
           <li>
-            <KeyTerm definition="Learning from examples that come with the right answer (a label).">
-              Supervised learning
-            </KeyTerm>
+            <KeyTerm id="supervised-learning">Supervised learning</KeyTerm>
             : every example comes with the right answer. Our cart is supervised: each day comes with its real sales.
             When the answer is a number (cones, a house price) it is called <strong>regression</strong>. When the
             answer is a category (spam or not spam, cat or dog) it is called <strong>classification</strong>.
           </li>
           <li>
-            <KeyTerm definition="Learning from examples with no answers given, to find groups or patterns.">
-              Unsupervised learning
-            </KeyTerm>
+            <KeyTerm id="unsupervised-learning">Unsupervised learning</KeyTerm>
             : there are no answers, only data. The computer looks for groups or patterns, for example customers who
             buy similar things.
           </li>
           <li>
-            <KeyTerm definition="Learning by trial and error: an agent acts, gets a reward or penalty, and adjusts.">
-              Reinforcement learning
-            </KeyTerm>
+            <KeyTerm id="reinforcement-learning">Reinforcement learning</KeyTerm>
             : the computer acts, gets a reward or a penalty, and adjusts. This is how computers learn to play games.
           </li>
         </ul>
@@ -181,9 +175,9 @@ function WhatIsMlPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="limits" title="What it cannot do">
+      <LessonSection id="limits" title="What it cannot do">
         <p>
           Machine learning is powerful, but it is not magic. A model can only learn patterns that are in its
           examples.
@@ -203,30 +197,15 @@ function WhatIsMlPage() {
             know <em>why</em>.
           </li>
         </ul>
-        <ExplainerCallout variant="note" title="An honest simplification">
+        <Note title="An honest simplification">
           <p>
             In the widget, the computer “learned” its line with a quick formula. Most real models are too big for a
             formula, so they learn step by step. That step-by-step method, gradient descent, is where this track is
             heading.
           </p>
-        </ExplainerCallout>
-      </ExplainerSection>
+        </Note>
+      </LessonSection>
 
-      <ExplainerSection id="recap" title="Recap">
-        <Recap
-          items={[
-            'Explain the difference between writing a rule and learning one from examples.',
-            'Use the words example, model, training and prediction.',
-            'Tell regression (predict a number) from classification (predict a category).',
-            'Name two limits: a model only knows its data, and bad data makes a bad model.',
-          ]}
-          next="data-and-features"
-        />
-        <p className="text-muted-foreground text-sm">
-          Want to skip ahead? The finished version of our ice-cream model is{' '}
-          <LessonLink to="linear-regression">linear regression</LessonLink>.
-        </p>
-      </ExplainerSection>
-    </LessonPage>
+    </LessonLayout>
   )
 }
