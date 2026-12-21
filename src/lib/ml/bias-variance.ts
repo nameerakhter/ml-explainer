@@ -42,13 +42,21 @@ export type BiasVariance = {
   meanCurve: number[]
 }
 
-/** Bias² and variance of a degree, measured from `summers` fitted curves. */
+/**
+ * Bias² and variance of a degree, measured from `summers` fitted curves.
+ * With few curves, the average curve still wobbles by about variance ÷ summers, which would
+ * look like bias. We use the unbiased variance and take that wobble out of bias², so the numbers
+ * do not depend on how many summers you drew.
+ */
 export function measureBiasVariance(curves: readonly number[][], degree: number): BiasVariance {
+  const count = curves.length
   const meanCurve = GRID.map((_, g) => meanOf(curves.map((curve) => curve[g])))
-  const biasSquared = meanOf(GRID.map((temp, g) => (meanCurve[g] - trueSales(temp)) ** 2))
-  const variance = meanOf(
+  const rawBias = meanOf(GRID.map((temp, g) => (meanCurve[g] - trueSales(temp)) ** 2))
+  const spread = meanOf(
     GRID.map((_, g) => meanOf(curves.map((curve) => (curve[g] - meanCurve[g]) ** 2))),
   )
+  const variance = count > 1 ? (spread * count) / (count - 1) : spread
+  const biasSquared = count > 1 ? Math.max(0, rawBias - variance / count) : rawBias
   const noise = SALES_NOISE ** 2
   return { degree, biasSquared, variance, noise, total: biasSquared + variance + noise, meanCurve }
 }
