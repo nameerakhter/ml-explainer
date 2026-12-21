@@ -13,6 +13,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppTrainTestSplitIndexRouteImport } from './routes/_app/train-test-split/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
+import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
@@ -37,6 +38,11 @@ const AppSupportVectorMachinesIndexRoute =
     path: '/support-vector-machines/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppPerceptronIndexRoute = AppPerceptronIndexRouteImport.update({
+  id: '/perceptron/',
+  path: '/perceptron/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppLogisticRegressionIndexRoute =
   AppLogisticRegressionIndexRouteImport.update({
     id: '/logistic-regression/',
@@ -60,6 +66,7 @@ export interface FileRoutesByFullPath {
   '/glossary/': typeof AppGlossaryIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/perceptron/': typeof AppPerceptronIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/train-test-split/': typeof AppTrainTestSplitIndexRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/glossary': typeof AppGlossaryIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
+  '/perceptron': typeof AppPerceptronIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
   '/train-test-split': typeof AppTrainTestSplitIndexRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/_app/glossary/': typeof AppGlossaryIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/_app/train-test-split/': typeof AppTrainTestSplitIndexRoute
 }
@@ -88,6 +97,7 @@ export interface FileRouteTypes {
     | '/glossary/'
     | '/linear-regression/'
     | '/logistic-regression/'
+    | '/perceptron/'
     | '/support-vector-machines/'
     | '/train-test-split/'
   fileRoutesByTo: FileRoutesByTo
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/glossary'
     | '/linear-regression'
     | '/logistic-regression'
+    | '/perceptron'
     | '/support-vector-machines'
     | '/train-test-split'
   id:
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/_app/glossary/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
+    | '/_app/perceptron/'
     | '/_app/support-vector-machines/'
     | '/_app/train-test-split/'
   fileRoutesById: FileRoutesById
@@ -143,6 +155,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSupportVectorMachinesIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/perceptron/': {
+      id: '/_app/perceptron/'
+      path: '/perceptron'
+      fullPath: '/perceptron/'
+      preLoaderRoute: typeof AppPerceptronIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/logistic-regression/': {
       id: '/_app/logistic-regression/'
       path: '/logistic-regression'
@@ -172,6 +191,7 @@ interface AppRouteChildren {
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
+  AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
   AppTrainTestSplitIndexRoute: typeof AppTrainTestSplitIndexRoute
 }
@@ -181,6 +201,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
+  AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
   AppTrainTestSplitIndexRoute: AppTrainTestSplitIndexRoute,
 }
