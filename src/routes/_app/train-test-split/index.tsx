@@ -58,7 +58,8 @@ function TrainTestSplitPage() {
 
       <ExplainerSection id="homework-vs-exam" title="Homework vs. exam">
         <p>
-          We split the notebook at random. 30 days become the{' '}
+          We split the notebook at random, but fairly: cold, mild and hot days each end up in both
+          parts. 30 days become the{' '}
           <KeyTerm definition="The examples a model learns from. The model may look at them as often as it likes.">
             training set
           </KeyTerm>{' '}
@@ -157,6 +158,25 @@ function TrainTestSplitPage() {
             <LessonLink slug="cross-validation" /> lesson shows how to get a fair grade anyway.
           </p>
         </ExplainerCallout>
+
+        <QuickCheck
+          question="You have 40 days. Your friend holds out just 2 days as the test set, so the model can learn from 38. What is the problem?"
+          options={[
+            {
+              label: 'The grade from 2 days depends mostly on which 2 days were picked.',
+              correct: true,
+              why: 'Two days can easily be two lucky (or unlucky) days. Reshuffle and the grade jumps, as the 4-day row in the chart shows.',
+            },
+            {
+              label: 'The model will overfit because it has too much training data.',
+              why: 'More training data makes overfitting less likely, not more. The problem is the tiny exam.',
+            },
+            {
+              label: 'There is no problem: more training data always wins.',
+              why: 'More training data does help the model, but a 2-day exam cannot tell you how good it is.',
+            },
+          ]}
+        />
       </ExplainerSection>
 
       <ExplainerSection id="validation" title="The validation set">
@@ -218,7 +238,11 @@ function TrainTestSplitPage() {
           <li>
             <strong>Shuffle before you split</strong>, so each pile looks like the others. If the
             notebook is sorted by temperature and you take the last 10 rows as the test set, the
-            model is graded only on hot days it never learned about.
+            model is graded only on hot days it never learned about. With small datasets, also{' '}
+            <KeyTerm definition="Splitting so that each group (here: cold, mild and hot days) appears in the same share in every part.">
+              stratify
+            </KeyTerm>
+            : make sure every range of days appears in both piles, as the widgets above do.
           </li>
           <li>
             <strong>Time is the exception.</strong> To predict the future, train on the past and test
@@ -231,6 +255,25 @@ function TrainTestSplitPage() {
             test set for an honest grade.
           </li>
         </ul>
+
+        <QuickCheck
+          question="Before splitting, you compute the average temperature of all 40 days and use it to adjust the inputs. Then you split and train. What went wrong?"
+          options={[
+            {
+              label: 'Nothing, an average is harmless.',
+              why: 'The average includes the test days, so the test days have already shaped the model’s inputs. Small, but it is leakage.',
+            },
+            {
+              label: 'Data leakage: information from the test days reached training.',
+              correct: true,
+              why: 'Compute anything you learn from data (averages, scales, chosen features) on the training days only, after the split.',
+            },
+            {
+              label: 'The test set is too small.',
+              why: 'Size is not the issue here. The order is: the split must come first.',
+            },
+          ]}
+        />
       </ExplainerSection>
 
       <ExplainerSection id="recap" title="Recap">

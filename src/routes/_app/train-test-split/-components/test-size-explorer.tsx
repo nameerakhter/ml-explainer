@@ -2,11 +2,10 @@ import * as d3 from 'd3'
 import { RotateCcwIcon, ShuffleIcon } from 'lucide-react'
 import { useState } from 'react'
 
-import { Axes, Legend, Num, Readout, TryThis, useChartWidth } from '../-track-kit'
+import { Axes, LabeledSlider, Legend, Num, Readout, TryThis, useChartWidth } from '../-track-kit'
 
 import { InteractivePanel } from '@/components/ml-explainer'
 import { Button } from '@/components/ui/button'
-import { Slider } from '@/components/ui/slider'
 import { NOTEBOOK_DAYS } from '@/lib/ml/datasets/ice-cream-sales'
 import { gradeOneSplit } from '@/lib/ml/train-test-split'
 
@@ -49,7 +48,7 @@ export default function TestSizeExplorer() {
   return (
     <InteractivePanel
       title="How steady is the exam grade?"
-      description="Each reshuffle makes a new random split, trains the smooth curve on the training days and grades it on the test days."
+      description="Each reshuffle makes a new random split (cold, mild and hot days in both parts), trains the smooth curve on the training days and grades it on the test days."
     >
       <div className="grid gap-4">
         <Legend
@@ -104,20 +103,19 @@ export default function TestSizeExplorer() {
         </div>
 
         <div className="grid gap-4 md:grid-cols-[1fr_auto] md:items-end">
-          <div className="space-y-2">
-            <label htmlFor="test-size" className="block text-sm font-medium">
-              Test set size: <Num>{percent}%</Num> ({testCount} test days, {trainCount} training days)
-            </label>
-            <Slider
-              id="test-size"
-              min={10}
-              max={50}
-              step={10}
-              value={[percent]}
-              onValueChange={([value]) => setPercent(value as Percent)}
-              aria-valuetext={`${percent} percent, ${testCount} test days`}
-            />
-          </div>
+          <LabeledSlider
+            label={
+              <>
+                Test set size: <Num>{percent}%</Num> ({testCount} test days, {trainCount} training days)
+              </>
+            }
+            min={10}
+            max={50}
+            step={10}
+            value={percent}
+            onChange={(value) => setPercent(value as Percent)}
+            valueText={(v) => `${v} percent: ${Math.round((total * v) / 100)} test days`}
+          />
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" icon={<ShuffleIcon aria-hidden />} onClick={() => reshuffle(1)}>
               Reshuffle
@@ -142,7 +140,7 @@ export default function TestSizeExplorer() {
           ) : (
             <>
               With {testCount} test days, {grades.length} random splits gave exam grades from{' '}
-              <Num>{low.toFixed(0)}</Num> to <Num>{high.toFixed(0)} cups</Num>. Same model, same data:
+              <Num>{low.toFixed(0)}</Num> to <Num>{high.toFixed(0)} cups</Num>. Same kind of model, same data:
               the only change is which days landed in the test set.
             </>
           )}
