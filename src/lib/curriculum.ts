@@ -289,7 +289,7 @@ export const CURRICULUM: Track[] = [
         title: 'Activation functions',
         question: 'Why do networks need a bend?',
         minutes: 10,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['perceptron'],
       },
       {

@@ -15,6 +15,7 @@ import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
+import { Route as AppActivationFunctionsIndexRouteImport } from './routes/_app/activation-functions/index'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -48,9 +49,16 @@ const AppLinearRegressionIndexRoute =
     path: '/linear-regression/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppActivationFunctionsIndexRoute =
+  AppActivationFunctionsIndexRouteImport.update({
+    id: '/activation-functions/',
+    path: '/activation-functions/',
+    getParentRoute: () => AppRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/activation-functions/': typeof AppActivationFunctionsIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/perceptron/': typeof AppPerceptronIndexRoute
@@ -58,6 +66,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
+  '/activation-functions': typeof AppActivationFunctionsIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
   '/perceptron': typeof AppPerceptronIndexRoute
@@ -67,6 +76,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
+  '/_app/activation-functions/': typeof AppActivationFunctionsIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
@@ -76,6 +86,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/activation-functions/'
     | '/linear-regression/'
     | '/logistic-regression/'
     | '/perceptron/'
@@ -83,6 +94,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/activation-functions'
     | '/linear-regression'
     | '/logistic-regression'
     | '/perceptron'
@@ -91,6 +103,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_app'
     | '/_app/'
+    | '/_app/activation-functions/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
     | '/_app/perceptron/'
@@ -145,11 +158,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLinearRegressionIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/activation-functions/': {
+      id: '/_app/activation-functions/'
+      path: '/activation-functions'
+      fullPath: '/activation-functions/'
+      preLoaderRoute: typeof AppActivationFunctionsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppActivationFunctionsIndexRoute: typeof AppActivationFunctionsIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
@@ -158,6 +179,7 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppActivationFunctionsIndexRoute: AppActivationFunctionsIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,

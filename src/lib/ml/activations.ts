@@ -86,3 +86,16 @@ export const ACTIVATIONS: Record<ActivationName, ActivationFn> = {
     range: [-Infinity, Infinity],
   },
 }
+
+/** Largest gap between `df` and a finite-difference slope, over z in [-6, 6] (skips the kinks at 0). */
+export function activationDerivativeError(name: ActivationName) {
+  const { f, df } = ACTIVATIONS[name]
+  const h = 1e-5
+  let worst = 0
+  for (let z = -6; z <= 6; z += 0.173) {
+    if (Math.abs(z) < 1e-3) continue
+    const numeric = (f(z + h) - f(z - h)) / (2 * h)
+    worst = Math.max(worst, Math.abs(numeric - df(z)))
+  }
+  return worst
+}

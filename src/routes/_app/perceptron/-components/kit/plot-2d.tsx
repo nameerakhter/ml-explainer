@@ -64,17 +64,17 @@ export default function Plot2D({
       <line x1={MARGIN.left} x2={width - MARGIN.right} y1={height - MARGIN.bottom} y2={height - MARGIN.bottom} stroke="var(--ml-axis)" />
       <line x1={MARGIN.left} x2={MARGIN.left} y1={MARGIN.top} y2={height - MARGIN.bottom} stroke="var(--ml-axis)" />
       {xTicks.map((t) => (
-        <text key={`tx${t}`} x={x(t)} y={height - MARGIN.bottom + 14} textAnchor="middle" className="fill-muted-foreground text-[10px]">
+        <text key={`tx${t}`} x={x(t)} y={height - MARGIN.bottom + 14} textAnchor="middle" className="fill-muted-foreground text-[12px]">
           {t}
         </text>
       ))}
       {yTicks.map((t) => (
-        <text key={`ty${t}`} x={MARGIN.left - 6} y={y(t) + 3} textAnchor="end" className="fill-muted-foreground text-[10px]">
+        <text key={`ty${t}`} x={MARGIN.left - 6} y={y(t) + 3} textAnchor="end" className="fill-muted-foreground text-[12px]">
           {t}
         </text>
       ))}
       {xLabel ? (
-        <text x={(MARGIN.left + width - MARGIN.right) / 2} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-[11px]">
+        <text x={(MARGIN.left + width - MARGIN.right) / 2} y={height - 6} textAnchor="middle" className="fill-muted-foreground text-[13px]">
           {xLabel}
         </text>
       ) : null}
@@ -84,7 +84,7 @@ export default function Plot2D({
           y={(MARGIN.top + height - MARGIN.bottom) / 2}
           textAnchor="middle"
           transform={`rotate(-90, 12, ${(MARGIN.top + height - MARGIN.bottom) / 2})`}
-          className="fill-muted-foreground text-[11px]"
+          className="fill-muted-foreground text-[13px]"
         >
           {yLabel}
         </text>

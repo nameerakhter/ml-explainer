@@ -2,7 +2,8 @@
  * A tiny multilayer perceptron in plain TypeScript. No ML libraries.
  *
  * - Fully connected layers. Hidden layers share one activation. The output layer is sigmoid,
- *   trained with binary cross-entropy (the log loss from logistic regression).
+ *   trained with binary cross-entropy (the log loss from logistic regression), or linear with
+ *   half squared error for regression.
  * - Optional batch normalization (before the activation) and inverted dropout on hidden layers.
  * - All trainable numbers live in one flat `params` array, and `backward` returns a `grads`
  *   array with the same layout, so any optimizer from `optimizers.ts` can update them.
@@ -23,6 +24,11 @@ export type NetworkConfig = {
   batchNorm?: boolean
   /** Probability of switching off each hidden unit during training (0 = off). */
   dropout?: number
+  /**
+   * Output layer: 'sigmoid' (default) gives probabilities trained with binary cross-entropy;
+   * 'linear' gives raw numbers trained with half mean squared error (regression).
+   */
+  output?: 'sigmoid' | 'linear'
 }
 
 export type LayerLayout = {
@@ -239,7 +245,8 @@ export function forward(net: Network, inputs: ArrayLike<number>[], options: Forw
 
     const a = new Float64Array(n * nOut)
     if (layer.isOutput) {
-      for (let k = 0; k < a.length; k++) a[k] = sigmoid(pre[k])
+      const linearOutput = config.output === 'linear'
+      for (let k = 0; k < a.length; k++) a[k] = linearOutput ? pre[k] : sigmoid(pre[k])
     } else {
       for (let k = 0; k < a.length; k++) a[k] = act.f(pre[k])
     }
@@ -291,10 +298,18 @@ export function binaryCrossEntropy(p: number, y: number) {
   return -(y * Math.log(q) + (1 - y) * Math.log(1 - q))
 }
 
-/** Mean binary cross-entropy of a forward pass against targets (N × nOut, flattened). */
-export function lossFromCache(cache: ForwardCache, targets: ArrayLike<number>) {
+/**
+ * Mean loss of a forward pass against targets (N × nOut, flattened):
+ * binary cross-entropy for a sigmoid output, ½·(ŷ − y)² for a linear output.
+ */
+export function lossFromCache(cache: ForwardCache, targets: ArrayLike<number>, output: NetworkConfig['output'] = 'sigmoid') {
   let total = 0
-  for (let k = 0; k < cache.output.length; k++) total += binaryCrossEntropy(cache.output[k], targets[k])
+  for (let k = 0; k < cache.output.length; k++) {
+    total +=
+      output === 'linear'
+        ? 0.5 * (cache.output[k] - targets[k]) ** 2
+        : binaryCrossEntropy(cache.output[k], targets[k])
+  }
   return total / cache.n
 }
 
@@ -317,7 +332,7 @@ export function backward(net: Network, cache: ForwardCache, targets: ArrayLike<n
   const grads = new Float64Array(params.length)
   const layerGradNorms = new Array<number>(net.layers.length).fill(0)
 
-  // Sigmoid + cross-entropy: dL/dz = (p - y) / N.
+  // Sigmoid + cross-entropy and linear + half squared error share the same form: dL/dz = (ŷ − y) / N.
   const last = cache.layers[cache.layers.length - 1]
   let dPre = new Float64Array(last.pre.length)
   for (let k = 0; k < dPre.length; k++) dPre[k] = (cache.output[k] - targets[k]) / n
@@ -391,7 +406,7 @@ export function backward(net: Network, cache: ForwardCache, targets: ArrayLike<n
     }
   }
 
-  return { loss: lossFromCache(cache, targets), grads, layerGradNorms }
+  return { loss: lossFromCache(cache, targets, net.config.output), grads, layerGradNorms }
 }
 
 export type Trainer = {
@@ -422,7 +437,7 @@ export function evaluate(net: Network, inputs: ArrayLike<number>[], targets: Arr
   for (let k = 0; k < cache.output.length; k++) {
     if ((cache.output[k] >= 0.5 ? 1 : 0) === targets[k]) correct++
   }
-  return { loss: lossFromCache(cache, targets), accuracy: correct / cache.output.length }
+  return { loss: lossFromCache(cache, targets, net.config.output), accuracy: correct / cache.output.length }
 }
 
 /**
@@ -439,7 +454,7 @@ export function gradientCheck(
 ) {
   const lossAt = () => {
     const cache = forward(net, inputs, { training: true, rng: createRng(seed), updateStats: false })
-    return lossFromCache(cache, targets)
+    return lossFromCache(cache, targets, net.config.output)
   }
   const cache = forward(net, inputs, { training: true, rng: createRng(seed), updateStats: false })
   const { grads } = backward(net, cache, targets)
