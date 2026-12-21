@@ -33,6 +33,8 @@ export default function SplitBuilder() {
   const [criterion, setCriterion] = useState<Criterion>('gini')
   const [feature, setFeature] = useState(0)
   const [threshold, setThreshold] = useState(5)
+  // True while the cut-off came from the "Best cut-off" button, so the "by hand" goal does not tick.
+  const [usedButton, setUsedButton] = useState(false)
 
   const score = scoreSplit(PET_SAMPLES, feature, threshold, criterion, 2)
   const bestForFeature = bestClassSplit(PET_SAMPLES, [feature], criterion, 2)
@@ -82,6 +84,7 @@ export default function SplitBuilder() {
               aria-pressed={feature === index}
               onClick={() => {
                 setFeature(index)
+                setUsedButton(false)
                 setThreshold((PET_BOUNDS.min[index] + PET_BOUNDS.max[index]) / 2)
               }}
             >
@@ -129,7 +132,10 @@ export default function SplitBuilder() {
           min={range.min}
           max={range.max}
           step={feature === 0 ? 0.1 : 0.25}
-          onChange={setThreshold}
+          onChange={(value) => {
+            setThreshold(value)
+            setUsedButton(false)
+          }}
           display={`${threshold.toFixed(1)} ${f.unit}`}
         />
 
@@ -166,14 +172,23 @@ export default function SplitBuilder() {
         </Readout>
 
         <div className="flex flex-wrap gap-2">
-          <Button size="sm" variant="outline" disabled={!bestForFeature} onClick={() => bestForFeature && setThreshold(bestForFeature.threshold)}>
+          <Button
+            size="sm"
+            variant="outline"
+            disabled={!bestForFeature}
+            onClick={() => {
+              if (!bestForFeature) return
+              setThreshold(bestForFeature.threshold)
+              setUsedButton(true)
+            }}
+          >
             Best cut-off for {f.name}
           </Button>
         </div>
 
         <TryThisList>
           <TryThis done={score.gain > 0.1}>Find any question with a gain above 0.100.</TryThis>
-          <TryThis done={feature === 0 && bestForFeature !== null && Math.abs(score.gain - bestForFeature.gain) < 1e-9}>
+          <TryThis done={!usedButton && feature === 0 && bestForFeature !== null && Math.abs(score.gain - bestForFeature.gain) < 1e-9}>
             Find the best cut-off for weight by hand (watch the gain curve).
           </TryThis>
           <TryThis done={bestOverall !== null && Math.abs(score.gain - bestOverall.gain) < 1e-9}>

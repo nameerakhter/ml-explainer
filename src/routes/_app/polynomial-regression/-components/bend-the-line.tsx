@@ -120,7 +120,7 @@ export default function BendTheLine() {
 
         <TryThisList>
           <TryThis done={Math.abs(bend) < 0.05 && miss < 0.9}>
-            Keep bend at 0 and get the average miss under 0.90 L. (This is the best a straight line can do.)
+            Keep bend at 0 and get the average miss under 0.90 L. That is close to the best a straight line can do (about 0.85 L).
           </TryThis>
           <TryThis done={miss < 0.45}>Use the bend knob to get the average miss under 0.45 L.</TryThis>
           <TryThis done={vertexSpeed !== null && vertexSpeed > 45 && vertexSpeed < 65 && miss < 0.6}>
