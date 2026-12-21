@@ -14,7 +14,7 @@ type ThemeProviderState = {
 }
 
 const initialState: ThemeProviderState = {
-  theme: 'system',
+  theme: 'light',
   setTheme: () => null,
 }
 
@@ -25,7 +25,7 @@ export const ThemeProviderContext =
 
 export function ThemeProvider({
   children,
-  defaultTheme = 'system',
+  defaultTheme = 'light',
   storageKey = 'vite-ui-theme',
   ...props
 }: ThemeProviderProps) {
@@ -37,7 +37,8 @@ export function ThemeProvider({
     () => window.matchMedia(DARK_QUERY).matches,
     () => false,
   )
-  const resolved = theme === 'system' ? (systemIsDark ? 'dark' : 'light') : theme
+  const resolved =
+    theme === 'system' ? (systemIsDark ? 'dark' : 'light') : theme
 
   // Syncs React state to the <html> class (an external system).
   useEffect(() => {
