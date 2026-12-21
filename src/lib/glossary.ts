@@ -758,7 +758,7 @@ export const GLOSSARY = {
       'Examples held out from training and used to compare models or settings. The final grade still comes from a separate test set.',
     lesson: 'train-test-split',
   },
-  variance: {
+  'model-variance': {
     term: 'Variance (in error)',
     definition:
       'How much the predictions change when the model is trained on a different sample of data. High variance means the model depends a lot on luck.',
