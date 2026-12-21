@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 
 /** Pick a word and see where it shows up in the training emails. */
 export default function WordCounter() {
-  const [word, setWord] = useState('free')
+  const [word, setWord] = useState('claim')
   const spamCount = MODEL.spamCounts.get(word) ?? 0
   const hamCount = MODEL.hamCounts.get(word) ?? 0
 
@@ -16,7 +16,7 @@ export default function WordCounter() {
     <Playground
       title="Count the words"
       description={`${MODEL.spamDocs} spam emails and ${MODEL.hamDocs} normal emails. Pick a word to find it.`}
-      onReset={() => setWord('free')}
+      onReset={() => setWord('claim')}
       readout={
         <Readout>
           <p>

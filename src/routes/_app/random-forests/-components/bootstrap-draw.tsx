@@ -43,8 +43,9 @@ export default function BootstrapDraw() {
       title="Draw a bootstrap sample"
       description={`Pick ${N} pets at random from the ${N}, putting each one back after you pick it. Then grow one full tree on that sample.`}
       legend={[
-        { label: 'Picked (×2 = picked twice)', color: PET_COLORS[0] },
-        { label: 'Left out of this sample', color: PET_COLORS[0], shape: 'ring' },
+        { label: 'Picked once', color: PET_COLORS[0] },
+        { label: 'Picked 2+ times (ring, ×n)', color: PET_COLORS[0], shape: 'ring' },
+        { label: 'Faded: left out of this sample', color: 'var(--muted-foreground)' },
         { label: 'Tree says cat', color: 'var(--viz-class-a)', shape: 'area' },
         { label: 'Tree says dog', color: 'var(--viz-class-b)', shape: 'area' },
       ]}
@@ -69,8 +70,8 @@ export default function BootstrapDraw() {
       }
       footer={
         <>
-          <TryThis done={history.length >= 3}>Draw at least 3 samples. Does the first question stay the same?</TryThis>
-          <TryThis done={maxCount >= 3}>Find a sample in which one pet is picked 3 or more times.</TryThis>
+          <TryThis done={history.length >= 4}>Draw at least 3 new samples. Does the first question stay the same?</TryThis>
+          <TryThis done={seed > 1 && maxCount >= 4}>Find a sample in which one pet is picked 4 or more times.</TryThis>
         </>
       }
     >

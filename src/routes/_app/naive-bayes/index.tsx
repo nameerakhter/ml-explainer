@@ -28,7 +28,7 @@ function NaiveBayesPage() {
         'explain prior, likelihood and posterior with a 100-email picture',
         'train a naive Bayes filter by counting words in each class',
         'score an email by multiplying the prior odds by one factor per word',
-        'explain why smoothing stops one unseen word from deciding alone',
+        'explain why smoothing stops one word missing from a class from deciding alone',
         'say what is “naive” about it, and why it still works well for text',
       ]}
     >

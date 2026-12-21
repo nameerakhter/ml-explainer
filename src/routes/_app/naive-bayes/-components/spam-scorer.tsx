@@ -60,13 +60,15 @@ export default function SpamScorer() {
               'Type an email above.'
             ) : p === null ? (
               'Without smoothing, this email has a word that never appeared in spam and another that never appeared in normal email. Both chances are 0, so the model cannot decide at all.'
+            ) : known.length === 0 ? (
+              'None of these words appeared in the training emails, so they are all skipped and the chance stays at the prior.'
             ) : (
               <>
                 Starting from <Value>{percent(prior)}</Value> spam, the {known.length} known{' '}
                 {known.length === 1 ? 'word moves' : 'words move'} the chance to <Value>{percent(p)}</Value>, so this email
                 goes to the <strong>{p >= 0.5 ? 'spam folder' : 'inbox'}</strong>.
                 {strongest ? ` The strongest clue is “${strongest.word}” (${ratioText(strongest)}).` : ''}
-                {sawZero ? ' Without smoothing, one unseen word decides everything on its own.' : ''}
+                {sawZero ? ' Without smoothing, one word that never appeared in a class decides everything on its own.' : ''}
               </>
             )}
           </p>
@@ -96,7 +98,7 @@ export default function SpamScorer() {
       footer={
         <>
           <TryThis done={hasFree && p !== null && p < 0.5}>Write an email that contains “free” but still lands in the inbox.</TryThis>
-          <TryThis done={sawZero}>Turn smoothing off and use a word that never appears in normal email (like “click”).</TryThis>
+          <TryThis done={sawZero}>Turn smoothing off and use a word that never appears in normal email (like “claim” or “click”).</TryThis>
           <TryThis done={prior < DATA_PRIOR && p !== null && p < 0.5 && words.includes('win') && words.includes('money')}>
             Score “Win money”, then lower the prior until it moves to the inbox.
           </TryThis>

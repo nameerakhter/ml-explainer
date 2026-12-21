@@ -136,8 +136,8 @@ function RandomForestsPage() {
         <p>
           The scores under the slider use the out-of-bag pets. Each pet is judged only by the trees that
           never saw it, a bit like a free{' '}
-          <LessonLink slug="train-test-split">test set</LessonLink>. The forest beats a single tree
-          on this data. Turn off random features (plain bagging) and the trees agree more with each
+          <LessonLink slug="train-test-split">test set</LessonLink>. On average over many forests, the
+          forest beats a single tree by about 6 points. Any one forest can be closer than that. Turn off random features (plain bagging) and the trees agree more with each
           other, and the forest score usually drops.
         </p>
         <Note title="Honest numbers">
