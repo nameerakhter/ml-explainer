@@ -14,6 +14,7 @@ import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
+import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
 import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/models-as-functions/index'
@@ -51,6 +52,11 @@ const AppSlopesAndDerivativesIndexRoute =
     path: '/slopes-and-derivatives/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppRandomForestsIndexRoute = AppRandomForestsIndexRouteImport.update({
+  id: '/random-forests/',
+  path: '/random-forests/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppPolynomialRegressionIndexRoute =
   AppPolynomialRegressionIndexRouteImport.update({
     id: '/polynomial-regression/',
@@ -119,6 +125,7 @@ export interface FileRoutesByFullPath {
   '/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/perceptron/': typeof AppPerceptronIndexRoute
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
+  '/random-forests/': typeof AppRandomForestsIndexRoute
   '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/what-is-ml/': typeof AppWhatIsMlIndexRoute
@@ -135,6 +142,7 @@ export interface FileRoutesByTo {
   '/models-as-functions': typeof AppModelsAsFunctionsIndexRoute
   '/perceptron': typeof AppPerceptronIndexRoute
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
+  '/random-forests': typeof AppRandomForestsIndexRoute
   '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
   '/what-is-ml': typeof AppWhatIsMlIndexRoute
@@ -153,6 +161,7 @@ export interface FileRoutesById {
   '/_app/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
+  '/_app/random-forests/': typeof AppRandomForestsIndexRoute
   '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/_app/what-is-ml/': typeof AppWhatIsMlIndexRoute
@@ -171,6 +180,7 @@ export interface FileRouteTypes {
     | '/models-as-functions/'
     | '/perceptron/'
     | '/polynomial-regression/'
+    | '/random-forests/'
     | '/slopes-and-derivatives/'
     | '/support-vector-machines/'
     | '/what-is-ml/'
@@ -187,6 +197,7 @@ export interface FileRouteTypes {
     | '/models-as-functions'
     | '/perceptron'
     | '/polynomial-regression'
+    | '/random-forests'
     | '/slopes-and-derivatives'
     | '/support-vector-machines'
     | '/what-is-ml'
@@ -204,6 +215,7 @@ export interface FileRouteTypes {
     | '/_app/models-as-functions/'
     | '/_app/perceptron/'
     | '/_app/polynomial-regression/'
+    | '/_app/random-forests/'
     | '/_app/slopes-and-derivatives/'
     | '/_app/support-vector-machines/'
     | '/_app/what-is-ml/'
@@ -248,6 +260,13 @@ declare module '@tanstack/react-router' {
       path: '/slopes-and-derivatives'
       fullPath: '/slopes-and-derivatives/'
       preLoaderRoute: typeof AppSlopesAndDerivativesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/random-forests/': {
+      id: '/_app/random-forests/'
+      path: '/random-forests'
+      fullPath: '/random-forests/'
+      preLoaderRoute: typeof AppRandomForestsIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/polynomial-regression/': {
@@ -335,6 +354,7 @@ interface AppRouteChildren {
   AppModelsAsFunctionsIndexRoute: typeof AppModelsAsFunctionsIndexRoute
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
+  AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
   AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
   AppWhatIsMlIndexRoute: typeof AppWhatIsMlIndexRoute
@@ -352,6 +372,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppModelsAsFunctionsIndexRoute: AppModelsAsFunctionsIndexRoute,
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
+  AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,
   AppSlopesAndDerivativesIndexRoute: AppSlopesAndDerivativesIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
   AppWhatIsMlIndexRoute: AppWhatIsMlIndexRoute,

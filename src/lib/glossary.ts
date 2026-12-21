@@ -34,6 +34,12 @@ export const GLOSSARY = {
     lesson: 'perceptron',
     aliases: ['neuron', 'perceptron'],
   },
+  bagging: {
+    term: 'Bagging',
+    definition:
+      'Bootstrap aggregating: train many models on different bootstrap samples and combine them by voting or averaging.',
+    lesson: 'random-forests',
+  },
   'batch-size': {
     term: 'Batch size',
     definition:
@@ -46,6 +52,12 @@ export const GLOSSARY = {
       'A number the model adds at the end. It shifts the prediction up or down without changing the slope.',
     lesson: 'models-as-functions',
     aliases: ['intercept', 'b'],
+  },
+  'bootstrap-sample': {
+    term: 'Bootstrap sample',
+    definition:
+      'A sample of the same size as the data, drawn at random with replacement. Some examples appear several times, others not at all.',
+    lesson: 'random-forests',
   },
   classification: {
     term: 'Classification',
@@ -288,6 +300,12 @@ export const GLOSSARY = {
       'Turning a choice from a list into one yes/no column per option. Exactly one column is 1; the rest are 0.',
     lesson: 'data-and-features',
   },
+  'out-of-bag': {
+    term: 'Out-of-bag',
+    definition:
+      "The examples that were not drawn into a tree's bootstrap sample. That tree never saw them, so they can test it fairly.",
+    lesson: 'random-forests',
+  },
   overfitting: {
     term: 'Overfitting',
     definition:
@@ -328,6 +346,12 @@ export const GLOSSARY = {
     definition:
       'A group in which every example has the same label.',
     lesson: 'decision-trees',
+  },
+  'random-forest': {
+    term: 'Random forest',
+    definition:
+      'Many decision trees, each grown on a bootstrap sample and limited to a random subset of features at each split. It predicts by majority vote.',
+    lesson: 'random-forests',
   },
   regression: {
     term: 'Regression',
