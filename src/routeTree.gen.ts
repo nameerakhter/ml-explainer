@@ -13,6 +13,7 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
+import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
 import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/models-as-functions/index'
 import { Route as AppLossFunctionsIndexRouteImport } from './routes/_app/loss-functions/index'
@@ -39,6 +40,12 @@ const AppSupportVectorMachinesIndexRoute =
   AppSupportVectorMachinesIndexRouteImport.update({
     id: '/support-vector-machines/',
     path: '/support-vector-machines/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSlopesAndDerivativesIndexRoute =
+  AppSlopesAndDerivativesIndexRouteImport.update({
+    id: '/slopes-and-derivatives/',
+    path: '/slopes-and-derivatives/',
     getParentRoute: () => AppRoute,
   } as any)
 const AppPerceptronIndexRoute = AppPerceptronIndexRouteImport.update({
@@ -89,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/loss-functions/': typeof AppLossFunctionsIndexRoute
   '/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/perceptron/': typeof AppPerceptronIndexRoute
+  '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
@@ -101,6 +109,7 @@ export interface FileRoutesByTo {
   '/loss-functions': typeof AppLossFunctionsIndexRoute
   '/models-as-functions': typeof AppModelsAsFunctionsIndexRoute
   '/perceptron': typeof AppPerceptronIndexRoute
+  '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
   '/what-is-ml': typeof AppWhatIsMlIndexRoute
 }
@@ -115,6 +124,7 @@ export interface FileRoutesById {
   '/_app/loss-functions/': typeof AppLossFunctionsIndexRoute
   '/_app/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
+  '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/_app/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/loss-functions/'
     | '/models-as-functions/'
     | '/perceptron/'
+    | '/slopes-and-derivatives/'
     | '/support-vector-machines/'
     | '/what-is-ml/'
   fileRoutesByTo: FileRoutesByTo
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/loss-functions'
     | '/models-as-functions'
     | '/perceptron'
+    | '/slopes-and-derivatives'
     | '/support-vector-machines'
     | '/what-is-ml'
   id:
@@ -154,6 +166,7 @@ export interface FileRouteTypes {
     | '/_app/loss-functions/'
     | '/_app/models-as-functions/'
     | '/_app/perceptron/'
+    | '/_app/slopes-and-derivatives/'
     | '/_app/support-vector-machines/'
     | '/_app/what-is-ml/'
   fileRoutesById: FileRoutesById
@@ -190,6 +203,13 @@ declare module '@tanstack/react-router' {
       path: '/support-vector-machines'
       fullPath: '/support-vector-machines/'
       preLoaderRoute: typeof AppSupportVectorMachinesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/slopes-and-derivatives/': {
+      id: '/_app/slopes-and-derivatives/'
+      path: '/slopes-and-derivatives'
+      fullPath: '/slopes-and-derivatives/'
+      preLoaderRoute: typeof AppSlopesAndDerivativesIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/perceptron/': {
@@ -253,6 +273,7 @@ interface AppRouteChildren {
   AppLossFunctionsIndexRoute: typeof AppLossFunctionsIndexRoute
   AppModelsAsFunctionsIndexRoute: typeof AppModelsAsFunctionsIndexRoute
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
+  AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
   AppWhatIsMlIndexRoute: typeof AppWhatIsMlIndexRoute
 }
@@ -266,6 +287,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppLossFunctionsIndexRoute: AppLossFunctionsIndexRoute,
   AppModelsAsFunctionsIndexRoute: AppModelsAsFunctionsIndexRoute,
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,
+  AppSlopesAndDerivativesIndexRoute: AppSlopesAndDerivativesIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
   AppWhatIsMlIndexRoute: AppWhatIsMlIndexRoute,
 }

@@ -70,7 +70,7 @@ export const CURRICULUM: Track[] = [
         title: 'Slopes: which way is downhill?',
         question: 'How do we know which way to turn the knobs?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['loss-functions'],
       },
       {
