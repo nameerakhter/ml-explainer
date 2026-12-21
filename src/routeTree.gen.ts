@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
+import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 
@@ -28,6 +29,12 @@ const AppSupportVectorMachinesIndexRoute =
   AppSupportVectorMachinesIndexRouteImport.update({
     id: '/support-vector-machines/',
     path: '/support-vector-machines/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppPolynomialRegressionIndexRoute =
+  AppPolynomialRegressionIndexRouteImport.update({
+    id: '/polynomial-regression/',
+    path: '/polynomial-regression/',
     getParentRoute: () => AppRoute,
   } as any)
 const AppLogisticRegressionIndexRoute =
@@ -47,12 +54,14 @@ export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
+  '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
 }
 export interface FileRoutesById {
@@ -61,6 +70,7 @@ export interface FileRoutesById {
   '/_app/': typeof AppIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
 }
 export interface FileRouteTypes {
@@ -69,12 +79,14 @@ export interface FileRouteTypes {
     | '/'
     | '/linear-regression/'
     | '/logistic-regression/'
+    | '/polynomial-regression/'
     | '/support-vector-machines/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/linear-regression'
     | '/logistic-regression'
+    | '/polynomial-regression'
     | '/support-vector-machines'
   id:
     | '__root__'
@@ -82,6 +94,7 @@ export interface FileRouteTypes {
     | '/_app/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
+    | '/_app/polynomial-regression/'
     | '/_app/support-vector-machines/'
   fileRoutesById: FileRoutesById
 }
@@ -112,6 +125,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSupportVectorMachinesIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/polynomial-regression/': {
+      id: '/_app/polynomial-regression/'
+      path: '/polynomial-regression'
+      fullPath: '/polynomial-regression/'
+      preLoaderRoute: typeof AppPolynomialRegressionIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/logistic-regression/': {
       id: '/_app/logistic-regression/'
       path: '/logistic-regression'
@@ -133,6 +153,7 @@ interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
+  AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
 }
 
@@ -140,6 +161,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
+  AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
 }
 
