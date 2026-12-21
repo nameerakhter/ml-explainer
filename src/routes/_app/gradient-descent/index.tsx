@@ -1,26 +1,21 @@
 import { createFileRoute } from '@tanstack/react-router'
 
-import { KeyTerm } from '../-start-here-kit/key-term'
-import { LessonPage } from '../-start-here-kit/lesson-page'
-import { MathReveal } from '../-start-here-kit/math-reveal'
-import { LessonLink } from '../-start-here-kit/prose'
-import { QuickCheck } from '../-start-here-kit/quick-check'
-import { Recap } from '../-start-here-kit/recap'
-
 import BallOnCurve from './-components/ball-on-curve'
 import Bowl2D from './-components/bowl-2d'
 
-import { ExplainerCallout, ExplainerSection, MathFormula } from '@/components/ml-explainer'
-
-const SECTIONS = [
-  { id: 'question', title: 'A question to start' },
-  { id: 'loop', title: 'The loop' },
-  { id: 'one-knob', title: 'One knob: roll the ball' },
-  { id: 'learning-rate', title: 'The learning rate' },
-  { id: 'two-knobs', title: 'Two knobs: a bowl' },
-  { id: 'stopping', title: 'When to stop' },
-  { id: 'recap', title: 'Recap' },
-]
+import {
+  Analogy,
+  Example,
+  KeyIdea,
+  KeyTerm,
+  LessonLayout,
+  LessonLink,
+  LessonSection,
+  MathReveal,
+  Note,
+  QuickCheck,
+  Tex,
+} from '@/components/lesson'
 
 export const Route = createFileRoute('/_app/gradient-descent/')({
   head: () => ({ meta: [{ title: 'Gradient descent — ML Explainer' }] }),
@@ -29,31 +24,37 @@ export const Route = createFileRoute('/_app/gradient-descent/')({
 
 function GradientDescentPage() {
   return (
-    <LessonPage slug="gradient-descent" sections={SECTIONS}>
-      <ExplainerSection id="question" title="A question to start">
+    <LessonLayout
+      slug="gradient-descent"
+      recap={[
+        'Run gradient descent by hand: new value = old value − learning rate × slope.',
+        'Recognize a learning rate that is too small, just right, too big, or diverging.',
+        'Explain why gradient descent can stop in a local minimum.',
+        'Read a contour map of a two-knob loss and the path the ball takes across it.',
+      ]}
+    >
+      <LessonSection id="question" title="A question to start">
         <p>
           Every model you have heard of — the spam filter, the photo tagger, the chatbot — was trained the same basic
           way. Nobody set its millions of knobs by hand. It started with bad, random settings and improved itself,
           one small step at a time.
         </p>
         <p>
-          You already have the pieces. A <LessonLink to="loss-functions">loss</LessonLink> says how wrong the model
-          is. A <LessonLink to="slopes-and-derivatives">slope</LessonLink> says which way to turn each knob to make it
+          You already have the pieces. A <LessonLink slug="loss-functions">loss</LessonLink> says how wrong the model
+          is. A <LessonLink slug="slopes-and-derivatives">slope</LessonLink> says which way to turn each knob to make it
           less wrong. This lesson puts them together into the most important algorithm in machine learning.
         </p>
-        <ExplainerCallout variant="analogy" title="Back to the foggy hill">
+        <Analogy title="Back to the foggy hill">
           <p>
             You cannot see the valley, but you can feel the slope under your feet. So: feel the slope, take a small
             step downhill, feel again, step again. You do not need a map. You only need to repeat.
           </p>
-        </ExplainerCallout>
-      </ExplainerSection>
+        </Analogy>
+      </LessonSection>
 
-      <ExplainerSection id="loop" title="The loop">
+      <LessonSection id="loop" title="The loop">
         <p>
-          <KeyTerm definition="A training method: repeatedly measure the slope of the loss for every knob, and move each knob a small step against its slope.">
-            Gradient descent
-          </KeyTerm>{' '}
+          <KeyTerm id="gradient-descent">Gradient descent</KeyTerm>{' '}
           is four lines long:
         </p>
         <ol className="list-decimal space-y-3 pl-6">
@@ -72,16 +73,12 @@ function GradientDescentPage() {
         </ol>
         <p>
           The step size is called the{' '}
-          <KeyTerm definition="How big each gradient-descent step is: the number the slope is multiplied by. Too small is slow; too big overshoots.">
-            learning rate
-          </KeyTerm>
+          <KeyTerm id="learning-rate">learning rate</KeyTerm>
           . One pass through steps 2 and 3 is one{' '}
-          <KeyTerm definition="One update of the knobs: measure the slope once, step once. Also called a step or an iteration.">
-            step
-          </KeyTerm>{' '}
+          <KeyTerm id="iteration">step</KeyTerm>{' '}
           (or iteration).
         </p>
-        <ExplainerCallout variant="example" title="One step, with real numbers">
+        <Example title="One step, with real numbers">
           <p>
             Our ice-cream model starts at <span className="font-mono">w = 1</span> (we keep{' '}
             <span className="font-mono">b</span> at its best value, 84, for now). The loss is 649 and the slope there
@@ -93,10 +90,10 @@ function GradientDescentPage() {
             the last lesson said it should. The next step starts from 3.58, where the slope is gentler (−112.6), so
             the step is smaller: the ball slows down as it nears the bottom, all by itself.
           </p>
-        </ExplainerCallout>
-      </ExplainerSection>
+        </Example>
+      </LessonSection>
 
-      <ExplainerSection id="one-knob" title="One knob: roll the ball">
+      <LessonSection id="one-knob" title="One knob: roll the ball">
         <p>
           Here is that loop, running. The curve is the real loss of our ice-cream model as{' '}
           <span className="font-mono">w</span> changes. The ball is the model. Each step, it measures the slope and
@@ -140,9 +137,9 @@ function GradientDescentPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="learning-rate" title="The learning rate">
+      <LessonSection id="learning-rate" title="The learning rate">
         <p>The learning rate is the one number you must choose yourself. The widget shows all four cases:</p>
         <ul className="list-disc space-y-3 pl-6">
           <li>
@@ -160,26 +157,22 @@ function GradientDescentPage() {
           <li>
             <strong>Way too big (0.04):</strong> each jump overshoots by <em>more</em> than the last. The loss goes up
             instead of down, and the ball flies away. This is called{' '}
-            <KeyTerm definition="When training gets worse and worse instead of better, usually because the learning rate is too big. The loss grows each step.">
-              diverging
-            </KeyTerm>
+            <KeyTerm id="divergence">diverging</KeyTerm>
             .
           </li>
         </ul>
-        <ExplainerCallout variant="note" title="Honest fine print">
+        <Note title="Honest fine print">
           <p>
             Our bowl is a perfect parabola, so there is one exact best rate: about 0.018 jumps straight to the bottom
             in a single step. Above about 0.0355 it always diverges. Real losses are not this tidy, so in practice
             people try a few values (like 0.1, 0.01, 0.001) and watch the loss chart.
           </p>
-        </ExplainerCallout>
+        </Note>
         <p>
           Now try the <strong>bumpy loss</strong>. It is made up, but it looks like the losses of real neural
           networks: more than one valley. Start the ball in different places. Gradient descent only feels the ground
           under it, so it rolls into whichever valley is nearest — and may stop in a{' '}
-          <KeyTerm definition="A valley in the loss that is lower than everything around it, but not the lowest point overall. Gradient descent can stop there because the slope is zero.">
-            local minimum
-          </KeyTerm>{' '}
+          <KeyTerm id="local-minimum">local minimum</KeyTerm>{' '}
           that is not the best one.
         </p>
         <QuickCheck
@@ -200,9 +193,9 @@ function GradientDescentPage() {
             },
           ]}
         />
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="two-knobs" title="Two knobs: a bowl">
+      <LessonSection id="two-knobs" title="Two knobs: a bowl">
         <p>
           Real models turn all their knobs at once. With our two knobs, the loss becomes a bowl. Seen from above, it
           is a map with rings: every point on one ring has the same loss, like the height lines on a hiking map. The
@@ -224,26 +217,51 @@ function GradientDescentPage() {
           flattest direction then moves slowly. Tricks to fix that — momentum, Adam, and rescaling the features — come
           in later lessons.
         </p>
-        <MathReveal>
+        <MathReveal
+          steps={[
+            {
+              tex: 'w \\leftarrow w - \\eta\\,\\frac{\\partial L}{\\partial w}, \\qquad b \\leftarrow b - \\eta\\,\\frac{\\partial L}{\\partial b}',
+              explain: (
+                <>
+                  Write the learning rate as <Tex>{'\\eta'}</Tex> (“eta”). One step of gradient descent on both knobs
+                  is this.
+                </>
+              ),
+            },
+            {
+              tex: '\\frac{\\partial L}{\\partial w} = \\frac{2}{n}\\sum_{i} (\\hat{y}_i - y_i)(t_i - 20), \\qquad \\frac{\\partial L}{\\partial b} = \\frac{2}{n}\\sum_{i} (\\hat{y}_i - y_i)',
+              explain: 'For our mean squared error the two slopes are these.',
+            },
+            {
+              tex: 'w_{new} - w^* = (1 - \\eta c)\\,(w - w^*), \\qquad c \\approx 56.3',
+              explain: (
+                <>
+                  Why does a big rate diverge? Near the bottom <Tex>{'w^*'}</Tex>, the loss in the <Tex>{'w'}</Tex>{' '}
+                  direction is a parabola with curvature <Tex>{'c \\approx 56.3'}</Tex>. Each step multiplies the
+                  distance to the bottom by <Tex>{'(1 - \\eta c)'}</Tex>.
+                </>
+              ),
+            },
+            {
+              tex: '\\eta > \\frac{2}{c} \\approx 0.0355 \\quad\\Longrightarrow\\quad 1 - \\eta c < -1',
+              explain: (
+                <>
+                  If that factor is between −1 and 1, the distance shrinks. If <Tex>{'\\eta > 2/c \\approx 0.0355'}</Tex>,
+                  it is below −1: each step overshoots further, and the ball flies off. For <Tex>{'b'}</Tex> the
+                  curvature is only 2, which is why the ball crawls in that direction.
+                </>
+              ),
+            },
+          ]}
+        >
           <p>
-            Write the learning rate as <MathFormula>{'\\eta'}</MathFormula> (“eta”). One step of gradient descent on
-            both knobs is:
-          </p>
-          <MathFormula block>{'w \\leftarrow w - \\eta\\,\\frac{\\partial L}{\\partial w}, \\qquad b \\leftarrow b - \\eta\\,\\frac{\\partial L}{\\partial b}'}</MathFormula>
-          <p>For our mean squared error the two slopes are:</p>
-          <MathFormula block>{'\\frac{\\partial L}{\\partial w} = \\frac{2}{n}\\sum_{i} (\\hat{y}_i - y_i)(t_i - 20), \\qquad \\frac{\\partial L}{\\partial b} = \\frac{2}{n}\\sum_{i} (\\hat{y}_i - y_i)'}</MathFormula>
-          <p>
-            Why does a big rate diverge? Near the bottom, the loss in the <MathFormula>{'w'}</MathFormula> direction
-            is a parabola with curvature <MathFormula>{'c \\approx 56.3'}</MathFormula>. Each step multiplies the
-            distance to the bottom by <MathFormula>{'(1 - \\eta c)'}</MathFormula>. If that factor is between −1 and 1,
-            the distance shrinks. If <MathFormula>{'\\eta > 2/c \\approx 0.0355'}</MathFormula>, it is below −1: each
-            step overshoots further, and the ball flies off. For <MathFormula>{'b'}</MathFormula> the curvature is
-            only 2, which is why the ball crawls in that direction.
+            In words: each step moves both knobs against their own slopes, by the learning rate times the slope. If
+            the learning rate is too big for the steepest direction, each jump overshoots by more than the last.
           </p>
         </MathReveal>
-      </ExplainerSection>
+      </LessonSection>
 
-      <ExplainerSection id="stopping" title="When to stop">
+      <LessonSection id="stopping" title="When to stop">
         <p>The loop needs an end. In practice, people use one of these:</p>
         <ul className="list-disc space-y-3 pl-6">
           <li>
@@ -259,11 +277,9 @@ function GradientDescentPage() {
         </ul>
         <p>
           When the loss settles at a low value, we say training has{' '}
-          <KeyTerm definition="Training has converged when more steps no longer change the loss in a useful way.">
-            converged
-          </KeyTerm>
+          <KeyTerm id="convergence">converged</KeyTerm>
           . For our ice-cream model that bottom is the same line you found by hand in lesson 3 — and the same line{' '}
-          <LessonLink to="linear-regression">linear regression</LessonLink> finds.
+          <LessonLink slug="linear-regression">linear regression</LessonLink> finds.
         </p>
         <QuickCheck
           question="Why does the ball take smaller steps as it gets close to the bottom, even with the same learning rate?"
@@ -283,26 +299,15 @@ function GradientDescentPage() {
             },
           ]}
         />
-        <ExplainerCallout variant="tip" title="One catch">
+        <KeyIdea title="One catch">
           <p>
             Every step here used all 12 days to measure the slope. Real datasets have millions of examples, and
             measuring the exact slope over all of them for every step is slow. The next lesson shows the shortcut that
             makes modern training possible.
           </p>
-        </ExplainerCallout>
-      </ExplainerSection>
+        </KeyIdea>
+      </LessonSection>
 
-      <ExplainerSection id="recap" title="Recap">
-        <Recap
-          items={[
-            'Run gradient descent by hand: new value = old value − learning rate × slope.',
-            'Recognize a learning rate that is too small, just right, too big, or diverging.',
-            'Explain why gradient descent can stop in a local minimum.',
-            'Read a contour map of a two-knob loss and the path the ball takes across it.',
-          ]}
-          next="stochastic-gradient-descent"
-        />
-      </ExplainerSection>
-    </LessonPage>
+    </LessonLayout>
   )
 }
