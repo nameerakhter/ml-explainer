@@ -119,7 +119,8 @@ function GradientBoostingPage() {
           plays the same role as in <LessonLink slug="gradient-descent">gradient descent</LessonLink>:
           it sets the step size. With a rate of 1.00, each tree fixes its residuals in full. The
           training error drops very fast, then the model starts to chase the noise in single trips.
-          Look at the dashed line for new trips in the error chart: it stops falling and rises again.
+          Look at the dashed line for new trips in the error chart: it flattens out and stops
+          improving, while a rate of 0.30 keeps getting better for longer.
         </p>
         <p>
           With a small rate, each tree only nudges the model, so many trees share the work and no single
@@ -133,7 +134,7 @@ function GradientBoostingPage() {
           <p>
             Our car has only 12 training trips and one smooth curve. Here the degree-3 polynomial from
             the earlier lesson predicts new trips better (error about 0.04) than any boosted model of
-            steps (about 0.26 at best). Boosting shines on large tables with many features and messy,
+            steps (about 0.22 at best, with a rate near 0.55 and stumps). Boosting shines on large tables with many features and messy,
             uneven patterns, where nobody knows the right formula in advance.
           </p>
         </Note>
@@ -164,8 +165,9 @@ function GradientBoostingPage() {
           boosting does the same, but the thing it nudges is the list of predictions itself. For squared
           error, the downhill direction for each prediction is exactly its residual: if a trip used 1 L
           more than predicted, the loss goes down fastest by raising that prediction. The new tree is a
-          smooth approximation of that downhill direction, which also works for speeds that are not in
-          the training data.
+          step-shaped approximation of that downhill direction, which also works for speeds that are
+          not in the training data. Given enough rounds with a small rate, the steps add up to a
+          smoother curve.
         </p>
         <MathReveal
           steps={[

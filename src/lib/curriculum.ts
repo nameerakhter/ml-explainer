@@ -38,7 +38,7 @@ export const CURRICULUM: Track[] = [
         title: 'What is machine learning?',
         question: 'How can a computer learn from examples instead of rules?',
         minutes: 10,
-        status: 'planned',
+        status: 'live',
         prerequisites: [],
       },
       {
@@ -46,7 +46,7 @@ export const CURRICULUM: Track[] = [
         title: 'Data, features & labels',
         question: 'How do we turn the real world into numbers?',
         minutes: 10,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['what-is-ml'],
       },
       {
@@ -54,7 +54,7 @@ export const CURRICULUM: Track[] = [
         title: 'Models are functions with knobs',
         question: 'What exactly is a "model"?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['data-and-features'],
       },
       {
@@ -62,7 +62,7 @@ export const CURRICULUM: Track[] = [
         title: 'Measuring mistakes: loss',
         question: 'How does a model know it is wrong?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['models-as-functions'],
       },
       {
@@ -70,7 +70,7 @@ export const CURRICULUM: Track[] = [
         title: 'Slopes: which way is downhill?',
         question: 'How do we know which way to turn the knobs?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['loss-functions'],
       },
       {
