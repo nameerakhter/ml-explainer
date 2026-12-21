@@ -39,6 +39,12 @@ export const GLOSSARY = {
     definition: 'Predicting a category, such as spam or not spam.',
     lesson: 'logistic-regression',
   },
+  'cross-validation': {
+    term: 'Cross-validation',
+    definition:
+      'Grading a model by splitting the data into k folds, holding out each fold in turn, and averaging the k grades.',
+    lesson: 'cross-validation',
+  },
   'data-leakage': {
     term: 'Data leakage',
     definition:
@@ -81,6 +87,12 @@ export const GLOSSARY = {
     definition:
       'Keeping only some features, for example by setting the other weights to exactly zero.',
     lesson: 'regularization',
+  },
+  fold: {
+    term: 'Fold',
+    definition:
+      'One of the k groups of rows in cross-validation. In each round, one fold is held out for grading.',
+    lesson: 'cross-validation',
   },
   gradient: {
     term: 'Gradient',
