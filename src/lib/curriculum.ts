@@ -78,7 +78,7 @@ export const CURRICULUM: Track[] = [
         title: 'Gradient descent',
         question: 'How does a model improve itself, one small step at a time?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['slopes-and-derivatives'],
       },
       {

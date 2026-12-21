@@ -25,6 +25,7 @@ import { Route as AppLossFunctionsIndexRouteImport } from './routes/_app/loss-fu
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppKNearestNeighborsIndexRouteImport } from './routes/_app/k-nearest-neighbors/index'
+import { Route as AppGradientDescentIndexRouteImport } from './routes/_app/gradient-descent/index'
 import { Route as AppGradientBoostingIndexRouteImport } from './routes/_app/gradient-boosting/index'
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
 import { Route as AppDecisionTreesIndexRouteImport } from './routes/_app/decision-trees/index'
@@ -116,6 +117,11 @@ const AppKNearestNeighborsIndexRoute =
     path: '/k-nearest-neighbors/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppGradientDescentIndexRoute = AppGradientDescentIndexRouteImport.update({
+  id: '/gradient-descent/',
+  path: '/gradient-descent/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppGradientBoostingIndexRoute =
   AppGradientBoostingIndexRouteImport.update({
     id: '/gradient-boosting/',
@@ -144,6 +150,7 @@ export interface FileRoutesByFullPath {
   '/decision-trees/': typeof AppDecisionTreesIndexRoute
   '/glossary/': typeof AppGlossaryIndexRoute
   '/gradient-boosting/': typeof AppGradientBoostingIndexRoute
+  '/gradient-descent/': typeof AppGradientDescentIndexRoute
   '/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
@@ -165,6 +172,7 @@ export interface FileRoutesByTo {
   '/decision-trees': typeof AppDecisionTreesIndexRoute
   '/glossary': typeof AppGlossaryIndexRoute
   '/gradient-boosting': typeof AppGradientBoostingIndexRoute
+  '/gradient-descent': typeof AppGradientDescentIndexRoute
   '/k-nearest-neighbors': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
@@ -188,6 +196,7 @@ export interface FileRoutesById {
   '/_app/decision-trees/': typeof AppDecisionTreesIndexRoute
   '/_app/glossary/': typeof AppGlossaryIndexRoute
   '/_app/gradient-boosting/': typeof AppGradientBoostingIndexRoute
+  '/_app/gradient-descent/': typeof AppGradientDescentIndexRoute
   '/_app/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
@@ -211,6 +220,7 @@ export interface FileRouteTypes {
     | '/decision-trees/'
     | '/glossary/'
     | '/gradient-boosting/'
+    | '/gradient-descent/'
     | '/k-nearest-neighbors/'
     | '/linear-regression/'
     | '/logistic-regression/'
@@ -232,6 +242,7 @@ export interface FileRouteTypes {
     | '/decision-trees'
     | '/glossary'
     | '/gradient-boosting'
+    | '/gradient-descent'
     | '/k-nearest-neighbors'
     | '/linear-regression'
     | '/logistic-regression'
@@ -254,6 +265,7 @@ export interface FileRouteTypes {
     | '/_app/decision-trees/'
     | '/_app/glossary/'
     | '/_app/gradient-boosting/'
+    | '/_app/gradient-descent/'
     | '/_app/k-nearest-neighbors/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
@@ -388,6 +400,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppKNearestNeighborsIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/gradient-descent/': {
+      id: '/_app/gradient-descent/'
+      path: '/gradient-descent'
+      fullPath: '/gradient-descent/'
+      preLoaderRoute: typeof AppGradientDescentIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/gradient-boosting/': {
       id: '/_app/gradient-boosting/'
       path: '/gradient-boosting'
@@ -425,6 +444,7 @@ interface AppRouteChildren {
   AppDecisionTreesIndexRoute: typeof AppDecisionTreesIndexRoute
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
   AppGradientBoostingIndexRoute: typeof AppGradientBoostingIndexRoute
+  AppGradientDescentIndexRoute: typeof AppGradientDescentIndexRoute
   AppKNearestNeighborsIndexRoute: typeof AppKNearestNeighborsIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
@@ -447,6 +467,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppDecisionTreesIndexRoute: AppDecisionTreesIndexRoute,
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,
   AppGradientBoostingIndexRoute: AppGradientBoostingIndexRoute,
+  AppGradientDescentIndexRoute: AppGradientDescentIndexRoute,
   AppKNearestNeighborsIndexRoute: AppKNearestNeighborsIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
