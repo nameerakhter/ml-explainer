@@ -8,8 +8,12 @@ type ExplainerHeroProps = WithBasicProps<{
   date?: string
 }>
 
+/**
+ * Legacy hero. New lessons should use `LessonLayout`, which builds the hero
+ * from the registry (track, question, minutes, prerequisites).
+ */
 export function ExplainerHero({
-  eyebrow = 'ML EXPLAINER',
+  eyebrow = 'ML Explainer',
   title,
   subtitle,
   author,
@@ -18,30 +22,27 @@ export function ExplainerHero({
   style,
 }: ExplainerHeroProps) {
   return (
-    <header
-      className={cn(
-        'border-b border-border/60 bg-linear-to-br from-primary/5 via-background to-chart-2/5 px-6 py-16 md:px-12 md:py-24',
-        className,
-      )}
-      style={style}
-    >
-      <div className="mx-auto max-w-3xl">
-        <p className="text-primary mb-4 text-xs font-semibold tracking-[0.2em] uppercase">
-          {eyebrow}
-        </p>
-        <h1 className="text-foreground mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
-          {title}
-        </h1>
-        <p className="text-muted-foreground text-lg/relaxed  md:text-xl">
-          {subtitle}
-        </p>
-        {author || date ? (
-          <p className="text-muted-foreground mt-6 text-sm">
-            {author}
-            {author && date ? ', ' : ''}
-            {date}
+    <header className={cn('border-b bg-paper', className)} style={style}>
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-12 sm:px-6 md:py-20 xl:grid xl:grid-cols-[13rem_minmax(0,1fr)] xl:gap-14 xl:px-8">
+        <div className="hidden xl:block" />
+        <div className="flex max-w-216 flex-col gap-5">
+          <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+            {eyebrow}
           </p>
-        ) : null}
+          <h1 className="font-display text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl md:text-6xl">
+            {title}
+          </h1>
+          <p className="max-w-[40ch] font-display text-xl/snug text-muted-foreground italic md:text-2xl/snug">
+            {subtitle}
+          </p>
+          {author || date ? (
+            <p className="text-sm text-muted-foreground">
+              {author}
+              {author && date ? ' · ' : ''}
+              {date}
+            </p>
+          ) : null}
+        </div>
       </div>
     </header>
   )
