@@ -34,6 +34,12 @@ export const GLOSSARY = {
     lesson: 'perceptron',
     aliases: ['neuron', 'perceptron'],
   },
+  bagging: {
+    term: 'Bagging',
+    definition:
+      'Bootstrap aggregating: train many models on different bootstrap samples and combine them by voting or averaging.',
+    lesson: 'random-forests',
+  },
   'batch-size': {
     term: 'Batch size',
     definition:
@@ -53,6 +59,24 @@ export const GLOSSARY = {
       'The center of a cluster: the average position of all points in it. In k-means, each cluster is represented by its centroid.',
     lesson: 'k-means',
   },
+  'bias-variance-tradeoff': {
+    term: 'Bias–variance tradeoff',
+    definition:
+      'Making a model more flexible lowers bias but raises variance. The best model balances the two.',
+    lesson: 'bias-variance',
+  },
+  boosting: {
+    term: 'Boosting',
+    definition:
+      'Building a model as a sum of many small models, added one at a time. Each new one is trained to fix the errors of the sum so far.',
+    lesson: 'gradient-boosting',
+  },
+  'bootstrap-sample': {
+    term: 'Bootstrap sample',
+    definition:
+      'A sample of the same size as the data, drawn at random with replacement. Some examples appear several times, others not at all.',
+    lesson: 'random-forests',
+  },
   classification: {
     term: 'Classification',
     definition: 'Predicting a category, such as spam or not spam.',
@@ -70,6 +94,12 @@ export const GLOSSARY = {
       'Training has converged when more steps no longer change the loss in a useful way.',
     lesson: 'gradient-descent',
     aliases: ['converged'],
+  },
+  'data-leakage': {
+    term: 'Data leakage',
+    definition:
+      'When information from the test set (or the future) sneaks into training, so test scores look better than real-world results.',
+    lesson: 'train-test-split',
   },
   dataset: {
     term: 'Dataset',
@@ -127,6 +157,12 @@ export const GLOSSARY = {
     lesson: 'gradient-descent',
     aliases: ['diverging'],
   },
+  'early-stopping': {
+    term: 'Early stopping',
+    definition:
+      'Stopping training when the error on held-out data stops improving, before the model starts to overfit.',
+    lesson: 'gradient-boosting',
+  },
   epoch: {
     term: 'Epoch',
     definition:
@@ -164,11 +200,11 @@ export const GLOSSARY = {
       'Rescaling features to similar ranges, so no feature dominates only because of its units.',
     lesson: 'feature-scaling',
   },
-  'gini-impurity': {
-    term: 'Gini impurity',
+  'feature-selection': {
+    term: 'Feature selection',
     definition:
-      'The chance that two random picks from a group have different labels. 0 means the group is pure.',
-    lesson: 'decision-trees',
+      'Keeping only some features, for example by setting the other weights to exactly zero.',
+    lesson: 'regularization',
   },
   'feature-vector': {
     term: 'Feature vector',
@@ -182,11 +218,23 @@ export const GLOSSARY = {
       'A rule that turns each input into exactly one output. Same input, same output, every time.',
     lesson: 'models-as-functions',
   },
+  'gini-impurity': {
+    term: 'Gini impurity',
+    definition:
+      'The chance that two random picks from a group have different labels. 0 means the group is pure.',
+    lesson: 'decision-trees',
+  },
   gradient: {
     term: 'Gradient',
     definition:
       'The list of slopes of the loss for every knob of the model. It points uphill, so training steps the other way.',
     lesson: 'gradient-descent',
+  },
+  'gradient-boosting': {
+    term: 'Gradient boosting',
+    definition:
+      'Boosting where each new small tree is fitted to the negative gradient of the loss. With squared error, that is the residuals.',
+    lesson: 'gradient-boosting',
   },
   'gradient-descent': {
     term: 'Gradient descent',
@@ -226,17 +274,23 @@ export const GLOSSARY = {
       "How much a split lowers the impurity: the parent's impurity minus the size-weighted impurity of the two sides.",
     lesson: 'decision-trees',
   },
-  'k-nearest-neighbors': {
-    term: 'k-nearest neighbors (kNN)',
+  'irreducible-noise': {
+    term: 'Irreducible noise',
     definition:
-      'A model that labels a new example by finding the k most similar known examples and taking a majority vote of their labels.',
-    lesson: 'k-nearest-neighbors',
+      'The part of the error that comes from luck in the data itself. No model can remove it.',
+    lesson: 'bias-variance',
   },
   iteration: {
     term: 'Step (iteration)',
     definition: 'One update of the knobs: measure the slope once, step once.',
     lesson: 'gradient-descent',
     aliases: ['step'],
+  },
+  'k-nearest-neighbors': {
+    term: 'k-nearest neighbors (kNN)',
+    definition:
+      'A model that labels a new example by finding the k most similar known examples and taking a majority vote of their labels.',
+    lesson: 'k-nearest-neighbors',
   },
   label: {
     term: 'Label',
@@ -262,6 +316,12 @@ export const GLOSSARY = {
     definition:
       'How big each downhill step is. Too small is slow; too big overshoots and can blow up.',
     lesson: 'gradient-descent',
+  },
+  likelihood: {
+    term: 'Likelihood',
+    definition:
+      'How likely the evidence is if a class is true. For spam: how often a word appears in spam, or in normal email.',
+    lesson: 'naive-bayes',
   },
   'local-minimum': {
     term: 'Local minimum',
@@ -307,6 +367,12 @@ export const GLOSSARY = {
       'A function with adjustable knobs (parameters) that turns inputs into a prediction.',
     lesson: 'models-as-functions',
   },
+  'model-bias': {
+    term: 'Bias (in error)',
+    definition:
+      'How far the average prediction (over many possible training sets) is from the truth. High bias means the model is systematically wrong.',
+    lesson: 'bias-variance',
+  },
   mse: {
     term: 'Mean squared error (MSE)',
     definition:
@@ -314,11 +380,29 @@ export const GLOSSARY = {
     lesson: 'loss-functions',
     aliases: ['MSE'],
   },
+  'naive-bayes': {
+    term: 'Naive Bayes',
+    definition:
+      'A classifier that multiplies the prior chance of each class by how likely each observed feature is in that class, assuming the features are independent.',
+    lesson: 'naive-bayes',
+  },
+  noise: {
+    term: 'Noise',
+    definition:
+      'Random variation in the data that does not repeat, such as a one-off festival boosting sales.',
+    lesson: 'overfitting',
+  },
   'one-hot-encoding': {
     term: 'One-hot encoding',
     definition:
       'Turning a choice from a list into one yes/no column per option. Exactly one column is 1; the rest are 0.',
     lesson: 'data-and-features',
+  },
+  'out-of-bag': {
+    term: 'Out-of-bag',
+    definition:
+      "The examples that were not drawn into a tree's bootstrap sample. That tree never saw them, so they can test it fairly.",
+    lesson: 'random-forests',
   },
   overfitting: {
     term: 'Overfitting',
@@ -332,11 +416,23 @@ export const GLOSSARY = {
       'A knob inside the model that training adjusts, such as a weight or a bias.',
     lesson: 'models-as-functions',
   },
+  'penalty-strength': {
+    term: 'Penalty strength (λ)',
+    definition:
+      'How strongly large weights are penalized. λ = 0 means no penalty; a huge λ forces all weights towards zero.',
+    lesson: 'regularization',
+  },
   'perceptron-learning-rule': {
     term: 'Perceptron learning rule',
     definition:
       'A training recipe for one neuron: when it gets an example wrong, nudge the weights and bias toward the right answer.',
     lesson: 'perceptron',
+  },
+  polynomial: {
+    term: 'Polynomial',
+    definition:
+      'A curve built from powers of the input: 1, x, x², x³, … The highest power is its degree.',
+    lesson: 'overfitting',
   },
   'polynomial-regression': {
     term: 'Polynomial regression',
@@ -344,10 +440,22 @@ export const GLOSSARY = {
       'Linear regression where the features are powers of the input: x, x², x³ and so on, up to a chosen degree.',
     lesson: 'polynomial-regression',
   },
+  posterior: {
+    term: 'Posterior',
+    definition:
+      'What you believe after seeing the evidence. For spam: the chance that this email is spam, given its words.',
+    lesson: 'naive-bayes',
+  },
   prediction: {
     term: 'Prediction',
     definition: 'The output of a model for one input.',
     lesson: 'what-is-ml',
+  },
+  prior: {
+    term: 'Prior',
+    definition:
+      'What you believe before seeing the evidence. For spam: the share of all email that is spam.',
+    lesson: 'naive-bayes',
   },
   probability: {
     term: 'Probability',
@@ -360,10 +468,22 @@ export const GLOSSARY = {
     definition: 'A group in which every example has the same label.',
     lesson: 'decision-trees',
   },
+  'random-forest': {
+    term: 'Random forest',
+    definition:
+      'Many decision trees, each grown on a bootstrap sample and limited to a random subset of features at each split. It predicts by majority vote.',
+    lesson: 'random-forests',
+  },
   regression: {
     term: 'Regression',
     definition: 'Predicting a number, such as a price or a temperature.',
     lesson: 'linear-regression',
+  },
+  'regression-tree': {
+    term: 'Regression tree',
+    definition:
+      'A decision tree whose leaves hold numbers (the average target of the training examples in that leaf) instead of class labels.',
+    lesson: 'gradient-boosting',
   },
   regularization: {
     term: 'Regularization',
@@ -402,12 +522,29 @@ export const GLOSSARY = {
       'An S-shaped function that squashes any number into the range 0 to 1, so it reads as a probability.',
     lesson: 'logistic-regression',
   },
+  smoothing: {
+    term: 'Smoothing',
+    definition:
+      'Adding a small count (often 1) to every word in every class, so no word gets a probability of exactly 0.',
+    lesson: 'naive-bayes',
+  },
   'step-function': {
     term: 'Step function',
     definition:
       'A function that outputs 1 when its input is 0 or more, and 0 otherwise. It makes a hard yes-or-no call.',
     lesson: 'perceptron',
     aliases: ['threshold', 'heaviside'],
+  },
+  stratify: {
+    term: 'Stratify',
+    definition:
+      'Splitting so that each group (here: cold, mild and hot days) appears in the same share in every part.',
+    lesson: 'train-test-split',
+  },
+  stump: {
+    term: 'Stump',
+    definition: 'A decision tree with only one question, so it has two leaves.',
+    lesson: 'gradient-boosting',
   },
   'supervised-learning': {
     term: 'Supervised learning',
@@ -428,6 +565,12 @@ export const GLOSSARY = {
     lesson: 'slopes-and-derivatives',
     aliases: ['tangent'],
   },
+  'test-error': {
+    term: 'Test error',
+    definition:
+      'Error measured on the test set. It estimates how the model will do on new data.',
+    lesson: 'train-test-split',
+  },
   'test-set': {
     term: 'Test set',
     definition:
@@ -440,9 +583,21 @@ export const GLOSSARY = {
       "Adjusting a model's knobs so its answers match the examples better.",
     lesson: 'what-is-ml',
   },
+  'training-error': {
+    term: 'Training error',
+    definition:
+      'Error measured on the training set. It shows how well the model fits what it has already seen.',
+    lesson: 'train-test-split',
+  },
   'training-set': {
     term: 'Training set',
     definition: 'The examples the model learns from.',
+    lesson: 'train-test-split',
+  },
+  'typical-miss': {
+    term: 'Typical miss (RMSE)',
+    definition:
+      'Roughly how far off a model is on a typical example. It is the square root of the average squared miss, and its short name is RMSE.',
     lesson: 'train-test-split',
   },
   underfitting: {
@@ -456,6 +611,18 @@ export const GLOSSARY = {
     definition:
       'Learning from examples with no answers given, to find groups or patterns.',
     lesson: 'what-is-ml',
+  },
+  'validation-set': {
+    term: 'Validation set',
+    definition:
+      'Examples held out from training and used to compare models or settings. The final grade still comes from a separate test set.',
+    lesson: 'train-test-split',
+  },
+  variance: {
+    term: 'Variance (in error)',
+    definition:
+      'How much the predictions change when the model is trained on a different sample of data. High variance means the model depends a lot on luck.',
+    lesson: 'bias-variance',
   },
   weight: {
     term: 'Weight',
