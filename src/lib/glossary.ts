@@ -34,6 +34,12 @@ export const GLOSSARY = {
     lesson: 'perceptron',
     aliases: ['neuron', 'perceptron'],
   },
+  'auc': {
+    term: 'AUC (area under the curve)',
+    definition:
+      'The area under the ROC curve. It is the chance that a random positive example scores higher than a random negative one: 1 is perfect, 0.5 is guessing.',
+    lesson: 'classification-metrics',
+  },
   bagging: {
     term: 'Bagging',
     definition:
@@ -52,6 +58,12 @@ export const GLOSSARY = {
       'A number the model adds at the end. It shifts the prediction up or down without changing the slope.',
     lesson: 'models-as-functions',
     aliases: ['intercept', 'b'],
+  },
+  centroid: {
+    term: 'Centroid',
+    definition:
+      'The center of a cluster: the average position of all points in it. In k-means, each cluster is represented by its centroid.',
+    lesson: 'k-means',
   },
   'bias-variance-tradeoff': {
     term: 'Bias–variance tradeoff',
@@ -76,12 +88,30 @@ export const GLOSSARY = {
     definition: 'Predicting a category, such as spam or not spam.',
     lesson: 'logistic-regression',
   },
+  cluster: {
+    term: 'Cluster',
+    definition:
+      'A group of data points that are closer to each other than to points in other groups.',
+    lesson: 'k-means',
+  },
+  'confusion-matrix': {
+    term: 'Confusion matrix',
+    definition:
+      'A table that counts a classifier’s right and wrong calls: true positives, false positives, false negatives and true negatives.',
+    lesson: 'classification-metrics',
+  },
   convergence: {
     term: 'Convergence',
     definition:
       'Training has converged when more steps no longer change the loss in a useful way.',
     lesson: 'gradient-descent',
     aliases: ['converged'],
+  },
+  'cross-validation': {
+    term: 'Cross-validation',
+    definition:
+      'Grading a model by splitting the data into k folds, holding out each fold in turn, and averaging the k grades.',
+    lesson: 'cross-validation',
   },
   'data-leakage': {
     term: 'Data leakage',
@@ -133,6 +163,18 @@ export const GLOSSARY = {
     lesson: 'slopes-and-derivatives',
     aliases: ['slope'],
   },
+  elbow: {
+    term: 'Elbow',
+    definition:
+      'The point on a plot of inertia against k where the curve bends and flattens. Adding groups past it helps much less.',
+    lesson: 'k-means',
+  },
+  entropy: {
+    term: 'Entropy',
+    definition:
+      'Roughly, the average number of yes/no questions needed to learn the label of a pick from the group. 0 means the group is pure.',
+    lesson: 'decision-trees',
+  },
   divergence: {
     term: 'Divergence',
     definition:
@@ -145,12 +187,6 @@ export const GLOSSARY = {
     definition:
       'Stopping training when the error on held-out data stops improving, before the model starts to overfit.',
     lesson: 'gradient-boosting',
-  },
-  entropy: {
-    term: 'Entropy',
-    definition:
-      'Roughly, the average number of yes/no questions needed to learn the label of a pick from the group. 0 means the group is pure.',
-    lesson: 'decision-trees',
   },
   epoch: {
     term: 'Epoch',
@@ -201,6 +237,12 @@ export const GLOSSARY = {
       'The list of feature values for one example, always in the same order.',
     lesson: 'data-and-features',
   },
+  fold: {
+    term: 'Fold',
+    definition:
+      'One of the k groups of rows in cross-validation. In each round, one fold is held out for grading.',
+    lesson: 'cross-validation',
+  },
   function: {
     term: 'Function',
     definition:
@@ -249,6 +291,20 @@ export const GLOSSARY = {
     definition:
       'A setting you choose before training, such as the learning rate. The model does not learn it.',
     lesson: 'gradient-descent',
+  },
+  inertia: {
+    term: 'Inertia',
+    definition:
+      'The sum of squared distances from every point to the centroid of its cluster. Lower means tighter clusters.',
+    lesson: 'k-means',
+    aliases: ['within-cluster sum of squares'],
+  },
+  'k-means-plus-plus': {
+    term: 'k-means++',
+    definition:
+      'A way to choose starting centroids for k-means. Each next centroid is picked at random, with far-away points much more likely to be picked.',
+    lesson: 'k-means',
+    aliases: ['kmeans++'],
   },
   'information-gain': {
     term: 'Gain (information gain)',
@@ -336,6 +392,12 @@ export const GLOSSARY = {
     definition:
       'Each of the k neighbors votes for its own label. The label with the most votes wins.',
     lesson: 'k-nearest-neighbors',
+  },
+  'min-max-scaling': {
+    term: 'Min–max scaling',
+    definition:
+      'Scaling a feature so its smallest value becomes 0 and its largest becomes 1.',
+    lesson: 'feature-scaling',
   },
   'mini-batch': {
     term: 'Mini-batch',
@@ -428,6 +490,12 @@ export const GLOSSARY = {
       'What you believe after seeing the evidence. For spam: the chance that this email is spam, given its words.',
     lesson: 'naive-bayes',
   },
+  'precision': {
+    term: 'Precision',
+    definition:
+      'Of the examples the model flags as positive, the share that really are positive.',
+    lesson: 'classification-metrics',
+  },
   prediction: {
     term: 'Prediction',
     definition: 'The output of a model for one input.',
@@ -447,8 +515,7 @@ export const GLOSSARY = {
   },
   'pure-group': {
     term: 'Pure group',
-    definition:
-      'A group in which every example has the same label.',
+    definition: 'A group in which every example has the same label.',
     lesson: 'decision-trees',
   },
   'random-forest': {
@@ -456,6 +523,12 @@ export const GLOSSARY = {
     definition:
       'Many decision trees, each grown on a bootstrap sample and limited to a random subset of features at each split. It predicts by majority vote.',
     lesson: 'random-forests',
+  },
+  'recall': {
+    term: 'Recall',
+    definition:
+      'Of the examples that really are positive, the share the model catches.',
+    lesson: 'classification-metrics',
   },
   regression: {
     term: 'Regression',
@@ -486,6 +559,12 @@ export const GLOSSARY = {
       'The gap between the true value and the prediction for one example.',
     lesson: 'linear-regression',
   },
+  'roc-curve': {
+    term: 'ROC curve',
+    definition:
+      'A plot of recall against the false-alarm rate, with one point for every possible threshold.',
+    lesson: 'classification-metrics',
+  },
   'root-node': {
     term: 'Root node',
     definition:
@@ -511,6 +590,12 @@ export const GLOSSARY = {
       'Adding a small count (often 1) to every word in every class, so no word gets a probability of exactly 0.',
     lesson: 'naive-bayes',
   },
+  'standardization': {
+    term: 'Standardization',
+    definition:
+      'Scaling a feature so it has mean 0 and standard deviation 1: subtract the mean, then divide by the standard deviation.',
+    lesson: 'feature-scaling',
+  },
   'step-function': {
     term: 'Step function',
     definition:
@@ -526,8 +611,7 @@ export const GLOSSARY = {
   },
   stump: {
     term: 'Stump',
-    definition:
-      'A decision tree with only one question, so it has two leaves.',
+    definition: 'A decision tree with only one question, so it has two leaves.',
     lesson: 'gradient-boosting',
   },
   'supervised-learning': {
@@ -560,6 +644,12 @@ export const GLOSSARY = {
     definition:
       'Examples hidden from the model during training, used once at the end to check how well it works on new data.',
     lesson: 'train-test-split',
+  },
+  'threshold': {
+    term: 'Threshold',
+    definition:
+      'The score above which a classifier says “positive”. Moving it trades false alarms for misses.',
+    lesson: 'classification-metrics',
   },
   training: {
     term: 'Training',
