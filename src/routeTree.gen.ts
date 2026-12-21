@@ -14,7 +14,9 @@ import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/index'
 import { Route as AppTrainTestSplitIndexRouteImport } from './routes/_app/train-test-split/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
+import { Route as AppStochasticGradientDescentIndexRouteImport } from './routes/_app/stochastic-gradient-descent/index'
 import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
+import { Route as AppRegularizationIndexRouteImport } from './routes/_app/regularization/index'
 import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
@@ -27,10 +29,15 @@ import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/line
 import { Route as AppKNearestNeighborsIndexRouteImport } from './routes/_app/k-nearest-neighbors/index'
 import { Route as AppKMeansIndexRouteImport } from './routes/_app/k-means/index'
 import { Route as AppHierarchicalClusteringAndDbscanIndexRouteImport } from './routes/_app/hierarchical-clustering-and-dbscan/index'
+import { Route as AppGradientDescentIndexRouteImport } from './routes/_app/gradient-descent/index'
 import { Route as AppGradientBoostingIndexRouteImport } from './routes/_app/gradient-boosting/index'
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
+import { Route as AppFeatureScalingIndexRouteImport } from './routes/_app/feature-scaling/index'
 import { Route as AppDecisionTreesIndexRouteImport } from './routes/_app/decision-trees/index'
 import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
+import { Route as AppCrossValidationIndexRouteImport } from './routes/_app/cross-validation/index'
+import { Route as AppClassificationMetricsIndexRouteImport } from './routes/_app/classification-metrics/index'
+import { Route as AppBiasVarianceIndexRouteImport } from './routes/_app/bias-variance/index'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -57,12 +64,23 @@ const AppSupportVectorMachinesIndexRoute =
     path: '/support-vector-machines/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppStochasticGradientDescentIndexRoute =
+  AppStochasticGradientDescentIndexRouteImport.update({
+    id: '/stochastic-gradient-descent/',
+    path: '/stochastic-gradient-descent/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppSlopesAndDerivativesIndexRoute =
   AppSlopesAndDerivativesIndexRouteImport.update({
     id: '/slopes-and-derivatives/',
     path: '/slopes-and-derivatives/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppRegularizationIndexRoute = AppRegularizationIndexRouteImport.update({
+  id: '/regularization/',
+  path: '/regularization/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppRandomForestsIndexRoute = AppRandomForestsIndexRouteImport.update({
   id: '/random-forests/',
   path: '/random-forests/',
@@ -129,6 +147,11 @@ const AppHierarchicalClusteringAndDbscanIndexRoute =
     path: '/hierarchical-clustering-and-dbscan/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppGradientDescentIndexRoute = AppGradientDescentIndexRouteImport.update({
+  id: '/gradient-descent/',
+  path: '/gradient-descent/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppGradientBoostingIndexRoute =
   AppGradientBoostingIndexRouteImport.update({
     id: '/gradient-boosting/',
@@ -138,6 +161,11 @@ const AppGradientBoostingIndexRoute =
 const AppGlossaryIndexRoute = AppGlossaryIndexRouteImport.update({
   id: '/glossary/',
   path: '/glossary/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppFeatureScalingIndexRoute = AppFeatureScalingIndexRouteImport.update({
+  id: '/feature-scaling/',
+  path: '/feature-scaling/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppDecisionTreesIndexRoute = AppDecisionTreesIndexRouteImport.update({
@@ -150,13 +178,34 @@ const AppDataAndFeaturesIndexRoute = AppDataAndFeaturesIndexRouteImport.update({
   path: '/data-and-features/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppCrossValidationIndexRoute = AppCrossValidationIndexRouteImport.update({
+  id: '/cross-validation/',
+  path: '/cross-validation/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppClassificationMetricsIndexRoute =
+  AppClassificationMetricsIndexRouteImport.update({
+    id: '/classification-metrics/',
+    path: '/classification-metrics/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppBiasVarianceIndexRoute = AppBiasVarianceIndexRouteImport.update({
+  id: '/bias-variance/',
+  path: '/bias-variance/',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
+  '/bias-variance/': typeof AppBiasVarianceIndexRoute
+  '/classification-metrics/': typeof AppClassificationMetricsIndexRoute
+  '/cross-validation/': typeof AppCrossValidationIndexRoute
   '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees/': typeof AppDecisionTreesIndexRoute
+  '/feature-scaling/': typeof AppFeatureScalingIndexRoute
   '/glossary/': typeof AppGlossaryIndexRoute
   '/gradient-boosting/': typeof AppGradientBoostingIndexRoute
+  '/gradient-descent/': typeof AppGradientDescentIndexRoute
   '/hierarchical-clustering-and-dbscan/': typeof AppHierarchicalClusteringAndDbscanIndexRoute
   '/k-means/': typeof AppKMeansIndexRoute
   '/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
@@ -169,17 +218,24 @@ export interface FileRoutesByFullPath {
   '/perceptron/': typeof AppPerceptronIndexRoute
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/random-forests/': typeof AppRandomForestsIndexRoute
+  '/regularization/': typeof AppRegularizationIndexRoute
   '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
+  '/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/train-test-split/': typeof AppTrainTestSplitIndexRoute
   '/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
+  '/bias-variance': typeof AppBiasVarianceIndexRoute
+  '/classification-metrics': typeof AppClassificationMetricsIndexRoute
+  '/cross-validation': typeof AppCrossValidationIndexRoute
   '/data-and-features': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees': typeof AppDecisionTreesIndexRoute
+  '/feature-scaling': typeof AppFeatureScalingIndexRoute
   '/glossary': typeof AppGlossaryIndexRoute
   '/gradient-boosting': typeof AppGradientBoostingIndexRoute
+  '/gradient-descent': typeof AppGradientDescentIndexRoute
   '/hierarchical-clustering-and-dbscan': typeof AppHierarchicalClusteringAndDbscanIndexRoute
   '/k-means': typeof AppKMeansIndexRoute
   '/k-nearest-neighbors': typeof AppKNearestNeighborsIndexRoute
@@ -192,7 +248,9 @@ export interface FileRoutesByTo {
   '/perceptron': typeof AppPerceptronIndexRoute
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/random-forests': typeof AppRandomForestsIndexRoute
+  '/regularization': typeof AppRegularizationIndexRoute
   '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
+  '/stochastic-gradient-descent': typeof AppStochasticGradientDescentIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
   '/train-test-split': typeof AppTrainTestSplitIndexRoute
   '/what-is-ml': typeof AppWhatIsMlIndexRoute
@@ -201,10 +259,15 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
+  '/_app/bias-variance/': typeof AppBiasVarianceIndexRoute
+  '/_app/classification-metrics/': typeof AppClassificationMetricsIndexRoute
+  '/_app/cross-validation/': typeof AppCrossValidationIndexRoute
   '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/_app/decision-trees/': typeof AppDecisionTreesIndexRoute
+  '/_app/feature-scaling/': typeof AppFeatureScalingIndexRoute
   '/_app/glossary/': typeof AppGlossaryIndexRoute
   '/_app/gradient-boosting/': typeof AppGradientBoostingIndexRoute
+  '/_app/gradient-descent/': typeof AppGradientDescentIndexRoute
   '/_app/hierarchical-clustering-and-dbscan/': typeof AppHierarchicalClusteringAndDbscanIndexRoute
   '/_app/k-means/': typeof AppKMeansIndexRoute
   '/_app/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
@@ -217,7 +280,9 @@ export interface FileRoutesById {
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/random-forests/': typeof AppRandomForestsIndexRoute
+  '/_app/regularization/': typeof AppRegularizationIndexRoute
   '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
+  '/_app/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/_app/train-test-split/': typeof AppTrainTestSplitIndexRoute
   '/_app/what-is-ml/': typeof AppWhatIsMlIndexRoute
@@ -226,10 +291,15 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/bias-variance/'
+    | '/classification-metrics/'
+    | '/cross-validation/'
     | '/data-and-features/'
     | '/decision-trees/'
+    | '/feature-scaling/'
     | '/glossary/'
     | '/gradient-boosting/'
+    | '/gradient-descent/'
     | '/hierarchical-clustering-and-dbscan/'
     | '/k-means/'
     | '/k-nearest-neighbors/'
@@ -242,17 +312,24 @@ export interface FileRouteTypes {
     | '/perceptron/'
     | '/polynomial-regression/'
     | '/random-forests/'
+    | '/regularization/'
     | '/slopes-and-derivatives/'
+    | '/stochastic-gradient-descent/'
     | '/support-vector-machines/'
     | '/train-test-split/'
     | '/what-is-ml/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/bias-variance'
+    | '/classification-metrics'
+    | '/cross-validation'
     | '/data-and-features'
     | '/decision-trees'
+    | '/feature-scaling'
     | '/glossary'
     | '/gradient-boosting'
+    | '/gradient-descent'
     | '/hierarchical-clustering-and-dbscan'
     | '/k-means'
     | '/k-nearest-neighbors'
@@ -265,7 +342,9 @@ export interface FileRouteTypes {
     | '/perceptron'
     | '/polynomial-regression'
     | '/random-forests'
+    | '/regularization'
     | '/slopes-and-derivatives'
+    | '/stochastic-gradient-descent'
     | '/support-vector-machines'
     | '/train-test-split'
     | '/what-is-ml'
@@ -273,10 +352,15 @@ export interface FileRouteTypes {
     | '__root__'
     | '/_app'
     | '/_app/'
+    | '/_app/bias-variance/'
+    | '/_app/classification-metrics/'
+    | '/_app/cross-validation/'
     | '/_app/data-and-features/'
     | '/_app/decision-trees/'
+    | '/_app/feature-scaling/'
     | '/_app/glossary/'
     | '/_app/gradient-boosting/'
+    | '/_app/gradient-descent/'
     | '/_app/hierarchical-clustering-and-dbscan/'
     | '/_app/k-means/'
     | '/_app/k-nearest-neighbors/'
@@ -289,7 +373,9 @@ export interface FileRouteTypes {
     | '/_app/perceptron/'
     | '/_app/polynomial-regression/'
     | '/_app/random-forests/'
+    | '/_app/regularization/'
     | '/_app/slopes-and-derivatives/'
+    | '/_app/stochastic-gradient-descent/'
     | '/_app/support-vector-machines/'
     | '/_app/train-test-split/'
     | '/_app/what-is-ml/'
@@ -336,11 +422,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSupportVectorMachinesIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/stochastic-gradient-descent/': {
+      id: '/_app/stochastic-gradient-descent/'
+      path: '/stochastic-gradient-descent'
+      fullPath: '/stochastic-gradient-descent/'
+      preLoaderRoute: typeof AppStochasticGradientDescentIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/slopes-and-derivatives/': {
       id: '/_app/slopes-and-derivatives/'
       path: '/slopes-and-derivatives'
       fullPath: '/slopes-and-derivatives/'
       preLoaderRoute: typeof AppSlopesAndDerivativesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/regularization/': {
+      id: '/_app/regularization/'
+      path: '/regularization'
+      fullPath: '/regularization/'
+      preLoaderRoute: typeof AppRegularizationIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/random-forests/': {
@@ -427,6 +527,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppHierarchicalClusteringAndDbscanIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/gradient-descent/': {
+      id: '/_app/gradient-descent/'
+      path: '/gradient-descent'
+      fullPath: '/gradient-descent/'
+      preLoaderRoute: typeof AppGradientDescentIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/gradient-boosting/': {
       id: '/_app/gradient-boosting/'
       path: '/gradient-boosting'
@@ -439,6 +546,13 @@ declare module '@tanstack/react-router' {
       path: '/glossary'
       fullPath: '/glossary/'
       preLoaderRoute: typeof AppGlossaryIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/feature-scaling/': {
+      id: '/_app/feature-scaling/'
+      path: '/feature-scaling'
+      fullPath: '/feature-scaling/'
+      preLoaderRoute: typeof AppFeatureScalingIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/decision-trees/': {
@@ -455,15 +569,41 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppDataAndFeaturesIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/cross-validation/': {
+      id: '/_app/cross-validation/'
+      path: '/cross-validation'
+      fullPath: '/cross-validation/'
+      preLoaderRoute: typeof AppCrossValidationIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/classification-metrics/': {
+      id: '/_app/classification-metrics/'
+      path: '/classification-metrics'
+      fullPath: '/classification-metrics/'
+      preLoaderRoute: typeof AppClassificationMetricsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/bias-variance/': {
+      id: '/_app/bias-variance/'
+      path: '/bias-variance'
+      fullPath: '/bias-variance/'
+      preLoaderRoute: typeof AppBiasVarianceIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
+  AppBiasVarianceIndexRoute: typeof AppBiasVarianceIndexRoute
+  AppClassificationMetricsIndexRoute: typeof AppClassificationMetricsIndexRoute
+  AppCrossValidationIndexRoute: typeof AppCrossValidationIndexRoute
   AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
   AppDecisionTreesIndexRoute: typeof AppDecisionTreesIndexRoute
+  AppFeatureScalingIndexRoute: typeof AppFeatureScalingIndexRoute
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
   AppGradientBoostingIndexRoute: typeof AppGradientBoostingIndexRoute
+  AppGradientDescentIndexRoute: typeof AppGradientDescentIndexRoute
   AppHierarchicalClusteringAndDbscanIndexRoute: typeof AppHierarchicalClusteringAndDbscanIndexRoute
   AppKMeansIndexRoute: typeof AppKMeansIndexRoute
   AppKNearestNeighborsIndexRoute: typeof AppKNearestNeighborsIndexRoute
@@ -476,7 +616,9 @@ interface AppRouteChildren {
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
+  AppRegularizationIndexRoute: typeof AppRegularizationIndexRoute
   AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
+  AppStochasticGradientDescentIndexRoute: typeof AppStochasticGradientDescentIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
   AppTrainTestSplitIndexRoute: typeof AppTrainTestSplitIndexRoute
   AppWhatIsMlIndexRoute: typeof AppWhatIsMlIndexRoute
@@ -484,10 +626,15 @@ interface AppRouteChildren {
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
+  AppBiasVarianceIndexRoute: AppBiasVarianceIndexRoute,
+  AppClassificationMetricsIndexRoute: AppClassificationMetricsIndexRoute,
+  AppCrossValidationIndexRoute: AppCrossValidationIndexRoute,
   AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
   AppDecisionTreesIndexRoute: AppDecisionTreesIndexRoute,
+  AppFeatureScalingIndexRoute: AppFeatureScalingIndexRoute,
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,
   AppGradientBoostingIndexRoute: AppGradientBoostingIndexRoute,
+  AppGradientDescentIndexRoute: AppGradientDescentIndexRoute,
   AppHierarchicalClusteringAndDbscanIndexRoute:
     AppHierarchicalClusteringAndDbscanIndexRoute,
   AppKMeansIndexRoute: AppKMeansIndexRoute,
@@ -501,7 +648,10 @@ const AppRouteChildren: AppRouteChildren = {
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,
+  AppRegularizationIndexRoute: AppRegularizationIndexRoute,
   AppSlopesAndDerivativesIndexRoute: AppSlopesAndDerivativesIndexRoute,
+  AppStochasticGradientDescentIndexRoute:
+    AppStochasticGradientDescentIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
   AppTrainTestSplitIndexRoute: AppTrainTestSplitIndexRoute,
   AppWhatIsMlIndexRoute: AppWhatIsMlIndexRoute,

@@ -34,6 +34,12 @@ export const GLOSSARY = {
     lesson: 'perceptron',
     aliases: ['neuron', 'perceptron'],
   },
+  'auc': {
+    term: 'AUC (area under the curve)',
+    definition:
+      'The area under the ROC curve. It is the chance that a random positive example scores higher than a random negative one: 1 is perfect, 0.5 is guessing.',
+    lesson: 'classification-metrics',
+  },
   bagging: {
     term: 'Bagging',
     definition:
@@ -106,12 +112,24 @@ export const GLOSSARY = {
       'Density-Based Spatial Clustering of Applications with Noise. It grows clusters from points that have many close neighbors, and marks isolated points as noise.',
     lesson: 'hierarchical-clustering-and-dbscan',
   },
+  'confusion-matrix': {
+    term: 'Confusion matrix',
+    definition:
+      'A table that counts a classifier’s right and wrong calls: true positives, false positives, false negatives and true negatives.',
+    lesson: 'classification-metrics',
+  },
   convergence: {
     term: 'Convergence',
     definition:
       'Training has converged when more steps no longer change the loss in a useful way.',
     lesson: 'gradient-descent',
     aliases: ['converged'],
+  },
+  'cross-validation': {
+    term: 'Cross-validation',
+    definition:
+      'Grading a model by splitting the data into k folds, holding out each fold in turn, and averaging the k grades.',
+    lesson: 'cross-validation',
   },
   'data-leakage': {
     term: 'Data leakage',
@@ -235,6 +253,12 @@ export const GLOSSARY = {
     definition:
       'The list of feature values for one example, always in the same order.',
     lesson: 'data-and-features',
+  },
+  fold: {
+    term: 'Fold',
+    definition:
+      'One of the k groups of rows in cross-validation. In each round, one fold is held out for grading.',
+    lesson: 'cross-validation',
   },
   function: {
     term: 'Function',
@@ -391,6 +415,12 @@ export const GLOSSARY = {
       'Each of the k neighbors votes for its own label. The label with the most votes wins.',
     lesson: 'k-nearest-neighbors',
   },
+  'min-max-scaling': {
+    term: 'Min–max scaling',
+    definition:
+      'Scaling a feature so its smallest value becomes 0 and its largest becomes 1.',
+    lesson: 'feature-scaling',
+  },
   'mini-batch': {
     term: 'Mini-batch',
     definition: 'A small random group of examples used for one training step.',
@@ -488,6 +518,12 @@ export const GLOSSARY = {
       'What you believe after seeing the evidence. For spam: the chance that this email is spam, given its words.',
     lesson: 'naive-bayes',
   },
+  'precision': {
+    term: 'Precision',
+    definition:
+      'Of the examples the model flags as positive, the share that really are positive.',
+    lesson: 'classification-metrics',
+  },
   prediction: {
     term: 'Prediction',
     definition: 'The output of a model for one input.',
@@ -515,6 +551,12 @@ export const GLOSSARY = {
     definition:
       'Many decision trees, each grown on a bootstrap sample and limited to a random subset of features at each split. It predicts by majority vote.',
     lesson: 'random-forests',
+  },
+  'recall': {
+    term: 'Recall',
+    definition:
+      'Of the examples that really are positive, the share the model catches.',
+    lesson: 'classification-metrics',
   },
   regression: {
     term: 'Regression',
@@ -545,6 +587,12 @@ export const GLOSSARY = {
       'The gap between the true value and the prediction for one example.',
     lesson: 'linear-regression',
   },
+  'roc-curve': {
+    term: 'ROC curve',
+    definition:
+      'A plot of recall against the false-alarm rate, with one point for every possible threshold.',
+    lesson: 'classification-metrics',
+  },
   'root-node': {
     term: 'Root node',
     definition:
@@ -569,6 +617,12 @@ export const GLOSSARY = {
     definition:
       'Adding a small count (often 1) to every word in every class, so no word gets a probability of exactly 0.',
     lesson: 'naive-bayes',
+  },
+  'standardization': {
+    term: 'Standardization',
+    definition:
+      'Scaling a feature so it has mean 0 and standard deviation 1: subtract the mean, then divide by the standard deviation.',
+    lesson: 'feature-scaling',
   },
   'step-function': {
     term: 'Step function',
@@ -618,6 +672,12 @@ export const GLOSSARY = {
     definition:
       'Examples hidden from the model during training, used once at the end to check how well it works on new data.',
     lesson: 'train-test-split',
+  },
+  'threshold': {
+    term: 'Threshold',
+    definition:
+      'The score above which a classifier says “positive”. Moving it trades false alarms for misses.',
+    lesson: 'classification-metrics',
   },
   training: {
     term: 'Training',
