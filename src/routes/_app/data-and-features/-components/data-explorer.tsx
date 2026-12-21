@@ -63,7 +63,15 @@ function describeFeature(feature: FeatureInfo) {
       text: (
         <>
           {label[0]} days sold <Num>{yes.toFixed(0)}</Num> cones on average; {label[1]} days sold{' '}
-          <Num>{no.toFixed(0)}</Num>. On its own, {feature.name.toLowerCase()} shows {strengthWords(r)}.
+          <Num>{no.toFixed(0)}</Num>.{' '}
+          {Math.abs(r) > 0.5 ? (
+            <>On its own, {feature.name.toLowerCase()} shows {strengthWords(r)}.</>
+          ) : (
+            <>
+              That gap is real, but {feature.name.toLowerCase()} is a weaker signal than temperature: the two groups
+              overlap a lot.
+            </>
+          )}
         </>
       ),
     }
@@ -154,7 +162,6 @@ export default function DataExplorer() {
                   return (
                     <tr
                       key={day.id}
-                      aria-selected={isSelected}
                       className={cn(
                         'border-border hover:bg-muted/50 cursor-pointer border-t',
                         isSelected && 'bg-ml-margin/25 hover:bg-ml-margin/30',
@@ -282,7 +289,7 @@ export default function DataExplorer() {
             {
               id: 'none',
               label: 'Find a feature that tells you almost nothing about sales.',
-              done: visited.includes('dayOfMonth') || visited.includes('weekend'),
+              done: visited.includes('dayOfMonth'),
             },
             {
               id: 'hottest',

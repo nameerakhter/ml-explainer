@@ -1,6 +1,6 @@
 import * as d3 from 'd3'
 import { ArrowDown, ArrowRight, RotateCcw } from 'lucide-react'
-import { useState } from 'react'
+import { useId, useState } from 'react'
 
 import { Axes } from '../../-start-here-kit/axes'
 import { VIZ } from '../../-start-here-kit/colors'
@@ -30,7 +30,7 @@ function FunctionMachine({ temperature, w, b }: { temperature: number; w: number
   const output = predictLine(temperature, w, b, REFERENCE_TEMPERATURE)
   const offset = temperature - REFERENCE_TEMPERATURE
   return (
-    <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center" aria-label="The model as a machine">
+    <div className="flex flex-col items-stretch gap-2 sm:flex-row sm:items-center" role="group" aria-label="The model as a machine">
       <div className="border-border bg-muted/40 rounded-lg border px-3 py-2 text-center">
         <p className="text-muted-foreground text-xs">Input</p>
         <p className="font-mono text-lg tabular-nums">{temperature} °C</p>
@@ -63,9 +63,12 @@ export default function KnobExplorer() {
   const [temperature, setTemperature] = useState(START.temperature)
 
   const x = d3.scaleLinear().domain(TEMP_DOMAIN).range([MARGIN.left, width - MARGIN.right])
-  const y = d3.scaleLinear().domain(CONES_DOMAIN).range([HEIGHT - MARGIN.bottom, MARGIN.top]).clamp(true)
+  const y = d3.scaleLinear().domain(CONES_DOMAIN).range([HEIGHT - MARGIN.bottom, MARGIN.top])
   const [t0, t1] = TEMP_DOMAIN
   const prediction = predictLine(temperature, w, b, REFERENCE_TEMPERATURE)
+  // Clip the line to the plot area. Clamping each endpoint would bend its slope.
+  const clipId = useId()
+  const offChart = prediction > CONES_DOMAIN[1] ? 'above' : prediction < CONES_DOMAIN[0] ? 'below' : null
   const averageMiss = meanAbsoluteError(ICE_CREAM_POINTS, w, b, REFERENCE_TEMPERATURE)
   const at30 = predictLine(30, w, b, REFERENCE_TEMPERATURE)
 
@@ -109,6 +112,16 @@ export default function KnobExplorer() {
             aria-label={`Your model is a line. On a ${temperature} degree day it predicts ${Math.round(prediction)} cones.`}
             className="block max-w-full"
           >
+            <defs>
+              <clipPath id={clipId}>
+                <rect
+                  x={MARGIN.left}
+                  y={MARGIN.top}
+                  width={Math.max(0, width - MARGIN.left - MARGIN.right)}
+                  height={HEIGHT - MARGIN.top - MARGIN.bottom}
+                />
+              </clipPath>
+            </defs>
             <Axes x={x} y={y} xLabel="Temperature (°C)" yLabel="Cones sold" />
             <line
               x1={x(REFERENCE_TEMPERATURE)}
@@ -124,33 +137,47 @@ export default function KnobExplorer() {
             {ICE_CREAM_POINTS.map((p, i) => (
               <circle key={i} cx={x(p.x)} cy={y(p.y)} r={6} fill={VIZ.data} fillOpacity={0.85} />
             ))}
-            <line
-              x1={x(t0)}
-              y1={y(predictLine(t0, w, b, REFERENCE_TEMPERATURE))}
-              x2={x(t1)}
-              y2={y(predictLine(t1, w, b, REFERENCE_TEMPERATURE))}
-              stroke={VIZ.model}
-              strokeWidth={3}
-              strokeLinecap="round"
-            />
-            <circle cx={x(REFERENCE_TEMPERATURE)} cy={y(b)} r={4} fill={VIZ.model} />
-            <line
-              x1={x(temperature)}
-              x2={x(temperature)}
-              y1={y(CONES_DOMAIN[0])}
-              y2={y(prediction)}
-              stroke={VIZ.gradient}
-              strokeWidth={1.5}
-              strokeDasharray="4 3"
-            />
-            <circle
-              cx={x(temperature)}
-              cy={y(prediction)}
-              r={7}
-              fill="var(--background)"
-              stroke={VIZ.gradient}
-              strokeWidth={3}
-            />
+            <g clipPath={`url(#${clipId})`}>
+              <line
+                x1={x(t0)}
+                y1={y(predictLine(t0, w, b, REFERENCE_TEMPERATURE))}
+                x2={x(t1)}
+                y2={y(predictLine(t1, w, b, REFERENCE_TEMPERATURE))}
+                stroke={VIZ.model}
+                strokeWidth={3}
+                strokeLinecap="round"
+              />
+              <circle cx={x(REFERENCE_TEMPERATURE)} cy={y(b)} r={4} fill={VIZ.model} />
+              <line
+                x1={x(temperature)}
+                x2={x(temperature)}
+                y1={y(CONES_DOMAIN[0])}
+                y2={y(prediction)}
+                stroke={VIZ.gradient}
+                strokeWidth={1.5}
+                strokeDasharray="4 3"
+              />
+              <circle
+                cx={x(temperature)}
+                cy={y(prediction)}
+                r={7}
+                fill="var(--background)"
+                stroke={VIZ.gradient}
+                strokeWidth={3}
+              />
+            </g>
+            {offChart ? (
+              <text
+                x={x(temperature)}
+                y={offChart === 'above' ? MARGIN.top + 28 : HEIGHT - MARGIN.bottom - 8}
+                textAnchor={x(temperature) > width / 2 ? 'end' : 'start'}
+                dx={x(temperature) > width / 2 ? -6 : 6}
+                className="text-[11px] font-semibold"
+                fill={VIZ.gradient}
+              >
+                {offChart === 'above' ? '▲' : '▼'} {Math.round(prediction)} cones (off the chart)
+              </text>
+            ) : null}
           </svg>
         </div>
 
