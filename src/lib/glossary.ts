@@ -39,6 +39,12 @@ export const GLOSSARY = {
       'The line or surface where a classifier switches from one answer to the other.',
     lesson: 'logistic-regression',
   },
+  'decision-regions': {
+    term: 'Decision regions',
+    definition:
+      'The areas of the input space that a classifier assigns to each class.',
+    lesson: 'k-nearest-neighbors',
+  },
   degree: {
     term: 'Degree (of a polynomial)',
     definition:
@@ -70,6 +76,12 @@ export const GLOSSARY = {
       'Making new input columns from the ones you have, such as speed² from speed, so a simple model can see more patterns.',
     lesson: 'polynomial-regression',
   },
+  'feature-scaling': {
+    term: 'Feature scaling',
+    definition:
+      'Rescaling features to similar ranges, so no feature dominates only because of its units.',
+    lesson: 'feature-scaling',
+  },
   gradient: {
     term: 'Gradient',
     definition:
@@ -88,12 +100,24 @@ export const GLOSSARY = {
       'A setting you choose before training, such as the learning rate. The model does not learn it.',
     lesson: 'gradient-descent',
   },
+  'k-nearest-neighbors': {
+    term: 'k-nearest neighbors (kNN)',
+    definition:
+      'A model that labels a new example by finding the k most similar known examples and taking a majority vote of their labels.',
+    lesson: 'k-nearest-neighbors',
+  },
   label: {
     term: 'Label',
     definition:
       'The correct answer for one example, such as the price a house really sold for.',
     lesson: 'data-and-features',
     aliases: ['target'],
+  },
+  'lazy-learner': {
+    term: 'Lazy learner',
+    definition:
+      'A model that does no work at training time and only stores the data. It computes everything when asked for a prediction.',
+    lesson: 'k-nearest-neighbors',
   },
   'learning-rate': {
     term: 'Learning rate',
@@ -114,6 +138,12 @@ export const GLOSSARY = {
       'Getting a computer to find a rule from examples, instead of a person writing the rule by hand.',
     lesson: 'what-is-ml',
     aliases: ['ML'],
+  },
+  'majority-vote': {
+    term: 'Majority vote',
+    definition:
+      'Each of the k neighbors votes for its own label. The label with the most votes wins.',
+    lesson: 'k-nearest-neighbors',
   },
   model: {
     term: 'Model',
