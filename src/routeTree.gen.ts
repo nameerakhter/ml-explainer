@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppTrainTestSplitIndexRouteImport } from './routes/_app/train-test-split/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
@@ -22,6 +23,11 @@ const AppRoute = AppRouteImport.update({
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTrainTestSplitIndexRoute = AppTrainTestSplitIndexRouteImport.update({
+  id: '/train-test-split/',
+  path: '/train-test-split/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSupportVectorMachinesIndexRoute =
@@ -48,12 +54,14 @@ export interface FileRoutesByFullPath {
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
+  '/train-test-split/': typeof AppTrainTestSplitIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
+  '/train-test-split': typeof AppTrainTestSplitIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -62,6 +70,7 @@ export interface FileRoutesById {
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
+  '/_app/train-test-split/': typeof AppTrainTestSplitIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -70,12 +79,14 @@ export interface FileRouteTypes {
     | '/linear-regression/'
     | '/logistic-regression/'
     | '/support-vector-machines/'
+    | '/train-test-split/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/linear-regression'
     | '/logistic-regression'
     | '/support-vector-machines'
+    | '/train-test-split'
   id:
     | '__root__'
     | '/_app'
@@ -83,6 +94,7 @@ export interface FileRouteTypes {
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
     | '/_app/support-vector-machines/'
+    | '/_app/train-test-split/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -103,6 +115,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/train-test-split/': {
+      id: '/_app/train-test-split/'
+      path: '/train-test-split'
+      fullPath: '/train-test-split/'
+      preLoaderRoute: typeof AppTrainTestSplitIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/support-vector-machines/': {
@@ -134,6 +153,7 @@ interface AppRouteChildren {
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
+  AppTrainTestSplitIndexRoute: typeof AppTrainTestSplitIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
@@ -141,6 +161,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
+  AppTrainTestSplitIndexRoute: AppTrainTestSplitIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
