@@ -173,7 +173,8 @@ export const GLOSSARY = {
   'feature-scaling': {
     term: 'Feature scaling',
     definition:
-      'Rewriting each feature on a common scale before training, so no feature dominates just because its numbers are bigger.',
+      'Rescaling features to similar ranges, so no feature dominates only because of its units.',
+    lesson: 'feature-scaling',
   },
   'feature-selection': {
     term: 'Feature selection',
