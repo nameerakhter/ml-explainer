@@ -2,14 +2,14 @@
   <style>
     .tile { fill: #4d53d9 }
     .mark { fill: none; stroke: #fcfaf6 }
-    .ball { fill: #fcfaf6; stroke: #4d53d9 }
+    .ball { fill: #fcfaf6 }
     @media (prefers-color-scheme: dark) {
       .tile { fill: #92a2ff }
       .mark { stroke: #0c0f16 }
-      .ball { fill: #0c0f16; stroke: #92a2ff }
+      .ball { fill: #0c0f16 }
     }
   </style>
   <rect class="tile" width="64" height="64" rx="15" />
-  <path class="mark" d="M8 16C14 42 26 50 56 50" stroke-width="7" stroke-linecap="round" />
-  <circle class="ball" cx="26" cy="24" r="9" stroke-width="3.5" />
+  <path class="mark" d="M10 20C13 40 25 48 54 48" stroke-width="7" stroke-linecap="round" />
+  <circle class="ball" cx="25.3" cy="23.5" r="9" />
 </svg>
