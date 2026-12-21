@@ -40,7 +40,14 @@ export function MathReveal({
 }: MathRevealProps) {
   const [open, setOpen] = useState(false)
   const [shown, setShown] = useState(1)
+  // When the step buttons go away, focus moves to this step so it does not drop to <body>.
+  const [focusStep, setFocusStep] = useState<number | null>(null)
   const visible = steps.slice(0, shown)
+
+  function reveal(count: number) {
+    if (count >= steps.length) setFocusStep(shown)
+    setShown(Math.min(count, steps.length))
+  }
 
   return (
     <Collapsible
@@ -66,7 +73,12 @@ export function MathReveal({
         <div className="flex flex-col gap-4 border-t bg-paper p-4 md:p-5">
           <ol className="flex flex-col gap-4">
             {visible.map((step, index) => (
-              <li key={index} className="flex gap-3">
+              <li
+                key={index}
+                ref={index === focusStep ? focusOnMount : undefined}
+                tabIndex={index === focusStep ? -1 : undefined}
+                className="flex gap-3 rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+              >
                 <span
                   aria-hidden="true"
                   className="tabular mt-3 flex size-6 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs text-primary"
@@ -88,13 +100,13 @@ export function MathReveal({
           </ol>
           {shown < steps.length ? (
             <div className="flex flex-wrap gap-2">
-              <Button size="sm" onClick={() => setShown(shown + 1)}>
+              <Button size="sm" onClick={() => reveal(shown + 1)}>
                 Next step ({shown + 1} of {steps.length})
               </Button>
               <Button
                 size="sm"
                 variant="ghost"
-                onClick={() => setShown(steps.length)}
+                onClick={() => reveal(steps.length)}
               >
                 Show all
               </Button>
@@ -104,4 +116,8 @@ export function MathReveal({
       </CollapsibleContent>
     </Collapsible>
   )
+}
+
+function focusOnMount(node: HTMLLIElement | null) {
+  node?.focus()
 }

@@ -47,22 +47,17 @@ export function QuickCheck({
         </p>
       </div>
 
-      <div
-        role="radiogroup"
+      <fieldset
         aria-labelledby={`${id}-question`}
-        className="flex flex-col gap-2"
+        className="flex min-w-0 flex-col gap-2"
       >
         {options.map((option, index) => {
           const isSelected = selected === index
           return (
-            <button
+            <label
               key={index}
-              type="button"
-              role="radio"
-              aria-checked={isSelected}
-              onClick={() => setSelected(index)}
               className={cn(
-                'flex items-start gap-3 rounded-lg border px-4 py-3 text-left text-[0.95rem]/relaxed transition-colors outline-none hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50',
+                'flex cursor-pointer items-start gap-3 rounded-lg border px-4 py-3 text-[0.95rem]/relaxed transition-colors hover:bg-muted has-focus-visible:ring-3 has-focus-visible:ring-ring/50',
                 isSelected && option.correct
                   ? 'border-success bg-success/10 hover:bg-success/10'
                   : null,
@@ -71,6 +66,14 @@ export function QuickCheck({
                   : null,
               )}
             >
+              <input
+                type="radio"
+                name={`${id}-answer`}
+                value={index}
+                checked={isSelected}
+                onChange={() => setSelected(index)}
+                className="sr-only"
+              />
               <span
                 aria-hidden="true"
                 className="tabular mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full border text-xs"
@@ -86,14 +89,14 @@ export function QuickCheck({
                 )}
               </span>
               <span className="min-w-0 flex-1">{option.label}</span>
-            </button>
+            </label>
           )
         })}
-      </div>
+      </fieldset>
 
       <div aria-live="polite">
         {chosen ? (
-          <p
+          <div
             className={cn(
               'rounded-lg px-4 py-3 text-[0.95rem]/relaxed',
               chosen.correct ? 'bg-success/10' : 'bg-muted',
@@ -114,7 +117,7 @@ export function QuickCheck({
                 Try another answer.
               </span>
             )}
-          </p>
+          </div>
         ) : null}
       </div>
     </div>

@@ -4,10 +4,21 @@ import * as React from 'react'
 import { cn } from '@/lib/utils'
 
 type SliderProps = React.ComponentProps<typeof SliderPrimitive.Root> & {
-  /** Props for every thumb, e.g. `aria-label` and `aria-valuetext`. */
+  /**
+   * Spoken words for a thumb's value, e.g. `(v) => \`${v} percent\``.
+   * Goes on the thumb, which is the focusable `role="slider"` element.
+   */
+  getAriaValueText?: (value: number, index: number) => string
+  /** Extra props for every thumb. */
   thumbProps?: React.ComponentProps<typeof SliderPrimitive.Thumb>
 }
 
+/**
+ * The thumb (not the root) is the focusable `role="slider"`, so
+ * `aria-label`, `aria-labelledby`, `aria-describedby` and `aria-valuetext`
+ * go to each thumb. `<label htmlFor>` cannot name a slider: use
+ * `aria-labelledby` with the label's id instead.
+ */
 function Slider({
   className,
   defaultValue,
@@ -15,6 +26,11 @@ function Slider({
   min = 0,
   max = 100,
   thumbProps,
+  getAriaValueText,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledBy,
+  'aria-describedby': ariaDescribedBy,
+  'aria-valuetext': ariaValueText,
   ...props
 }: SliderProps) {
   const _values = Array.isArray(value)
@@ -50,6 +66,14 @@ function Slider({
           data-slot="slider-thumb"
           key={index}
           className="relative block size-4.5 shrink-0 cursor-grab rounded-full border-2 border-primary bg-background shadow-sm ring-ring/40 transition-[color,box-shadow] select-none after:absolute after:-inset-3 hover:ring-4 focus-visible:ring-4 focus-visible:outline-hidden active:cursor-grabbing active:ring-4 disabled:pointer-events-none disabled:opacity-50"
+          aria-label={ariaLabel}
+          aria-labelledby={ariaLabelledBy}
+          aria-describedby={ariaDescribedBy}
+          aria-valuetext={
+            getAriaValueText && _values[index] !== undefined
+              ? getAriaValueText(_values[index], index)
+              : ariaValueText
+          }
           {...thumbProps}
         />
       ))}
