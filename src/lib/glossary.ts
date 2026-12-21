@@ -40,6 +40,12 @@ export const GLOSSARY = {
       'The area under the ROC curve. It is the chance that a random positive example scores higher than a random negative one: 1 is perfect, 0.5 is guessing.',
     lesson: 'classification-metrics',
   },
+  'batch-size': {
+    term: 'Batch size',
+    definition:
+      'How many examples the model looks at before each step. Small batches give quick, noisy steps; the full dataset gives slow, smooth ones.',
+    lesson: 'stochastic-gradient-descent',
+  },
   bias: {
     term: 'Bias (intercept)',
     definition:
@@ -64,6 +70,13 @@ export const GLOSSARY = {
       'A table that counts a classifier’s right and wrong calls: true positives, false positives, false negatives and true negatives.',
     lesson: 'classification-metrics',
   },
+  convergence: {
+    term: 'Convergence',
+    definition:
+      'Training has converged when more steps no longer change the loss in a useful way.',
+    lesson: 'gradient-descent',
+    aliases: ['converged'],
+  },
   'cross-validation': {
     term: 'Cross-validation',
     definition:
@@ -76,17 +89,35 @@ export const GLOSSARY = {
       'When information from the test set (or the future) sneaks into training, so test scores look better than real-world results.',
     lesson: 'train-test-split',
   },
+  dataset: {
+    term: 'Dataset',
+    definition:
+      'A table of examples. Each row is one example; each column is one measured thing.',
+    lesson: 'data-and-features',
+  },
   'decision-boundary': {
     term: 'Decision boundary',
     definition:
       'The line or surface where a classifier switches from one answer to the other.',
     lesson: 'logistic-regression',
   },
-  degree: {
-    term: 'Degree',
+  'decision-regions': {
+    term: 'Decision regions',
     definition:
-      'The highest power in a polynomial. A higher degree lets the curve bend more times.',
-    lesson: 'overfitting',
+      'The areas of the input space that a classifier assigns to each class.',
+    lesson: 'k-nearest-neighbors',
+  },
+  'decision-tree': {
+    term: 'Decision tree',
+    definition:
+      'A model that predicts by asking a sequence of yes/no questions about the features, like a flowchart. A leaf gives the prediction.',
+    lesson: 'decision-trees',
+  },
+  degree: {
+    term: 'Degree (of a polynomial)',
+    definition:
+      'The highest power of the input in a polynomial model. Degree 1 is a line, degree 2 a parabola.',
+    lesson: 'polynomial-regression',
   },
   derivative: {
     term: 'Derivative (slope)',
@@ -95,11 +126,37 @@ export const GLOSSARY = {
     lesson: 'slopes-and-derivatives',
     aliases: ['slope'],
   },
+  divergence: {
+    term: 'Divergence',
+    definition:
+      'When training gets worse each step instead of better, usually because the learning rate is too big. The loss grows and grows.',
+    lesson: 'gradient-descent',
+    aliases: ['diverging'],
+  },
+  entropy: {
+    term: 'Entropy',
+    definition:
+      'Roughly, the average number of yes/no questions needed to learn the label of a pick from the group. 0 means the group is pure.',
+    lesson: 'decision-trees',
+  },
   epoch: {
     term: 'Epoch',
     definition:
       'One full pass of the training algorithm over every example in the training set.',
     lesson: 'stochastic-gradient-descent',
+  },
+  error: {
+    term: 'Error',
+    definition:
+      'The prediction minus the real value, for one example. Positive means the model guessed too high; negative means too low.',
+    lesson: 'loss-functions',
+  },
+  example: {
+    term: 'Example',
+    definition:
+      'One recorded case the computer can learn from, such as one day with its temperature and its sales.',
+    lesson: 'what-is-ml',
+    aliases: ['sample', 'data point'],
   },
   feature: {
     term: 'Feature',
@@ -107,17 +164,47 @@ export const GLOSSARY = {
       'One measurable input to a model, such as the size of a house in square feet.',
     lesson: 'data-and-features',
   },
+  'feature-engineering': {
+    term: 'Feature engineering',
+    definition:
+      'Making new input columns from the ones you have, such as speed² from speed, so a simple model can see more patterns.',
+    lesson: 'polynomial-regression',
+  },
+  'feature-scaling': {
+    term: 'Feature scaling',
+    definition:
+      'Rescaling features to similar ranges, so no feature dominates only because of its units.',
+    lesson: 'feature-scaling',
+  },
   'feature-selection': {
     term: 'Feature selection',
     definition:
       'Keeping only some features, for example by setting the other weights to exactly zero.',
     lesson: 'regularization',
   },
+  'feature-vector': {
+    term: 'Feature vector',
+    definition:
+      'The list of feature values for one example, always in the same order.',
+    lesson: 'data-and-features',
+  },
   fold: {
     term: 'Fold',
     definition:
       'One of the k groups of rows in cross-validation. In each round, one fold is held out for grading.',
     lesson: 'cross-validation',
+  },
+  function: {
+    term: 'Function',
+    definition:
+      'A rule that turns each input into exactly one output. Same input, same output, every time.',
+    lesson: 'models-as-functions',
+  },
+  'gini-impurity': {
+    term: 'Gini impurity',
+    definition:
+      'The chance that two random picks from a group have different labels. 0 means the group is pure.',
+    lesson: 'decision-trees',
   },
   gradient: {
     term: 'Gradient',
@@ -131,17 +218,41 @@ export const GLOSSARY = {
       'A way to train a model: measure the slope of the loss, take a small step downhill, repeat.',
     lesson: 'gradient-descent',
   },
+  'greedy-algorithm': {
+    term: 'Greedy algorithm',
+    definition:
+      'An algorithm that picks the best option for the current step only, without planning ahead.',
+    lesson: 'decision-trees',
+  },
   hyperparameter: {
     term: 'Hyperparameter',
     definition:
       'A setting you choose before training, such as the learning rate. The model does not learn it.',
     lesson: 'gradient-descent',
   },
+  'information-gain': {
+    term: 'Gain (information gain)',
+    definition:
+      "How much a split lowers the impurity: the parent's impurity minus the size-weighted impurity of the two sides.",
+    lesson: 'decision-trees',
+  },
   'irreducible-noise': {
     term: 'Irreducible noise',
     definition:
       'The part of the error that comes from luck in the data itself. No model can remove it.',
     lesson: 'bias-variance',
+  },
+  iteration: {
+    term: 'Step (iteration)',
+    definition: 'One update of the knobs: measure the slope once, step once.',
+    lesson: 'gradient-descent',
+    aliases: ['step'],
+  },
+  'k-nearest-neighbors': {
+    term: 'k-nearest neighbors (kNN)',
+    definition:
+      'A model that labels a new example by finding the k most similar known examples and taking a majority vote of their labels.',
+    lesson: 'k-nearest-neighbors',
   },
   label: {
     term: 'Label',
@@ -150,10 +261,28 @@ export const GLOSSARY = {
     lesson: 'data-and-features',
     aliases: ['target'],
   },
+  'lazy-learner': {
+    term: 'Lazy learner',
+    definition:
+      'A model that does no work at training time and only stores the data. It computes everything when asked for a prediction.',
+    lesson: 'k-nearest-neighbors',
+  },
+  leaf: {
+    term: 'Leaf',
+    definition:
+      'An end node of a tree. It holds the training examples that reached it and predicts their most common label.',
+    lesson: 'decision-trees',
+  },
   'learning-rate': {
     term: 'Learning rate',
     definition:
       'How big each downhill step is. Too small is slow; too big overshoots and can blow up.',
+    lesson: 'gradient-descent',
+  },
+  'local-minimum': {
+    term: 'Local minimum',
+    definition:
+      'A valley in the loss that is lower than everything around it, but not the lowest point overall. Gradient descent can stop there because the slope is zero.',
     lesson: 'gradient-descent',
   },
   loss: {
@@ -163,12 +292,30 @@ export const GLOSSARY = {
     lesson: 'loss-functions',
     aliases: ['cost', 'error'],
   },
+  'loss-function': {
+    term: 'Loss function',
+    definition:
+      "A formula that turns all of a model's errors into one number. Lower is better.",
+    lesson: 'loss-functions',
+  },
   'machine-learning': {
     term: 'Machine learning',
     definition:
       'Getting a computer to find a rule from examples, instead of a person writing the rule by hand.',
     lesson: 'what-is-ml',
     aliases: ['ML'],
+  },
+  'majority-vote': {
+    term: 'Majority vote',
+    definition:
+      'Each of the k neighbors votes for its own label. The label with the most votes wins.',
+    lesson: 'k-nearest-neighbors',
+  },
+  'mini-batch': {
+    term: 'Mini-batch',
+    definition: 'A small random group of examples used for one training step.',
+    lesson: 'stochastic-gradient-descent',
+    aliases: ['batch'],
   },
   model: {
     term: 'Model',
@@ -194,6 +341,12 @@ export const GLOSSARY = {
     definition:
       'Random variation in the data that does not repeat, such as a one-off festival boosting sales.',
     lesson: 'overfitting',
+  },
+  'one-hot-encoding': {
+    term: 'One-hot encoding',
+    definition:
+      'Turning a choice from a list into one yes/no column per option. Exactly one column is 1; the rest are 0.',
+    lesson: 'data-and-features',
   },
   overfitting: {
     term: 'Overfitting',
@@ -225,6 +378,12 @@ export const GLOSSARY = {
       'A curve built from powers of the input: 1, x, x², x³, … The highest power is its degree.',
     lesson: 'overfitting',
   },
+  'polynomial-regression': {
+    term: 'Polynomial regression',
+    definition:
+      'Linear regression where the features are powers of the input: x, x², x³ and so on, up to a chosen degree.',
+    lesson: 'polynomial-regression',
+  },
   'precision': {
     term: 'Precision',
     definition:
@@ -241,6 +400,12 @@ export const GLOSSARY = {
     definition:
       'A number from 0 to 1 that says how likely something is. 0.9 means "9 times out of 10".',
     lesson: 'logistic-regression',
+  },
+  'pure-group': {
+    term: 'Pure group',
+    definition:
+      'A group in which every example has the same label.',
+    lesson: 'decision-trees',
   },
   'recall': {
     term: 'Recall',
@@ -259,6 +424,12 @@ export const GLOSSARY = {
       'A penalty that keeps a model simple on purpose, so it generalizes better.',
     lesson: 'regularization',
   },
+  'reinforcement-learning': {
+    term: 'Reinforcement learning',
+    definition:
+      'Learning by trial and error: an agent acts, gets a reward or a penalty, and adjusts.',
+    lesson: 'what-is-ml',
+  },
   residual: {
     term: 'Residual',
     definition:
@@ -270,6 +441,19 @@ export const GLOSSARY = {
     definition:
       'A plot of recall against the false-alarm rate, with one point for every possible threshold.',
     lesson: 'classification-metrics',
+  },
+  'root-node': {
+    term: 'Root node',
+    definition:
+      'The first node of a tree. It holds all training examples and asks the first question.',
+    lesson: 'decision-trees',
+  },
+  sgd: {
+    term: 'Stochastic gradient descent (SGD)',
+    definition:
+      'Gradient descent that measures the slope on a small random batch of examples instead of all of them. Each step is cheaper but noisier.',
+    lesson: 'stochastic-gradient-descent',
+    aliases: ['SGD', 'stochastic gradient descent'],
   },
   sigmoid: {
     term: 'Sigmoid',
@@ -290,11 +474,24 @@ export const GLOSSARY = {
       'Splitting so that each group (here: cold, mild and hot days) appears in the same share in every part.',
     lesson: 'train-test-split',
   },
+  'supervised-learning': {
+    term: 'Supervised learning',
+    definition:
+      'Learning from examples that come with the right answer (a label).',
+    lesson: 'what-is-ml',
+  },
   'support-vector': {
     term: 'Support vector',
     definition:
       'A training point that sits on the edge of the margin. Only these points decide where an SVM draws its line.',
     lesson: 'support-vector-machines',
+  },
+  'tangent-line': {
+    term: 'Tangent line',
+    definition:
+      'A straight line that touches a curve at one point and has the same tilt as the curve there.',
+    lesson: 'slopes-and-derivatives',
+    aliases: ['tangent'],
   },
   'test-error': {
     term: 'Test error',
@@ -313,6 +510,12 @@ export const GLOSSARY = {
     definition:
       'The score above which a classifier says “positive”. Moving it trades false alarms for misses.',
     lesson: 'classification-metrics',
+  },
+  training: {
+    term: 'Training',
+    definition:
+      "Adjusting a model's knobs so its answers match the examples better.",
+    lesson: 'what-is-ml',
   },
   'training-error': {
     term: 'Training error',
@@ -336,6 +539,12 @@ export const GLOSSARY = {
     definition:
       'When a model is too simple to capture the pattern, so it is wrong even on its training data.',
     lesson: 'overfitting',
+  },
+  'unsupervised-learning': {
+    term: 'Unsupervised learning',
+    definition:
+      'Learning from examples with no answers given, to find groups or patterns.',
+    lesson: 'what-is-ml',
   },
   'validation-set': {
     term: 'Validation set',
