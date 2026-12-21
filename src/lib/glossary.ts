@@ -21,12 +21,24 @@ export const GLOSSARY = {
       'The share of predictions a model gets right. It can mislead when one class is much more common than the other.',
     lesson: 'classification-metrics',
   },
+  bagging: {
+    term: 'Bagging',
+    definition:
+      'Bootstrap aggregating: train many models on different bootstrap samples and combine them by voting or averaging.',
+    lesson: 'random-forests',
+  },
   bias: {
     term: 'Bias (intercept)',
     definition:
       'A number the model adds at the end. It shifts the prediction up or down without changing the slope.',
     lesson: 'models-as-functions',
     aliases: ['intercept', 'b'],
+  },
+  'bootstrap-sample': {
+    term: 'Bootstrap sample',
+    definition:
+      'A sample of the same size as the data, drawn at random with replacement. Some examples appear several times, others not at all.',
+    lesson: 'random-forests',
   },
   classification: {
     term: 'Classification',
@@ -194,6 +206,12 @@ export const GLOSSARY = {
     lesson: 'loss-functions',
     aliases: ['MSE'],
   },
+  'out-of-bag': {
+    term: 'Out-of-bag',
+    definition:
+      "The examples that were not drawn into a tree's bootstrap sample. That tree never saw them, so they can test it fairly.",
+    lesson: 'random-forests',
+  },
   overfitting: {
     term: 'Overfitting',
     definition:
@@ -228,6 +246,12 @@ export const GLOSSARY = {
     definition:
       'A group in which every example has the same label.',
     lesson: 'decision-trees',
+  },
+  'random-forest': {
+    term: 'Random forest',
+    definition:
+      'Many decision trees, each grown on a bootstrap sample and limited to a random subset of features at each split. It predicts by majority vote.',
+    lesson: 'random-forests',
   },
   regression: {
     term: 'Regression',
