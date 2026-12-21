@@ -41,9 +41,12 @@ export function PresetButtons({
 export const BEHAVIOR_WORDS = {
   'too-small': { label: 'Too small', tone: 'text-muted-foreground' },
   'just-right': { label: 'Just right', tone: 'text-primary' },
-  zigzag: { label: 'Big: zig-zags', tone: 'text-viz-highlight' },
-  diverging: { label: 'Too big: flies off', tone: 'text-destructive' },
+  zigzag: { label: 'Zig-zags', tone: 'text-viz-highlight' },
+  diverging: { label: 'Flies off', tone: 'text-destructive' },
+  bouncing: { label: 'Bounces between valleys', tone: 'text-viz-highlight' },
 } as const
+
+export type BehaviorKey = keyof typeof BEHAVIOR_WORDS
 
 export function formatRate(value: number) {
   return value < 0.01 ? value.toFixed(4) : value.toFixed(3)

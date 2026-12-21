@@ -1,7 +1,7 @@
 import * as d3 from 'd3'
 import { useState } from 'react'
 
-import { BEHAVIOR_WORDS, formatRate, isZigzag, LossTrace, PresetButtons } from './shared'
+import { BEHAVIOR_WORDS, type BehaviorKey, formatRate, isZigzag, LossTrace, PresetButtons } from './shared'
 
 import { Playground, Readout, TryThis, Value } from '@/components/lesson'
 import { ParamSlider, Plot, StepControls, useStepLoop } from '@/components/viz'
@@ -51,9 +51,18 @@ const CURVES: Record<CurveKey, CurveConfig> = {
 const PRESETS = [
   { label: 'Too small', value: 0.002 },
   { label: 'Just right', value: 0.01 },
-  { label: 'Too big', value: 0.03 },
-  { label: 'Way too big', value: 0.04 },
+  { label: 'Zig-zags', value: 0.03 },
+  { label: 'Flies off', value: 0.04 },
 ]
+
+/**
+ * Words for a learning rate on one curve. The bumpy curve is a gentle bowl (curvature 6) with
+ * ripples on top, so a rate that is too big for one ripple only throws the ball into the next one.
+ */
+function behaviorFor(key: CurveKey, rate: number): BehaviorKey {
+  const behavior = describeLearningRate(rate, CURVES[key].curvature)
+  return key === 'bumpy' && behavior === 'diverging' ? 'bouncing' : behavior
+}
 
 /** Everything the widget shows after `steps` steps. Pure, so the tick handler can look one step ahead. */
 function simulate(config: CurveConfig, start: number, rate: number, steps: number) {
@@ -106,12 +115,13 @@ export default function BallOnCurve() {
   const [rate, setRate] = useState(DEFAULT_RATE)
   const [steps, setSteps] = useState(0)
   const [ranOff, setRanOff] = useState(false)
+  const [speed, setSpeed] = useState(1)
 
   const config = CURVES[curveKey]
   const { path, current, offChart, atBottom } = simulate(config, start, rate, steps)
   const [d0, d1] = config.domain
   const reachedFloor = curveKey === 'bowl' && current.loss < config.minLoss + 1
-  const behavior = describeLearningRate(rate, config.curvature)
+  const behavior = behaviorFor(curveKey, rate)
   const nextStep = -rate * current.slope
   const finished = offChart || atBottom || steps >= MAX_STEPS
 
@@ -125,7 +135,7 @@ export default function BallOnCurve() {
     return !(after.offChart || after.atBottom || next >= MAX_STEPS)
   }
 
-  const { playing, setPlaying } = useStepLoop({ onTick: advance, intervalMs: 260 })
+  const { playing, setPlaying } = useStepLoop({ onTick: advance, intervalMs: 260, speed })
 
   const clampX = (w: number) => Math.max(d0, Math.min(d1, w))
   const clampY = (l: number) => Math.min(l, config.yMax)
@@ -149,6 +159,8 @@ export default function BallOnCurve() {
   const resetAll = () => {
     changeCurve('bowl')
     setRate(DEFAULT_RATE)
+    setRanOff(false)
+    setSpeed(1)
   }
 
   const direction = nextStep > 0 ? 'right' : 'left'
@@ -156,8 +168,11 @@ export default function BallOnCurve() {
   if (offChart) {
     story = (
       <>
-        Each step jumped further than the last, and the ball left the chart. The learning rate is too big: every
-        jump overshoots the valley by more than it started with. Press Reset or pick a smaller rate.
+        {path.length <= 2
+          ? 'One step jumped right over the valley and off the chart.'
+          : 'Each step jumped further than the last, and the ball left the chart.'}{' '}
+        The learning rate is too big: every jump overshoots the valley by more than it started with. Press Reset or
+        pick a smaller rate.
       </>
     )
   } else if (steps === 0) {
@@ -188,7 +203,7 @@ export default function BallOnCurve() {
         Step {steps}: <Value>w = {current.x.toFixed(2)}</Value>, loss <Value>{current.loss.toFixed(1)}</Value>. The
         slope is <Value>{current.slope.toFixed(1)}</Value>, so the next step moves{' '}
         <Value>{Math.abs(nextStep).toFixed(2)}</Value> to the {direction}.{' '}
-        {isZigzag(path.map((p) => p.x))
+        {(behavior === 'zigzag' || behavior === 'bouncing') && isZigzag(path.map((p) => p.x))
           ? 'The ball keeps jumping over the bottom to the other side — the steps are big.'
           : behavior === 'too-small' && curveKey === 'bowl'
             ? 'It is moving, but slowly: tiny steps.'
@@ -221,7 +236,7 @@ export default function BallOnCurve() {
             max={0.045}
             step={0.0005}
             format={formatRate}
-            valueText={(v) => `${formatRate(v)}, ${BEHAVIOR_WORDS[describeLearningRate(v, config.curvature)].label}`}
+            valueText={(v) => `${formatRate(v)}, ${BEHAVIOR_WORDS[behaviorFor(curveKey, v)].label}`}
             onChange={changeRate}
             description={
               <>
@@ -231,6 +246,17 @@ export default function BallOnCurve() {
             }
           />
           <PresetButtons presets={PRESETS} value={rate} onPick={changeRate} />
+          <ParamSlider
+            label="Start at w"
+            value={start}
+            min={d0}
+            max={d1}
+            step={0.1}
+            format={(v) => v.toFixed(1)}
+            description="Where the ball starts. You can also tap the curve."
+            disabled={playing}
+            onChange={(v) => reset(Math.round(v * 10) / 10)}
+          />
           <StepControls
             className="sm:col-span-2"
             playing={playing}
@@ -241,6 +267,8 @@ export default function BallOnCurve() {
             onReset={() => reset()}
             step={steps}
             finished={finished}
+            speed={speed}
+            onSpeedChange={setSpeed}
           />
           <div className={cn('grid gap-4 sm:col-span-2', curveKey === 'bowl' && 'md:grid-cols-2')}>
             <div className="min-w-0">
@@ -265,7 +293,7 @@ export default function BallOnCurve() {
       }
       footer={
         <>
-          <TryThis done={reachedFloor && steps <= 10}>
+          <TryThis done={reachedFloor && steps > 0 && steps <= 10}>
             On the ice-cream bowl, reach the bottom (loss within 1 of the lowest) in 10 steps or fewer.
           </TryThis>
           <TryThis done={ranOff}>Make the learning rate so big that the ball flies off the chart.</TryThis>
