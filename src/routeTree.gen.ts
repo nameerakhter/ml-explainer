@@ -20,6 +20,7 @@ import { Route as AppRegularizationIndexRouteImport } from './routes/_app/regula
 import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
+import { Route as AppPcaIndexRouteImport } from './routes/_app/pca/index'
 import { Route as AppOverfittingIndexRouteImport } from './routes/_app/overfitting/index'
 import { Route as AppNaiveBayesIndexRouteImport } from './routes/_app/naive-bayes/index'
 import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/models-as-functions/index'
@@ -28,6 +29,7 @@ import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/lo
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
 import { Route as AppKNearestNeighborsIndexRouteImport } from './routes/_app/k-nearest-neighbors/index'
 import { Route as AppKMeansIndexRouteImport } from './routes/_app/k-means/index'
+import { Route as AppHierarchicalClusteringAndDbscanIndexRouteImport } from './routes/_app/hierarchical-clustering-and-dbscan/index'
 import { Route as AppGradientDescentIndexRouteImport } from './routes/_app/gradient-descent/index'
 import { Route as AppGradientBoostingIndexRouteImport } from './routes/_app/gradient-boosting/index'
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
@@ -97,6 +99,11 @@ const AppPerceptronIndexRoute = AppPerceptronIndexRouteImport.update({
   path: '/perceptron/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPcaIndexRoute = AppPcaIndexRouteImport.update({
+  id: '/pca/',
+  path: '/pca/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppOverfittingIndexRoute = AppOverfittingIndexRouteImport.update({
   id: '/overfitting/',
   path: '/overfitting/',
@@ -141,6 +148,12 @@ const AppKMeansIndexRoute = AppKMeansIndexRouteImport.update({
   path: '/k-means/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppHierarchicalClusteringAndDbscanIndexRoute =
+  AppHierarchicalClusteringAndDbscanIndexRouteImport.update({
+    id: '/hierarchical-clustering-and-dbscan/',
+    path: '/hierarchical-clustering-and-dbscan/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppGradientDescentIndexRoute = AppGradientDescentIndexRouteImport.update({
   id: '/gradient-descent/',
   path: '/gradient-descent/',
@@ -207,6 +220,7 @@ export interface FileRoutesByFullPath {
   '/glossary/': typeof AppGlossaryIndexRoute
   '/gradient-boosting/': typeof AppGradientBoostingIndexRoute
   '/gradient-descent/': typeof AppGradientDescentIndexRoute
+  '/hierarchical-clustering-and-dbscan/': typeof AppHierarchicalClusteringAndDbscanIndexRoute
   '/k-means/': typeof AppKMeansIndexRoute
   '/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
@@ -215,6 +229,7 @@ export interface FileRoutesByFullPath {
   '/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/naive-bayes/': typeof AppNaiveBayesIndexRoute
   '/overfitting/': typeof AppOverfittingIndexRoute
+  '/pca/': typeof AppPcaIndexRoute
   '/perceptron/': typeof AppPerceptronIndexRoute
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/random-forests/': typeof AppRandomForestsIndexRoute
@@ -237,6 +252,7 @@ export interface FileRoutesByTo {
   '/glossary': typeof AppGlossaryIndexRoute
   '/gradient-boosting': typeof AppGradientBoostingIndexRoute
   '/gradient-descent': typeof AppGradientDescentIndexRoute
+  '/hierarchical-clustering-and-dbscan': typeof AppHierarchicalClusteringAndDbscanIndexRoute
   '/k-means': typeof AppKMeansIndexRoute
   '/k-nearest-neighbors': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
@@ -245,6 +261,7 @@ export interface FileRoutesByTo {
   '/models-as-functions': typeof AppModelsAsFunctionsIndexRoute
   '/naive-bayes': typeof AppNaiveBayesIndexRoute
   '/overfitting': typeof AppOverfittingIndexRoute
+  '/pca': typeof AppPcaIndexRoute
   '/perceptron': typeof AppPerceptronIndexRoute
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/random-forests': typeof AppRandomForestsIndexRoute
@@ -269,6 +286,7 @@ export interface FileRoutesById {
   '/_app/glossary/': typeof AppGlossaryIndexRoute
   '/_app/gradient-boosting/': typeof AppGradientBoostingIndexRoute
   '/_app/gradient-descent/': typeof AppGradientDescentIndexRoute
+  '/_app/hierarchical-clustering-and-dbscan/': typeof AppHierarchicalClusteringAndDbscanIndexRoute
   '/_app/k-means/': typeof AppKMeansIndexRoute
   '/_app/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
@@ -277,6 +295,7 @@ export interface FileRoutesById {
   '/_app/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/_app/naive-bayes/': typeof AppNaiveBayesIndexRoute
   '/_app/overfitting/': typeof AppOverfittingIndexRoute
+  '/_app/pca/': typeof AppPcaIndexRoute
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/random-forests/': typeof AppRandomForestsIndexRoute
@@ -301,6 +320,7 @@ export interface FileRouteTypes {
     | '/glossary/'
     | '/gradient-boosting/'
     | '/gradient-descent/'
+    | '/hierarchical-clustering-and-dbscan/'
     | '/k-means/'
     | '/k-nearest-neighbors/'
     | '/linear-regression/'
@@ -309,6 +329,7 @@ export interface FileRouteTypes {
     | '/models-as-functions/'
     | '/naive-bayes/'
     | '/overfitting/'
+    | '/pca/'
     | '/perceptron/'
     | '/polynomial-regression/'
     | '/random-forests/'
@@ -331,6 +352,7 @@ export interface FileRouteTypes {
     | '/glossary'
     | '/gradient-boosting'
     | '/gradient-descent'
+    | '/hierarchical-clustering-and-dbscan'
     | '/k-means'
     | '/k-nearest-neighbors'
     | '/linear-regression'
@@ -339,6 +361,7 @@ export interface FileRouteTypes {
     | '/models-as-functions'
     | '/naive-bayes'
     | '/overfitting'
+    | '/pca'
     | '/perceptron'
     | '/polynomial-regression'
     | '/random-forests'
@@ -362,6 +385,7 @@ export interface FileRouteTypes {
     | '/_app/glossary/'
     | '/_app/gradient-boosting/'
     | '/_app/gradient-descent/'
+    | '/_app/hierarchical-clustering-and-dbscan/'
     | '/_app/k-means/'
     | '/_app/k-nearest-neighbors/'
     | '/_app/linear-regression/'
@@ -370,6 +394,7 @@ export interface FileRouteTypes {
     | '/_app/models-as-functions/'
     | '/_app/naive-bayes/'
     | '/_app/overfitting/'
+    | '/_app/pca/'
     | '/_app/perceptron/'
     | '/_app/polynomial-regression/'
     | '/_app/random-forests/'
@@ -464,6 +489,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPerceptronIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/pca/': {
+      id: '/_app/pca/'
+      path: '/pca'
+      fullPath: '/pca/'
+      preLoaderRoute: typeof AppPcaIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/overfitting/': {
       id: '/_app/overfitting/'
       path: '/overfitting'
@@ -518,6 +550,13 @@ declare module '@tanstack/react-router' {
       path: '/k-means'
       fullPath: '/k-means/'
       preLoaderRoute: typeof AppKMeansIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/hierarchical-clustering-and-dbscan/': {
+      id: '/_app/hierarchical-clustering-and-dbscan/'
+      path: '/hierarchical-clustering-and-dbscan'
+      fullPath: '/hierarchical-clustering-and-dbscan/'
+      preLoaderRoute: typeof AppHierarchicalClusteringAndDbscanIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/gradient-descent/': {
@@ -605,6 +644,7 @@ interface AppRouteChildren {
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
   AppGradientBoostingIndexRoute: typeof AppGradientBoostingIndexRoute
   AppGradientDescentIndexRoute: typeof AppGradientDescentIndexRoute
+  AppHierarchicalClusteringAndDbscanIndexRoute: typeof AppHierarchicalClusteringAndDbscanIndexRoute
   AppKMeansIndexRoute: typeof AppKMeansIndexRoute
   AppKNearestNeighborsIndexRoute: typeof AppKNearestNeighborsIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
@@ -613,6 +653,7 @@ interface AppRouteChildren {
   AppModelsAsFunctionsIndexRoute: typeof AppModelsAsFunctionsIndexRoute
   AppNaiveBayesIndexRoute: typeof AppNaiveBayesIndexRoute
   AppOverfittingIndexRoute: typeof AppOverfittingIndexRoute
+  AppPcaIndexRoute: typeof AppPcaIndexRoute
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
@@ -636,6 +677,8 @@ const AppRouteChildren: AppRouteChildren = {
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,
   AppGradientBoostingIndexRoute: AppGradientBoostingIndexRoute,
   AppGradientDescentIndexRoute: AppGradientDescentIndexRoute,
+  AppHierarchicalClusteringAndDbscanIndexRoute:
+    AppHierarchicalClusteringAndDbscanIndexRoute,
   AppKMeansIndexRoute: AppKMeansIndexRoute,
   AppKNearestNeighborsIndexRoute: AppKNearestNeighborsIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
@@ -644,6 +687,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppModelsAsFunctionsIndexRoute: AppModelsAsFunctionsIndexRoute,
   AppNaiveBayesIndexRoute: AppNaiveBayesIndexRoute,
   AppOverfittingIndexRoute: AppOverfittingIndexRoute,
+  AppPcaIndexRoute: AppPcaIndexRoute,
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,
