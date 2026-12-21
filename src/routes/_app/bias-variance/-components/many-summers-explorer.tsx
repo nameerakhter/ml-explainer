@@ -2,11 +2,10 @@ import * as d3 from 'd3'
 import { PlusIcon, RotateCcwIcon } from 'lucide-react'
 import { useId, useMemo, useState } from 'react'
 
-import { Axes, Legend, Num, Readout, TryThis, useChartWidth } from '../../train-test-split/-track-kit'
+import { Axes, LabeledSlider, Legend, Num, Readout, TryThis, useChartWidth } from '../../train-test-split/-track-kit'
 
 import { InteractivePanel } from '@/components/ml-explainer'
 import { Button } from '@/components/ui/button'
-import { Slider } from '@/components/ui/slider'
 import {
   BV_MAX_DEGREE,
   biasVarianceByDegree,
@@ -119,12 +118,19 @@ export default function ManySummersExplorer() {
         </div>
 
         <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
-          <div className="min-w-56 flex-1 space-y-2">
-            <label htmlFor="bv-degree" className="block text-sm font-medium">
-              Degree: <Num>{degree}</Num>
-            </label>
-            <Slider id="bv-degree" min={0} max={BV_MAX_DEGREE} step={1} value={[degree]} onValueChange={([value]) => changeDegree(value)} />
-          </div>
+          <LabeledSlider
+            className="min-w-56 flex-1"
+            label={
+              <>
+                Degree: <Num>{degree}</Num>
+              </>
+            }
+            min={0}
+            max={BV_MAX_DEGREE}
+            value={degree}
+            onChange={changeDegree}
+            valueText={(v) => `degree ${v}`}
+          />
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" icon={<PlusIcon aria-hidden />} onClick={() => addSummers(1)} disabled={summers >= MAX_SUMMERS}>
               Another summer
