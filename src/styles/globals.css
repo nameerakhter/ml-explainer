@@ -328,6 +328,12 @@
   margin: 0;
 }
 
+/* Wide formulas start at the left edge and scroll, instead of spilling out. */
+.katex-display > .katex {
+  width: max-content;
+  min-width: 100%;
+}
+
 @utility figure-counted {
   counter-increment: figure;
 }
