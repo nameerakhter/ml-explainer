@@ -46,7 +46,7 @@ export const CURRICULUM: Track[] = [
         title: 'Data, features & labels',
         question: 'How do we turn the real world into numbers?',
         minutes: 10,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['what-is-ml'],
       },
       {
