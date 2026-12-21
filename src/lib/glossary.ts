@@ -21,6 +21,19 @@ export const GLOSSARY = {
       'The share of predictions a model gets right. It can mislead when one class is much more common than the other.',
     lesson: 'classification-metrics',
   },
+  'activation-function': {
+    term: 'Activation function',
+    definition:
+      'The function a neuron applies to its weighted sum before it passes the result on. A smooth bend here is what lets networks learn curved patterns.',
+    lesson: 'activation-functions',
+  },
+  'artificial-neuron': {
+    term: 'Artificial neuron',
+    definition:
+      'A tiny calculation: multiply each input by a weight, add a bias, and pass the sum through a function to get one output.',
+    lesson: 'perceptron',
+    aliases: ['neuron', 'perceptron'],
+  },
   'auc': {
     term: 'AUC (area under the curve)',
     definition:
@@ -200,6 +213,12 @@ export const GLOSSARY = {
       'How strongly large weights are penalized. λ = 0 means no penalty; a huge λ forces all weights towards zero.',
     lesson: 'regularization',
   },
+  'perceptron-learning-rule': {
+    term: 'Perceptron learning rule',
+    definition:
+      'A training recipe for one neuron: when it gets an example wrong, nudge the weights and bias toward the right answer.',
+    lesson: 'perceptron',
+  },
   polynomial: {
     term: 'Polynomial',
     definition:
@@ -257,6 +276,13 @@ export const GLOSSARY = {
     definition:
       'An S-shaped function that squashes any number into the range 0 to 1, so it reads as a probability.',
     lesson: 'logistic-regression',
+  },
+  'step-function': {
+    term: 'Step function',
+    definition:
+      'A function that outputs 1 when its input is 0 or more, and 0 otherwise. It makes a hard yes-or-no call.',
+    lesson: 'perceptron',
+    aliases: ['threshold', 'heaviside'],
   },
   stratify: {
     term: 'Stratify',
@@ -329,6 +355,12 @@ export const GLOSSARY = {
       'A number that says how much one input matters. In a line, the weight is the slope.',
     lesson: 'models-as-functions',
     aliases: ['w', 'coefficient'],
+  },
+  xor: {
+    term: 'XOR (exclusive or)',
+    definition:
+      'A pattern that is true when exactly one of two inputs is on. One straight line cannot separate its cases.',
+    lesson: 'multilayer-perceptron',
   },
 } as const satisfies Record<string, GlossaryEntry>
 
