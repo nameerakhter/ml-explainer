@@ -1,4 +1,7 @@
-import type { Scales } from './plot-2d'
+import type { PlotContextValue } from '@/components/viz'
+
+/** The `x` and `y` scales of a shared `Plot`. */
+export type Scales = Pick<PlotContextValue, 'x' | 'y'>
 
 type DecisionMapProps = {
   scales: Scales
@@ -22,7 +25,7 @@ export function decisionGrid(xDomain: [number, number], yDomain: [number, number
   return points
 }
 
-/** Background of colored cells: red where the model says class 1, blue for class 0. Paler = less sure. */
+/** Background of colored cells: orange where the model says class 1, blue for class 0. Paler = less sure. */
 export default function DecisionMap({ scales, probabilities, resolution, strength = 0.45 }: DecisionMapProps) {
   const [x0, x1] = scales.x.domain()
   const [y0, y1] = scales.y.domain()
@@ -41,7 +44,7 @@ export default function DecisionMap({ scales, probabilities, resolution, strengt
           y={top + row * cellH}
           width={cellW + 0.6}
           height={cellH + 0.6}
-          fill={p >= 0.5 ? 'var(--ml-class-1)' : 'var(--ml-class-0)'}
+          fill={p >= 0.5 ? 'var(--viz-class-b)' : 'var(--viz-class-a)'}
           fillOpacity={Math.abs(p - 0.5) * 2 * strength}
         />,
       )

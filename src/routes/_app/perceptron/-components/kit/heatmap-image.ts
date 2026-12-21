@@ -2,6 +2,7 @@
  * Turns a grid of values into a small PNG data URL, drawn into an SVG <image> and smoothly
  * upscaled by the browser. Much cheaper than one <rect> per cell while a network trains.
  * Colors come from CSS tokens, resolved once per token value.
+ * Kept for per-frame live training canvases: the shared SVG `Heatmap2D` is too slow to redraw there.
  */
 
 const rgbCache = new Map<string, [number, number, number]>()
@@ -40,8 +41,8 @@ export function heatmapDataUrl(values: ArrayLike<number>, resolution: number, mo
   canvas.height = resolution
   const ctx = canvas.getContext('2d')
   if (!ctx) return ''
-  const positive = tokenToRgb('--ml-class-1')
-  const negative = tokenToRgb('--ml-class-0')
+  const positive = tokenToRgb('--viz-class-b')
+  const negative = tokenToRgb('--viz-class-a')
   const strength = mode.strength ?? 0.55
   const image = ctx.createImageData(resolution, resolution)
   for (let k = 0; k < resolution * resolution; k++) {

@@ -21,6 +21,19 @@ export const GLOSSARY = {
       'The share of predictions a model gets right. It can mislead when one class is much more common than the other.',
     lesson: 'classification-metrics',
   },
+  'activation-function': {
+    term: 'Activation function',
+    definition:
+      'The function a neuron applies to its weighted sum before it passes the result on. A smooth bend here is what lets networks learn curved patterns.',
+    lesson: 'activation-functions',
+  },
+  'artificial-neuron': {
+    term: 'Artificial neuron',
+    definition:
+      'A tiny calculation: multiply each input by a weight, add a bias, and pass the sum through a function to get one output.',
+    lesson: 'perceptron',
+    aliases: ['neuron', 'perceptron'],
+  },
   bias: {
     term: 'Bias (intercept)',
     definition:
@@ -32,6 +45,13 @@ export const GLOSSARY = {
     term: 'Classification',
     definition: 'Predicting a category, such as spam or not spam.',
     lesson: 'logistic-regression',
+  },
+  'dead-neuron': {
+    term: 'Dead neuron',
+    definition:
+      'A ReLU neuron whose input is always negative, so it outputs 0 and has slope 0. It gets no learning signal and stays stuck.',
+    lesson: 'activation-functions',
+    aliases: ['dead relu'],
   },
   'decision-boundary': {
     term: 'Decision boundary',
@@ -58,6 +78,12 @@ export const GLOSSARY = {
       'One measurable input to a model, such as the size of a house in square feet.',
     lesson: 'data-and-features',
   },
+  'forward-pass': {
+    term: 'Forward pass',
+    definition:
+      'Running an input through the network layer by layer, from the inputs to the output, to get a prediction.',
+    lesson: 'multilayer-perceptron',
+  },
   gradient: {
     term: 'Gradient',
     definition:
@@ -69,6 +95,19 @@ export const GLOSSARY = {
     definition:
       'A way to train a model: measure the slope of the loss, take a small step downhill, repeat.',
     lesson: 'gradient-descent',
+  },
+  'hidden-layer': {
+    term: 'Hidden layer',
+    definition:
+      'A layer of neurons between the inputs and the output. Each of its neurons draws its own line, and the next layer combines them.',
+    lesson: 'multilayer-perceptron',
+  },
+  'hidden-neuron': {
+    term: 'Hidden neuron',
+    definition:
+      'A neuron between the input and the output of a network. Its result goes to the next layer, not to the user.',
+    lesson: 'activation-functions',
+    aliases: ['hidden unit'],
   },
   hyperparameter: {
     term: 'Hyperparameter',
@@ -88,6 +127,13 @@ export const GLOSSARY = {
     definition:
       'How big each downhill step is. Too small is slow; too big overshoots and can blow up.',
     lesson: 'gradient-descent',
+  },
+  'local-minimum': {
+    term: 'Local minimum',
+    definition:
+      'A valley in the loss that is not the deepest one. Gradient descent can get stuck there because every step from it goes uphill.',
+    lesson: 'multilayer-perceptron',
+    aliases: ['local minima'],
   },
   loss: {
     term: 'Loss',
@@ -116,6 +162,13 @@ export const GLOSSARY = {
     lesson: 'loss-functions',
     aliases: ['MSE'],
   },
+  'multilayer-perceptron': {
+    term: 'Multilayer perceptron (MLP)',
+    definition:
+      'A network built from layers of neurons: the inputs feed a hidden layer, and the last layer gives the answer.',
+    lesson: 'multilayer-perceptron',
+    aliases: ['MLP', 'multi-layer perceptron'],
+  },
   overfitting: {
     term: 'Overfitting',
     definition:
@@ -127,6 +180,12 @@ export const GLOSSARY = {
     definition:
       'A knob inside the model that training adjusts, such as a weight or a bias.',
     lesson: 'models-as-functions',
+  },
+  'perceptron-learning-rule': {
+    term: 'Perceptron learning rule',
+    definition:
+      'A training recipe for one neuron: when it gets an example wrong, nudge the weights and bias toward the right answer.',
+    lesson: 'perceptron',
   },
   prediction: {
     term: 'Prediction',
@@ -162,6 +221,13 @@ export const GLOSSARY = {
       'An S-shaped function that squashes any number into the range 0 to 1, so it reads as a probability.',
     lesson: 'logistic-regression',
   },
+  'step-function': {
+    term: 'Step function',
+    definition:
+      'A function that outputs 1 when its input is 0 or more, and 0 otherwise. It makes a hard yes-or-no call.',
+    lesson: 'perceptron',
+    aliases: ['threshold', 'heaviside'],
+  },
   'support-vector': {
     term: 'Support vector',
     definition:
@@ -185,12 +251,32 @@ export const GLOSSARY = {
       'When a model is too simple to capture the pattern, so it is wrong even on its training data.',
     lesson: 'overfitting',
   },
+  'universal-approximation': {
+    term: 'Universal approximation theorem',
+    definition:
+      'A proof that one hidden layer can match almost any smooth function if it has enough neurons. It does not say how to find the weights.',
+    lesson: 'multilayer-perceptron',
+    aliases: ['universal approximation'],
+  },
+  'vanishing-gradients': {
+    term: 'Vanishing gradients',
+    definition:
+      'The learning signal shrinks as it travels back through many layers, so the first layers barely learn. Small activation slopes multiplied together cause it.',
+    lesson: 'activation-functions',
+    aliases: ['vanishing gradient'],
+  },
   weight: {
     term: 'Weight',
     definition:
       'A number that says how much one input matters. In a line, the weight is the slope.',
     lesson: 'models-as-functions',
     aliases: ['w', 'coefficient'],
+  },
+  xor: {
+    term: 'XOR (exclusive or)',
+    definition:
+      'A pattern that is true when exactly one of two inputs is on. One straight line cannot separate its cases.',
+    lesson: 'multilayer-perceptron',
   },
 } as const satisfies Record<string, GlossaryEntry>
 

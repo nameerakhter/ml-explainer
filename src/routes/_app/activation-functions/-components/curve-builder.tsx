@@ -1,23 +1,15 @@
-import * as d3 from 'd3'
 import { useState } from 'react'
 
-import { InteractivePanel } from '@/components/ml-explainer'
+import { Playground, Readout, Value } from '@/components/lesson'
 import { Button } from '@/components/ui/button'
+import { DataPoint, ParamSlider, Plot, PlotFunction } from '@/components/viz'
 import { ACTIVATIONS } from '@/lib/ml/activations'
 import { ICE_CREAM_SALES, scaleTemperature } from '@/lib/ml/datasets/ice-cream'
 import { createNetwork, createTrainer, evaluate, type HiddenActivation, type Network, type Trainer, trainStep } from '@/lib/ml/nn'
 import { createRng } from '@/lib/ml/random'
-import {
-  Legend,
-  ParamSlider,
-  Plot2D,
-  Readout,
-  Segmented,
-  TryThis,
-  useRafRunner,
-} from '@/routes/_app/perceptron/-components/kit'
+import { Segmented, TryThis, useRafRunner } from '@/routes/_app/perceptron/-components/kit'
 
-const NEURON_COLORS = ['var(--ml-accent)', 'var(--ml-support-vector)', 'var(--ml-loss)']
+const NEURON_COLORS = ['var(--viz-gradient)', 'var(--viz-highlight)', 'var(--viz-class-c)']
 const INPUTS = ICE_CREAM_SALES.map((p) => [scaleTemperature(p.temperature)])
 const TARGETS = ICE_CREAM_SALES.map((p) => p.sales)
 const FIT_STEPS = 1500
@@ -47,7 +39,7 @@ function startingNetwork(activation: HiddenActivation): Network {
 
 type Store = { net: Network; trainer: Trainer | null; fitSteps: number }
 
-/** Figure 1: three hidden neurons, one output neuron. Pick the bend and fit the ice-cream bump. */
+/** Three hidden neurons, one output neuron. Pick the bend and fit the ice-cream bump. */
 export default function CurveBuilder() {
   const [store] = useState<Store>(() => ({ net: startingNetwork('relu'), trainer: null, fitSteps: 0 }))
   const runner = useRafRunner(() => {
@@ -103,133 +95,109 @@ export default function CurveBuilder() {
   const { loss } = evaluate(net, INPUTS, TARGETS)
   const typicalMissCones = Math.sqrt(2 * loss) * 100
 
-  const temps = d3.range(0, 40.01, 0.4)
-  const curve = (fn: (x: number) => number) =>
-    temps.map((t) => [t, fn(scaleTemperature(t))] as [number, number])
-  const total = curve((x) => {
+  const totalAt = (t: number) => {
+    const x = scaleTemperature(t)
     let y = baseline
     for (let k = 0; k < 3; k++) y += params[6 + k] * act.f(params[k] * x + params[3 + k])
     return y
-  })
-  const pieces = [0, 1, 2].map((k) =>
-    curve((x) => baseline + params[6 + k] * act.f(params[k] * x + params[3 + k])),
-  )
+  }
+  const pieceAt = (k: number) => (t: number) => {
+    const x = scaleTemperature(t)
+    return baseline + params[6 + k] * act.f(params[k] * x + params[3 + k])
+  }
 
   return (
-    <InteractivePanel
-      title="Figure 1 · Build a curve from three bent pieces"
+    <Playground
+      title="Build a curve from three bent pieces"
       description="Each hidden neuron makes one piece. The output neuron adds the pieces to a baseline. Choose the bend, then move the pieces."
-    >
-      <div className="grid gap-5">
-        <Legend
-          items={[
-            { label: 'one day of sales', swatch: <circle cx="8" cy="8" r="4.5" fill="var(--foreground)" fillOpacity={0.7} /> },
-            { label: 'network’s prediction', swatch: <line x1="1" y1="8" x2="15" y2="8" stroke="var(--ml-decision-boundary)" strokeWidth={3} /> },
-            {
-              label: 'piece from each hidden neuron (on top of the baseline)',
-              swatch: <line x1="1" y1="8" x2="15" y2="8" stroke="var(--ml-support-vector)" strokeWidth={2} strokeDasharray="3 2" />,
-            },
-          ]}
-        />
-        <Segmented label="Bend (activation function) in the hidden neurons" value={activation} options={ACTIVATION_OPTIONS} onChange={setActivation} />
-        <Plot2D
-          xDomain={[0, 40]}
-          yDomain={[-1, 10]}
-          width={520}
-          height={320}
-          xLabel="temperature (°C)"
-          yLabel="cones sold (hundreds)"
-          ariaLabel={`Ice-cream sales against temperature with the network's prediction. Typical miss ${typicalMissCones.toFixed(0)} cones.`}
-        >
-          {({ x, y }) => {
-            const line = d3
-              .line<[number, number]>()
-              .x((d) => x(d[0]))
-              .y((d) => y(Math.max(-3, Math.min(14, d[1]))))
-            return (
-              <>
-                {pieces.map((piece, k) => (
-                  <path key={k} d={line(piece) ?? ''} fill="none" stroke={NEURON_COLORS[k]} strokeWidth={1.75} strokeDasharray="5 4" strokeOpacity={0.85} />
-                ))}
-                <path d={line(total) ?? ''} fill="none" stroke="var(--ml-decision-boundary)" strokeWidth={3} />
-                {ICE_CREAM_SALES.map((p, i) => (
-                  <circle key={i} cx={x(p.temperature)} cy={y(p.sales)} r={4.5} fill="var(--foreground)" fillOpacity={0.7} />
-                ))}
-                {neurons.map((n, k) => {
-                  const temp = 20 + 10 * n.bend
-                  if (temp < 0 || temp > 40) return null
-                  return (
-                    <path
-                      key={k}
-                      d={`M${x(temp)},${y(-1)} l-6,-10 l12,0 z`}
-                      fill={NEURON_COLORS[k]}
-                      aria-hidden
-                    />
-                  )
-                })}
-              </>
-            )
-          }}
-        </Plot2D>
+      onReset={reset}
+      legend={[
+        { label: 'one day of sales', color: 'var(--viz-data)', shape: 'circle' },
+        { label: 'network’s prediction', color: 'var(--viz-model)', shape: 'line' },
+        { label: 'piece from hidden neuron 1 (on top of the baseline)', color: NEURON_COLORS[0], shape: 'dashed' },
+        { label: 'piece from neuron 2', color: NEURON_COLORS[1], shape: 'dashed' },
+        { label: 'piece from neuron 3', color: NEURON_COLORS[2], shape: 'dashed' },
+        { label: 'where a piece bends (on the bottom axis)', color: 'var(--foreground)', shape: 'triangle' },
+      ]}
+      readout={
         <Readout>
-          {activation === 'linear' ? (
-            <>
-              With no bend, every piece is a straight line, and straight lines add up to one straight line. The network
-              misses a typical day by about <strong>{typicalMissCones.toFixed(0)} cones</strong>, and no setting can make it
-              rise and then fall.
-            </>
-          ) : (
-            <>
-              The {ACTIVATIONS[activation].label} pieces bend at the triangles on the bottom axis. Added together, they miss a
-              typical day by about <strong>{typicalMissCones.toFixed(0)} cones</strong>
-              {typicalMissCones < 60 ? '. That follows the bump well.' : '.'}
-              {store.trainer ? ` Gradient descent is fitting: step ${store.fitSteps} of ${FIT_STEPS}.` : ''}
-            </>
-          )}
+          <p>
+            {activation === 'linear' ? (
+              <>
+                With no bend, every piece is a straight line, and straight lines add up to one straight line. The network
+                misses a typical day by about <Value>{typicalMissCones.toFixed(0)} cones</Value>, and no setting can make it
+                rise and then fall.
+              </>
+            ) : (
+              <>
+                The {ACTIVATIONS[activation].label} pieces bend at the triangles on the bottom axis. Added together, they miss a
+                typical day by about <Value>{typicalMissCones.toFixed(0)} cones</Value>
+                {typicalMissCones < 60 ? '. That follows the bump well.' : '.'}
+                {store.trainer ? ` Gradient descent is fitting: step ${store.fitSteps} of ${FIT_STEPS}.` : ''}
+              </>
+            )}
+          </p>
         </Readout>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {neurons.map((n, k) => (
-            <div key={k} className="space-y-3 rounded-lg border p-3" style={{ borderColor: NEURON_COLORS[k] }}>
-              <p className="text-sm font-semibold">Hidden neuron {k + 1}</p>
-              <ParamSlider
-                label="Bend at"
-                value={Math.max(-2, Math.min(2, n.bend))}
-                min={-2}
-                max={2}
-                step={0.05}
-                format={(v) => `${(20 + 10 * v).toFixed(0)} °C`}
-                onChange={(bend) => edit(3 + k, -n.w * bend)}
-              />
-              <ParamSlider
-                label="Size of piece"
-                value={Math.max(-6, Math.min(6, n.height))}
-                min={-6}
-                max={6}
-                step={0.1}
-                format={(v) => v.toFixed(1)}
-                onChange={(height) => edit(6 + k, height)}
-              />
-            </div>
-          ))}
-        </div>
-        <ParamSlider
-          label="Baseline (output bias)"
-          value={Math.max(-4, Math.min(8, baseline))}
-          min={-4}
-          max={8}
-          step={0.1}
-          format={(v) => v.toFixed(1)}
-          onChange={(value) => edit(9, value)}
-          className="sm:max-w-xs"
-        />
-        <div className="flex flex-wrap gap-2">
-          <Button onClick={fit} disabled={runner.isPlaying()}>
-            Fit for me (gradient descent)
-          </Button>
-          <Button variant="ghost" onClick={reset}>
-            Reset pieces
-          </Button>
-        </div>
+      }
+      controls={
+        <>
+          <Segmented
+            className="sm:col-span-2"
+            label="Bend (activation function) in the hidden neurons"
+            value={activation}
+            options={ACTIVATION_OPTIONS}
+            onChange={setActivation}
+          />
+          <div className="grid gap-4 sm:col-span-2 md:grid-cols-3">
+            {neurons.map((n, k) => (
+              <div key={k} className="min-w-0 space-y-3 rounded-lg border p-3" style={{ borderColor: NEURON_COLORS[k] }}>
+                <p className="text-sm font-semibold">Hidden neuron {k + 1}</p>
+                <ParamSlider
+                  label="Bend at"
+                  color={NEURON_COLORS[k]}
+                  value={Math.max(-2, Math.min(2, n.bend))}
+                  min={-2}
+                  max={2}
+                  step={0.05}
+                  description="The temperature where this piece turns."
+                  format={(v) => `${(20 + 10 * v).toFixed(0)} °C`}
+                  valueText={(v) => `bends at ${(20 + 10 * v).toFixed(0)} degrees Celsius`}
+                  onChange={(bend) => edit(3 + k, -n.w * bend)}
+                />
+                <ParamSlider
+                  label="Size of piece"
+                  color={NEURON_COLORS[k]}
+                  value={Math.max(-6, Math.min(6, n.height))}
+                  min={-6}
+                  max={6}
+                  step={0.1}
+                  description="How tall the piece is. Negative flips it."
+                  format={(v) => v.toFixed(1)}
+                  valueText={(v) => `${v.toFixed(1)}, ${v < 0 ? 'flipped down' : 'pointing up'}`}
+                  onChange={(height) => edit(6 + k, height)}
+                />
+              </div>
+            ))}
+          </div>
+          <ParamSlider
+            label="Baseline (output bias)"
+            value={Math.max(-4, Math.min(8, baseline))}
+            min={-4}
+            max={8}
+            step={0.1}
+            description="The height the pieces are added to."
+            format={(v) => v.toFixed(1)}
+            valueText={(v) => `${v.toFixed(1)} hundred cones`}
+            onChange={(value) => edit(9, value)}
+          />
+          <div className="flex flex-wrap items-end gap-2">
+            <Button onClick={fit} disabled={runner.isPlaying()}>
+              Fit for me (gradient descent)
+            </Button>
+          </div>
+        </>
+      }
+      footer={
         <TryThis
           goals={[
             {
@@ -245,7 +213,32 @@ export default function CurveBuilder() {
             },
           ]}
         />
-      </div>
-    </InteractivePanel>
+      }
+    >
+      <Plot
+        xDomain={[0, 40]}
+        yDomain={[-1, 10]}
+        xLabel="temperature (°C)"
+        yLabel="cones sold (hundreds)"
+        label={`Ice-cream sales against temperature with the network's prediction. Typical miss ${typicalMissCones.toFixed(0)} cones.`}
+      >
+        {({ x, y }) => (
+          <>
+            {[0, 1, 2].map((k) => (
+              <PlotFunction key={k} fn={pieceAt(k)} color={NEURON_COLORS[k]} strokeWidth={1.75} dashed />
+            ))}
+            <PlotFunction fn={totalAt} color="var(--viz-model)" strokeWidth={3} />
+            {ICE_CREAM_SALES.map((p, i) => (
+              <DataPoint key={i} x={p.temperature} y={p.sales} color="var(--viz-data)" radius={4.5} opacity={0.75} />
+            ))}
+            {neurons.map((n, k) => {
+              const temp = 20 + 10 * n.bend
+              if (temp < 0 || temp > 40) return null
+              return <path key={k} d={`M${x(temp)},${y(-1)} l-6,-10 l12,0 z`} fill={NEURON_COLORS[k]} aria-hidden />
+            })}
+          </>
+        )}
+      </Plot>
+    </Playground>
   )
 }
