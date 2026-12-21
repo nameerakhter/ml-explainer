@@ -281,7 +281,7 @@ export const CURRICULUM: Track[] = [
         title: 'The artificial neuron',
         question: 'What is a neuron, in math?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['logistic-regression'],
       },
       {
