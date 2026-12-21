@@ -151,7 +151,7 @@ export const CURRICULUM: Track[] = [
         title: 'Random forests',
         question: 'Why are many trees smarter than one?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['decision-trees'],
       },
       {
