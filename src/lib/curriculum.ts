@@ -135,7 +135,7 @@ export const CURRICULUM: Track[] = [
         title: 'Naive Bayes',
         question: 'How do probabilities help sort email?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['logistic-regression'],
       },
       {

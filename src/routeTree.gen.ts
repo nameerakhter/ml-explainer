@@ -17,6 +17,7 @@ import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/
 import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
+import { Route as AppNaiveBayesIndexRouteImport } from './routes/_app/naive-bayes/index'
 import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/models-as-functions/index'
 import { Route as AppLossFunctionsIndexRouteImport } from './routes/_app/loss-functions/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
@@ -67,6 +68,11 @@ const AppPolynomialRegressionIndexRoute =
 const AppPerceptronIndexRoute = AppPerceptronIndexRouteImport.update({
   id: '/perceptron/',
   path: '/perceptron/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNaiveBayesIndexRoute = AppNaiveBayesIndexRouteImport.update({
+  id: '/naive-bayes/',
+  path: '/naive-bayes/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppModelsAsFunctionsIndexRoute =
@@ -131,6 +137,7 @@ export interface FileRoutesByFullPath {
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/loss-functions/': typeof AppLossFunctionsIndexRoute
   '/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
+  '/naive-bayes/': typeof AppNaiveBayesIndexRoute
   '/perceptron/': typeof AppPerceptronIndexRoute
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/random-forests/': typeof AppRandomForestsIndexRoute
@@ -149,6 +156,7 @@ export interface FileRoutesByTo {
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
   '/loss-functions': typeof AppLossFunctionsIndexRoute
   '/models-as-functions': typeof AppModelsAsFunctionsIndexRoute
+  '/naive-bayes': typeof AppNaiveBayesIndexRoute
   '/perceptron': typeof AppPerceptronIndexRoute
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/random-forests': typeof AppRandomForestsIndexRoute
@@ -169,6 +177,7 @@ export interface FileRoutesById {
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
   '/_app/loss-functions/': typeof AppLossFunctionsIndexRoute
   '/_app/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
+  '/_app/naive-bayes/': typeof AppNaiveBayesIndexRoute
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/random-forests/': typeof AppRandomForestsIndexRoute
@@ -189,6 +198,7 @@ export interface FileRouteTypes {
     | '/logistic-regression/'
     | '/loss-functions/'
     | '/models-as-functions/'
+    | '/naive-bayes/'
     | '/perceptron/'
     | '/polynomial-regression/'
     | '/random-forests/'
@@ -207,6 +217,7 @@ export interface FileRouteTypes {
     | '/logistic-regression'
     | '/loss-functions'
     | '/models-as-functions'
+    | '/naive-bayes'
     | '/perceptron'
     | '/polynomial-regression'
     | '/random-forests'
@@ -226,6 +237,7 @@ export interface FileRouteTypes {
     | '/_app/logistic-regression/'
     | '/_app/loss-functions/'
     | '/_app/models-as-functions/'
+    | '/_app/naive-bayes/'
     | '/_app/perceptron/'
     | '/_app/polynomial-regression/'
     | '/_app/random-forests/'
@@ -294,6 +306,13 @@ declare module '@tanstack/react-router' {
       path: '/perceptron'
       fullPath: '/perceptron/'
       preLoaderRoute: typeof AppPerceptronIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/naive-bayes/': {
+      id: '/_app/naive-bayes/'
+      path: '/naive-bayes'
+      fullPath: '/naive-bayes/'
+      preLoaderRoute: typeof AppNaiveBayesIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/models-as-functions/': {
@@ -373,6 +392,7 @@ interface AppRouteChildren {
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
   AppLossFunctionsIndexRoute: typeof AppLossFunctionsIndexRoute
   AppModelsAsFunctionsIndexRoute: typeof AppModelsAsFunctionsIndexRoute
+  AppNaiveBayesIndexRoute: typeof AppNaiveBayesIndexRoute
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
@@ -392,6 +412,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
   AppLossFunctionsIndexRoute: AppLossFunctionsIndexRoute,
   AppModelsAsFunctionsIndexRoute: AppModelsAsFunctionsIndexRoute,
+  AppNaiveBayesIndexRoute: AppNaiveBayesIndexRoute,
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,

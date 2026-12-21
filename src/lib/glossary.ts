@@ -261,6 +261,12 @@ export const GLOSSARY = {
       'How big each downhill step is. Too small is slow; too big overshoots and can blow up.',
     lesson: 'gradient-descent',
   },
+  likelihood: {
+    term: 'Likelihood',
+    definition:
+      'How likely the evidence is if a class is true. For spam: how often a word appears in spam, or in normal email.',
+    lesson: 'naive-bayes',
+  },
   'local-minimum': {
     term: 'Local minimum',
     definition:
@@ -312,6 +318,12 @@ export const GLOSSARY = {
     lesson: 'loss-functions',
     aliases: ['MSE'],
   },
+  'naive-bayes': {
+    term: 'Naive Bayes',
+    definition:
+      'A classifier that multiplies the prior chance of each class by how likely each observed feature is in that class, assuming the features are independent.',
+    lesson: 'naive-bayes',
+  },
   'one-hot-encoding': {
     term: 'One-hot encoding',
     definition:
@@ -348,10 +360,22 @@ export const GLOSSARY = {
       'Linear regression where the features are powers of the input: x, x², x³ and so on, up to a chosen degree.',
     lesson: 'polynomial-regression',
   },
+  posterior: {
+    term: 'Posterior',
+    definition:
+      'What you believe after seeing the evidence. For spam: the chance that this email is spam, given its words.',
+    lesson: 'naive-bayes',
+  },
   prediction: {
     term: 'Prediction',
     definition: 'The output of a model for one input.',
     lesson: 'what-is-ml',
+  },
+  prior: {
+    term: 'Prior',
+    definition:
+      'What you believe before seeing the evidence. For spam: the share of all email that is spam.',
+    lesson: 'naive-bayes',
   },
   probability: {
     term: 'Probability',
@@ -418,6 +442,12 @@ export const GLOSSARY = {
     definition:
       'An S-shaped function that squashes any number into the range 0 to 1, so it reads as a probability.',
     lesson: 'logistic-regression',
+  },
+  smoothing: {
+    term: 'Smoothing',
+    definition:
+      'Adding a small count (often 1) to every word in every class, so no word gets a probability of exactly 0.',
+    lesson: 'naive-bayes',
   },
   'step-function': {
     term: 'Step function',
