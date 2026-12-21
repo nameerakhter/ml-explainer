@@ -230,7 +230,7 @@ export function MoonsFailure() {
           ]}
         />
         <div className="mx-auto w-full max-w-sm">
-          <PlotFrame label="Half-moon data split by k-means into left and right halves" xLabel="Feature 1" yLabel="Feature 2">
+          <PlotFrame label="Half-moon data split by k-means along one straight diagonal border" xLabel="Feature 1" yLabel="Feature 2">
             {KMEANS_MOONS.map((p, i) => (
               <ClusterMark key={i} cx={xScale(p.x)} cy={yScale(p.y)} cluster={MOONS.assignment[i]} />
             ))}
