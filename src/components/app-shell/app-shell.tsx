@@ -1,266 +1,55 @@
-import { Link } from '@tanstack/react-router'
-import {
-  ContrastIcon,
-  Home,
-  LineChartIcon,
-  MoonIcon,
-  SearchIcon,
-  SigmaIcon,
-  SunIcon,
-  TrendingUpIcon,
-} from 'lucide-react'
+import { useRouterState } from '@tanstack/react-router'
 import { useState } from 'react'
 import { useHotkeys } from 'react-hotkeys-hook'
 
-import {
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from '../ui/command'
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '../ui/dropdown-menu'
-import { InputGroup, InputGroupAddon } from '../ui/input-group'
-import { Kbd } from '../ui/kbd'
-import { Logo } from '../ui/logo'
+import CommandMenu from './components/command-menu'
+import CurriculumSheet from './components/curriculum-sheet'
+import SiteFooter from './components/site-footer'
+import TopBar from './components/top-bar'
 
-import NavLink from './components/nav-link'
-
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarProvider,
-  SidebarTrigger,
-} from '@/components/ui/sidebar'
-import { useTheme } from '@/hooks/use-theme'
+import { getLesson } from '@/lib/curriculum'
 
 type AppShellProps = React.PropsWithChildren
 
+/**
+ * Book-like shell: sticky top bar, curriculum sheet (left drawer), ⌘K lesson search, footer.
+ * Everything reads from `src/lib/curriculum.ts`; there are no hard-coded nav links.
+ */
 export default function AppShell({ children }: AppShellProps) {
-  const { theme, setTheme } = useTheme()
-
   const [commandOpen, setCommandOpen] = useState(false)
+  const [sheetOpen, setSheetOpen] = useState(false)
+  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const currentLesson = getLesson(pathname.split('/').filter(Boolean)[0] ?? '')
 
-  useHotkeys(
-    'mod+k',
-    () => {
-      setCommandOpen((open) => !open)
-    },
-    {
-      preventDefault: true,
-      enableOnFormTags: false,
-      enableOnContentEditable: false,
-    },
-  )
+  useHotkeys('mod+k', () => setCommandOpen((open) => !open), {
+    preventDefault: true,
+    enableOnFormTags: true,
+  })
 
   return (
-    <SidebarProvider
-      style={
-        {
-          '--header-height': '3rem',
-        } as React.CSSProperties
-      }
-    >
-      <Sidebar collapsible="icon" variant="floating">
-        <SidebarHeader>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton size="lg" asChild>
-                <Link to="/">
-                  <div className="flex aspect-square size-8 items-center justify-center">
-                    <Logo className="size-12" />
-                  </div>
-                  <div className="grid flex-1 text-left text-sm/tight ">
-                    <span className="truncate font-semibold">ML Explainer</span>
-                    <span className="truncate text-xs text-muted-foreground">
-                      Visual ML Guides
-                    </span>
-                  </div>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarHeader>
+    <div className="flex min-h-svh flex-col">
+      <a
+        href="#main"
+        className="sr-only z-60 rounded-md bg-primary px-3 py-2 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+      >
+        Skip to content
+      </a>
+      <TopBar
+        currentLesson={currentLesson}
+        onOpenLessons={() => setSheetOpen(true)}
+        onOpenSearch={() => setCommandOpen(true)}
+      />
+      <main id="main" className="flex flex-1 flex-col">
+        {children}
+      </main>
+      <SiteFooter onOpenLessons={() => setSheetOpen(true)} />
 
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Explainers</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                <NavLink to="/" icon={<Home />}>
-                  Home
-                </NavLink>
-                <NavLink to="/linear-regression" icon={<TrendingUpIcon />}>
-                  Linear Regression
-                </NavLink>
-                <NavLink to="/logistic-regression" icon={<LineChartIcon />}>
-                  Logistic Regression
-                </NavLink>
-                <NavLink to="/support-vector-machines" icon={<SigmaIcon />}>
-                  Support Vector Machines
-                </NavLink>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
-
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <SidebarMenuButton size="lg">
-                    <div className="bg-muted flex size-8 items-center justify-center rounded-lg">
-                      <ContrastIcon className="size-4" />
-                    </div>
-                    <div className="grid flex-1 text-left text-sm/tight">
-                      <span className="truncate font-medium">Theme</span>
-                      <span className="truncate text-xs text-muted-foreground capitalize">
-                        {theme}
-                      </span>
-                    </div>
-                  </SidebarMenuButton>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent
-                  className="w-(--radix-dropdown-menu-trigger-width) min-w-48 rounded-lg"
-                  side="right"
-                  align="end"
-                  sideOffset={4}
-                >
-                  <DropdownMenuItem
-                    onClick={() => setTheme('light')}
-                    className={theme === 'light' ? 'bg-muted' : undefined}
-                  >
-                    <span className="flex-1">Light</span>
-                    <SunIcon className="text-muted-foreground size-4" />
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={() => setTheme('dark')}
-                    className={theme === 'dark' ? 'bg-muted' : undefined}
-                  >
-                    <span className="flex-1">Dark</span>
-                    <MoonIcon className="text-muted-foreground size-4" />
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    onClick={() => setTheme('system')}
-                    className={theme === 'system' ? 'bg-muted' : undefined}
-                  >
-                    <span className="flex-1">System</span>
-                    <ContrastIcon className="text-muted-foreground size-4" />
-                  </DropdownMenuItem>
-                </DropdownMenuContent>
-              </DropdownMenu>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarFooter>
-      </Sidebar>
-
-      <SidebarInset>
-        <header className="bg-background sticky top-0 z-50 flex h-(--header-height) shrink-0 items-center gap-4 border-b px-4">
-          <SidebarTrigger className="-ml-1" />
-          <div className="flex-1" />
-          <InputGroup
-            className="w-56 cursor-pointer gap-2"
-            aria-label="Search"
-            role="button"
-            tabIndex={0}
-            onClick={() => {
-              setCommandOpen(true)
-            }}
-          >
-            <InputGroupAddon>
-              <SearchIcon />
-            </InputGroupAddon>
-            <div className="text-muted-foreground flex-1 text-sm">
-              Search...
-            </div>
-            <InputGroupAddon align="inline-end">
-              <Kbd>⌘</Kbd>
-              <Kbd>K</Kbd>
-            </InputGroupAddon>
-          </InputGroup>
-        </header>
-        <main className="flex flex-1 flex-col overflow-y-auto">{children}</main>
-      </SidebarInset>
-
-      <CommandDialog open={commandOpen} onOpenChange={setCommandOpen}>
-        <CommandInput placeholder="Search for..." />
-        <CommandList>
-          <CommandEmpty>No results found</CommandEmpty>
-          <CommandGroup heading="Explainers">
-            <CommandItem asChild>
-              <Link to="/" onClick={() => setCommandOpen(false)}>
-                Home
-              </Link>
-            </CommandItem>
-            <CommandItem asChild>
-              <Link
-                to="/linear-regression"
-                onClick={() => setCommandOpen(false)}
-              >
-                Linear Regression
-              </Link>
-            </CommandItem>
-            <CommandItem asChild>
-              <Link
-                to="/logistic-regression"
-                onClick={() => setCommandOpen(false)}
-              >
-                Logistic Regression
-              </Link>
-            </CommandItem>
-            <CommandItem asChild>
-              <Link
-                to="/support-vector-machines"
-                onClick={() => setCommandOpen(false)}
-              >
-                Support Vector Machines
-              </Link>
-            </CommandItem>
-          </CommandGroup>
-          <CommandGroup heading="Theme">
-            <CommandItem
-              onSelect={() => {
-                setTheme('light')
-                setCommandOpen(false)
-              }}
-            >
-              Light Theme
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                setTheme('dark')
-                setCommandOpen(false)
-              }}
-            >
-              Dark Theme
-            </CommandItem>
-            <CommandItem
-              onSelect={() => {
-                setTheme('system')
-                setCommandOpen(false)
-              }}
-            >
-              System Theme
-            </CommandItem>
-          </CommandGroup>
-        </CommandList>
-      </CommandDialog>
-    </SidebarProvider>
+      <CurriculumSheet
+        open={sheetOpen}
+        onOpenChange={setSheetOpen}
+        currentSlug={currentLesson?.slug}
+      />
+      <CommandMenu open={commandOpen} onOpenChange={setCommandOpen} />
+    </div>
   )
 }
