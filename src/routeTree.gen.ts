@@ -11,12 +11,20 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
+import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
+import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
+import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
 import { Route as AppMultilayerPerceptronIndexRouteImport } from './routes/_app/multilayer-perceptron/index'
+import { Route as AppModelsAsFunctionsIndexRouteImport } from './routes/_app/models-as-functions/index'
+import { Route as AppLossFunctionsIndexRouteImport } from './routes/_app/loss-functions/index'
 import { Route as AppLogisticRegressionIndexRouteImport } from './routes/_app/logistic-regression/index'
 import { Route as AppLinearRegressionIndexRouteImport } from './routes/_app/linear-regression/index'
+import { Route as AppKNearestNeighborsIndexRouteImport } from './routes/_app/k-nearest-neighbors/index'
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
+import { Route as AppDecisionTreesIndexRouteImport } from './routes/_app/decision-trees/index'
+import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
 import { Route as AppActivationFunctionsIndexRouteImport } from './routes/_app/activation-functions/index'
 
 const AppRoute = AppRouteImport.update({
@@ -28,10 +36,27 @@ const AppIndexRoute = AppIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppWhatIsMlIndexRoute = AppWhatIsMlIndexRouteImport.update({
+  id: '/what-is-ml/',
+  path: '/what-is-ml/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSupportVectorMachinesIndexRoute =
   AppSupportVectorMachinesIndexRouteImport.update({
     id: '/support-vector-machines/',
     path: '/support-vector-machines/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppSlopesAndDerivativesIndexRoute =
+  AppSlopesAndDerivativesIndexRouteImport.update({
+    id: '/slopes-and-derivatives/',
+    path: '/slopes-and-derivatives/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppPolynomialRegressionIndexRoute =
+  AppPolynomialRegressionIndexRouteImport.update({
+    id: '/polynomial-regression/',
+    path: '/polynomial-regression/',
     getParentRoute: () => AppRoute,
   } as any)
 const AppPerceptronIndexRoute = AppPerceptronIndexRouteImport.update({
@@ -45,6 +70,17 @@ const AppMultilayerPerceptronIndexRoute =
     path: '/multilayer-perceptron/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppModelsAsFunctionsIndexRoute =
+  AppModelsAsFunctionsIndexRouteImport.update({
+    id: '/models-as-functions/',
+    path: '/models-as-functions/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppLossFunctionsIndexRoute = AppLossFunctionsIndexRouteImport.update({
+  id: '/loss-functions/',
+  path: '/loss-functions/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppLogisticRegressionIndexRoute =
   AppLogisticRegressionIndexRouteImport.update({
     id: '/logistic-regression/',
@@ -57,9 +93,25 @@ const AppLinearRegressionIndexRoute =
     path: '/linear-regression/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppKNearestNeighborsIndexRoute =
+  AppKNearestNeighborsIndexRouteImport.update({
+    id: '/k-nearest-neighbors/',
+    path: '/k-nearest-neighbors/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppGlossaryIndexRoute = AppGlossaryIndexRouteImport.update({
   id: '/glossary/',
   path: '/glossary/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDecisionTreesIndexRoute = AppDecisionTreesIndexRouteImport.update({
+  id: '/decision-trees/',
+  path: '/decision-trees/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDataAndFeaturesIndexRoute = AppDataAndFeaturesIndexRouteImport.update({
+  id: '/data-and-features/',
+  path: '/data-and-features/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppActivationFunctionsIndexRoute =
@@ -72,67 +124,115 @@ const AppActivationFunctionsIndexRoute =
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/activation-functions/': typeof AppActivationFunctionsIndexRoute
+  '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
+  '/decision-trees/': typeof AppDecisionTreesIndexRoute
   '/glossary/': typeof AppGlossaryIndexRoute
+  '/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/loss-functions/': typeof AppLossFunctionsIndexRoute
+  '/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/multilayer-perceptron/': typeof AppMultilayerPerceptronIndexRoute
   '/perceptron/': typeof AppPerceptronIndexRoute
+  '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
+  '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
+  '/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/activation-functions': typeof AppActivationFunctionsIndexRoute
+  '/data-and-features': typeof AppDataAndFeaturesIndexRoute
+  '/decision-trees': typeof AppDecisionTreesIndexRoute
   '/glossary': typeof AppGlossaryIndexRoute
+  '/k-nearest-neighbors': typeof AppKNearestNeighborsIndexRoute
   '/linear-regression': typeof AppLinearRegressionIndexRoute
   '/logistic-regression': typeof AppLogisticRegressionIndexRoute
+  '/loss-functions': typeof AppLossFunctionsIndexRoute
+  '/models-as-functions': typeof AppModelsAsFunctionsIndexRoute
   '/multilayer-perceptron': typeof AppMultilayerPerceptronIndexRoute
   '/perceptron': typeof AppPerceptronIndexRoute
+  '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
+  '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
+  '/what-is-ml': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/activation-functions/': typeof AppActivationFunctionsIndexRoute
+  '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
+  '/_app/decision-trees/': typeof AppDecisionTreesIndexRoute
   '/_app/glossary/': typeof AppGlossaryIndexRoute
+  '/_app/k-nearest-neighbors/': typeof AppKNearestNeighborsIndexRoute
   '/_app/linear-regression/': typeof AppLinearRegressionIndexRoute
   '/_app/logistic-regression/': typeof AppLogisticRegressionIndexRoute
+  '/_app/loss-functions/': typeof AppLossFunctionsIndexRoute
+  '/_app/models-as-functions/': typeof AppModelsAsFunctionsIndexRoute
   '/_app/multilayer-perceptron/': typeof AppMultilayerPerceptronIndexRoute
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
+  '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
+  '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
+  '/_app/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/activation-functions/'
+    | '/data-and-features/'
+    | '/decision-trees/'
     | '/glossary/'
+    | '/k-nearest-neighbors/'
     | '/linear-regression/'
     | '/logistic-regression/'
+    | '/loss-functions/'
+    | '/models-as-functions/'
     | '/multilayer-perceptron/'
     | '/perceptron/'
+    | '/polynomial-regression/'
+    | '/slopes-and-derivatives/'
     | '/support-vector-machines/'
+    | '/what-is-ml/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/activation-functions'
+    | '/data-and-features'
+    | '/decision-trees'
     | '/glossary'
+    | '/k-nearest-neighbors'
     | '/linear-regression'
     | '/logistic-regression'
+    | '/loss-functions'
+    | '/models-as-functions'
     | '/multilayer-perceptron'
     | '/perceptron'
+    | '/polynomial-regression'
+    | '/slopes-and-derivatives'
     | '/support-vector-machines'
+    | '/what-is-ml'
   id:
     | '__root__'
     | '/_app'
     | '/_app/'
     | '/_app/activation-functions/'
+    | '/_app/data-and-features/'
+    | '/_app/decision-trees/'
     | '/_app/glossary/'
+    | '/_app/k-nearest-neighbors/'
     | '/_app/linear-regression/'
     | '/_app/logistic-regression/'
+    | '/_app/loss-functions/'
+    | '/_app/models-as-functions/'
     | '/_app/multilayer-perceptron/'
     | '/_app/perceptron/'
+    | '/_app/polynomial-regression/'
+    | '/_app/slopes-and-derivatives/'
     | '/_app/support-vector-machines/'
+    | '/_app/what-is-ml/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -155,11 +255,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/what-is-ml/': {
+      id: '/_app/what-is-ml/'
+      path: '/what-is-ml'
+      fullPath: '/what-is-ml/'
+      preLoaderRoute: typeof AppWhatIsMlIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/support-vector-machines/': {
       id: '/_app/support-vector-machines/'
       path: '/support-vector-machines'
       fullPath: '/support-vector-machines/'
       preLoaderRoute: typeof AppSupportVectorMachinesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/slopes-and-derivatives/': {
+      id: '/_app/slopes-and-derivatives/'
+      path: '/slopes-and-derivatives'
+      fullPath: '/slopes-and-derivatives/'
+      preLoaderRoute: typeof AppSlopesAndDerivativesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/polynomial-regression/': {
+      id: '/_app/polynomial-regression/'
+      path: '/polynomial-regression'
+      fullPath: '/polynomial-regression/'
+      preLoaderRoute: typeof AppPolynomialRegressionIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/perceptron/': {
@@ -176,6 +297,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppMultilayerPerceptronIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/models-as-functions/': {
+      id: '/_app/models-as-functions/'
+      path: '/models-as-functions'
+      fullPath: '/models-as-functions/'
+      preLoaderRoute: typeof AppModelsAsFunctionsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/loss-functions/': {
+      id: '/_app/loss-functions/'
+      path: '/loss-functions'
+      fullPath: '/loss-functions/'
+      preLoaderRoute: typeof AppLossFunctionsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/logistic-regression/': {
       id: '/_app/logistic-regression/'
       path: '/logistic-regression'
@@ -190,11 +325,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLinearRegressionIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/k-nearest-neighbors/': {
+      id: '/_app/k-nearest-neighbors/'
+      path: '/k-nearest-neighbors'
+      fullPath: '/k-nearest-neighbors/'
+      preLoaderRoute: typeof AppKNearestNeighborsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/glossary/': {
       id: '/_app/glossary/'
       path: '/glossary'
       fullPath: '/glossary/'
       preLoaderRoute: typeof AppGlossaryIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/decision-trees/': {
+      id: '/_app/decision-trees/'
+      path: '/decision-trees'
+      fullPath: '/decision-trees/'
+      preLoaderRoute: typeof AppDecisionTreesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/data-and-features/': {
+      id: '/_app/data-and-features/'
+      path: '/data-and-features'
+      fullPath: '/data-and-features/'
+      preLoaderRoute: typeof AppDataAndFeaturesIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/activation-functions/': {
@@ -210,23 +366,39 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppActivationFunctionsIndexRoute: typeof AppActivationFunctionsIndexRoute
+  AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
+  AppDecisionTreesIndexRoute: typeof AppDecisionTreesIndexRoute
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
+  AppKNearestNeighborsIndexRoute: typeof AppKNearestNeighborsIndexRoute
   AppLinearRegressionIndexRoute: typeof AppLinearRegressionIndexRoute
   AppLogisticRegressionIndexRoute: typeof AppLogisticRegressionIndexRoute
+  AppLossFunctionsIndexRoute: typeof AppLossFunctionsIndexRoute
+  AppModelsAsFunctionsIndexRoute: typeof AppModelsAsFunctionsIndexRoute
   AppMultilayerPerceptronIndexRoute: typeof AppMultilayerPerceptronIndexRoute
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
+  AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
+  AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
+  AppWhatIsMlIndexRoute: typeof AppWhatIsMlIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppActivationFunctionsIndexRoute: AppActivationFunctionsIndexRoute,
+  AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
+  AppDecisionTreesIndexRoute: AppDecisionTreesIndexRoute,
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,
+  AppKNearestNeighborsIndexRoute: AppKNearestNeighborsIndexRoute,
   AppLinearRegressionIndexRoute: AppLinearRegressionIndexRoute,
   AppLogisticRegressionIndexRoute: AppLogisticRegressionIndexRoute,
+  AppLossFunctionsIndexRoute: AppLossFunctionsIndexRoute,
+  AppModelsAsFunctionsIndexRoute: AppModelsAsFunctionsIndexRoute,
   AppMultilayerPerceptronIndexRoute: AppMultilayerPerceptronIndexRoute,
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,
+  AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
+  AppSlopesAndDerivativesIndexRoute: AppSlopesAndDerivativesIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
+  AppWhatIsMlIndexRoute: AppWhatIsMlIndexRoute,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
