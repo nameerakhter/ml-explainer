@@ -34,6 +34,20 @@ export const GLOSSARY = {
     lesson: 'perceptron',
     aliases: ['neuron', 'perceptron'],
   },
+  'automatic-differentiation': {
+    term: 'Automatic differentiation',
+    definition:
+      'Software that records the steps of a calculation as it runs, then applies the chain rule to get every gradient for you. PyTorch, JAX and TensorFlow all do this.',
+    lesson: 'backpropagation',
+    aliases: ['autodiff', 'autograd'],
+  },
+  backpropagation: {
+    term: 'Backpropagation',
+    definition:
+      'A way to get the gradient of every weight in a network in one backward sweep. It passes blame from the loss back through each step, multiplying local slopes.',
+    lesson: 'backpropagation',
+    aliases: ['backprop', 'backward pass'],
+  },
   bias: {
     term: 'Bias (intercept)',
     definition:
@@ -41,10 +55,23 @@ export const GLOSSARY = {
     lesson: 'models-as-functions',
     aliases: ['intercept', 'b'],
   },
+  'chain-rule': {
+    term: 'Chain rule',
+    definition:
+      'The rule from calculus that rates of change along a chain multiply. If A changes 3 times as fast as B, and B 2 times as fast as C, A changes 6 times as fast as C.',
+    lesson: 'backpropagation',
+  },
   classification: {
     term: 'Classification',
     definition: 'Predicting a category, such as spam or not spam.',
     lesson: 'logistic-regression',
+  },
+  'computational-graph': {
+    term: 'Computational graph',
+    definition:
+      'A drawing of a calculation as small steps (multiply, add, bend). Each circle holds one number and each arrow shows which numbers feed the next step.',
+    lesson: 'backpropagation',
+    aliases: ['compute graph'],
   },
   'dead-neuron': {
     term: 'Dead neuron',
@@ -89,6 +116,13 @@ export const GLOSSARY = {
     definition:
       'The list of slopes of the loss for every knob of the model. It points uphill, so training steps the other way.',
     lesson: 'gradient-descent',
+  },
+  'gradient-check': {
+    term: 'Gradient check',
+    definition:
+      'A test for backprop code: nudge one weight by a tiny amount and see if the loss changes by about gradient × nudge.',
+    lesson: 'backpropagation',
+    aliases: ['numerical gradient check'],
   },
   'gradient-descent': {
     term: 'Gradient descent',
