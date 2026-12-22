@@ -409,7 +409,7 @@ export const CURRICULUM: Track[] = [
         title: 'Reinforcement learning',
         question: 'How does an agent learn by trial and error?',
         minutes: 20,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['gradient-descent'],
       },
     ],

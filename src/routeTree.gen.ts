@@ -18,6 +18,7 @@ import { Route as AppTSneAndUmapIndexRouteImport } from './routes/_app/t-sne-and
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppStochasticGradientDescentIndexRouteImport } from './routes/_app/stochastic-gradient-descent/index'
 import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
+import { Route as AppReinforcementLearningIndexRouteImport } from './routes/_app/reinforcement-learning/index'
 import { Route as AppRegularizationIndexRouteImport } from './routes/_app/regularization/index'
 import { Route as AppRecurrentNetworksIndexRouteImport } from './routes/_app/recurrent-networks/index'
 import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
@@ -96,6 +97,12 @@ const AppSlopesAndDerivativesIndexRoute =
   AppSlopesAndDerivativesIndexRouteImport.update({
     id: '/slopes-and-derivatives/',
     path: '/slopes-and-derivatives/',
+    getParentRoute: () => AppRoute,
+  } as any)
+const AppReinforcementLearningIndexRoute =
+  AppReinforcementLearningIndexRouteImport.update({
+    id: '/reinforcement-learning/',
+    path: '/reinforcement-learning/',
     getParentRoute: () => AppRoute,
   } as any)
 const AppRegularizationIndexRoute = AppRegularizationIndexRouteImport.update({
@@ -299,6 +306,7 @@ export interface FileRoutesByFullPath {
   '/random-forests/': typeof AppRandomForestsIndexRoute
   '/recurrent-networks/': typeof AppRecurrentNetworksIndexRoute
   '/regularization/': typeof AppRegularizationIndexRoute
+  '/reinforcement-learning/': typeof AppReinforcementLearningIndexRoute
   '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
@@ -340,6 +348,7 @@ export interface FileRoutesByTo {
   '/random-forests': typeof AppRandomForestsIndexRoute
   '/recurrent-networks': typeof AppRecurrentNetworksIndexRoute
   '/regularization': typeof AppRegularizationIndexRoute
+  '/reinforcement-learning': typeof AppReinforcementLearningIndexRoute
   '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
   '/stochastic-gradient-descent': typeof AppStochasticGradientDescentIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
@@ -383,6 +392,7 @@ export interface FileRoutesById {
   '/_app/random-forests/': typeof AppRandomForestsIndexRoute
   '/_app/recurrent-networks/': typeof AppRecurrentNetworksIndexRoute
   '/_app/regularization/': typeof AppRegularizationIndexRoute
+  '/_app/reinforcement-learning/': typeof AppReinforcementLearningIndexRoute
   '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/_app/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
@@ -426,6 +436,7 @@ export interface FileRouteTypes {
     | '/random-forests/'
     | '/recurrent-networks/'
     | '/regularization/'
+    | '/reinforcement-learning/'
     | '/slopes-and-derivatives/'
     | '/stochastic-gradient-descent/'
     | '/support-vector-machines/'
@@ -467,6 +478,7 @@ export interface FileRouteTypes {
     | '/random-forests'
     | '/recurrent-networks'
     | '/regularization'
+    | '/reinforcement-learning'
     | '/slopes-and-derivatives'
     | '/stochastic-gradient-descent'
     | '/support-vector-machines'
@@ -509,6 +521,7 @@ export interface FileRouteTypes {
     | '/_app/random-forests/'
     | '/_app/recurrent-networks/'
     | '/_app/regularization/'
+    | '/_app/reinforcement-learning/'
     | '/_app/slopes-and-derivatives/'
     | '/_app/stochastic-gradient-descent/'
     | '/_app/support-vector-machines/'
@@ -585,6 +598,13 @@ declare module '@tanstack/react-router' {
       path: '/slopes-and-derivatives'
       fullPath: '/slopes-and-derivatives/'
       preLoaderRoute: typeof AppSlopesAndDerivativesIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/reinforcement-learning/': {
+      id: '/_app/reinforcement-learning/'
+      path: '/reinforcement-learning'
+      fullPath: '/reinforcement-learning/'
+      preLoaderRoute: typeof AppReinforcementLearningIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/regularization/': {
@@ -840,6 +860,7 @@ interface AppRouteChildren {
   AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
   AppRecurrentNetworksIndexRoute: typeof AppRecurrentNetworksIndexRoute
   AppRegularizationIndexRoute: typeof AppRegularizationIndexRoute
+  AppReinforcementLearningIndexRoute: typeof AppReinforcementLearningIndexRoute
   AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
   AppStochasticGradientDescentIndexRoute: typeof AppStochasticGradientDescentIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
@@ -883,6 +904,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,
   AppRecurrentNetworksIndexRoute: AppRecurrentNetworksIndexRoute,
   AppRegularizationIndexRoute: AppRegularizationIndexRoute,
+  AppReinforcementLearningIndexRoute: AppReinforcementLearningIndexRoute,
   AppSlopesAndDerivativesIndexRoute: AppSlopesAndDerivativesIndexRoute,
   AppStochasticGradientDescentIndexRoute:
     AppStochasticGradientDescentIndexRoute,

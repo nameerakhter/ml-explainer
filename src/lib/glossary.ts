@@ -21,6 +21,12 @@ export const GLOSSARY = {
       'The share of predictions a model gets right. It can mislead when one class is much more common than the other.',
     lesson: 'classification-metrics',
   },
+  action: {
+    term: 'Action',
+    definition:
+      'A choice the agent can make, such as moving left.',
+    lesson: 'reinforcement-learning',
+  },
   'activation-function': {
     term: 'Activation function',
     definition:
@@ -33,6 +39,12 @@ export const GLOSSARY = {
       'An optimizer that combines momentum with a per-weight step size. It is the usual first choice for training neural networks.',
     lesson: 'optimizers',
     aliases: ['Adam optimizer', 'adaptive moment estimation'],
+  },
+  agent: {
+    term: 'Agent',
+    definition:
+      'The learner in reinforcement learning. It observes, acts and receives rewards.',
+    lesson: 'reinforcement-learning',
   },
   'artificial-neuron': {
     term: 'Artificial neuron',
@@ -104,6 +116,12 @@ export const GLOSSARY = {
       'A way to get the gradient of every weight in a network in one backward sweep. It passes blame from the loss back through each step, multiplying local slopes.',
     lesson: 'backpropagation',
     aliases: ['backprop', 'backward pass'],
+  },
+  'bellman-equation': {
+    term: 'Bellman equation',
+    definition:
+      'A rule that writes the value of a move as the reward now plus the discounted value of what comes next.',
+    lesson: 'reinforcement-learning',
   },
   bias: {
     term: 'Bias (intercept)',
@@ -360,11 +378,29 @@ export const GLOSSARY = {
       'Stopping training when the error on held-out data stops improving, before the model starts to overfit.',
     lesson: 'gradient-boosting',
   },
+  environment: {
+    term: 'Environment',
+    definition:
+      'The world the agent acts in. It returns a new state and a reward after each action.',
+    lesson: 'reinforcement-learning',
+  },
+  episode: {
+    term: 'Episode',
+    definition:
+      'One full try, from the start until it ends.',
+    lesson: 'reinforcement-learning',
+  },
   epoch: {
     term: 'Epoch',
     definition:
       'One full pass of the training algorithm over every example in the training set.',
     lesson: 'stochastic-gradient-descent',
+  },
+  'epsilon-greedy': {
+    term: 'Epsilon-greedy',
+    definition:
+      'Pick a random action with a small chance ε, otherwise the action that looks best.',
+    lesson: 'reinforcement-learning',
   },
   'explained-variance-ratio': {
     term: 'Explained variance ratio',
@@ -917,7 +953,7 @@ export const GLOSSARY = {
     term: 'Reinforcement learning',
     definition:
       'Learning by trial and error: an agent acts, gets a reward or a penalty, and adjusts.',
-    lesson: 'what-is-ml',
+    lesson: 'reinforcement-learning',
   },
   residual: {
     term: 'Residual',
@@ -987,6 +1023,12 @@ export const GLOSSARY = {
     definition:
       'Scaling a feature so it has mean 0 and standard deviation 1: subtract the mean, then divide by the standard deviation.',
     lesson: 'feature-scaling',
+  },
+  state: {
+    term: 'State',
+    definition:
+      'A description of the current situation, such as which square the agent is on.',
+    lesson: 'reinforcement-learning',
   },
   'step-function': {
     term: 'Step function',
