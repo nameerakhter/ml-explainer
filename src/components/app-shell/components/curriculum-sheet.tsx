@@ -14,6 +14,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
+import { TrackStamp } from '@/components/ui/track-stamp'
 import { ALL_LESSONS, CURRICULUM } from '@/lib/curriculum'
 import { countCompleted, getLessonStatus, useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
@@ -42,13 +43,13 @@ export default function CurriculumSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
-        className="w-[min(92vw,24rem)] gap-0 p-0 sm:max-w-none"
+        className="w-[min(92vw,24rem)] gap-0 p-0 sm:max-w-none *:data-[slot=sheet-close]:text-background"
       >
-        <SheetHeader className="gap-3 border-b bg-paper p-5">
-          <SheetTitle className="font-display text-2xl font-semibold">
+        <SheetHeader className="gap-3 bg-foreground p-5 text-background">
+          <SheetTitle className="font-display text-2xl font-extrabold text-background">
             The learning path
           </SheetTitle>
-          <SheetDescription>
+          <SheetDescription className="text-background/80">
             {ALL_LESSONS.length} lessons in {CURRICULUM.length} tracks.{' '}
             {live.length} are ready now.
           </SheetDescription>
@@ -57,7 +58,7 @@ export default function CurriculumSheet({
               value={live.length ? (done / live.length) * 100 : 0}
               aria-label="Lessons completed"
             />
-            <p className="text-xs text-muted-foreground">
+            <p className="text-xs text-background/80">
               {done} of {live.length} ready lessons done
             </p>
           </div>
@@ -65,7 +66,7 @@ export default function CurriculumSheet({
             <Link
               to="/"
               onClick={close}
-              className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
+              className="flex min-h-11 items-center gap-1.5 hover:underline"
             >
               <HomeIcon className="size-4" aria-hidden="true" />
               Home
@@ -73,7 +74,7 @@ export default function CurriculumSheet({
             <Link
               to="/glossary"
               onClick={close}
-              className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
+              className="flex min-h-11 items-center gap-1.5 hover:underline"
             >
               <BookOpenIcon className="size-4" aria-hidden="true" />
               Glossary
@@ -88,7 +89,8 @@ export default function CurriculumSheet({
           <ol className="flex flex-col gap-5">
             {CURRICULUM.map((track, trackIndex) => (
               <li key={track.id} className="flex flex-col gap-1">
-                <p className="flex items-baseline gap-2 px-2 pt-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                <p className="flex items-center gap-3 px-2 pt-2 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                  <TrackStamp trackId={track.id} size="sm" />
                   <span className="tabular">
                     {String(trackIndex + 1).padStart(2, '0')}
                   </span>
@@ -125,9 +127,9 @@ export default function CurriculumSheet({
                             onClick={close}
                             aria-current={isCurrent ? 'page' : undefined}
                             className={cn(
-                              'flex items-start gap-3 rounded-lg p-2  text-sm transition-colors hover:bg-muted',
+                              'flex min-h-11 items-start gap-3 rounded-sm border-l-3 border-transparent p-2 py-3 text-sm transition-colors hover:bg-muted',
                               isCurrent
-                                ? 'bg-accent font-medium text-accent-foreground hover:bg-accent'
+                                ? 'border-primary bg-accent font-medium text-accent-foreground hover:bg-accent'
                                 : null,
                             )}
                           >

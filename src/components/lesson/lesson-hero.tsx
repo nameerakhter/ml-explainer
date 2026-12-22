@@ -3,6 +3,7 @@ import { CheckCircle2Icon, ClockIcon } from 'lucide-react'
 import { LessonLink } from './lesson-link'
 
 import { Badge } from '@/components/ui/badge'
+import { TrackStamp } from '@/components/ui/track-stamp'
 import { getLesson, type Lesson, type Track } from '@/lib/curriculum'
 import { useLessonProgress } from '@/lib/progress'
 import { cn, type WithBasicProps } from '@/lib/utils'
@@ -28,9 +29,14 @@ export function LessonHero({
 
   return (
     <header className={cn('border-b bg-paper', className)} style={style}>
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-12 sm:px-6 md:py-20 xl:grid xl:grid-cols-[13rem_minmax(0,1fr)] xl:gap-14 xl:px-8">
+      <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-12 sm:px-6 md:py-20 xl:grid xl:grid-cols-[13rem_minmax(0,1fr)] xl:gap-14 xl:px-8">
         <div className="hidden xl:block" />
-        <div className="flex max-w-216 flex-col gap-5">
+        <TrackStamp
+          trackId={track.id}
+          size="md"
+          className="absolute top-12 right-6 max-lg:hidden xl:right-8"
+        />
+        <div className="flex max-w-216 flex-col gap-5 lg:pr-40">
           <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             {track.title}
             {position > 0 ? (
@@ -40,10 +46,10 @@ export function LessonHero({
               </span>
             ) : null}
           </p>
-          <h1 className="font-display text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl md:text-6xl">
+          <h1 className="font-display text-4xl leading-[1.05] font-extrabold sm:text-5xl md:text-6xl">
             {lesson.title}
           </h1>
-          <p className="max-w-[40ch] font-display text-xl/snug text-muted-foreground italic md:text-2xl/snug">
+          <p className="max-w-[40ch] font-display text-xl/snug font-medium text-muted-foreground md:text-2xl/snug">
             {lesson.question}
           </p>
           {intro ? (
