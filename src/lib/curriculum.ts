@@ -353,7 +353,7 @@ export const CURRICULUM: Track[] = [
         title: 'Embeddings',
         question: 'How do words become numbers with meaning?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['multilayer-perceptron'],
       },
       {
