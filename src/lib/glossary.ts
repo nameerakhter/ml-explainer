@@ -214,12 +214,25 @@ export const GLOSSARY = {
       'The highest power of the input in a polynomial model. Degree 1 is a line, degree 2 a parabola.',
     lesson: 'polynomial-regression',
   },
+  denoising: {
+    term: 'Denoising',
+    definition:
+      'Removing noise from a noisy input to get closer to the clean original.',
+    lesson: 'diffusion-models',
+  },
   derivative: {
     term: 'Derivative (slope)',
     definition:
       'How fast a value changes when you nudge its input a little. Its sign tells you which way is uphill.',
     lesson: 'slopes-and-derivatives',
     aliases: ['slope'],
+  },
+  'diffusion-model': {
+    term: 'Diffusion model',
+    definition:
+      'A model that creates new data by starting from pure noise and removing the noise in many small steps.',
+    lesson: 'diffusion-models',
+    aliases: ['diffusion', 'denoising diffusion', 'DDPM'],
   },
   'dimensionality-reduction': {
     term: 'Dimensionality reduction',
@@ -313,11 +326,25 @@ export const GLOSSARY = {
       'One of the k groups of rows in cross-validation. In each round, one fold is held out for grading.',
     lesson: 'cross-validation',
   },
+  'forward-process': {
+    term: 'Forward process',
+    definition:
+      'The fixed recipe that adds a little random noise to data at each step until only noise is left. Nothing is learned here.',
+    lesson: 'diffusion-models',
+    aliases: ['noising process'],
+  },
   function: {
     term: 'Function',
     definition:
       'A rule that turns each input into exactly one output. Same input, same output, every time.',
     lesson: 'models-as-functions',
+  },
+  'gaussian-noise': {
+    term: 'Gaussian noise',
+    definition:
+      'Random numbers drawn from a bell curve: small values are common and large values are rare.',
+    lesson: 'diffusion-models',
+    aliases: ['random noise'],
   },
   'gini-impurity': {
     term: 'Gini impurity',
@@ -550,6 +577,13 @@ export const GLOSSARY = {
       'Random variation in the data that does not repeat, such as a one-off festival boosting sales.',
     lesson: 'overfitting',
   },
+  'noise-schedule': {
+    term: 'Noise schedule',
+    definition:
+      'The list that says how much noise each step of a diffusion model adds.',
+    lesson: 'diffusion-models',
+    aliases: ['beta schedule', 'alpha bar'],
+  },
   'one-hot-encoding': {
     term: 'One-hot encoding',
     definition:
@@ -692,6 +726,13 @@ export const GLOSSARY = {
     definition:
       'The gap between the true value and the prediction for one example.',
     lesson: 'linear-regression',
+  },
+  'reverse-process': {
+    term: 'Reverse process',
+    definition:
+      'The step-by-step removal of noise that turns a random blob into new data. A trained network guides each step.',
+    lesson: 'diffusion-models',
+    aliases: ['sampling'],
   },
   'roc-curve': {
     term: 'ROC curve',
