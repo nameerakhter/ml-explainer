@@ -393,7 +393,7 @@ export const CURRICULUM: Track[] = [
         title: 'Diffusion models',
         question: 'How do models turn noise into pictures?',
         minutes: 20,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['autoencoders'],
       },
       {

@@ -297,6 +297,13 @@ export const GLOSSARY = {
     lesson: 'slopes-and-derivatives',
     aliases: ['slope'],
   },
+  'diffusion-model': {
+    term: 'Diffusion model',
+    definition:
+      'A model that creates new data by starting from pure noise and removing the noise in many small steps.',
+    lesson: 'diffusion-models',
+    aliases: ['diffusion', 'denoising diffusion', 'DDPM'],
+  },
   'dimensionality-reduction': {
     term: 'Dimensionality reduction',
     definition:
@@ -434,6 +441,13 @@ export const GLOSSARY = {
     definition:
       'One of the k groups of rows in cross-validation. In each round, one fold is held out for grading.',
     lesson: 'cross-validation',
+  },
+  'forward-process': {
+    term: 'Forward process',
+    definition:
+      'The fixed recipe that adds a little random noise to data at each step until only noise is left. Nothing is learned here.',
+    lesson: 'diffusion-models',
+    aliases: ['noising process'],
   },
   function: {
     term: 'Function',
@@ -723,6 +737,13 @@ export const GLOSSARY = {
     definition:
       'Random variation in the data that does not repeat, such as a one-off festival boosting sales.',
     lesson: 'overfitting',
+  },
+  'noise-schedule': {
+    term: 'Noise schedule',
+    definition:
+      'The list that says how much noise each step of a diffusion model adds.',
+    lesson: 'diffusion-models',
+    aliases: ['beta schedule', 'alpha bar'],
   },
   'one-hot-encoding': {
     term: 'One-hot encoding',
