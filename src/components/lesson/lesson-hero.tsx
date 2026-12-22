@@ -3,6 +3,7 @@ import { CheckCircle2Icon, ClockIcon } from 'lucide-react'
 import { LessonLink } from './lesson-link'
 
 import { Badge } from '@/components/ui/badge'
+import { ContourPattern } from '@/components/ui/contour-pattern'
 import { getLesson, type Lesson, type Track } from '@/lib/curriculum'
 import { useLessonProgress } from '@/lib/progress'
 import { cn, type WithBasicProps } from '@/lib/utils'
@@ -27,8 +28,12 @@ export function LessonHero({
     track.lessons.findIndex((item) => item.slug === lesson.slug) + 1
 
   return (
-    <header className={cn('border-b bg-paper', className)} style={style}>
-      <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-12 sm:px-6 md:py-20 xl:grid xl:grid-cols-[13rem_minmax(0,1fr)] xl:gap-14 xl:px-8">
+    <header
+      className={cn('relative border-b bg-paper', className)}
+      style={style}
+    >
+      <ContourPattern className="absolute inset-y-0 right-0 hidden h-full w-2/5 mask-l-from-40% md:block" />
+      <div className="relative mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-12 sm:px-6 md:py-20 xl:grid xl:grid-cols-[13rem_minmax(0,1fr)] xl:gap-14 xl:px-8">
         <div className="hidden xl:block" />
         <div className="flex max-w-216 flex-col gap-5">
           <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
@@ -40,10 +45,10 @@ export function LessonHero({
               </span>
             ) : null}
           </p>
-          <h1 className="font-display text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl md:text-6xl">
+          <h1 className="font-display text-4xl leading-[1.1] wrap-break-word sm:text-5xl">
             {lesson.title}
           </h1>
-          <p className="max-w-[40ch] font-display text-xl/snug text-muted-foreground italic md:text-2xl/snug">
+          <p className="max-w-[44ch] text-xl/snug text-muted-foreground md:text-2xl/snug">
             {lesson.question}
           </p>
           {intro ? (
@@ -52,7 +57,7 @@ export function LessonHero({
             </p>
           ) : null}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted-foreground">
-            <span className="flex items-center gap-1.5">
+            <span className="tabular flex items-center gap-1.5">
               <ClockIcon className="size-4" aria-hidden="true" />
               {lesson.minutes} min
             </span>
