@@ -40,6 +40,7 @@ import { Route as AppFeatureScalingIndexRouteImport } from './routes/_app/featur
 import { Route as AppDecisionTreesIndexRouteImport } from './routes/_app/decision-trees/index'
 import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
 import { Route as AppCrossValidationIndexRouteImport } from './routes/_app/cross-validation/index'
+import { Route as AppConvolutionalNetworksIndexRouteImport } from './routes/_app/convolutional-networks/index'
 import { Route as AppClassificationMetricsIndexRouteImport } from './routes/_app/classification-metrics/index'
 import { Route as AppBiasVarianceIndexRouteImport } from './routes/_app/bias-variance/index'
 import { Route as AppBackpropagationIndexRouteImport } from './routes/_app/backpropagation/index'
@@ -211,6 +212,12 @@ const AppCrossValidationIndexRoute = AppCrossValidationIndexRouteImport.update({
   path: '/cross-validation/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppConvolutionalNetworksIndexRoute =
+  AppConvolutionalNetworksIndexRouteImport.update({
+    id: '/convolutional-networks/',
+    path: '/convolutional-networks/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppClassificationMetricsIndexRoute =
   AppClassificationMetricsIndexRouteImport.update({
     id: '/classification-metrics/',
@@ -240,6 +247,7 @@ export interface FileRoutesByFullPath {
   '/backpropagation/': typeof AppBackpropagationIndexRoute
   '/bias-variance/': typeof AppBiasVarianceIndexRoute
   '/classification-metrics/': typeof AppClassificationMetricsIndexRoute
+  '/convolutional-networks/': typeof AppConvolutionalNetworksIndexRoute
   '/cross-validation/': typeof AppCrossValidationIndexRoute
   '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees/': typeof AppDecisionTreesIndexRoute
@@ -276,6 +284,7 @@ export interface FileRoutesByTo {
   '/backpropagation': typeof AppBackpropagationIndexRoute
   '/bias-variance': typeof AppBiasVarianceIndexRoute
   '/classification-metrics': typeof AppClassificationMetricsIndexRoute
+  '/convolutional-networks': typeof AppConvolutionalNetworksIndexRoute
   '/cross-validation': typeof AppCrossValidationIndexRoute
   '/data-and-features': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees': typeof AppDecisionTreesIndexRoute
@@ -314,6 +323,7 @@ export interface FileRoutesById {
   '/_app/backpropagation/': typeof AppBackpropagationIndexRoute
   '/_app/bias-variance/': typeof AppBiasVarianceIndexRoute
   '/_app/classification-metrics/': typeof AppClassificationMetricsIndexRoute
+  '/_app/convolutional-networks/': typeof AppConvolutionalNetworksIndexRoute
   '/_app/cross-validation/': typeof AppCrossValidationIndexRoute
   '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/_app/decision-trees/': typeof AppDecisionTreesIndexRoute
@@ -352,6 +362,7 @@ export interface FileRouteTypes {
     | '/backpropagation/'
     | '/bias-variance/'
     | '/classification-metrics/'
+    | '/convolutional-networks/'
     | '/cross-validation/'
     | '/data-and-features/'
     | '/decision-trees/'
@@ -388,6 +399,7 @@ export interface FileRouteTypes {
     | '/backpropagation'
     | '/bias-variance'
     | '/classification-metrics'
+    | '/convolutional-networks'
     | '/cross-validation'
     | '/data-and-features'
     | '/decision-trees'
@@ -425,6 +437,7 @@ export interface FileRouteTypes {
     | '/_app/backpropagation/'
     | '/_app/bias-variance/'
     | '/_app/classification-metrics/'
+    | '/_app/convolutional-networks/'
     | '/_app/cross-validation/'
     | '/_app/data-and-features/'
     | '/_app/decision-trees/'
@@ -679,6 +692,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCrossValidationIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/convolutional-networks/': {
+      id: '/_app/convolutional-networks/'
+      path: '/convolutional-networks'
+      fullPath: '/convolutional-networks/'
+      preLoaderRoute: typeof AppConvolutionalNetworksIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/classification-metrics/': {
       id: '/_app/classification-metrics/'
       path: '/classification-metrics'
@@ -716,6 +736,7 @@ interface AppRouteChildren {
   AppBackpropagationIndexRoute: typeof AppBackpropagationIndexRoute
   AppBiasVarianceIndexRoute: typeof AppBiasVarianceIndexRoute
   AppClassificationMetricsIndexRoute: typeof AppClassificationMetricsIndexRoute
+  AppConvolutionalNetworksIndexRoute: typeof AppConvolutionalNetworksIndexRoute
   AppCrossValidationIndexRoute: typeof AppCrossValidationIndexRoute
   AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
   AppDecisionTreesIndexRoute: typeof AppDecisionTreesIndexRoute
@@ -753,6 +774,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppBackpropagationIndexRoute: AppBackpropagationIndexRoute,
   AppBiasVarianceIndexRoute: AppBiasVarianceIndexRoute,
   AppClassificationMetricsIndexRoute: AppClassificationMetricsIndexRoute,
+  AppConvolutionalNetworksIndexRoute: AppConvolutionalNetworksIndexRoute,
   AppCrossValidationIndexRoute: AppCrossValidationIndexRoute,
   AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
   AppDecisionTreesIndexRoute: AppDecisionTreesIndexRoute,

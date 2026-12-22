@@ -123,6 +123,12 @@ export const GLOSSARY = {
       'The rule from calculus that rates of change along a chain multiply. If A changes 3 times as fast as B, and B 2 times as fast as C, A changes 6 times as fast as C.',
     lesson: 'backpropagation',
   },
+  channel: {
+    term: 'Channel',
+    definition:
+      'One grid in a stack of grids, such as the red part of a photo or one feature map.',
+    lesson: 'convolutional-networks',
+  },
   classification: {
     term: 'Classification',
     definition: 'Predicting a category, such as spam or not spam.',
@@ -133,6 +139,19 @@ export const GLOSSARY = {
     definition:
       'A group of data points that are closer to each other than to points in other groups.',
     lesson: 'k-means',
+  },
+  convolution: {
+    term: 'Convolution',
+    definition:
+      'Sliding a small grid of weights over a larger grid, multiplying matching cells and adding them up at each stop.',
+    lesson: 'convolutional-networks',
+  },
+  'convolutional-neural-network': {
+    term: 'Convolutional neural network (CNN)',
+    definition:
+      'A neural network that scans its input with small shared kernels. It is the classic choice for pictures.',
+    lesson: 'convolutional-networks',
+    aliases: ['CNN', 'ConvNet'],
   },
   'core-point': {
     term: 'Core point',
@@ -310,6 +329,13 @@ export const GLOSSARY = {
       'Making new input columns from the ones you have, such as speed² from speed, so a simple model can see more patterns.',
     lesson: 'polynomial-regression',
   },
+  'feature-map': {
+    term: 'Feature map',
+    definition:
+      'The grid of numbers a kernel produces. It shows where in the input the kernel found its pattern.',
+    lesson: 'convolutional-networks',
+    aliases: ['activation map'],
+  },
   'feature-scaling': {
     term: 'Feature scaling',
     definition:
@@ -452,6 +478,13 @@ export const GLOSSARY = {
     definition:
       'A model that labels a new example by finding the k most similar known examples and taking a majority vote of their labels.',
     lesson: 'k-nearest-neighbors',
+  },
+  kernel: {
+    term: 'Kernel (filter)',
+    definition:
+      'A small grid of weights that slides over a picture. In a neural network its values are learned.',
+    lesson: 'convolutional-networks',
+    aliases: ['filter'],
   },
   label: {
     term: 'Label',
@@ -610,6 +643,12 @@ export const GLOSSARY = {
       'When a model memorizes its training data, noise included, and does worse on new data.',
     lesson: 'overfitting',
   },
+  padding: {
+    term: 'Padding',
+    definition:
+      'A border, usually of zeros, added around a picture so the output does not shrink.',
+    lesson: 'convolutional-networks',
+  },
   parameter: {
     term: 'Parameter',
     definition:
@@ -628,6 +667,12 @@ export const GLOSSARY = {
       'A training recipe for one neuron: when it gets an example wrong, nudge the weights and bias toward the right answer.',
     lesson: 'perceptron',
   },
+  pixel: {
+    term: 'Pixel',
+    definition:
+      'One small square of a picture, stored as a number for its brightness, or three numbers for its color.',
+    lesson: 'convolutional-networks',
+  },
   polynomial: {
     term: 'Polynomial',
     definition:
@@ -639,6 +684,13 @@ export const GLOSSARY = {
     definition:
       'Linear regression where the features are powers of the input: x, x², x³ and so on, up to a chosen degree.',
     lesson: 'polynomial-regression',
+  },
+  pooling: {
+    term: 'Pooling',
+    definition:
+      'Shrinking a feature map by replacing each small block with one number, such as its maximum.',
+    lesson: 'convolutional-networks',
+    aliases: ['max pooling', 'average pooling'],
   },
   posterior: {
     term: 'Posterior',
@@ -691,6 +743,12 @@ export const GLOSSARY = {
     definition:
       'Of the examples that really are positive, the share the model catches.',
     lesson: 'classification-metrics',
+  },
+  'receptive-field': {
+    term: 'Receptive field',
+    definition:
+      'The patch of the original input that one number inside a network depends on.',
+    lesson: 'convolutional-networks',
   },
   regression: {
     term: 'Regression',
@@ -777,6 +835,12 @@ export const GLOSSARY = {
     definition:
       'Splitting so that each group (here: cold, mild and hot days) appears in the same share in every part.',
     lesson: 'train-test-split',
+  },
+  stride: {
+    term: 'Stride',
+    definition:
+      'How many pixels a kernel moves between one stop and the next.',
+    lesson: 'convolutional-networks',
   },
   stump: {
     term: 'Stump',
