@@ -321,7 +321,7 @@ export const CURRICULUM: Track[] = [
         title: 'Initialization, batch norm & dropout',
         question: 'What makes deep networks train well?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['backpropagation'],
       },
     ],

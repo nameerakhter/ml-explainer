@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/index'
+import { Route as AppTrainingDeepNetworksIndexRouteImport } from './routes/_app/training-deep-networks/index'
 import { Route as AppTrainTestSplitIndexRouteImport } from './routes/_app/train-test-split/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppStochasticGradientDescentIndexRouteImport } from './routes/_app/stochastic-gradient-descent/index'
@@ -58,6 +59,12 @@ const AppWhatIsMlIndexRoute = AppWhatIsMlIndexRouteImport.update({
   path: '/what-is-ml/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppTrainingDeepNetworksIndexRoute =
+  AppTrainingDeepNetworksIndexRouteImport.update({
+    id: '/training-deep-networks/',
+    path: '/training-deep-networks/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppTrainTestSplitIndexRoute = AppTrainTestSplitIndexRouteImport.update({
   id: '/train-test-split/',
   path: '/train-test-split/',
@@ -260,6 +267,7 @@ export interface FileRoutesByFullPath {
   '/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/train-test-split/': typeof AppTrainTestSplitIndexRoute
+  '/training-deep-networks/': typeof AppTrainingDeepNetworksIndexRoute
   '/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRoutesByTo {
@@ -295,6 +303,7 @@ export interface FileRoutesByTo {
   '/stochastic-gradient-descent': typeof AppStochasticGradientDescentIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
   '/train-test-split': typeof AppTrainTestSplitIndexRoute
+  '/training-deep-networks': typeof AppTrainingDeepNetworksIndexRoute
   '/what-is-ml': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRoutesById {
@@ -332,6 +341,7 @@ export interface FileRoutesById {
   '/_app/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
   '/_app/train-test-split/': typeof AppTrainTestSplitIndexRoute
+  '/_app/training-deep-networks/': typeof AppTrainingDeepNetworksIndexRoute
   '/_app/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRouteTypes {
@@ -369,6 +379,7 @@ export interface FileRouteTypes {
     | '/stochastic-gradient-descent/'
     | '/support-vector-machines/'
     | '/train-test-split/'
+    | '/training-deep-networks/'
     | '/what-is-ml/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -404,6 +415,7 @@ export interface FileRouteTypes {
     | '/stochastic-gradient-descent'
     | '/support-vector-machines'
     | '/train-test-split'
+    | '/training-deep-networks'
     | '/what-is-ml'
   id:
     | '__root__'
@@ -440,6 +452,7 @@ export interface FileRouteTypes {
     | '/_app/stochastic-gradient-descent/'
     | '/_app/support-vector-machines/'
     | '/_app/train-test-split/'
+    | '/_app/training-deep-networks/'
     | '/_app/what-is-ml/'
   fileRoutesById: FileRoutesById
 }
@@ -468,6 +481,13 @@ declare module '@tanstack/react-router' {
       path: '/what-is-ml'
       fullPath: '/what-is-ml/'
       preLoaderRoute: typeof AppWhatIsMlIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/training-deep-networks/': {
+      id: '/_app/training-deep-networks/'
+      path: '/training-deep-networks'
+      fullPath: '/training-deep-networks/'
+      preLoaderRoute: typeof AppTrainingDeepNetworksIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/train-test-split/': {
@@ -723,6 +743,7 @@ interface AppRouteChildren {
   AppStochasticGradientDescentIndexRoute: typeof AppStochasticGradientDescentIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
   AppTrainTestSplitIndexRoute: typeof AppTrainTestSplitIndexRoute
+  AppTrainingDeepNetworksIndexRoute: typeof AppTrainingDeepNetworksIndexRoute
   AppWhatIsMlIndexRoute: typeof AppWhatIsMlIndexRoute
 }
 
@@ -761,6 +782,7 @@ const AppRouteChildren: AppRouteChildren = {
     AppStochasticGradientDescentIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
   AppTrainTestSplitIndexRoute: AppTrainTestSplitIndexRoute,
+  AppTrainingDeepNetworksIndexRoute: AppTrainingDeepNetworksIndexRoute,
   AppWhatIsMlIndexRoute: AppWhatIsMlIndexRoute,
 }
 
