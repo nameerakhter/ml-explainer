@@ -27,7 +27,10 @@ export function nearestNeighbors<T extends { word: string; vector: Vector }>(
 ) {
   return items
     .filter((item) => !exclude.includes(item.word))
-    .map((item) => ({ ...item, similarity: cosineSimilarity(target, item.vector) }))
+    .map((item) => ({
+      ...item,
+      similarity: cosineSimilarity(target, item.vector),
+    }))
     .sort((a, b) => b.similarity - a.similarity)
     .slice(0, k)
 }
@@ -44,5 +47,7 @@ export function oneHot(index: number, size: number) {
 
 /** Row vector × matrix. With a one-hot row this returns one row of the matrix. */
 export function rowTimesMatrix(row: Vector, matrix: readonly Vector[]) {
-  return matrix[0].map((_, col) => row.reduce((sum, value, i) => sum + value * matrix[i][col], 0))
+  return matrix[0].map((_, col) =>
+    row.reduce((sum, value, i) => sum + value * matrix[i][col], 0),
+  )
 }

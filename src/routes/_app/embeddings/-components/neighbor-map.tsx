@@ -21,7 +21,8 @@ export default function NeighborMap() {
 
   const start = getWord(selected).vector
   const slidStraight =
-    Math.abs(length(current.vector) - length(start)) >= 2 && cosineSimilarity(current.vector, start) > 0.996
+    Math.abs(length(current.vector) - length(start)) >= 2 &&
+    cosineSimilarity(current.vector, start) > 0.996
 
   return (
     <Playground
@@ -29,8 +30,16 @@ export default function NeighborMap() {
       description="Tap a word (or use the menu), then drag it. Arrow keys also move the picked word. This is a toy: we placed every word by hand."
       legend={[
         ...GROUP_LEGEND,
-        { label: 'arrow to the picked word', color: 'var(--foreground)', shape: 'line' },
-        { label: 'its 3 nearest words', color: 'var(--viz-highlight)', shape: 'dashed' },
+        {
+          label: 'arrow to the picked word',
+          color: 'var(--foreground)',
+          shape: 'line',
+        },
+        {
+          label: 'its 3 nearest words',
+          color: 'var(--viz-highlight)',
+          shape: 'dashed',
+        },
       ]}
       onReset={() => {
         setWords(WORDS)
@@ -39,27 +48,36 @@ export default function NeighborMap() {
       readout={
         <Readout>
           <p>
-            <strong>{selected}</strong> is at <Value>{fmtVector(current.vector)}</Value>, with arrow length{' '}
+            <strong>{selected}</strong> is at{' '}
+            <Value>{fmtVector(current.vector)}</Value>, with arrow length{' '}
             <Value>{fmt(length(current.vector))}</Value>. Its nearest words are{' '}
             {neighbors.map((item, index) => (
               <span key={item.word}>
                 {index > 0 ? ', ' : ''}
-                <strong>{item.word}</strong> (<Value>{fmt(item.similarity, 3)}</Value>)
+                <strong>{item.word}</strong> (
+                <Value>{fmt(item.similarity, 3)}</Value>)
               </span>
             ))}
             .
           </p>
         </Readout>
       }
-      controls={<WordSelect label="Picked word" value={selected} words={NAMES} onChange={setSelected} />}
+      controls={
+        <WordSelect
+          label="Picked word"
+          value={selected}
+          words={NAMES}
+          onChange={setSelected}
+        />
+      }
       footer={
         <>
           <TryThis done={catNeighbor.group === 'fruit'}>
             Drag <strong>cat</strong> until its nearest word is a fruit.
           </TryThis>
           <TryThis done={slidStraight}>
-            Change a word’s arrow length by 2 or more, moving it straight toward or away from the center. Do its
-            neighbors change?
+            Change a word’s arrow length by 2 or more, moving it straight toward
+            or away from the center. Do its neighbors change?
           </TryThis>
         </>
       }
@@ -70,14 +88,23 @@ export default function NeighborMap() {
         words={words}
         highlighted={[selected, ...neighbors.map((item) => item.word)]}
         segments={[
-          ...neighbors.map((item) => ({ from: [0, 0], to: item.vector, color: 'var(--viz-highlight)', dashed: true })),
+          ...neighbors.map((item) => ({
+            from: [0, 0],
+            to: item.vector,
+            color: 'var(--viz-highlight)',
+            dashed: true,
+          })),
           { from: [0, 0], to: current.vector, color: 'var(--foreground)' },
         ]}
         onSelect={setSelected}
         draggable={{
           word: selected,
           onMove: ({ x, y }) =>
-            setWords((all) => all.map((item) => (item.word === selected ? { ...item, vector: [x, y] } : item))),
+            setWords((all) =>
+              all.map((item) =>
+                item.word === selected ? { ...item, vector: [x, y] } : item,
+              ),
+            ),
         }}
       />
     </Playground>

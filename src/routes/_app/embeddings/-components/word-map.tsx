@@ -1,6 +1,12 @@
 import { GROUP_STYLE } from './shared'
 
-import { DataPoint, DraggablePoint, Plot, usePlot, type Point } from '@/components/viz'
+import {
+  DataPoint,
+  DraggablePoint,
+  Plot,
+  usePlot,
+  type Point,
+} from '@/components/viz'
 import type { WordVector } from '@/lib/ml/datasets/words'
 
 export type Segment = {
@@ -27,7 +33,16 @@ type WordMapProps = {
 export const MAP_LIMIT = 10.5
 
 /** Square 2D map, so that angles look the same as they are. */
-export function WordMap({ label, description, words, highlighted, segments, onSelect, draggable, marker }: WordMapProps) {
+export function WordMap({
+  label,
+  description,
+  words,
+  highlighted,
+  segments,
+  onSelect,
+  draggable,
+  marker,
+}: WordMapProps) {
   const dragged = words.find((item) => item.word === draggable?.word)
 
   return (
@@ -55,7 +70,15 @@ export function WordMap({ label, description, words, highlighted, segments, onSe
             onSelect={onSelect}
           />
         ))}
-        {marker ? <DataPoint x={marker[0]} y={marker[1]} shape="cross" radius={8} color="var(--viz-highlight)" /> : null}
+        {marker ? (
+          <DataPoint
+            x={marker[0]}
+            y={marker[1]}
+            shape="cross"
+            radius={8}
+            color="var(--viz-highlight)"
+          />
+        ) : null}
         {dragged && draggable ? (
           <DraggablePoint
             key={dragged.word}
@@ -116,18 +139,31 @@ function Word({
 
   return (
     // Keyboard users pick words with the select above the map.
-    <g onClick={onSelect ? () => onSelect(item.word) : undefined} className={onSelect ? 'cursor-pointer' : undefined}>
+    <g
+      onClick={onSelect ? () => onSelect(item.word) : undefined}
+      className={onSelect ? 'cursor-pointer' : undefined}
+    >
       {hidePoint ? null : (
         <>
           <circle cx={x(vx)} cy={y(vy)} r={14} fill="transparent" />
-          <DataPoint x={vx} y={vy} color={style.color} shape={style.shape} radius={5} />
+          <DataPoint
+            x={vx}
+            y={vy}
+            color={style.color}
+            shape={style.shape}
+            radius={5}
+          />
         </>
       )}
       <text
         x={x(vx)}
         y={y(vy) - 10}
         textAnchor="middle"
-        className={bold ? 'fill-foreground text-[13px] font-bold' : 'fill-muted-foreground text-[11px]'}
+        className={
+          bold
+            ? 'fill-foreground text-[13px] font-bold'
+            : 'fill-muted-foreground text-[11px]'
+        }
         stroke="var(--card)"
         strokeWidth={3}
         paintOrder="stroke"

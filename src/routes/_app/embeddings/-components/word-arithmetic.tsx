@@ -32,8 +32,16 @@ export default function WordArithmetic() {
       legend={[
         ...GROUP_LEGEND,
         { label: 'result', color: 'var(--viz-highlight)', shape: 'cross' },
-        { label: 'step from the 2nd word to the 3rd', color: 'var(--foreground)', shape: 'line' },
-        { label: 'same step, taken from the 1st word', color: 'var(--viz-highlight)', shape: 'dashed' },
+        {
+          label: 'step from the 2nd word to the 3rd',
+          color: 'var(--foreground)',
+          shape: 'line',
+        },
+        {
+          label: 'same step, taken from the 1st word',
+          color: 'var(--viz-highlight)',
+          shape: 'dashed',
+        },
       ]}
       onReset={() => setSum(['king', 'man', 'woman'])}
       readout={
@@ -42,11 +50,12 @@ export default function WordArithmetic() {
             <strong>
               {a} − {b} + {c}
             </strong>{' '}
-            = <Value>{fmtVector(va)}</Value> − <Value>{fmtVector(vb)}</Value> + <Value>{fmtVector(vc)}</Value> ={' '}
-            <Value>{fmtVector(result)}</Value>.
+            = <Value>{fmtVector(va)}</Value> − <Value>{fmtVector(vb)}</Value> +{' '}
+            <Value>{fmtVector(vc)}</Value> = <Value>{fmtVector(result)}</Value>.
           </p>
           <p>
-            The nearest word, not counting the three you used, is <strong>{best.word}</strong> (similarity{' '}
+            The nearest word, not counting the three you used, is{' '}
+            <strong>{best.word}</strong> (similarity{' '}
             <Value>{fmt(best.similarity, 3)}</Value>).
             {bestOfAll.word === best.word ? null : (
               <>
@@ -59,18 +68,35 @@ export default function WordArithmetic() {
       }
       controls={
         <div className="grid grid-cols-3 gap-3 sm:col-span-2">
-          <WordSelect label="Start with" value={a} words={NAMES} onChange={(word) => set(0, word)} />
-          <WordSelect label="− take away" value={b} words={NAMES} onChange={(word) => set(1, word)} />
-          <WordSelect label="+ add" value={c} words={NAMES} onChange={(word) => set(2, word)} />
+          <WordSelect
+            label="Start with"
+            value={a}
+            words={NAMES}
+            onChange={(word) => set(0, word)}
+          />
+          <WordSelect
+            label="− take away"
+            value={b}
+            words={NAMES}
+            onChange={(word) => set(1, word)}
+          />
+          <WordSelect
+            label="+ add"
+            value={c}
+            words={NAMES}
+            onChange={(word) => set(2, word)}
+          />
         </div>
       }
       footer={
         <>
           <TryThis done={is('puppy', 'dog', 'cat') && best.word === 'kitten'}>
-            What is the cat version of a puppy? Build <strong>puppy − dog + cat</strong>.
+            What is the cat version of a puppy? Build{' '}
+            <strong>puppy − dog + cat</strong>.
           </TryThis>
           <TryThis done={best.word === 'princess' && a === 'prince'}>
-            Start with <strong>prince</strong> and land on <strong>princess</strong>.
+            Start with <strong>prince</strong> and land on{' '}
+            <strong>princess</strong>.
           </TryThis>
         </>
       }

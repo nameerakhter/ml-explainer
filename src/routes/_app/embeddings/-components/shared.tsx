@@ -1,17 +1,22 @@
 import type { LegendItem } from '@/components/viz'
 import type { WordGroup } from '@/lib/ml/datasets/words'
 
-export const GROUP_STYLE: Record<WordGroup, { color: string; shape: 'circle' | 'square' | 'triangle' | 'diamond' }> = {
+export const GROUP_STYLE: Record<
+  WordGroup,
+  { color: string; shape: 'circle' | 'square' | 'triangle' | 'diamond' }
+> = {
   people: { color: 'var(--viz-model)', shape: 'circle' },
   animals: { color: 'var(--viz-class-a)', shape: 'triangle' },
   fruit: { color: 'var(--viz-class-b)', shape: 'square' },
   vehicles: { color: 'var(--viz-gradient)', shape: 'diamond' },
 }
 
-export const GROUP_LEGEND: LegendItem[] = Object.entries(GROUP_STYLE).map(([label, style]) => ({
-  label,
-  ...style,
-}))
+export const GROUP_LEGEND: LegendItem[] = Object.entries(GROUP_STYLE).map(
+  ([label, style]) => ({
+    label,
+    ...style,
+  }),
+)
 
 /** A number with a real minus sign. */
 export function fmt(value: number, digits = 1) {
