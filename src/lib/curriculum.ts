@@ -337,7 +337,7 @@ export const CURRICULUM: Track[] = [
         title: 'Convolutional neural networks',
         question: 'How does a network see images?',
         minutes: 20,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['training-deep-networks'],
       },
       {
@@ -345,7 +345,7 @@ export const CURRICULUM: Track[] = [
         title: 'Recurrent neural networks',
         question: 'How does a network remember what came before?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['training-deep-networks'],
       },
       {
@@ -353,7 +353,7 @@ export const CURRICULUM: Track[] = [
         title: 'Embeddings',
         question: 'How do words become numbers with meaning?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['multilayer-perceptron'],
       },
       {
@@ -361,7 +361,7 @@ export const CURRICULUM: Track[] = [
         title: 'Attention',
         question: 'How does a model decide what to focus on?',
         minutes: 20,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['embeddings'],
       },
       {
@@ -369,7 +369,7 @@ export const CURRICULUM: Track[] = [
         title: 'Transformers',
         question: 'How do models like GPT work?',
         minutes: 25,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['attention'],
       },
     ],
@@ -385,7 +385,7 @@ export const CURRICULUM: Track[] = [
         title: 'Autoencoders & VAEs',
         question: 'Can a network learn to compress and recreate?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['training-deep-networks'],
       },
       {
@@ -393,7 +393,7 @@ export const CURRICULUM: Track[] = [
         title: 'Diffusion models',
         question: 'How do models turn noise into pictures?',
         minutes: 20,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['autoencoders'],
       },
       {
@@ -401,7 +401,7 @@ export const CURRICULUM: Track[] = [
         title: 't-SNE & UMAP',
         question: 'How do we draw a map of high-dimensional data?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['pca'],
       },
       {
@@ -409,7 +409,7 @@ export const CURRICULUM: Track[] = [
         title: 'Reinforcement learning',
         question: 'How does an agent learn by trial and error?',
         minutes: 20,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['gradient-descent'],
       },
     ],

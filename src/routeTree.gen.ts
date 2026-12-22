@@ -12,12 +12,16 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as AppRouteImport } from './routes/_app'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/index'
+import { Route as AppTransformersIndexRouteImport } from './routes/_app/transformers/index'
 import { Route as AppTrainingDeepNetworksIndexRouteImport } from './routes/_app/training-deep-networks/index'
 import { Route as AppTrainTestSplitIndexRouteImport } from './routes/_app/train-test-split/index'
+import { Route as AppTSneAndUmapIndexRouteImport } from './routes/_app/t-sne-and-umap/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppStochasticGradientDescentIndexRouteImport } from './routes/_app/stochastic-gradient-descent/index'
 import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
+import { Route as AppReinforcementLearningIndexRouteImport } from './routes/_app/reinforcement-learning/index'
 import { Route as AppRegularizationIndexRouteImport } from './routes/_app/regularization/index'
+import { Route as AppRecurrentNetworksIndexRouteImport } from './routes/_app/recurrent-networks/index'
 import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
@@ -37,12 +41,17 @@ import { Route as AppGradientDescentIndexRouteImport } from './routes/_app/gradi
 import { Route as AppGradientBoostingIndexRouteImport } from './routes/_app/gradient-boosting/index'
 import { Route as AppGlossaryIndexRouteImport } from './routes/_app/glossary/index'
 import { Route as AppFeatureScalingIndexRouteImport } from './routes/_app/feature-scaling/index'
+import { Route as AppEmbeddingsIndexRouteImport } from './routes/_app/embeddings/index'
+import { Route as AppDiffusionModelsIndexRouteImport } from './routes/_app/diffusion-models/index'
 import { Route as AppDecisionTreesIndexRouteImport } from './routes/_app/decision-trees/index'
 import { Route as AppDataAndFeaturesIndexRouteImport } from './routes/_app/data-and-features/index'
 import { Route as AppCrossValidationIndexRouteImport } from './routes/_app/cross-validation/index'
+import { Route as AppConvolutionalNetworksIndexRouteImport } from './routes/_app/convolutional-networks/index'
 import { Route as AppClassificationMetricsIndexRouteImport } from './routes/_app/classification-metrics/index'
 import { Route as AppBiasVarianceIndexRouteImport } from './routes/_app/bias-variance/index'
 import { Route as AppBackpropagationIndexRouteImport } from './routes/_app/backpropagation/index'
+import { Route as AppAutoencodersIndexRouteImport } from './routes/_app/autoencoders/index'
+import { Route as AppAttentionIndexRouteImport } from './routes/_app/attention/index'
 import { Route as AppActivationFunctionsIndexRouteImport } from './routes/_app/activation-functions/index'
 
 const AppRoute = AppRouteImport.update({
@@ -59,6 +68,11 @@ const AppWhatIsMlIndexRoute = AppWhatIsMlIndexRouteImport.update({
   path: '/what-is-ml/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppTransformersIndexRoute = AppTransformersIndexRouteImport.update({
+  id: '/transformers/',
+  path: '/transformers/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppTrainingDeepNetworksIndexRoute =
   AppTrainingDeepNetworksIndexRouteImport.update({
     id: '/training-deep-networks/',
@@ -68,6 +82,11 @@ const AppTrainingDeepNetworksIndexRoute =
 const AppTrainTestSplitIndexRoute = AppTrainTestSplitIndexRouteImport.update({
   id: '/train-test-split/',
   path: '/train-test-split/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTSneAndUmapIndexRoute = AppTSneAndUmapIndexRouteImport.update({
+  id: '/t-sne-and-umap/',
+  path: '/t-sne-and-umap/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSupportVectorMachinesIndexRoute =
@@ -88,11 +107,23 @@ const AppSlopesAndDerivativesIndexRoute =
     path: '/slopes-and-derivatives/',
     getParentRoute: () => AppRoute,
   } as any)
+const AppReinforcementLearningIndexRoute =
+  AppReinforcementLearningIndexRouteImport.update({
+    id: '/reinforcement-learning/',
+    path: '/reinforcement-learning/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppRegularizationIndexRoute = AppRegularizationIndexRouteImport.update({
   id: '/regularization/',
   path: '/regularization/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRecurrentNetworksIndexRoute =
+  AppRecurrentNetworksIndexRouteImport.update({
+    id: '/recurrent-networks/',
+    path: '/recurrent-networks/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppRandomForestsIndexRoute = AppRandomForestsIndexRouteImport.update({
   id: '/random-forests/',
   path: '/random-forests/',
@@ -196,6 +227,16 @@ const AppFeatureScalingIndexRoute = AppFeatureScalingIndexRouteImport.update({
   path: '/feature-scaling/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppEmbeddingsIndexRoute = AppEmbeddingsIndexRouteImport.update({
+  id: '/embeddings/',
+  path: '/embeddings/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppDiffusionModelsIndexRoute = AppDiffusionModelsIndexRouteImport.update({
+  id: '/diffusion-models/',
+  path: '/diffusion-models/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppDecisionTreesIndexRoute = AppDecisionTreesIndexRouteImport.update({
   id: '/decision-trees/',
   path: '/decision-trees/',
@@ -211,6 +252,12 @@ const AppCrossValidationIndexRoute = AppCrossValidationIndexRouteImport.update({
   path: '/cross-validation/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppConvolutionalNetworksIndexRoute =
+  AppConvolutionalNetworksIndexRouteImport.update({
+    id: '/convolutional-networks/',
+    path: '/convolutional-networks/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppClassificationMetricsIndexRoute =
   AppClassificationMetricsIndexRouteImport.update({
     id: '/classification-metrics/',
@@ -227,6 +274,16 @@ const AppBackpropagationIndexRoute = AppBackpropagationIndexRouteImport.update({
   path: '/backpropagation/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAutoencodersIndexRoute = AppAutoencodersIndexRouteImport.update({
+  id: '/autoencoders/',
+  path: '/autoencoders/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAttentionIndexRoute = AppAttentionIndexRouteImport.update({
+  id: '/attention/',
+  path: '/attention/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppActivationFunctionsIndexRoute =
   AppActivationFunctionsIndexRouteImport.update({
     id: '/activation-functions/',
@@ -237,12 +294,17 @@ const AppActivationFunctionsIndexRoute =
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/activation-functions/': typeof AppActivationFunctionsIndexRoute
+  '/attention/': typeof AppAttentionIndexRoute
+  '/autoencoders/': typeof AppAutoencodersIndexRoute
   '/backpropagation/': typeof AppBackpropagationIndexRoute
   '/bias-variance/': typeof AppBiasVarianceIndexRoute
   '/classification-metrics/': typeof AppClassificationMetricsIndexRoute
+  '/convolutional-networks/': typeof AppConvolutionalNetworksIndexRoute
   '/cross-validation/': typeof AppCrossValidationIndexRoute
   '/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees/': typeof AppDecisionTreesIndexRoute
+  '/diffusion-models/': typeof AppDiffusionModelsIndexRoute
+  '/embeddings/': typeof AppEmbeddingsIndexRoute
   '/feature-scaling/': typeof AppFeatureScalingIndexRoute
   '/glossary/': typeof AppGlossaryIndexRoute
   '/gradient-boosting/': typeof AppGradientBoostingIndexRoute
@@ -262,23 +324,32 @@ export interface FileRoutesByFullPath {
   '/perceptron/': typeof AppPerceptronIndexRoute
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/random-forests/': typeof AppRandomForestsIndexRoute
+  '/recurrent-networks/': typeof AppRecurrentNetworksIndexRoute
   '/regularization/': typeof AppRegularizationIndexRoute
+  '/reinforcement-learning/': typeof AppReinforcementLearningIndexRoute
   '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
+  '/t-sne-and-umap/': typeof AppTSneAndUmapIndexRoute
   '/train-test-split/': typeof AppTrainTestSplitIndexRoute
   '/training-deep-networks/': typeof AppTrainingDeepNetworksIndexRoute
+  '/transformers/': typeof AppTransformersIndexRoute
   '/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/activation-functions': typeof AppActivationFunctionsIndexRoute
+  '/attention': typeof AppAttentionIndexRoute
+  '/autoencoders': typeof AppAutoencodersIndexRoute
   '/backpropagation': typeof AppBackpropagationIndexRoute
   '/bias-variance': typeof AppBiasVarianceIndexRoute
   '/classification-metrics': typeof AppClassificationMetricsIndexRoute
+  '/convolutional-networks': typeof AppConvolutionalNetworksIndexRoute
   '/cross-validation': typeof AppCrossValidationIndexRoute
   '/data-and-features': typeof AppDataAndFeaturesIndexRoute
   '/decision-trees': typeof AppDecisionTreesIndexRoute
+  '/diffusion-models': typeof AppDiffusionModelsIndexRoute
+  '/embeddings': typeof AppEmbeddingsIndexRoute
   '/feature-scaling': typeof AppFeatureScalingIndexRoute
   '/glossary': typeof AppGlossaryIndexRoute
   '/gradient-boosting': typeof AppGradientBoostingIndexRoute
@@ -298,12 +369,16 @@ export interface FileRoutesByTo {
   '/perceptron': typeof AppPerceptronIndexRoute
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/random-forests': typeof AppRandomForestsIndexRoute
+  '/recurrent-networks': typeof AppRecurrentNetworksIndexRoute
   '/regularization': typeof AppRegularizationIndexRoute
+  '/reinforcement-learning': typeof AppReinforcementLearningIndexRoute
   '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
   '/stochastic-gradient-descent': typeof AppStochasticGradientDescentIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
+  '/t-sne-and-umap': typeof AppTSneAndUmapIndexRoute
   '/train-test-split': typeof AppTrainTestSplitIndexRoute
   '/training-deep-networks': typeof AppTrainingDeepNetworksIndexRoute
+  '/transformers': typeof AppTransformersIndexRoute
   '/what-is-ml': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRoutesById {
@@ -311,12 +386,17 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/activation-functions/': typeof AppActivationFunctionsIndexRoute
+  '/_app/attention/': typeof AppAttentionIndexRoute
+  '/_app/autoencoders/': typeof AppAutoencodersIndexRoute
   '/_app/backpropagation/': typeof AppBackpropagationIndexRoute
   '/_app/bias-variance/': typeof AppBiasVarianceIndexRoute
   '/_app/classification-metrics/': typeof AppClassificationMetricsIndexRoute
+  '/_app/convolutional-networks/': typeof AppConvolutionalNetworksIndexRoute
   '/_app/cross-validation/': typeof AppCrossValidationIndexRoute
   '/_app/data-and-features/': typeof AppDataAndFeaturesIndexRoute
   '/_app/decision-trees/': typeof AppDecisionTreesIndexRoute
+  '/_app/diffusion-models/': typeof AppDiffusionModelsIndexRoute
+  '/_app/embeddings/': typeof AppEmbeddingsIndexRoute
   '/_app/feature-scaling/': typeof AppFeatureScalingIndexRoute
   '/_app/glossary/': typeof AppGlossaryIndexRoute
   '/_app/gradient-boosting/': typeof AppGradientBoostingIndexRoute
@@ -336,12 +416,16 @@ export interface FileRoutesById {
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/random-forests/': typeof AppRandomForestsIndexRoute
+  '/_app/recurrent-networks/': typeof AppRecurrentNetworksIndexRoute
   '/_app/regularization/': typeof AppRegularizationIndexRoute
+  '/_app/reinforcement-learning/': typeof AppReinforcementLearningIndexRoute
   '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/_app/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
+  '/_app/t-sne-and-umap/': typeof AppTSneAndUmapIndexRoute
   '/_app/train-test-split/': typeof AppTrainTestSplitIndexRoute
   '/_app/training-deep-networks/': typeof AppTrainingDeepNetworksIndexRoute
+  '/_app/transformers/': typeof AppTransformersIndexRoute
   '/_app/what-is-ml/': typeof AppWhatIsMlIndexRoute
 }
 export interface FileRouteTypes {
@@ -349,12 +433,17 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/activation-functions/'
+    | '/attention/'
+    | '/autoencoders/'
     | '/backpropagation/'
     | '/bias-variance/'
     | '/classification-metrics/'
+    | '/convolutional-networks/'
     | '/cross-validation/'
     | '/data-and-features/'
     | '/decision-trees/'
+    | '/diffusion-models/'
+    | '/embeddings/'
     | '/feature-scaling/'
     | '/glossary/'
     | '/gradient-boosting/'
@@ -374,23 +463,32 @@ export interface FileRouteTypes {
     | '/perceptron/'
     | '/polynomial-regression/'
     | '/random-forests/'
+    | '/recurrent-networks/'
     | '/regularization/'
+    | '/reinforcement-learning/'
     | '/slopes-and-derivatives/'
     | '/stochastic-gradient-descent/'
     | '/support-vector-machines/'
+    | '/t-sne-and-umap/'
     | '/train-test-split/'
     | '/training-deep-networks/'
+    | '/transformers/'
     | '/what-is-ml/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/activation-functions'
+    | '/attention'
+    | '/autoencoders'
     | '/backpropagation'
     | '/bias-variance'
     | '/classification-metrics'
+    | '/convolutional-networks'
     | '/cross-validation'
     | '/data-and-features'
     | '/decision-trees'
+    | '/diffusion-models'
+    | '/embeddings'
     | '/feature-scaling'
     | '/glossary'
     | '/gradient-boosting'
@@ -410,24 +508,33 @@ export interface FileRouteTypes {
     | '/perceptron'
     | '/polynomial-regression'
     | '/random-forests'
+    | '/recurrent-networks'
     | '/regularization'
+    | '/reinforcement-learning'
     | '/slopes-and-derivatives'
     | '/stochastic-gradient-descent'
     | '/support-vector-machines'
+    | '/t-sne-and-umap'
     | '/train-test-split'
     | '/training-deep-networks'
+    | '/transformers'
     | '/what-is-ml'
   id:
     | '__root__'
     | '/_app'
     | '/_app/'
     | '/_app/activation-functions/'
+    | '/_app/attention/'
+    | '/_app/autoencoders/'
     | '/_app/backpropagation/'
     | '/_app/bias-variance/'
     | '/_app/classification-metrics/'
+    | '/_app/convolutional-networks/'
     | '/_app/cross-validation/'
     | '/_app/data-and-features/'
     | '/_app/decision-trees/'
+    | '/_app/diffusion-models/'
+    | '/_app/embeddings/'
     | '/_app/feature-scaling/'
     | '/_app/glossary/'
     | '/_app/gradient-boosting/'
@@ -447,12 +554,16 @@ export interface FileRouteTypes {
     | '/_app/perceptron/'
     | '/_app/polynomial-regression/'
     | '/_app/random-forests/'
+    | '/_app/recurrent-networks/'
     | '/_app/regularization/'
+    | '/_app/reinforcement-learning/'
     | '/_app/slopes-and-derivatives/'
     | '/_app/stochastic-gradient-descent/'
     | '/_app/support-vector-machines/'
+    | '/_app/t-sne-and-umap/'
     | '/_app/train-test-split/'
     | '/_app/training-deep-networks/'
+    | '/_app/transformers/'
     | '/_app/what-is-ml/'
   fileRoutesById: FileRoutesById
 }
@@ -483,6 +594,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppWhatIsMlIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/transformers/': {
+      id: '/_app/transformers/'
+      path: '/transformers'
+      fullPath: '/transformers/'
+      preLoaderRoute: typeof AppTransformersIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/training-deep-networks/': {
       id: '/_app/training-deep-networks/'
       path: '/training-deep-networks'
@@ -495,6 +613,13 @@ declare module '@tanstack/react-router' {
       path: '/train-test-split'
       fullPath: '/train-test-split/'
       preLoaderRoute: typeof AppTrainTestSplitIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/t-sne-and-umap/': {
+      id: '/_app/t-sne-and-umap/'
+      path: '/t-sne-and-umap'
+      fullPath: '/t-sne-and-umap/'
+      preLoaderRoute: typeof AppTSneAndUmapIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/support-vector-machines/': {
@@ -518,11 +643,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSlopesAndDerivativesIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/reinforcement-learning/': {
+      id: '/_app/reinforcement-learning/'
+      path: '/reinforcement-learning'
+      fullPath: '/reinforcement-learning/'
+      preLoaderRoute: typeof AppReinforcementLearningIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/regularization/': {
       id: '/_app/regularization/'
       path: '/regularization'
       fullPath: '/regularization/'
       preLoaderRoute: typeof AppRegularizationIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/recurrent-networks/': {
+      id: '/_app/recurrent-networks/'
+      path: '/recurrent-networks'
+      fullPath: '/recurrent-networks/'
+      preLoaderRoute: typeof AppRecurrentNetworksIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/random-forests/': {
@@ -658,6 +797,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppFeatureScalingIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/embeddings/': {
+      id: '/_app/embeddings/'
+      path: '/embeddings'
+      fullPath: '/embeddings/'
+      preLoaderRoute: typeof AppEmbeddingsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/diffusion-models/': {
+      id: '/_app/diffusion-models/'
+      path: '/diffusion-models'
+      fullPath: '/diffusion-models/'
+      preLoaderRoute: typeof AppDiffusionModelsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/decision-trees/': {
       id: '/_app/decision-trees/'
       path: '/decision-trees'
@@ -677,6 +830,13 @@ declare module '@tanstack/react-router' {
       path: '/cross-validation'
       fullPath: '/cross-validation/'
       preLoaderRoute: typeof AppCrossValidationIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/convolutional-networks/': {
+      id: '/_app/convolutional-networks/'
+      path: '/convolutional-networks'
+      fullPath: '/convolutional-networks/'
+      preLoaderRoute: typeof AppConvolutionalNetworksIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/classification-metrics/': {
@@ -700,6 +860,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppBackpropagationIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/autoencoders/': {
+      id: '/_app/autoencoders/'
+      path: '/autoencoders'
+      fullPath: '/autoencoders/'
+      preLoaderRoute: typeof AppAutoencodersIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/attention/': {
+      id: '/_app/attention/'
+      path: '/attention'
+      fullPath: '/attention/'
+      preLoaderRoute: typeof AppAttentionIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/activation-functions/': {
       id: '/_app/activation-functions/'
       path: '/activation-functions'
@@ -713,12 +887,17 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppActivationFunctionsIndexRoute: typeof AppActivationFunctionsIndexRoute
+  AppAttentionIndexRoute: typeof AppAttentionIndexRoute
+  AppAutoencodersIndexRoute: typeof AppAutoencodersIndexRoute
   AppBackpropagationIndexRoute: typeof AppBackpropagationIndexRoute
   AppBiasVarianceIndexRoute: typeof AppBiasVarianceIndexRoute
   AppClassificationMetricsIndexRoute: typeof AppClassificationMetricsIndexRoute
+  AppConvolutionalNetworksIndexRoute: typeof AppConvolutionalNetworksIndexRoute
   AppCrossValidationIndexRoute: typeof AppCrossValidationIndexRoute
   AppDataAndFeaturesIndexRoute: typeof AppDataAndFeaturesIndexRoute
   AppDecisionTreesIndexRoute: typeof AppDecisionTreesIndexRoute
+  AppDiffusionModelsIndexRoute: typeof AppDiffusionModelsIndexRoute
+  AppEmbeddingsIndexRoute: typeof AppEmbeddingsIndexRoute
   AppFeatureScalingIndexRoute: typeof AppFeatureScalingIndexRoute
   AppGlossaryIndexRoute: typeof AppGlossaryIndexRoute
   AppGradientBoostingIndexRoute: typeof AppGradientBoostingIndexRoute
@@ -738,24 +917,33 @@ interface AppRouteChildren {
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
+  AppRecurrentNetworksIndexRoute: typeof AppRecurrentNetworksIndexRoute
   AppRegularizationIndexRoute: typeof AppRegularizationIndexRoute
+  AppReinforcementLearningIndexRoute: typeof AppReinforcementLearningIndexRoute
   AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
   AppStochasticGradientDescentIndexRoute: typeof AppStochasticGradientDescentIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
+  AppTSneAndUmapIndexRoute: typeof AppTSneAndUmapIndexRoute
   AppTrainTestSplitIndexRoute: typeof AppTrainTestSplitIndexRoute
   AppTrainingDeepNetworksIndexRoute: typeof AppTrainingDeepNetworksIndexRoute
+  AppTransformersIndexRoute: typeof AppTransformersIndexRoute
   AppWhatIsMlIndexRoute: typeof AppWhatIsMlIndexRoute
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppActivationFunctionsIndexRoute: AppActivationFunctionsIndexRoute,
+  AppAttentionIndexRoute: AppAttentionIndexRoute,
+  AppAutoencodersIndexRoute: AppAutoencodersIndexRoute,
   AppBackpropagationIndexRoute: AppBackpropagationIndexRoute,
   AppBiasVarianceIndexRoute: AppBiasVarianceIndexRoute,
   AppClassificationMetricsIndexRoute: AppClassificationMetricsIndexRoute,
+  AppConvolutionalNetworksIndexRoute: AppConvolutionalNetworksIndexRoute,
   AppCrossValidationIndexRoute: AppCrossValidationIndexRoute,
   AppDataAndFeaturesIndexRoute: AppDataAndFeaturesIndexRoute,
   AppDecisionTreesIndexRoute: AppDecisionTreesIndexRoute,
+  AppDiffusionModelsIndexRoute: AppDiffusionModelsIndexRoute,
+  AppEmbeddingsIndexRoute: AppEmbeddingsIndexRoute,
   AppFeatureScalingIndexRoute: AppFeatureScalingIndexRoute,
   AppGlossaryIndexRoute: AppGlossaryIndexRoute,
   AppGradientBoostingIndexRoute: AppGradientBoostingIndexRoute,
@@ -776,13 +964,17 @@ const AppRouteChildren: AppRouteChildren = {
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,
+  AppRecurrentNetworksIndexRoute: AppRecurrentNetworksIndexRoute,
   AppRegularizationIndexRoute: AppRegularizationIndexRoute,
+  AppReinforcementLearningIndexRoute: AppReinforcementLearningIndexRoute,
   AppSlopesAndDerivativesIndexRoute: AppSlopesAndDerivativesIndexRoute,
   AppStochasticGradientDescentIndexRoute:
     AppStochasticGradientDescentIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
+  AppTSneAndUmapIndexRoute: AppTSneAndUmapIndexRoute,
   AppTrainTestSplitIndexRoute: AppTrainTestSplitIndexRoute,
   AppTrainingDeepNetworksIndexRoute: AppTrainingDeepNetworksIndexRoute,
+  AppTransformersIndexRoute: AppTransformersIndexRoute,
   AppWhatIsMlIndexRoute: AppWhatIsMlIndexRoute,
 }
 
