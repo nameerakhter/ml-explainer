@@ -165,6 +165,12 @@ export const GLOSSARY = {
       'In DBSCAN, a point with at least minPts points (itself included) within distance eps.',
     lesson: 'hierarchical-clustering-and-dbscan',
   },
+  'cosine-similarity': {
+    term: 'Cosine similarity',
+    definition:
+      'A score for how alike the directions of two vectors are: 1 is the same direction, 0 is a right angle, −1 is opposite.',
+    lesson: 'embeddings',
+  },
   dbscan: {
     term: 'DBSCAN',
     definition:
@@ -264,6 +270,18 @@ export const GLOSSARY = {
     definition:
       'The point on a plot of inertia against k where the curve bends and flattens. Adding groups past it helps much less.',
     lesson: 'k-means',
+  },
+  embedding: {
+    term: 'Embedding',
+    definition:
+      'A list of numbers that stands for a word or other item, learned so that similar items get similar lists.',
+    lesson: 'embeddings',
+  },
+  'embedding-matrix': {
+    term: 'Embedding matrix',
+    definition:
+      'A table with one row of numbers for each item in the vocabulary. Looking up a row gives that item its embedding.',
+    lesson: 'embeddings',
   },
   entropy: {
     term: 'Entropy',
@@ -992,6 +1010,18 @@ export const GLOSSARY = {
       'The learning signal shrinks as it travels back through many layers, so the first layers barely learn. Small activation slopes multiplied together cause it.',
     lesson: 'activation-functions',
     aliases: ['vanishing gradient'],
+  },
+  vector: {
+    term: 'Vector',
+    definition:
+      'An ordered list of numbers. With two numbers you can draw it as an arrow on a map.',
+    lesson: 'embeddings',
+  },
+  vocabulary: {
+    term: 'Vocabulary',
+    definition:
+      'The fixed list of words, or word pieces, that a model knows. Each one has an ID number.',
+    lesson: 'embeddings',
   },
   weight: {
     term: 'Weight',
