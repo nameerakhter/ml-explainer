@@ -337,7 +337,7 @@ export const CURRICULUM: Track[] = [
         title: 'Convolutional neural networks',
         question: 'How does a network see images?',
         minutes: 20,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['training-deep-networks'],
       },
       {
