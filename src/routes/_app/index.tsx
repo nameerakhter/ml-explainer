@@ -1,14 +1,10 @@
 import { createFileRoute } from '@tanstack/react-router'
-import {
-  ArrowDownIcon,
-  ArrowRightIcon,
-  BookOpenTextIcon,
-  CircleHelpIcon,
-  MousePointerClickIcon,
-} from 'lucide-react'
+import { ArrowDownIcon, ArrowRightIcon, FlagIcon } from 'lucide-react'
 
 import GradientDescentTeaser from './-components/gradient-descent-teaser'
+import HowLessonsWork from './-components/how-lessons-work'
 import LearningPathMap from './-components/learning-path-map'
+import Terrain from './-components/terrain'
 
 import { LessonLink } from '@/components/lesson'
 import { buttonVariants } from '@/components/ui/button'
@@ -24,24 +20,6 @@ export const Route = createFileRoute('/_app/')({
   }),
   component: HomePage,
 })
-
-const STEPS = [
-  {
-    icon: BookOpenTextIcon,
-    title: 'Read',
-    text: 'Short sections in plain words. Every new term has a definition one tap away.',
-  },
-  {
-    icon: MousePointerClickIcon,
-    title: 'Play',
-    text: 'Drag points, turn knobs and press play. Each widget tells you in words what changed.',
-  },
-  {
-    icon: CircleHelpIcon,
-    title: 'Check',
-    text: 'Small goals and quick questions show you what stuck. No scores, no sign-up.',
-  },
-] as const
 
 function HomePage() {
   const progress = useProgress()
@@ -60,19 +38,34 @@ function HomePage() {
       liveLessons[liveLessons.length - 1])
     : undefined
   const target = continueLesson ?? reviewLesson ?? liveLessons[0]
-  const liveCount = liveLessons.length
+  const totalMinutes = ALL_LESSONS.reduce((sum, l) => sum + l.minutes, 0)
+  const startButton = target ? (
+    <LessonLink
+      slug={target.slug}
+      className={cn(
+        buttonVariants({ size: 'lg' }),
+        'h-auto min-h-11 max-w-full px-5 py-2 text-base whitespace-normal',
+      )}
+    >
+      {continueLesson
+        ? `Continue: ${continueLesson.title}`
+        : reviewLesson
+          ? `Review: ${reviewLesson.title}`
+          : 'Start here'}
+      <ArrowRightIcon data-icon="inline-end" />
+    </LessonLink>
+  ) : null
 
   return (
     <div className="flex flex-col">
-      <section className="border-b bg-paper">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 md:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 xl:px-8">
-          <div className="flex flex-col gap-6">
-            <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+      <section className="relative flex flex-col overflow-x-clip lg:min-h-[640px]">
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-4 py-10 sm:px-6 lg:pointer-events-none lg:py-20 xl:px-8">
+          <div className="flex flex-col items-start gap-6 lg:pointer-events-auto lg:max-w-136">
+            <p className="tabular text-xs font-semibold tracking-[0.14em] text-primary uppercase">
               Free · interactive · for total beginners
             </p>
-            <h1 className="font-display text-[2.75rem] leading-[1.02] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-              Learn machine learning by{' '}
-              <em className="text-primary">playing</em> with it.
+            <h1 className="font-display text-4xl leading-[1.08] sm:text-[clamp(2.25rem,5.6vw,4.75rem)]">
+              Learn machine learning by playing with it.
             </h1>
             <p className="max-w-[48ch] text-lg/relaxed text-muted-foreground">
               Start from “what is machine learning?” and work up to neural
@@ -80,22 +73,7 @@ function HomePage() {
               time. High-school algebra is all you need.
             </p>
             <div className="flex flex-wrap items-center gap-3">
-              {target ? (
-                <LessonLink
-                  slug={target.slug}
-                  className={cn(
-                    buttonVariants({ size: 'lg' }),
-                    'h-11 px-5 text-base',
-                  )}
-                >
-                  {continueLesson
-                    ? `Continue: ${continueLesson.title}`
-                    : reviewLesson
-                      ? `Review: ${reviewLesson.title}`
-                      : 'Start here'}
-                  <ArrowRightIcon data-icon="inline-end" />
-                </LessonLink>
-              ) : null}
+              {startButton}
               <a
                 href="#path"
                 className={cn(
@@ -109,46 +87,41 @@ function HomePage() {
             </div>
             <p className="tabular text-sm text-muted-foreground">
               {ALL_LESSONS.length} lessons · {CURRICULUM.length} tracks ·{' '}
-              {liveCount} ready now
+              {totalMinutes} min
               {caughtUp ? ' · You’re caught up' : ''}
             </p>
           </div>
-          <GradientDescentTeaser />
+        </div>
+        <Terrain className="h-64 lg:absolute lg:inset-y-0 lg:right-0 lg:h-auto lg:w-[68%]" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 hidden w-[52%] bg-linear-to-r from-background from-65% to-transparent lg:block"
+        />
+      </section>
+
+      <section aria-labelledby="try-heading" className="relative z-10 border-b">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-14 lg:py-0 lg:pb-14 xl:px-8">
+          <div className="flex flex-col gap-3 lg:pt-10">
+            <h2 id="try-heading" className="font-display text-3xl">
+              The same idea in 2D
+            </h2>
+            <p className="max-w-[40ch] text-muted-foreground">
+              The height of the hill is the loss: how wrong the model is.
+              Training moves the ball downhill, one small step at a time.
+            </p>
+          </div>
+          <div className="min-w-0 lg:-mt-12">
+            <GradientDescentTeaser />
+          </div>
         </div>
       </section>
 
       <section aria-labelledby="how-heading" className="border-b">
         <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-14 sm:px-6 xl:px-8">
-          <h2
-            id="how-heading"
-            className="font-display text-3xl font-semibold tracking-tight"
-          >
+          <h2 id="how-heading" className="font-display text-3xl">
             How every lesson works
           </h2>
-          <ol className="grid gap-4 md:grid-cols-3">
-            {STEPS.map((step, index) => (
-              <li
-                key={step.title}
-                className="flex flex-col gap-3 rounded-xl border bg-card p-5"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="tabular flex size-8 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">
-                    {index + 1}
-                  </span>
-                  <step.icon
-                    className="size-5 text-primary"
-                    aria-hidden="true"
-                  />
-                  <span className="font-display text-xl font-semibold">
-                    {step.title}
-                  </span>
-                </div>
-                <p className="text-sm/relaxed text-muted-foreground">
-                  {step.text}
-                </p>
-              </li>
-            ))}
-          </ol>
+          <HowLessonsWork />
         </div>
       </section>
 
@@ -159,18 +132,20 @@ function HomePage() {
       >
         <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-16 sm:px-6 xl:px-8">
           <div className="flex max-w-2xl flex-col gap-3">
-            <h2
-              id="path-heading"
-              className="font-display text-4xl font-semibold tracking-tight"
-            >
+            <h2 id="path-heading" className="font-display text-3xl sm:text-4xl">
               The learning path
             </h2>
             <p className="text-lg/relaxed text-muted-foreground">
-              Seven tracks, in order. Each lesson answers one question. Lessons
-              marked “coming soon” are being written now.
+              {CURRICULUM.length} tracks, in order, from the first hill to the
+              lowest valley. Each lesson answers one question.
             </p>
           </div>
-          <LearningPathMap />
+          <LearningPathMap nextSlug={caughtUp ? undefined : target?.slug} />
+          <div className="flex flex-col items-start gap-4 pl-6 sm:pl-10">
+            <FlagIcon className="size-10 text-brand-3" aria-hidden="true" />
+            <h2 className="font-display text-2xl">Ready to roll downhill?</h2>
+            {startButton}
+          </div>
         </div>
       </section>
     </div>

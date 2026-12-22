@@ -28,14 +28,14 @@ export function Recap({ items, slug: slugProp, className, style }: RecapProps) {
     <section
       aria-labelledby="recap-heading"
       className={cn(
-        'flex flex-col gap-5 rounded-2xl border bg-paper p-6 md:p-8',
+        'flex flex-col gap-5 rounded-xl border bg-paper p-6 md:p-8',
         className,
       )}
       style={style}
     >
       <h2
         id="recap-heading"
-        className="font-display text-2xl font-semibold tracking-tight md:text-3xl"
+        className="font-display text-2xl md:text-[1.75rem]"
       >
         {items?.length ? 'You can now…' : 'Finished reading?'}
       </h2>
