@@ -23,8 +23,7 @@ export const GLOSSARY = {
   },
   action: {
     term: 'Action',
-    definition:
-      'A choice the agent can make, such as moving left.',
+    definition: 'A choice the agent can make, such as moving left.',
     lesson: 'reinforcement-learning',
   },
   'activation-function': {
@@ -72,11 +71,31 @@ export const GLOSSARY = {
       'A small vector with the information a word hands over. Attention adds up the values, weighted by the attention shares.',
     lesson: 'attention',
   },
-  'auc': {
+  auc: {
     term: 'AUC (area under the curve)',
     definition:
       'The area under the ROC curve. It is the chance that a random positive example scores higher than a random negative one: 1 is perfect, 0.5 is guessing.',
     lesson: 'classification-metrics',
+  },
+  autoencoder: {
+    term: 'Autoencoder',
+    definition:
+      'A network trained to output its own input after squeezing it through a narrow middle layer.',
+    lesson: 'autoencoders',
+  },
+  'automatic-differentiation': {
+    term: 'Automatic differentiation',
+    definition:
+      'Software that records the steps of a calculation as it runs, then applies the chain rule to get every gradient for you. PyTorch, JAX and TensorFlow all do this.',
+    lesson: 'backpropagation',
+    aliases: ['autodiff', 'autograd'],
+  },
+  backpropagation: {
+    term: 'Backpropagation',
+    definition:
+      'A way to get the gradient of every weight in a network in one backward sweep. It passes blame from the loss back through each step, multiplying local slopes.',
+    lesson: 'backpropagation',
+    aliases: ['backprop', 'backward pass'],
   },
   'backpropagation-through-time': {
     term: 'Backpropagation through time',
@@ -103,20 +122,6 @@ export const GLOSSARY = {
       'How many examples the model looks at before each step. Small batches give quick, noisy steps; the full dataset gives slow, smooth ones.',
     lesson: 'stochastic-gradient-descent',
   },
-  'automatic-differentiation': {
-    term: 'Automatic differentiation',
-    definition:
-      'Software that records the steps of a calculation as it runs, then applies the chain rule to get every gradient for you. PyTorch, JAX and TensorFlow all do this.',
-    lesson: 'backpropagation',
-    aliases: ['autodiff', 'autograd'],
-  },
-  backpropagation: {
-    term: 'Backpropagation',
-    definition:
-      'A way to get the gradient of every weight in a network in one backward sweep. It passes blame from the loss back through each step, multiplying local slopes.',
-    lesson: 'backpropagation',
-    aliases: ['backprop', 'backward pass'],
-  },
   'bellman-equation': {
     term: 'Bellman equation',
     definition:
@@ -129,6 +134,24 @@ export const GLOSSARY = {
       'A number the model adds at the end. It shifts the prediction up or down without changing the slope.',
     lesson: 'models-as-functions',
     aliases: ['intercept', 'b'],
+  },
+  'bias-variance-tradeoff': {
+    term: 'Bias–variance tradeoff',
+    definition:
+      'Making a model more flexible lowers bias but raises variance. The best model balances the two.',
+    lesson: 'bias-variance',
+  },
+  boosting: {
+    term: 'Boosting',
+    definition:
+      'Building a model as a sum of many small models, added one at a time. Each new one is trained to fix the errors of the sum so far.',
+    lesson: 'gradient-boosting',
+  },
+  'bootstrap-sample': {
+    term: 'Bootstrap sample',
+    definition:
+      'A sample of the same size as the data, drawn at random with replacement. Some examples appear several times, others not at all.',
+    lesson: 'random-forests',
   },
   'border-point': {
     term: 'Border point',
@@ -148,24 +171,6 @@ export const GLOSSARY = {
     definition:
       'The center of a cluster: the average position of all points in it. In k-means, each cluster is represented by its centroid.',
     lesson: 'k-means',
-  },
-  'bias-variance-tradeoff': {
-    term: 'Bias–variance tradeoff',
-    definition:
-      'Making a model more flexible lowers bias but raises variance. The best model balances the two.',
-    lesson: 'bias-variance',
-  },
-  boosting: {
-    term: 'Boosting',
-    definition:
-      'Building a model as a sum of many small models, added one at a time. Each new one is trained to fix the errors of the sum so far.',
-    lesson: 'gradient-boosting',
-  },
-  'bootstrap-sample': {
-    term: 'Bootstrap sample',
-    definition:
-      'A sample of the same size as the data, drawn at random with replacement. Some examples appear several times, others not at all.',
-    lesson: 'random-forests',
   },
   'chain-rule': {
     term: 'Chain rule',
@@ -189,6 +194,26 @@ export const GLOSSARY = {
     definition:
       'A group of data points that are closer to each other than to points in other groups.',
     lesson: 'k-means',
+  },
+  'computational-graph': {
+    term: 'Computational graph',
+    definition:
+      'A drawing of a calculation as small steps (multiply, add, bend). Each circle holds one number and each arrow shows which numbers feed the next step.',
+    lesson: 'backpropagation',
+    aliases: ['compute graph'],
+  },
+  'confusion-matrix': {
+    term: 'Confusion matrix',
+    definition:
+      'A table that counts a classifier’s right and wrong calls: true positives, false positives, false negatives and true negatives.',
+    lesson: 'classification-metrics',
+  },
+  convergence: {
+    term: 'Convergence',
+    definition:
+      'Training has converged when more steps no longer change the loss in a useful way.',
+    lesson: 'gradient-descent',
+    aliases: ['converged'],
   },
   convolution: {
     term: 'Convolution',
@@ -215,25 +240,6 @@ export const GLOSSARY = {
       'A score for how alike the directions of two vectors are: 1 is the same direction, 0 is a right angle, −1 is opposite.',
     lesson: 'embeddings',
   },
-  dbscan: {
-    term: 'DBSCAN',
-    definition:
-      'Density-Based Spatial Clustering of Applications with Noise. It grows clusters from points that have many close neighbors, and marks isolated points as noise.',
-    lesson: 'hierarchical-clustering-and-dbscan',
-  },
-  'confusion-matrix': {
-    term: 'Confusion matrix',
-    definition:
-      'A table that counts a classifier’s right and wrong calls: true positives, false positives, false negatives and true negatives.',
-    lesson: 'classification-metrics',
-  },
-  convergence: {
-    term: 'Convergence',
-    definition:
-      'Training has converged when more steps no longer change the loss in a useful way.',
-    lesson: 'gradient-descent',
-    aliases: ['converged'],
-  },
   'cross-validation': {
     term: 'Cross-validation',
     definition:
@@ -252,12 +258,11 @@ export const GLOSSARY = {
       'A table of examples. Each row is one example; each column is one measured thing.',
     lesson: 'data-and-features',
   },
-  'computational-graph': {
-    term: 'Computational graph',
+  dbscan: {
+    term: 'DBSCAN',
     definition:
-      'A drawing of a calculation as small steps (multiply, add, bend). Each circle holds one number and each arrow shows which numbers feed the next step.',
-    lesson: 'backpropagation',
-    aliases: ['compute graph'],
+      'Density-Based Spatial Clustering of Applications with Noise. It grows clusters from points that have many close neighbors, and marks isolated points as noise.',
+    lesson: 'hierarchical-clustering-and-dbscan',
   },
   'dead-neuron': {
     term: 'Dead neuron',
@@ -272,18 +277,6 @@ export const GLOSSARY = {
       'The line or surface where a classifier switches from one answer to the other.',
     lesson: 'logistic-regression',
   },
-  decoder: {
-    term: 'Decoder',
-    definition:
-      'The second half of an autoencoder. It turns a code back into a full item, such as a picture.',
-    lesson: 'autoencoders',
-  },
-  dendrogram: {
-    term: 'Dendrogram',
-    definition:
-      'A tree diagram that shows every merge in hierarchical clustering. The height of each join is the distance at which the two groups merged.',
-    lesson: 'hierarchical-clustering-and-dbscan',
-  },
   'decision-regions': {
     term: 'Decision regions',
     definition:
@@ -296,11 +289,29 @@ export const GLOSSARY = {
       'A model that predicts by asking a sequence of yes/no questions about the features, like a flowchart. A leaf gives the prediction.',
     lesson: 'decision-trees',
   },
+  decoder: {
+    term: 'Decoder',
+    definition:
+      'The second half of an autoencoder. It turns a code back into a full item, such as a picture.',
+    lesson: 'autoencoders',
+  },
   degree: {
     term: 'Degree (of a polynomial)',
     definition:
       'The highest power of the input in a polynomial model. Degree 1 is a line, degree 2 a parabola.',
     lesson: 'polynomial-regression',
+  },
+  dendrogram: {
+    term: 'Dendrogram',
+    definition:
+      'A tree diagram that shows every merge in hierarchical clustering. The height of each join is the distance at which the two groups merged.',
+    lesson: 'hierarchical-clustering-and-dbscan',
+  },
+  denoising: {
+    term: 'Denoising',
+    definition:
+      'Removing noise from a noisy input to get closer to the clean original.',
+    lesson: 'diffusion-models',
   },
   'denoising-autoencoder': {
     term: 'Denoising autoencoder',
@@ -328,11 +339,37 @@ export const GLOSSARY = {
       'Turning data with many features into data with fewer features, while keeping as much of the useful information as possible.',
     lesson: 'pca',
   },
+  'discount-factor': {
+    term: 'Discount factor (γ)',
+    definition:
+      'A number from 0 to 1 that says how much a reward one step later is worth now.',
+    lesson: 'reinforcement-learning',
+  },
+  divergence: {
+    term: 'Divergence',
+    definition:
+      'When training gets worse each step instead of better, usually because the learning rate is too big. The loss grows and grows.',
+    lesson: 'gradient-descent',
+    aliases: ['diverging'],
+  },
   'dot-product': {
     term: 'Dot product',
     definition:
       'Multiply two vectors number by number, then add the results. A bigger result means they point more the same way, if their lengths stay the same.',
     lesson: 'attention',
+  },
+  dropout: {
+    term: 'Dropout',
+    definition:
+      'While training, switch off a random share of hidden neurons at every step, so no neuron can rely on another. At test time all neurons are on.',
+    lesson: 'training-deep-networks',
+    aliases: ['dropout rate'],
+  },
+  'early-stopping': {
+    term: 'Early stopping',
+    definition:
+      'Stopping training when the error on held-out data stops improving, before the model starts to overfit.',
+    lesson: 'gradient-boosting',
   },
   elbow: {
     term: 'Elbow',
@@ -352,31 +389,17 @@ export const GLOSSARY = {
       'A table with one row of numbers for each item in the vocabulary. Looking up a row gives that item its embedding.',
     lesson: 'embeddings',
   },
+  encoder: {
+    term: 'Encoder',
+    definition:
+      'The first half of an autoencoder. It turns an input into a short code.',
+    lesson: 'autoencoders',
+  },
   entropy: {
     term: 'Entropy',
     definition:
       'Roughly, the average number of yes/no questions needed to learn the label of a pick from the group. 0 means the group is pure.',
     lesson: 'decision-trees',
-  },
-  divergence: {
-    term: 'Divergence',
-    definition:
-      'When training gets worse each step instead of better, usually because the learning rate is too big. The loss grows and grows.',
-    lesson: 'gradient-descent',
-    aliases: ['diverging'],
-  },
-  dropout: {
-    term: 'Dropout',
-    definition:
-      'While training, switch off a random share of hidden neurons at every step, so no neuron can rely on another. At test time all neurons are on.',
-    lesson: 'training-deep-networks',
-    aliases: ['dropout rate'],
-  },
-  'early-stopping': {
-    term: 'Early stopping',
-    definition:
-      'Stopping training when the error on held-out data stops improving, before the model starts to overfit.',
-    lesson: 'gradient-boosting',
   },
   environment: {
     term: 'Environment',
@@ -386,8 +409,7 @@ export const GLOSSARY = {
   },
   episode: {
     term: 'Episode',
-    definition:
-      'One full try, from the start until it ends.',
+    definition: 'One full try, from the start until it ends.',
     lesson: 'reinforcement-learning',
   },
   epoch: {
@@ -402,12 +424,6 @@ export const GLOSSARY = {
       'Pick a random action with a small chance ε, otherwise the action that looks best.',
     lesson: 'reinforcement-learning',
   },
-  'explained-variance-ratio': {
-    term: 'Explained variance ratio',
-    definition:
-      'The share of the total variance that one principal component holds: its eigenvalue divided by the sum of all eigenvalues.',
-    lesson: 'pca',
-  },
   error: {
     term: 'Error',
     definition:
@@ -421,12 +437,17 @@ export const GLOSSARY = {
     lesson: 'what-is-ml',
     aliases: ['sample', 'data point'],
   },
+  'explained-variance-ratio': {
+    term: 'Explained variance ratio',
+    definition:
+      'The share of the total variance that one principal component holds: its eigenvalue divided by the sum of all eigenvalues.',
+    lesson: 'pca',
+  },
   'exploding-gradients': {
     term: 'Exploding gradients',
     definition:
-      'The learning signal grows as it travels back through many layers, so the steps become huge and training jumps around or breaks. Weights that start too large cause it.',
-    lesson: 'training-deep-networks',
-    aliases: ['exploding gradient'],
+      'When gradients grow very large as they are multiplied back through many steps, so training jumps around or breaks.',
+    lesson: 'recurrent-networks',
   },
   feature: {
     term: 'Feature',
@@ -478,6 +499,12 @@ export const GLOSSARY = {
       'One of the k groups of rows in cross-validation. In each round, one fold is held out for grading.',
     lesson: 'cross-validation',
   },
+  'forward-pass': {
+    term: 'Forward pass',
+    definition:
+      'Running an input through the network layer by layer, from the inputs to the output, to get a prediction.',
+    lesson: 'multilayer-perceptron',
+  },
   'forward-process': {
     term: 'Forward process',
     definition:
@@ -491,6 +518,19 @@ export const GLOSSARY = {
       'A rule that turns each input into exactly one output. Same input, same output, every time.',
     lesson: 'models-as-functions',
   },
+  gate: {
+    term: 'Gate',
+    definition:
+      'A number between 0 and 1 that multiplies a signal to decide how much of it gets through.',
+    lesson: 'recurrent-networks',
+  },
+  'gaussian-noise': {
+    term: 'Gaussian noise',
+    definition:
+      'Random numbers drawn from a bell curve: small values are common and large values are rare.',
+    lesson: 'diffusion-models',
+    aliases: ['random noise'],
+  },
   'generalization-gap': {
     term: 'Generalization gap',
     definition:
@@ -503,12 +543,6 @@ export const GLOSSARY = {
     definition:
       'The chance that two random picks from a group have different labels. 0 means the group is pure.',
     lesson: 'decision-trees',
-  },
-  'forward-pass': {
-    term: 'Forward pass',
-    definition:
-      'Running an input through the network layer by layer, from the inputs to the output, to get a prediction.',
-    lesson: 'multilayer-perceptron',
   },
   gradient: {
     term: 'Gradient',
@@ -541,29 +575,17 @@ export const GLOSSARY = {
       'A way to train a model: measure the slope of the loss, take a small step downhill, repeat.',
     lesson: 'gradient-descent',
   },
-  gru: {
-    term: 'GRU (gated recurrent unit)',
-    definition:
-      'A recurrent network with two gates that decide what to keep in memory and what to replace.',
-    lesson: 'recurrent-networks',
-  },
-  'hidden-state': {
-    term: 'Hidden state',
-    definition:
-      'The list of numbers a recurrent network carries from one step to the next. It is its memory.',
-    lesson: 'recurrent-networks',
-  },
-  'hierarchical-clustering': {
-    term: 'Hierarchical clustering',
-    definition:
-      'Clustering that builds a tree of nested groups. The common bottom-up version starts with every point alone and repeatedly merges the two closest groups.',
-    lesson: 'hierarchical-clustering-and-dbscan',
-  },
   'greedy-algorithm': {
     term: 'Greedy algorithm',
     definition:
       'An algorithm that picks the best option for the current step only, without planning ahead.',
     lesson: 'decision-trees',
+  },
+  gru: {
+    term: 'GRU (gated recurrent unit)',
+    definition:
+      'A recurrent network with two gates that decide what to keep in memory and what to replace.',
+    lesson: 'recurrent-networks',
   },
   'hidden-layer': {
     term: 'Hidden layer',
@@ -578,6 +600,18 @@ export const GLOSSARY = {
     lesson: 'activation-functions',
     aliases: ['hidden unit'],
   },
+  'hidden-state': {
+    term: 'Hidden state',
+    definition:
+      'The list of numbers a recurrent network carries from one step to the next. It is its memory.',
+    lesson: 'recurrent-networks',
+  },
+  'hierarchical-clustering': {
+    term: 'Hierarchical clustering',
+    definition:
+      'Clustering that builds a tree of nested groups. The common bottom-up version starts with every point alone and repeatedly merges the two closest groups.',
+    lesson: 'hierarchical-clustering-and-dbscan',
+  },
   hyperparameter: {
     term: 'Hyperparameter',
     definition:
@@ -590,13 +624,6 @@ export const GLOSSARY = {
       'The sum of squared distances from every point to the centroid of its cluster. Lower means tighter clusters.',
     lesson: 'k-means',
     aliases: ['within-cluster sum of squares'],
-  },
-  'k-means-plus-plus': {
-    term: 'k-means++',
-    definition:
-      'A way to choose starting centroids for k-means. Each next centroid is picked at random, with far-away points much more likely to be picked.',
-    lesson: 'k-means',
-    aliases: ['kmeans++'],
   },
   'information-gain': {
     term: 'Gain (information gain)',
@@ -615,6 +642,13 @@ export const GLOSSARY = {
     definition: 'One update of the knobs: measure the slope once, step once.',
     lesson: 'gradient-descent',
     aliases: ['step'],
+  },
+  'k-means-plus-plus': {
+    term: 'k-means++',
+    definition:
+      'A way to choose starting centroids for k-means. Each next centroid is picked at random, with far-away points much more likely to be picked.',
+    lesson: 'k-means',
+    aliases: ['kmeans++'],
   },
   'k-nearest-neighbors': {
     term: 'k-nearest neighbors (kNN)',
@@ -643,6 +677,19 @@ export const GLOSSARY = {
     lesson: 'transformers',
     aliases: ['LLM', 'large language model'],
   },
+  'latent-code': {
+    term: 'Code (latent vector)',
+    definition:
+      'The few numbers in the middle of an autoencoder that describe one input.',
+    lesson: 'autoencoders',
+    aliases: ['bottleneck', 'latent vector'],
+  },
+  'latent-space': {
+    term: 'Latent space',
+    definition:
+      'The space of all possible codes. Each point can be decoded into an output.',
+    lesson: 'autoencoders',
+  },
   'layer-normalization': {
     term: 'Layer normalization',
     definition:
@@ -668,17 +715,17 @@ export const GLOSSARY = {
       'How big each downhill step is. Too small is slow; too big overshoots and can blow up.',
     lesson: 'gradient-descent',
   },
-  linkage: {
-    term: 'Linkage',
-    definition:
-      'The rule that hierarchical clustering uses to measure the distance between two groups, such as the closest pair (single), the farthest pair (complete), or the average of all pairs.',
-    lesson: 'hierarchical-clustering-and-dbscan',
-  },
   likelihood: {
     term: 'Likelihood',
     definition:
       'How likely the evidence is if a class is true. For spam: how often a word appears in spam, or in normal email.',
     lesson: 'naive-bayes',
+  },
+  linkage: {
+    term: 'Linkage',
+    definition:
+      'The rule that hierarchical clustering uses to measure the distance between two groups, such as the closest pair (single), the farthest pair (complete), or the average of all pairs.',
+    lesson: 'hierarchical-clustering-and-dbscan',
   },
   'local-minimum': {
     term: 'Local minimum',
@@ -742,6 +789,12 @@ export const GLOSSARY = {
       'How far the average prediction (over many possible training sets) is from the truth. High bias means the model is systematically wrong.',
     lesson: 'bias-variance',
   },
+  'model-variance': {
+    term: 'Variance (in error)',
+    definition:
+      'How much the predictions change when the model is trained on a different sample of data. High variance means the model depends a lot on luck.',
+    lesson: 'bias-variance',
+  },
   momentum: {
     term: 'Momentum',
     definition:
@@ -756,17 +809,18 @@ export const GLOSSARY = {
     lesson: 'loss-functions',
     aliases: ['MSE'],
   },
-  'neighbor-graph': {
-    term: 'Neighbor graph',
+  'multi-armed-bandit': {
+    term: 'Multi-armed bandit',
     definition:
-      'A drawing that joins each point to its few closest points. It records who is near whom.',
-    lesson: 't-sne-and-umap',
+      'Several slot machines with unknown odds. The task is to win the most while learning which one is best.',
+    lesson: 'reinforcement-learning',
   },
-  'noise-point': {
-    term: 'Noise point',
+  'multilayer-perceptron': {
+    term: 'Multilayer perceptron (MLP)',
     definition:
-      'In DBSCAN, a point that is neither core nor within eps of any core point. It belongs to no cluster.',
-    lesson: 'hierarchical-clustering-and-dbscan',
+      'A network built from layers of neurons: the inputs feed a hidden layer, and the last layer gives the answer.',
+    lesson: 'multilayer-perceptron',
+    aliases: ['MLP', 'multi-layer perceptron'],
   },
   'naive-bayes': {
     term: 'Naive Bayes',
@@ -774,11 +828,23 @@ export const GLOSSARY = {
       'A classifier that multiplies the prior chance of each class by how likely each observed feature is in that class, assuming the features are independent.',
     lesson: 'naive-bayes',
   },
+  'neighbor-graph': {
+    term: 'Neighbor graph',
+    definition:
+      'A drawing that joins each point to its few closest points. It records who is near whom.',
+    lesson: 't-sne-and-umap',
+  },
   noise: {
     term: 'Noise',
     definition:
       'Random variation in the data that does not repeat, such as a one-off festival boosting sales.',
     lesson: 'overfitting',
+  },
+  'noise-point': {
+    term: 'Noise point',
+    definition:
+      'In DBSCAN, a point that is neither core nor within eps of any core point. It belongs to no cluster.',
+    lesson: 'hierarchical-clustering-and-dbscan',
   },
   'noise-schedule': {
     term: 'Noise schedule',
@@ -793,25 +859,18 @@ export const GLOSSARY = {
       'Turning a choice from a list into one yes/no column per option. Exactly one column is 1; the rest are 0.',
     lesson: 'data-and-features',
   },
-  'out-of-bag': {
-    term: 'Out-of-bag',
-    definition:
-      "The examples that were not drawn into a tree's bootstrap sample. That tree never saw them, so they can test it fairly.",
-    lesson: 'random-forests',
-  },
-  'multilayer-perceptron': {
-    term: 'Multilayer perceptron (MLP)',
-    definition:
-      'A network built from layers of neurons: the inputs feed a hidden layer, and the last layer gives the answer.',
-    lesson: 'multilayer-perceptron',
-    aliases: ['MLP', 'multi-layer perceptron'],
-  },
   optimizer: {
     term: 'Optimizer',
     definition:
       'The rule that turns gradients into weight updates. Plain gradient descent is one optimizer; momentum, RMSProp and Adam are others.',
     lesson: 'optimizers',
     aliases: ['optimiser', 'optimization algorithm'],
+  },
+  'out-of-bag': {
+    term: 'Out-of-bag',
+    definition:
+      "The examples that were not drawn into a tree's bootstrap sample. That tree never saw them, so they can test it fairly.",
+    lesson: 'random-forests',
   },
   overfitting: {
     term: 'Overfitting',
@@ -843,11 +902,22 @@ export const GLOSSARY = {
       'A training recipe for one neuron: when it gets an example wrong, nudge the weights and bias toward the right answer.',
     lesson: 'perceptron',
   },
+  perplexity: {
+    term: 'Perplexity',
+    definition:
+      'The t-SNE setting for roughly how many neighbors each point pays attention to.',
+    lesson: 't-sne-and-umap',
+  },
   pixel: {
     term: 'Pixel',
     definition:
       'One small square of a picture, stored as a number for its brightness, or three numbers for its color.',
     lesson: 'convolutional-networks',
+  },
+  policy: {
+    term: 'Policy',
+    definition: 'The rule that says which action to take in each state.',
+    lesson: 'reinforcement-learning',
   },
   polynomial: {
     term: 'Polynomial',
@@ -868,13 +938,20 @@ export const GLOSSARY = {
     lesson: 'convolutional-networks',
     aliases: ['max pooling', 'average pooling'],
   },
+  'positional-encoding': {
+    term: 'Positional encoding',
+    definition:
+      'A pattern of numbers added to each word’s vector to tell the model where the word sits in the sentence.',
+    lesson: 'transformers',
+    aliases: ['position embedding'],
+  },
   posterior: {
     term: 'Posterior',
     definition:
       'What you believe after seeing the evidence. For spam: the chance that this email is spam, given its words.',
     lesson: 'naive-bayes',
   },
-  'precision': {
+  precision: {
     term: 'Precision',
     definition:
       'Of the examples the model flags as positive, the share that really are positive.',
@@ -908,6 +985,23 @@ export const GLOSSARY = {
     definition: 'A group in which every example has the same label.',
     lesson: 'decision-trees',
   },
+  'q-learning': {
+    term: 'Q-learning',
+    definition:
+      'A reinforcement learning method that learns a Q-value for every state and action from trial and error.',
+    lesson: 'reinforcement-learning',
+  },
+  'q-table': {
+    term: 'Q-table',
+    definition: 'A table with one Q-value for every state and action.',
+    lesson: 'reinforcement-learning',
+  },
+  'q-value': {
+    term: 'Q-value',
+    definition:
+      'An estimate of the total (discounted) reward you can expect if you take an action in a state and act well afterwards.',
+    lesson: 'reinforcement-learning',
+  },
   query: {
     term: 'Query',
     definition:
@@ -920,7 +1014,7 @@ export const GLOSSARY = {
       'Many decision trees, each grown on a bootstrap sample and limited to a random subset of features at each split. It predicts by majority vote.',
     lesson: 'random-forests',
   },
-  'recall': {
+  recall: {
     term: 'Recall',
     definition:
       'Of the examples that really are positive, the share the model catches.',
@@ -931,6 +1025,18 @@ export const GLOSSARY = {
     definition:
       'The patch of the original input that one number inside a network depends on.',
     lesson: 'convolutional-networks',
+  },
+  'reconstruction-error': {
+    term: 'Reconstruction error',
+    definition:
+      'How different a rebuilt item is from the original, often measured as mean squared error.',
+    lesson: 'autoencoders',
+  },
+  'recurrent-neural-network': {
+    term: 'Recurrent neural network (RNN)',
+    definition:
+      'A network that reads a sequence one step at a time and feeds its memory back in, using the same weights at every step.',
+    lesson: 'recurrent-networks',
   },
   regression: {
     term: 'Regression',
@@ -968,24 +1074,42 @@ export const GLOSSARY = {
     lesson: 'transformers',
     aliases: ['skip connection'],
   },
+  'reverse-process': {
+    term: 'Reverse process',
+    definition:
+      'The step-by-step removal of noise that turns a random blob into new data. A trained network guides each step.',
+    lesson: 'diffusion-models',
+    aliases: ['sampling'],
+  },
+  reward: {
+    term: 'Reward',
+    definition:
+      'A number the environment gives after an action. The agent tries to collect as much as it can.',
+    lesson: 'reinforcement-learning',
+  },
+  rmsprop: {
+    term: 'RMSProp',
+    definition:
+      "An optimizer that divides each weight's step by the recent size of its gradients. Steep directions get small steps and flat ones get large steps.",
+    lesson: 'optimizers',
+    aliases: ['root mean square propagation'],
+  },
   'roc-curve': {
     term: 'ROC curve',
     definition:
       'A plot of recall against the false-alarm rate, with one point for every possible threshold.',
     lesson: 'classification-metrics',
   },
-  rmsprop: {
-    term: 'RMSProp',
-    definition:
-      'An optimizer that divides each weight\'s step by the recent size of its gradients. Steep directions get small steps and flat ones get large steps.',
-    lesson: 'optimizers',
-    aliases: ['root mean square propagation'],
-  },
   'root-node': {
     term: 'Root node',
     definition:
       'The first node of a tree. It holds all training examples and asks the first question.',
     lesson: 'decision-trees',
+  },
+  'self-attention': {
+    term: 'Self-attention',
+    definition: 'Attention where the words of one sentence look at each other.',
+    lesson: 'attention',
   },
   sequence: {
     term: 'Sequence',
@@ -1018,7 +1142,7 @@ export const GLOSSARY = {
       'A function that turns any list of scores into positive shares that add up to 1. Bigger scores get bigger shares.',
     lesson: 'attention',
   },
-  'standardization': {
+  standardization: {
     term: 'Standardization',
     definition:
       'Scaling a feature so it has mean 0 and standard deviation 1: subtract the mean, then divide by the standard deviation.',
@@ -1045,8 +1169,7 @@ export const GLOSSARY = {
   },
   stride: {
     term: 'Stride',
-    definition:
-      'How many pixels a kernel moves between one stop and the next.',
+    definition: 'How many pixels a kernel moves between one stop and the next.',
     lesson: 'convolutional-networks',
   },
   stump: {
@@ -1098,7 +1221,7 @@ export const GLOSSARY = {
       'Examples hidden from the model during training, used once at the end to check how well it works on new data.',
     lesson: 'train-test-split',
   },
-  'threshold': {
+  threshold: {
     term: 'Threshold',
     definition:
       'The score above which a classifier says “positive”. Moving it trades false alarms for misses.',
@@ -1153,30 +1276,6 @@ export const GLOSSARY = {
       'When a model is too simple to capture the pattern, so it is wrong even on its training data.',
     lesson: 'overfitting',
   },
-  'unsupervised-learning': {
-    term: 'Unsupervised learning',
-    definition:
-      'Learning from examples with no answers given, to find groups or patterns.',
-    lesson: 'what-is-ml',
-  },
-  variance: {
-    term: 'Variance',
-    definition:
-      'The average squared distance of the values from their mean. A large variance means the values are spread out.',
-    lesson: 'pca',
-  },
-  'validation-set': {
-    term: 'Validation set',
-    definition:
-      'Examples held out from training and used to compare models or settings. The final grade still comes from a separate test set.',
-    lesson: 'train-test-split',
-  },
-  'model-variance': {
-    term: 'Variance (in error)',
-    definition:
-      'How much the predictions change when the model is trained on a different sample of data. High variance means the model depends a lot on luck.',
-    lesson: 'bias-variance',
-  },
   'universal-approximation': {
     term: 'Universal approximation theorem',
     definition:
@@ -1184,12 +1283,37 @@ export const GLOSSARY = {
     lesson: 'multilayer-perceptron',
     aliases: ['universal approximation'],
   },
+  'unsupervised-learning': {
+    term: 'Unsupervised learning',
+    definition:
+      'Learning from examples with no answers given, to find groups or patterns.',
+    lesson: 'what-is-ml',
+  },
+  'validation-set': {
+    term: 'Validation set',
+    definition:
+      'Examples held out from training and used to compare models or settings. The final grade still comes from a separate test set.',
+    lesson: 'train-test-split',
+  },
   'vanishing-gradients': {
     term: 'Vanishing gradients',
     definition:
       'The learning signal shrinks as it travels back through many layers, so the first layers barely learn. Small activation slopes multiplied together cause it.',
     lesson: 'activation-functions',
     aliases: ['vanishing gradient'],
+  },
+  variance: {
+    term: 'Variance',
+    definition:
+      'The average squared distance of the values from their mean. A large variance means the values are spread out.',
+    lesson: 'pca',
+  },
+  'variational-autoencoder': {
+    term: 'Variational autoencoder (VAE)',
+    definition:
+      'An autoencoder whose codes are small random clouds pulled toward the middle, so new items can be made by sampling.',
+    lesson: 'autoencoders',
+    aliases: ['VAE'],
   },
   vector: {
     term: 'Vector',
@@ -1216,6 +1340,19 @@ export const GLOSSARY = {
       'How the weights are set before training starts. Too small and the signal fades away; too large and it blows up. A good start keeps it about the same size in every layer.',
     lesson: 'training-deep-networks',
     aliases: ['initialization', 'init', 'starting weights', 'initial weights'],
+  },
+  'weight-sharing': {
+    term: 'Weight sharing',
+    definition:
+      'Reusing the same weights at many positions, so the network has far fewer numbers to learn.',
+    lesson: 'convolutional-networks',
+    aliases: ['parameter sharing'],
+  },
+  'word-vector': {
+    term: 'Word vector',
+    definition: 'The list of numbers that stands for a word inside a model.',
+    lesson: 'attention',
+    aliases: ['embedding vector'],
   },
   xor: {
     term: 'XOR (exclusive or)',
