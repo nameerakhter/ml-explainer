@@ -14,6 +14,7 @@ import {
   SheetHeader,
   SheetTitle,
 } from '@/components/ui/sheet'
+import { toneStyle, trackTone } from '@/components/ui/track-tone'
 import { ALL_LESSONS, CURRICULUM } from '@/lib/curriculum'
 import { countCompleted, getLessonStatus, useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
@@ -44,8 +45,8 @@ export default function CurriculumSheet({
         side="left"
         className="w-[min(92vw,24rem)] gap-0 p-0 sm:max-w-none"
       >
-        <SheetHeader className="gap-3 border-b bg-paper p-5">
-          <SheetTitle className="font-display text-2xl font-semibold">
+        <SheetHeader className="gap-3 border-b-2 bg-paper p-5">
+          <SheetTitle className="font-display text-2xl font-black">
             The learning path
           </SheetTitle>
           <SheetDescription>
@@ -65,7 +66,7 @@ export default function CurriculumSheet({
             <Link
               to="/"
               onClick={close}
-              className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
+              className="flex min-h-11 items-center gap-1.5 text-muted-foreground hover:text-foreground"
             >
               <HomeIcon className="size-4" aria-hidden="true" />
               Home
@@ -73,7 +74,7 @@ export default function CurriculumSheet({
             <Link
               to="/glossary"
               onClick={close}
-              className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
+              className="flex min-h-11 items-center gap-1.5 text-muted-foreground hover:text-foreground"
             >
               <BookOpenIcon className="size-4" aria-hidden="true" />
               Glossary
@@ -88,9 +89,12 @@ export default function CurriculumSheet({
           <ol className="flex flex-col gap-5">
             {CURRICULUM.map((track, trackIndex) => (
               <li key={track.id} className="flex flex-col gap-1">
-                <p className="flex items-baseline gap-2 px-2 pt-2 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-                  <span className="tabular">
-                    {String(trackIndex + 1).padStart(2, '0')}
+                <p className="flex items-center gap-2 px-2 pt-2 pb-1 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+                  <span
+                    style={toneStyle(trackTone(track.id))}
+                    className="tabular flex size-7 shrink-0 items-center justify-center rounded-[4px] border-2 border-b-4 border-(--c) bg-[color-mix(in_oklab,var(--c)_25%,var(--card))] text-foreground"
+                  >
+                    {trackIndex + 1}
                   </span>
                   <span>{track.title}</span>
                 </p>
@@ -125,7 +129,7 @@ export default function CurriculumSheet({
                             onClick={close}
                             aria-current={isCurrent ? 'page' : undefined}
                             className={cn(
-                              'flex items-start gap-3 rounded-lg p-2  text-sm transition-colors hover:bg-muted',
+                              'flex min-h-11 items-start gap-3 rounded-full px-3 py-2 text-sm transition-colors hover:bg-muted',
                               isCurrent
                                 ? 'bg-accent font-medium text-accent-foreground hover:bg-accent'
                                 : null,
@@ -134,7 +138,7 @@ export default function CurriculumSheet({
                             {content}
                           </LessonLink>
                         ) : (
-                          <div className="flex items-start gap-3 p-2  text-sm text-muted-foreground">
+                          <div className="flex items-start gap-3 px-3 py-2 text-sm text-muted-foreground">
                             {content}
                           </div>
                         )}

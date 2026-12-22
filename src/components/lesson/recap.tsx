@@ -35,7 +35,7 @@ export function Recap({ items, slug: slugProp, className, style }: RecapProps) {
     >
       <h2
         id="recap-heading"
-        className="font-display text-2xl font-semibold tracking-tight md:text-3xl"
+        className="font-display text-2xl font-extrabold tracking-tight md:text-3xl"
       >
         {items?.length ? 'You can now…' : 'Finished reading?'}
       </h2>
@@ -48,7 +48,7 @@ export function Recap({ items, slug: slugProp, className, style }: RecapProps) {
             >
               <span
                 aria-hidden="true"
-                className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-full bg-success/15 text-success"
+                className="mt-1 flex size-5 shrink-0 items-center justify-center rounded-[4px] bg-success/15 text-success"
               >
                 <CheckIcon className="size-3.5" strokeWidth={3} />
               </span>

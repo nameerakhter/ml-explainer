@@ -33,7 +33,7 @@ export function LessonSection({
       <Heading
         id={`${id}-heading`}
         className={cn(
-          'group/heading font-display font-semibold tracking-tight',
+          'group/heading font-display font-extrabold tracking-tight',
           level === 'h2'
             ? 'text-3xl/tight md:text-4xl/tight'
             : 'text-2xl/tight md:text-[1.75rem]',

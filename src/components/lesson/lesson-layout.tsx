@@ -46,7 +46,7 @@ export function LessonLayout({
     <LessonProvider slug={slug}>
       <SectionRegistryProvider>
         <MarkStarted key={slug} slug={slug} />
-        <article className="flex w-full flex-col">
+        <article className="flex w-full flex-col bg-card dark:bg-background">
           <LessonHero
             lesson={resolved.lesson}
             track={resolved.track}

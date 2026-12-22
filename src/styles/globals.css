@@ -284,7 +284,8 @@
  * playground toolbars must not grow or shift.
  */
 @utility pressable {
-  box-shadow: 0 4px 0 color-mix(in oklab, currentColor 30%, var(--primary));
+  box-shadow: 0 4px 0
+    color-mix(in oklab, var(--edge, var(--primary)) 65%, var(--ink));
 
   &:active {
     filter: brightness(0.92);

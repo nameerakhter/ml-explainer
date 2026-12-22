@@ -40,10 +40,10 @@ export function LessonHero({
               </span>
             ) : null}
           </p>
-          <h1 className="font-display text-4xl leading-[1.05] font-semibold tracking-tight sm:text-5xl md:text-6xl">
+          <h1 className="font-display text-4xl leading-[1.05] font-black tracking-tight sm:text-5xl md:text-6xl">
             {lesson.title}
           </h1>
-          <p className="max-w-[40ch] font-display text-xl/snug text-muted-foreground italic md:text-2xl/snug">
+          <p className="max-w-[40ch] font-display text-xl/snug text-muted-foreground md:text-2xl/snug">
             {lesson.question}
           </p>
           {intro ? (
