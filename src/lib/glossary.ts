@@ -254,6 +254,12 @@ export const GLOSSARY = {
       'The line or surface where a classifier switches from one answer to the other.',
     lesson: 'logistic-regression',
   },
+  decoder: {
+    term: 'Decoder',
+    definition:
+      'The second half of an autoencoder. It turns a code back into a full item, such as a picture.',
+    lesson: 'autoencoders',
+  },
   dendrogram: {
     term: 'Dendrogram',
     definition:
@@ -277,6 +283,12 @@ export const GLOSSARY = {
     definition:
       'The highest power of the input in a polynomial model. Degree 1 is a line, degree 2 a parabola.',
     lesson: 'polynomial-regression',
+  },
+  'denoising-autoencoder': {
+    term: 'Denoising autoencoder',
+    definition:
+      'An autoencoder that gets a damaged input and is trained to output the clean original.',
+    lesson: 'autoencoders',
   },
   derivative: {
     term: 'Derivative (slope)',

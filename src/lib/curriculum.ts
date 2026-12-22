@@ -385,7 +385,7 @@ export const CURRICULUM: Track[] = [
         title: 'Autoencoders & VAEs',
         question: 'Can a network learn to compress and recreate?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['training-deep-networks'],
       },
       {
