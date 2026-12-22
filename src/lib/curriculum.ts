@@ -369,7 +369,7 @@ export const CURRICULUM: Track[] = [
         title: 'Transformers',
         question: 'How do models like GPT work?',
         minutes: 25,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['attention'],
       },
     ],

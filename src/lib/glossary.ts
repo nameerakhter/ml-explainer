@@ -86,6 +86,13 @@ export const GLOSSARY = {
       "In DBSCAN, a point that is not core itself but lies within eps of a core point. It joins that core point's cluster.",
     lesson: 'hierarchical-clustering-and-dbscan',
   },
+  'causal-mask': {
+    term: 'Causal mask',
+    definition:
+      'A rule that stops each word from looking at words that come after it, so the model cannot peek at the answer.',
+    lesson: 'transformers',
+    aliases: ['mask'],
+  },
   centroid: {
     term: 'Centroid',
     definition:
@@ -307,6 +314,13 @@ export const GLOSSARY = {
       'The list of feature values for one example, always in the same order.',
     lesson: 'data-and-features',
   },
+  'feed-forward-network': {
+    term: 'Feed-forward network',
+    definition:
+      'A small neural network that processes each word’s vector on its own, inside every transformer block.',
+    lesson: 'transformers',
+    aliases: ['FFN', 'MLP block'],
+  },
   fold: {
     term: 'Fold',
     definition:
@@ -431,6 +445,20 @@ export const GLOSSARY = {
       'The correct answer for one example, such as the price a house really sold for.',
     lesson: 'data-and-features',
     aliases: ['target'],
+  },
+  'language-model': {
+    term: 'Language model',
+    definition:
+      'A model that predicts which token comes next, given the text so far.',
+    lesson: 'transformers',
+    aliases: ['LLM', 'large language model'],
+  },
+  'layer-normalization': {
+    term: 'Layer normalization',
+    definition:
+      'Rescaling one vector so its numbers have average 0 and spread 1, followed by a learned scale and shift.',
+    lesson: 'transformers',
+    aliases: ['layer norm'],
   },
   'lazy-learner': {
     term: 'Lazy learner',
@@ -612,6 +640,13 @@ export const GLOSSARY = {
       'Linear regression where the features are powers of the input: x, x², x³ and so on, up to a chosen degree.',
     lesson: 'polynomial-regression',
   },
+  'positional-encoding': {
+    term: 'Positional encoding',
+    definition:
+      'A pattern of numbers added to each word’s vector to tell the model where the word sits in the sentence.',
+    lesson: 'transformers',
+    aliases: ['position embedding'],
+  },
   posterior: {
     term: 'Posterior',
     definition:
@@ -692,6 +727,13 @@ export const GLOSSARY = {
     definition:
       'The gap between the true value and the prediction for one example.',
     lesson: 'linear-regression',
+  },
+  'residual-connection': {
+    term: 'Residual connection',
+    definition:
+      'A shortcut that adds a part’s input to its output, so information is not lost and deep networks train well.',
+    lesson: 'transformers',
+    aliases: ['skip connection'],
   },
   'roc-curve': {
     term: 'ROC curve',
@@ -774,6 +816,12 @@ export const GLOSSARY = {
     lesson: 'slopes-and-derivatives',
     aliases: ['tangent'],
   },
+  temperature: {
+    term: 'Temperature',
+    definition:
+      'A setting that reshapes next-token chances before picking. Low is predictable; high is more random.',
+    lesson: 'transformers',
+  },
   'test-error': {
     term: 'Test error',
     definition:
@@ -792,6 +840,13 @@ export const GLOSSARY = {
       'The score above which a classifier says “positive”. Moving it trades false alarms for misses.',
     lesson: 'classification-metrics',
   },
+  token: {
+    term: 'Token',
+    definition:
+      'A piece of text the model reads or writes: a word, part of a word, or a punctuation mark.',
+    lesson: 'transformers',
+    aliases: ['tokens', 'tokenization'],
+  },
   training: {
     term: 'Training',
     definition:
@@ -808,6 +863,13 @@ export const GLOSSARY = {
     term: 'Training set',
     definition: 'The examples the model learns from.',
     lesson: 'train-test-split',
+  },
+  transformer: {
+    term: 'Transformer',
+    definition:
+      'A neural network built from repeated blocks of attention and feed-forward layers. GPT models are transformers.',
+    lesson: 'transformers',
+    aliases: ['GPT'],
   },
   'typical-miss': {
     term: 'Typical miss (RMSE)',
