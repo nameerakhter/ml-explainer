@@ -49,7 +49,7 @@ export default function GradientDescentTeaser() {
   const direction = currentSlope > 0 ? 'left' : 'right'
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border bg-card p-4 shadow-[0_24px_48px_-32px_color-mix(in_oklab,var(--primary)_45%,transparent)] md:p-5">
+    <div className="flex flex-col gap-4 rounded-2xl border-2 border-b-6 bg-card p-4 md:p-5">
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-col gap-0.5">
           <p className="text-xs font-semibold tracking-wider text-primary uppercase">

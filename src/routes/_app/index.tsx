@@ -1,13 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router'
-import {
-  ArrowDownIcon,
-  ArrowRightIcon,
-  BookOpenTextIcon,
-  CircleHelpIcon,
-  MousePointerClickIcon,
-} from 'lucide-react'
+import { ArrowDownIcon, ArrowRightIcon } from 'lucide-react'
 
 import GradientDescentTeaser from './-components/gradient-descent-teaser'
+import BlockGroup, {
+  LEFT_BLOCKS,
+  RIGHT_BLOCKS,
+  ROW_BLOCKS,
+} from './-components/hero-blocks'
+import HowItWorks from './-components/how-it-works'
 import LearningPathMap from './-components/learning-path-map'
 
 import { LessonLink } from '@/components/lesson'
@@ -25,23 +25,8 @@ export const Route = createFileRoute('/_app/')({
   component: HomePage,
 })
 
-const STEPS = [
-  {
-    icon: BookOpenTextIcon,
-    title: 'Read',
-    text: 'Short sections in plain words. Every new term has a definition one tap away.',
-  },
-  {
-    icon: MousePointerClickIcon,
-    title: 'Play',
-    text: 'Drag points, turn knobs and press play. Each widget tells you in words what changed.',
-  },
-  {
-    icon: CircleHelpIcon,
-    title: 'Check',
-    text: 'Small goals and quick questions show you what stuck. No scores, no sign-up.',
-  },
-] as const
+const CTA =
+  'h-auto min-h-12 rounded-xl px-6 py-2 text-center text-base font-semibold whitespace-normal focus-visible:ring-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring'
 
 function HomePage() {
   const progress = useProgress()
@@ -60,97 +45,84 @@ function HomePage() {
       liveLessons[liveLessons.length - 1])
     : undefined
   const target = continueLesson ?? reviewLesson ?? liveLessons[0]
-  const liveCount = liveLessons.length
+
+  const startLabel = continueLesson
+    ? `Continue: ${continueLesson.title}`
+    : reviewLesson
+      ? `Review: ${reviewLesson.title}`
+      : 'Start here'
 
   return (
     <div className="flex flex-col">
-      <section className="border-b bg-paper">
-        <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 py-12 sm:px-6 md:py-20 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14 xl:px-8">
-          <div className="flex flex-col gap-6">
-            <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
-              Free · interactive · for total beginners
-            </p>
-            <h1 className="font-display text-[2.75rem] leading-[1.02] font-semibold tracking-tight sm:text-6xl lg:text-7xl">
-              Learn machine learning by{' '}
-              <em className="text-primary">playing</em> with it.
-            </h1>
-            <p className="max-w-[48ch] text-lg/relaxed text-muted-foreground">
-              Start from “what is machine learning?” and work up to neural
-              networks. Drag, slide and break real models, one small idea at a
-              time. High-school algebra is all you need.
-            </p>
-            <div className="flex flex-wrap items-center gap-3">
-              {target ? (
-                <LessonLink
-                  slug={target.slug}
-                  className={cn(
-                    buttonVariants({ size: 'lg' }),
-                    'h-11 px-5 text-base',
-                  )}
-                >
-                  {continueLesson
-                    ? `Continue: ${continueLesson.title}`
-                    : reviewLesson
-                      ? `Review: ${reviewLesson.title}`
-                      : 'Start here'}
-                  <ArrowRightIcon data-icon="inline-end" />
-                </LessonLink>
-              ) : null}
-              <a
-                href="#path"
+      <section
+        className="overflow-x-clip border-b-2 bg-paper"
+        onPointerMove={yawBlocks}
+      >
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 px-4 py-10 text-center sm:px-6 md:py-16 xl:px-8">
+          <p className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+            Free · interactive · for total beginners
+          </p>
+          <h1 className="max-w-[14ch] font-display text-[clamp(2.5rem,8vw,6rem)] leading-[0.95]">
+            Learn machine learning by{' '}
+            <em className="text-primary not-italic">playing</em> with it.
+          </h1>
+          <p className="max-w-[52ch] text-lg/relaxed text-muted-foreground">
+            Start from “what is machine learning?” and work up to neural
+            networks. Drag, slide and break real models, one small idea at a
+            time. High-school algebra is all you need.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 pb-1">
+            {target ? (
+              <LessonLink
+                slug={target.slug}
                 className={cn(
-                  buttonVariants({ size: 'lg', variant: 'outline' }),
-                  'h-11 px-5 text-base',
+                  buttonVariants({ size: 'lg' }),
+                  CTA,
+                  'pressable [a]:hover:bg-primary',
                 )}
               >
-                See the learning path
-                <ArrowDownIcon data-icon="inline-end" />
-              </a>
-            </div>
-            <p className="tabular text-sm text-muted-foreground">
-              {ALL_LESSONS.length} lessons · {CURRICULUM.length} tracks ·{' '}
-              {liveCount} ready now
-              {caughtUp ? ' · You’re caught up' : ''}
-            </p>
+                {startLabel}
+                <ArrowRightIcon data-icon="inline-end" />
+              </LessonLink>
+            ) : null}
+            <a
+              href="#path"
+              className={cn(
+                buttonVariants({ size: 'lg', variant: 'outline' }),
+                CTA,
+                'pressable border-2 border-input bg-card [--edge:var(--input)]',
+              )}
+            >
+              See the learning path
+              <ArrowDownIcon data-icon="inline-end" />
+            </a>
           </div>
-          <GradientDescentTeaser />
+          <p className="tabular text-sm text-muted-foreground">
+            {ALL_LESSONS.length} lessons · {CURRICULUM.length} tracks
+            {caughtUp ? ' · You’re caught up' : ''}
+          </p>
+
+          <BlockGroup
+            blocks={ROW_BLOCKS}
+            className="mt-4 [--s:48px] lg:hidden"
+          />
+          <div className="grid w-full items-end gap-4 lg:grid-cols-[1fr_minmax(0,36rem)_1fr]">
+            <BlockGroup
+              blocks={LEFT_BLOCKS}
+              className="hidden justify-self-center pb-6 [--s:56px] lg:block xl:[--s:80px]"
+            />
+            <div className="min-w-0 text-left">
+              <GradientDescentTeaser />
+            </div>
+            <BlockGroup
+              blocks={RIGHT_BLOCKS}
+              className="hidden justify-self-center pb-6 [--s:56px] lg:block xl:[--s:80px]"
+            />
+          </div>
         </div>
       </section>
 
-      <section aria-labelledby="how-heading" className="border-b">
-        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-14 sm:px-6 xl:px-8">
-          <h2
-            id="how-heading"
-            className="font-display text-3xl font-semibold tracking-tight"
-          >
-            How every lesson works
-          </h2>
-          <ol className="grid gap-4 md:grid-cols-3">
-            {STEPS.map((step, index) => (
-              <li
-                key={step.title}
-                className="flex flex-col gap-3 rounded-xl border bg-card p-5"
-              >
-                <div className="flex items-center gap-3">
-                  <span className="tabular flex size-8 items-center justify-center rounded-full bg-primary text-sm font-medium text-primary-foreground">
-                    {index + 1}
-                  </span>
-                  <step.icon
-                    className="size-5 text-primary"
-                    aria-hidden="true"
-                  />
-                  <span className="font-display text-xl font-semibold">
-                    {step.title}
-                  </span>
-                </div>
-                <p className="text-sm/relaxed text-muted-foreground">
-                  {step.text}
-                </p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
+      <HowItWorks />
 
       <section
         id="path"
@@ -158,21 +130,46 @@ function HomePage() {
         className="scroll-mt-(--top-bar-height)"
       >
         <div className="mx-auto flex max-w-7xl flex-col gap-10 px-4 py-16 sm:px-6 xl:px-8">
-          <div className="flex max-w-2xl flex-col gap-3">
-            <h2
-              id="path-heading"
-              className="font-display text-4xl font-semibold tracking-tight"
-            >
+          <div className="mx-auto flex max-w-2xl flex-col gap-3 text-center">
+            <h2 id="path-heading" className="text-4xl">
               The learning path
             </h2>
             <p className="text-lg/relaxed text-muted-foreground">
-              Seven tracks, in order. Each lesson answers one question. Lessons
-              marked “coming soon” are being written now.
+              {CURRICULUM.length} tracks, in order. Each of the{' '}
+              {ALL_LESSONS.length} lessons answers one question.
             </p>
           </div>
           <LearningPathMap />
         </div>
       </section>
+
+      {target ? (
+        <section className="bg-brand-2 text-ink">
+          <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-4 py-14 text-center sm:px-6">
+            <h2 className="text-3xl md:text-4xl">
+              Build your first model, one block at a time.
+            </h2>
+            <LessonLink
+              slug={target.slug}
+              className={cn(
+                buttonVariants({ size: 'lg' }),
+                CTA,
+                'pressable bg-ink text-white [--edge:var(--primary)] outline-offset-2 focus-visible:outline-2 focus-visible:outline-ink [a]:hover:bg-ink',
+              )}
+            >
+              {startLabel}
+              <ArrowRightIcon data-icon="inline-end" />
+            </LessonLink>
+          </div>
+        </section>
+      ) : null}
     </div>
   )
+}
+
+/** The pointer turns the hero blocks by up to 8 degrees. CSS ignores it for reduced motion. */
+function yawBlocks(event: React.PointerEvent<HTMLElement>) {
+  if (event.pointerType !== 'mouse') return
+  const offset = event.clientX / window.innerWidth - 0.5
+  event.currentTarget.style.setProperty('--yaw', `${offset * 16}deg`)
 }
