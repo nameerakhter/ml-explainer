@@ -106,17 +106,17 @@ function HomePage() {
             blocks={ROW_BLOCKS}
             className="mt-4 [--s:48px] lg:hidden"
           />
-          <div className="grid w-full items-end gap-4 lg:grid-cols-[1fr_minmax(0,36rem)_1fr]">
+          <div className="grid w-full items-center gap-4 lg:grid-cols-[1fr_minmax(0,36rem)_1fr]">
             <BlockGroup
               blocks={LEFT_BLOCKS}
-              className="hidden justify-self-center pb-6 [--s:56px] lg:block xl:[--s:80px]"
+              className="hidden justify-self-center [--s:56px] lg:block xl:[--s:80px]"
             />
             <div className="min-w-0 text-left">
               <GradientDescentTeaser />
             </div>
             <BlockGroup
               blocks={RIGHT_BLOCKS}
-              className="hidden justify-self-center pb-6 [--s:56px] lg:block xl:[--s:80px]"
+              className="hidden justify-self-center [--s:56px] lg:block xl:[--s:80px]"
             />
           </div>
         </div>

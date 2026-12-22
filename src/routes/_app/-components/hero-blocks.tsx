@@ -44,15 +44,15 @@ export default function BlockGroup({ blocks, className }: BlockGroupProps) {
   const rows = Math.max(...blocks.map((block) => block.y)) + 1
 
   return (
-    <div aria-hidden="true" className={cn('block-scene', className)}>
+    <div aria-hidden="true" className={cn('toy-scene', className)}>
       <div
-        className="block-group"
+        className="toy-group"
         style={{ '--cols': cols, '--rows': rows } as React.CSSProperties}
       >
         {blocks.map(({ x, y, z = 0, tone, label }, index) => (
           <div
             key={index}
-            className="block"
+            className="toy-block"
             style={
               {
                 ...toneStyle(`var(--${tone})`),
@@ -65,14 +65,14 @@ export default function BlockGroup({ blocks, className }: BlockGroupProps) {
           >
             <span
               className={cn(
-                'block-front',
+                'toy-front',
                 tone === 'primary' ? 'text-primary-foreground!' : null,
               )}
             >
               {label}
             </span>
-            <span className="block-side" />
-            <span className="block-top" />
+            <span className="toy-side" />
+            <span className="toy-top" />
           </div>
         ))}
       </div>
