@@ -361,7 +361,7 @@ export const CURRICULUM: Track[] = [
         title: 'Attention',
         question: 'How does a model decide what to focus on?',
         minutes: 20,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['embeddings'],
       },
       {

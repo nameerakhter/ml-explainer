@@ -46,6 +46,7 @@ import { Route as AppConvolutionalNetworksIndexRouteImport } from './routes/_app
 import { Route as AppClassificationMetricsIndexRouteImport } from './routes/_app/classification-metrics/index'
 import { Route as AppBiasVarianceIndexRouteImport } from './routes/_app/bias-variance/index'
 import { Route as AppBackpropagationIndexRouteImport } from './routes/_app/backpropagation/index'
+import { Route as AppAttentionIndexRouteImport } from './routes/_app/attention/index'
 import { Route as AppActivationFunctionsIndexRouteImport } from './routes/_app/activation-functions/index'
 
 const AppRoute = AppRouteImport.update({
@@ -247,6 +248,11 @@ const AppBackpropagationIndexRoute = AppBackpropagationIndexRouteImport.update({
   path: '/backpropagation/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAttentionIndexRoute = AppAttentionIndexRouteImport.update({
+  id: '/attention/',
+  path: '/attention/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppActivationFunctionsIndexRoute =
   AppActivationFunctionsIndexRouteImport.update({
     id: '/activation-functions/',
@@ -257,6 +263,7 @@ const AppActivationFunctionsIndexRoute =
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/activation-functions/': typeof AppActivationFunctionsIndexRoute
+  '/attention/': typeof AppAttentionIndexRoute
   '/backpropagation/': typeof AppBackpropagationIndexRoute
   '/bias-variance/': typeof AppBiasVarianceIndexRoute
   '/classification-metrics/': typeof AppClassificationMetricsIndexRoute
@@ -296,6 +303,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/activation-functions': typeof AppActivationFunctionsIndexRoute
+  '/attention': typeof AppAttentionIndexRoute
   '/backpropagation': typeof AppBackpropagationIndexRoute
   '/bias-variance': typeof AppBiasVarianceIndexRoute
   '/classification-metrics': typeof AppClassificationMetricsIndexRoute
@@ -337,6 +345,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/activation-functions/': typeof AppActivationFunctionsIndexRoute
+  '/_app/attention/': typeof AppAttentionIndexRoute
   '/_app/backpropagation/': typeof AppBackpropagationIndexRoute
   '/_app/bias-variance/': typeof AppBiasVarianceIndexRoute
   '/_app/classification-metrics/': typeof AppClassificationMetricsIndexRoute
@@ -378,6 +387,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/activation-functions/'
+    | '/attention/'
     | '/backpropagation/'
     | '/bias-variance/'
     | '/classification-metrics/'
@@ -417,6 +427,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/activation-functions'
+    | '/attention'
     | '/backpropagation'
     | '/bias-variance'
     | '/classification-metrics'
@@ -457,6 +468,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_app/'
     | '/_app/activation-functions/'
+    | '/_app/attention/'
     | '/_app/backpropagation/'
     | '/_app/bias-variance/'
     | '/_app/classification-metrics/'
@@ -759,6 +771,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppBackpropagationIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/attention/': {
+      id: '/_app/attention/'
+      path: '/attention'
+      fullPath: '/attention/'
+      preLoaderRoute: typeof AppAttentionIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/activation-functions/': {
       id: '/_app/activation-functions/'
       path: '/activation-functions'
@@ -772,6 +791,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppActivationFunctionsIndexRoute: typeof AppActivationFunctionsIndexRoute
+  AppAttentionIndexRoute: typeof AppAttentionIndexRoute
   AppBackpropagationIndexRoute: typeof AppBackpropagationIndexRoute
   AppBiasVarianceIndexRoute: typeof AppBiasVarianceIndexRoute
   AppClassificationMetricsIndexRoute: typeof AppClassificationMetricsIndexRoute
@@ -812,6 +832,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppActivationFunctionsIndexRoute: AppActivationFunctionsIndexRoute,
+  AppAttentionIndexRoute: AppAttentionIndexRoute,
   AppBackpropagationIndexRoute: AppBackpropagationIndexRoute,
   AppBiasVarianceIndexRoute: AppBiasVarianceIndexRoute,
   AppClassificationMetricsIndexRoute: AppClassificationMetricsIndexRoute,

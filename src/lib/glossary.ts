@@ -41,6 +41,25 @@ export const GLOSSARY = {
     lesson: 'perceptron',
     aliases: ['neuron', 'perceptron'],
   },
+  attention: {
+    term: 'Attention',
+    definition:
+      'A way for each word (or other item) to take a weighted mix of information from the others, giving more weight to the ones that matter to it.',
+    lesson: 'attention',
+    aliases: ['attention weights'],
+  },
+  'attention-key': {
+    term: 'Key (attention)',
+    definition:
+      'A small vector that describes what a word offers. Queries are compared with keys to decide where to look.',
+    lesson: 'attention',
+  },
+  'attention-value': {
+    term: 'Value (attention)',
+    definition:
+      'A small vector with the information a word hands over. Attention adds up the values, weighted by the attention shares.',
+    lesson: 'attention',
+  },
   'auc': {
     term: 'AUC (area under the curve)',
     definition:
@@ -264,6 +283,12 @@ export const GLOSSARY = {
     definition:
       'Turning data with many features into data with fewer features, while keeping as much of the useful information as possible.',
     lesson: 'pca',
+  },
+  'dot-product': {
+    term: 'Dot product',
+    definition:
+      'Multiply two vectors number by number, then add the results. A bigger result means they point more the same way, if their lengths stay the same.',
+    lesson: 'attention',
   },
   elbow: {
     term: 'Elbow',
@@ -780,6 +805,12 @@ export const GLOSSARY = {
     definition: 'A group in which every example has the same label.',
     lesson: 'decision-trees',
   },
+  query: {
+    term: 'Query',
+    definition:
+      'A small vector that describes what a word is looking for in other words.',
+    lesson: 'attention',
+  },
   'random-forest': {
     term: 'Random forest',
     definition:
@@ -871,6 +902,12 @@ export const GLOSSARY = {
       'Adding a small count (often 1) to every word in every class, so no word gets a probability of exactly 0.',
     lesson: 'naive-bayes',
   },
+  softmax: {
+    term: 'Softmax',
+    definition:
+      'A function that turns any list of scores into positive shares that add up to 1. Bigger scores get bigger shares.',
+    lesson: 'attention',
+  },
   'standardization': {
     term: 'Standardization',
     definition:
@@ -919,6 +956,12 @@ export const GLOSSARY = {
       'A straight line that touches a curve at one point and has the same tilt as the curve there.',
     lesson: 'slopes-and-derivatives',
     aliases: ['tangent'],
+  },
+  temperature: {
+    term: 'Temperature',
+    definition:
+      'The number that divides scores before softmax. Low values give sharp shares; high values give flat ones.',
+    lesson: 'attention',
   },
   'test-error': {
     term: 'Test error',
