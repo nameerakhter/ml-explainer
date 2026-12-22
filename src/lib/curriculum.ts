@@ -401,7 +401,7 @@ export const CURRICULUM: Track[] = [
         title: 't-SNE & UMAP',
         question: 'How do we draw a map of high-dimensional data?',
         minutes: 12,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['pca'],
       },
       {
