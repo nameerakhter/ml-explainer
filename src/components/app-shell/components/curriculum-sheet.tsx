@@ -57,6 +57,7 @@ export default function CurriculumSheet({
             <Progress
               value={live.length ? (done / live.length) * 100 : 0}
               aria-label="Lessons completed"
+              className="bg-background/25 *:data-[slot=progress-indicator]:bg-background"
             />
             <p className="text-xs text-background/80">
               {done} of {live.length} ready lessons done

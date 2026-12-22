@@ -143,7 +143,7 @@ function HomePage() {
           </div>
           <div className="flex min-w-0 flex-col">
             <StampFan />
-            <div className="relative z-10 -mt-10">
+            <div className="relative z-10 -mt-3">
               <GradientDescentTeaser />
             </div>
           </div>
