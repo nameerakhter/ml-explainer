@@ -42,6 +42,7 @@ import { Route as AppCrossValidationIndexRouteImport } from './routes/_app/cross
 import { Route as AppClassificationMetricsIndexRouteImport } from './routes/_app/classification-metrics/index'
 import { Route as AppBiasVarianceIndexRouteImport } from './routes/_app/bias-variance/index'
 import { Route as AppBackpropagationIndexRouteImport } from './routes/_app/backpropagation/index'
+import { Route as AppAutoencodersIndexRouteImport } from './routes/_app/autoencoders/index'
 import { Route as AppActivationFunctionsIndexRouteImport } from './routes/_app/activation-functions/index'
 
 const AppRoute = AppRouteImport.update({
@@ -220,6 +221,11 @@ const AppBackpropagationIndexRoute = AppBackpropagationIndexRouteImport.update({
   path: '/backpropagation/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppAutoencodersIndexRoute = AppAutoencodersIndexRouteImport.update({
+  id: '/autoencoders/',
+  path: '/autoencoders/',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppActivationFunctionsIndexRoute =
   AppActivationFunctionsIndexRouteImport.update({
     id: '/activation-functions/',
@@ -230,6 +236,7 @@ const AppActivationFunctionsIndexRoute =
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/activation-functions/': typeof AppActivationFunctionsIndexRoute
+  '/autoencoders/': typeof AppAutoencodersIndexRoute
   '/backpropagation/': typeof AppBackpropagationIndexRoute
   '/bias-variance/': typeof AppBiasVarianceIndexRoute
   '/classification-metrics/': typeof AppClassificationMetricsIndexRoute
@@ -265,6 +272,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof AppIndexRoute
   '/activation-functions': typeof AppActivationFunctionsIndexRoute
+  '/autoencoders': typeof AppAutoencodersIndexRoute
   '/backpropagation': typeof AppBackpropagationIndexRoute
   '/bias-variance': typeof AppBiasVarianceIndexRoute
   '/classification-metrics': typeof AppClassificationMetricsIndexRoute
@@ -302,6 +310,7 @@ export interface FileRoutesById {
   '/_app': typeof AppRouteWithChildren
   '/_app/': typeof AppIndexRoute
   '/_app/activation-functions/': typeof AppActivationFunctionsIndexRoute
+  '/_app/autoencoders/': typeof AppAutoencodersIndexRoute
   '/_app/backpropagation/': typeof AppBackpropagationIndexRoute
   '/_app/bias-variance/': typeof AppBiasVarianceIndexRoute
   '/_app/classification-metrics/': typeof AppClassificationMetricsIndexRoute
@@ -339,6 +348,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/activation-functions/'
+    | '/autoencoders/'
     | '/backpropagation/'
     | '/bias-variance/'
     | '/classification-metrics/'
@@ -374,6 +384,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/activation-functions'
+    | '/autoencoders'
     | '/backpropagation'
     | '/bias-variance'
     | '/classification-metrics'
@@ -410,6 +421,7 @@ export interface FileRouteTypes {
     | '/_app'
     | '/_app/'
     | '/_app/activation-functions/'
+    | '/_app/autoencoders/'
     | '/_app/backpropagation/'
     | '/_app/bias-variance/'
     | '/_app/classification-metrics/'
@@ -680,6 +692,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppBackpropagationIndexRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/autoencoders/': {
+      id: '/_app/autoencoders/'
+      path: '/autoencoders'
+      fullPath: '/autoencoders/'
+      preLoaderRoute: typeof AppAutoencodersIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/activation-functions/': {
       id: '/_app/activation-functions/'
       path: '/activation-functions'
@@ -693,6 +712,7 @@ declare module '@tanstack/react-router' {
 interface AppRouteChildren {
   AppIndexRoute: typeof AppIndexRoute
   AppActivationFunctionsIndexRoute: typeof AppActivationFunctionsIndexRoute
+  AppAutoencodersIndexRoute: typeof AppAutoencodersIndexRoute
   AppBackpropagationIndexRoute: typeof AppBackpropagationIndexRoute
   AppBiasVarianceIndexRoute: typeof AppBiasVarianceIndexRoute
   AppClassificationMetricsIndexRoute: typeof AppClassificationMetricsIndexRoute
@@ -729,6 +749,7 @@ interface AppRouteChildren {
 const AppRouteChildren: AppRouteChildren = {
   AppIndexRoute: AppIndexRoute,
   AppActivationFunctionsIndexRoute: AppActivationFunctionsIndexRoute,
+  AppAutoencodersIndexRoute: AppAutoencodersIndexRoute,
   AppBackpropagationIndexRoute: AppBackpropagationIndexRoute,
   AppBiasVarianceIndexRoute: AppBiasVarianceIndexRoute,
   AppClassificationMetricsIndexRoute: AppClassificationMetricsIndexRoute,

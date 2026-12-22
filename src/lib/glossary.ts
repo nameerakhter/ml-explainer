@@ -47,6 +47,12 @@ export const GLOSSARY = {
       'The area under the ROC curve. It is the chance that a random positive example scores higher than a random negative one: 1 is perfect, 0.5 is guessing.',
     lesson: 'classification-metrics',
   },
+  autoencoder: {
+    term: 'Autoencoder',
+    definition:
+      'A network trained to output its own input after squeezing it through a narrow middle layer.',
+    lesson: 'autoencoders',
+  },
   bagging: {
     term: 'Bagging',
     definition:
@@ -190,6 +196,12 @@ export const GLOSSARY = {
       'The line or surface where a classifier switches from one answer to the other.',
     lesson: 'logistic-regression',
   },
+  decoder: {
+    term: 'Decoder',
+    definition:
+      'The second half of an autoencoder. It turns a code back into a full item, such as a picture.',
+    lesson: 'autoencoders',
+  },
   dendrogram: {
     term: 'Dendrogram',
     definition:
@@ -214,6 +226,12 @@ export const GLOSSARY = {
       'The highest power of the input in a polynomial model. Degree 1 is a line, degree 2 a parabola.',
     lesson: 'polynomial-regression',
   },
+  'denoising-autoencoder': {
+    term: 'Denoising autoencoder',
+    definition:
+      'An autoencoder that gets a damaged input and is trained to output the clean original.',
+    lesson: 'autoencoders',
+  },
   derivative: {
     term: 'Derivative (slope)',
     definition:
@@ -232,6 +250,12 @@ export const GLOSSARY = {
     definition:
       'The point on a plot of inertia against k where the curve bends and flattens. Adding groups past it helps much less.',
     lesson: 'k-means',
+  },
+  encoder: {
+    term: 'Encoder',
+    definition:
+      'The first half of an autoencoder. It turns an input into a short code.',
+    lesson: 'autoencoders',
   },
   entropy: {
     term: 'Entropy',
@@ -431,6 +455,19 @@ export const GLOSSARY = {
       'The correct answer for one example, such as the price a house really sold for.',
     lesson: 'data-and-features',
     aliases: ['target'],
+  },
+  'latent-code': {
+    term: 'Code (latent vector)',
+    definition:
+      'The few numbers in the middle of an autoencoder that describe one input.',
+    lesson: 'autoencoders',
+    aliases: ['bottleneck', 'latent vector'],
+  },
+  'latent-space': {
+    term: 'Latent space',
+    definition:
+      'The space of all possible codes. Each point can be decoded into an output.',
+    lesson: 'autoencoders',
   },
   'lazy-learner': {
     term: 'Lazy learner',
@@ -664,6 +701,12 @@ export const GLOSSARY = {
       'Of the examples that really are positive, the share the model catches.',
     lesson: 'classification-metrics',
   },
+  'reconstruction-error': {
+    term: 'Reconstruction error',
+    definition:
+      'How different a rebuilt item is from the original, often measured as mean squared error.',
+    lesson: 'autoencoders',
+  },
   regression: {
     term: 'Regression',
     definition: 'Predicting a number, such as a price or a temperature.',
@@ -858,6 +901,13 @@ export const GLOSSARY = {
       'The learning signal shrinks as it travels back through many layers, so the first layers barely learn. Small activation slopes multiplied together cause it.',
     lesson: 'activation-functions',
     aliases: ['vanishing gradient'],
+  },
+  'variational-autoencoder': {
+    term: 'Variational autoencoder (VAE)',
+    definition:
+      'An autoencoder whose codes are small random clouds pulled toward the middle, so new items can be made by sampling.',
+    lesson: 'autoencoders',
+    aliases: ['VAE'],
   },
   weight: {
     term: 'Weight',
