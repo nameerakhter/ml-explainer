@@ -1,22 +1,22 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-@import '@fontsource-variable/geist';
+@import '@fontsource-variable/figtree';
 @import '@fontsource-variable/geist-mono';
-@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/nunito';
 
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design tokens: "the lab notebook".
- * Paper-like neutrals, one indigo-violet accent, and a semantic viz palette.
+ * Design tokens: "toy blocks".
+ * Pink-tinted neutrals, a raspberry accent, three block colors and a semantic viz palette.
  * See docs/plan/ui-redesign.md §2 and docs/plan/component-kit.md.
  */
 
 @theme inline {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Fraunces Variable', ui-serif, Georgia, serif;
-  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-sans: 'Figtree Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Nunito Variable', ui-rounded, system-ui, sans-serif;
+  --font-display: 'Nunito Variable', ui-rounded, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace;
 
   --color-background: var(--background);
@@ -39,6 +39,10 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-paper: var(--paper);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --color-brand-4: var(--brand-4);
+  --color-ink: var(--ink);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -94,33 +98,33 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.75rem;
+  --radius: 1rem;
 
-  --background: oklch(0.985 0.006 85);
-  --paper: oklch(0.97 0.009 85);
-  --foreground: oklch(0.2 0.02 265);
-  --card: oklch(0.995 0.004 85);
-  --card-foreground: oklch(0.2 0.02 265);
-  --popover: oklch(0.995 0.004 85);
-  --popover-foreground: oklch(0.2 0.02 265);
-  --primary: oklch(0.52 0.2 275);
-  --primary-foreground: oklch(0.985 0.006 85);
-  --secondary: oklch(0.95 0.012 85);
-  --secondary-foreground: oklch(0.25 0.02 265);
-  --muted: oklch(0.95 0.01 85);
-  --muted-foreground: oklch(0.47 0.02 265);
-  --accent: oklch(0.94 0.03 275);
-  --accent-foreground: oklch(0.3 0.12 275);
-  --destructive: oklch(0.55 0.2 27);
-  --success: oklch(0.52 0.13 155);
-  --border: oklch(0.9 0.012 85);
-  --input: oklch(0.88 0.012 85);
-  --ring: oklch(0.55 0.2 275);
+  --background: #fff2f6;
+  --paper: #ffe3ec;
+  --foreground: #2b0d1c;
+  --card: #ffffff;
+  --card-foreground: #2b0d1c;
+  --popover: #ffffff;
+  --popover-foreground: #2b0d1c;
+  --primary: #be0f62;
+  --primary-foreground: #ffffff;
+  --secondary: #ffd6e4;
+  --secondary-foreground: #2b0d1c;
+  --muted: #ffe3ec;
+  --muted-foreground: #70475a;
+  --accent: #ffd0e2;
+  --accent-foreground: #860843;
+  --destructive: #b42318;
+  --success: #17693f;
+  --border: #f2bdd0;
+  --input: #a8748a;
+  --ring: #be0f62;
 
   --chart-1: oklch(0.55 0.14 245);
   --chart-2: oklch(0.6 0.17 35);
   --chart-3: oklch(0.55 0.12 165);
-  --chart-4: oklch(0.52 0.2 275);
+  --chart-4: var(--primary);
   --chart-5: oklch(0.62 0.14 75);
 
   --sidebar: var(--paper);
@@ -141,7 +145,7 @@
   --viz-class-b: oklch(0.6 0.17 45);
   --viz-class-c: oklch(0.55 0.13 150);
   --viz-highlight: oklch(0.64 0.14 80);
-  --viz-grid: oklch(0.91 0.01 85);
+  --viz-grid: #f2bdd0;
   --viz-axis: oklch(0.5 0.02 265);
 
   --ml-class-0: var(--viz-class-a);
@@ -157,37 +161,43 @@
   --ml-residual: var(--viz-error);
   --ml-regression-line: var(--viz-model);
 
+  --brand-2: #ffc61a;
+  --brand-3: #2f7bf0;
+  --brand-4: #1fa866;
+  /* Text on --brand-2 is this dark ink in both themes. */
+  --ink: #2b0d1c;
+
   --top-bar-height: 3.5rem;
 }
 
 .dark {
   color-scheme: dark;
 
-  --background: oklch(0.17 0.015 265);
-  --paper: oklch(0.2 0.016 265);
-  --foreground: oklch(0.93 0.01 85);
-  --card: oklch(0.205 0.016 265);
-  --card-foreground: oklch(0.93 0.01 85);
-  --popover: oklch(0.22 0.017 265);
-  --popover-foreground: oklch(0.93 0.01 85);
-  --primary: oklch(0.74 0.14 275);
-  --primary-foreground: oklch(0.17 0.015 265);
-  --secondary: oklch(0.25 0.018 265);
-  --secondary-foreground: oklch(0.93 0.01 85);
-  --muted: oklch(0.24 0.016 265);
-  --muted-foreground: oklch(0.72 0.015 265);
-  --accent: oklch(0.28 0.05 275);
-  --accent-foreground: oklch(0.9 0.06 275);
-  --destructive: oklch(0.7 0.17 25);
-  --success: oklch(0.75 0.14 155);
-  --border: oklch(0.3 0.016 265);
-  --input: oklch(0.34 0.016 265);
-  --ring: oklch(0.74 0.14 275);
+  --background: #1b0a13;
+  --paper: #26101c;
+  --foreground: #ffeaf2;
+  --card: #2d1523;
+  --card-foreground: #ffeaf2;
+  --popover: #371b2c;
+  --popover-foreground: #ffeaf2;
+  --primary: #ff8dbf;
+  --primary-foreground: #33021a;
+  --secondary: #432136;
+  --secondary-foreground: #ffeaf2;
+  --muted: #371b2c;
+  --muted-foreground: #d3a6ba;
+  --accent: #5a1f3d;
+  --accent-foreground: #ffd2e5;
+  --destructive: #ff9a8a;
+  --success: #72dba0;
+  --border: #532b42;
+  --input: #966479;
+  --ring: #ff8dbf;
 
   --chart-1: oklch(0.74 0.12 245);
   --chart-2: oklch(0.76 0.14 45);
   --chart-3: oklch(0.76 0.12 165);
-  --chart-4: oklch(0.74 0.14 275);
+  --chart-4: var(--primary);
   --chart-5: oklch(0.82 0.13 85);
 
   --viz-data: oklch(0.74 0.11 245);
@@ -198,8 +208,12 @@
   --viz-class-b: oklch(0.77 0.14 50);
   --viz-class-c: oklch(0.76 0.13 150);
   --viz-highlight: oklch(0.84 0.14 88);
-  --viz-grid: oklch(0.27 0.016 265);
+  --viz-grid: #532b42;
   --viz-axis: oklch(0.66 0.015 265);
+
+  --brand-2: #ffd24d;
+  --brand-3: #6ca8ff;
+  --brand-4: #4fd08f;
 }
 
 @layer base {
@@ -228,6 +242,16 @@
     text-wrap: balance;
   }
 
+  h1 {
+    font-weight: 900;
+    letter-spacing: -0.03em;
+  }
+
+  h2 {
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
   p,
   li {
     text-wrap: pretty;
@@ -252,6 +276,28 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Solid bottom edge that goes down on press. For landing and shell controls only:
+ * playground toolbars must not grow or shift.
+ */
+@utility pressable {
+  box-shadow: 0 4px 0
+    color-mix(in oklab, var(--edge, var(--primary)) 65%, var(--ink));
+
+  &:active {
+    filter: brightness(0.92);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition-duration: 90ms;
+
+    &:active {
+      box-shadow: 0 0 0 transparent;
+      transform: translateY(3px);
+    }
   }
 }
 

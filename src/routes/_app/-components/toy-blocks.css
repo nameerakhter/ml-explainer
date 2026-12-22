@@ -1,0 +1,83 @@
+/*
+ * CSS 3D cuboids. Only three faces show, so only three are made.
+ * Do not add filter, mask, opacity, overflow or clip-path to .toy-group or
+ * .toy-block: they flatten preserve-3d. Yaw must stay between -10deg and -80deg.
+ */
+.toy-scene {
+  perspective: 1100px;
+  pointer-events: none;
+}
+
+.toy-group {
+  position: relative;
+  width: calc(var(--s) * var(--cols));
+  height: calc(var(--s) * var(--rows));
+  transform-style: preserve-3d;
+  transform: rotateX(-28deg) rotateY(-38deg);
+}
+
+.toy-block {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: var(--s);
+  height: var(--s);
+  transform-style: preserve-3d;
+  transform: translate3d(
+    calc(var(--s) * var(--x)),
+    calc(var(--s) * var(--y) * -1),
+    calc(var(--s) * var(--z))
+  );
+}
+
+.toy-block > * {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 4px;
+}
+
+.toy-front {
+  background: var(--c);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: calc(var(--s) * 0.5);
+  font-weight: 900;
+  transform: translateZ(calc(var(--s) / 2));
+}
+
+.toy-side {
+  background: color-mix(in oklab, var(--c) 78%, var(--ink));
+  transform: rotateY(90deg) translateZ(calc(var(--s) / 2));
+}
+
+.toy-top {
+  background: color-mix(in oklab, var(--c) 70%, white);
+  transform: rotateX(90deg) translateZ(calc(var(--s) / 2));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toy-group {
+    transform: rotateX(-28deg) rotateY(calc(-38deg + var(--yaw, 0deg)));
+    transition: transform 200ms var(--ease-out-soft);
+  }
+
+  .toy-block {
+    animation: block-fall 600ms cubic-bezier(0.34, 1.35, 0.64, 1) backwards;
+    animation-delay: calc(var(--i) * 60ms);
+  }
+}
+
+/* `translate` stacks with the transform that places the block. */
+@keyframes block-fall {
+  from {
+    translate: 0 -70vh;
+  }
+}
+
+@keyframes block-done {
+  50% {
+    scale: 1.35;
+  }
+}

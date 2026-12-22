@@ -45,7 +45,7 @@ export function LessonNav({
           <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
             Coming soon
           </span>
-          <span className="font-display text-lg font-semibold text-muted-foreground">
+          <span className="font-display text-lg font-extrabold text-muted-foreground">
             {upcoming.title}
           </span>
           <span className="text-sm text-muted-foreground">
@@ -90,7 +90,7 @@ function NavCard({
           />
         ) : null}
       </span>
-      <span className="font-display text-lg font-semibold group-hover:text-primary">
+      <span className="font-display text-lg font-extrabold group-hover:text-primary">
         {lesson.title}
       </span>
       <span className="text-sm text-muted-foreground">{lesson.question}</span>

@@ -23,8 +23,8 @@ export function Analogy(props: CalloutProps) {
       {...props}
       icon={WaypointsIcon}
       label="Think of it like…"
-      tone="border-l-viz-gradient bg-viz-gradient/5"
-      iconTone="text-viz-gradient"
+      tone="border-viz-gradient bg-viz-gradient/5"
+      iconTone="bg-viz-gradient/15 text-viz-gradient"
     />
   )
 }
@@ -36,8 +36,8 @@ export function Note(props: CalloutProps) {
       {...props}
       icon={InfoIcon}
       label="Note"
-      tone="border-l-muted-foreground/50 bg-muted/50"
-      iconTone="text-muted-foreground"
+      tone="border-muted-foreground/50 bg-muted/50"
+      iconTone="bg-muted-foreground/15 text-muted-foreground"
     />
   )
 }
@@ -49,8 +49,8 @@ export function Warning(props: CalloutProps) {
       {...props}
       icon={TriangleAlertIcon}
       label="Watch out"
-      tone="border-l-viz-highlight bg-viz-highlight/10"
-      iconTone="text-viz-highlight"
+      tone="border-viz-highlight bg-viz-highlight/10"
+      iconTone="bg-viz-highlight/15 text-viz-highlight"
     />
   )
 }
@@ -62,8 +62,8 @@ export function Example(props: CalloutProps) {
       {...props}
       icon={SparklesIcon}
       label="Real-world example"
-      tone="border-l-primary bg-primary/5"
-      iconTone="text-primary"
+      tone="border-primary bg-primary/5"
+      iconTone="bg-primary/15 text-primary"
     />
   )
 }
@@ -75,8 +75,8 @@ export function KeyIdea(props: CalloutProps) {
       {...props}
       icon={LightbulbIcon}
       label="Key idea"
-      tone="border-l-viz-model bg-viz-model/5"
-      iconTone="text-viz-model"
+      tone="border-viz-model bg-viz-model/5"
+      iconTone="bg-viz-model/15 text-viz-model"
     />
   )
 }
@@ -101,18 +101,18 @@ function CalloutFrame({
   return (
     <aside
       className={cn(
-        'flex flex-col gap-2 rounded-r-xl border-l-4 px-5 py-4',
+        'flex flex-col gap-2 rounded-xl border px-5 py-4',
         tone,
         className,
       )}
       style={style}
     >
-      <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
-        <Icon className={cn('size-4', iconTone)} aria-hidden="true" />
+      <p className="flex items-center gap-2.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+        <Icon className={cn('size-8 rounded-[4px] p-2', iconTone)} aria-hidden="true" />
         {label}
       </p>
       {title ? (
-        <p className="font-display text-lg/snug font-semibold">{title}</p>
+        <p className="font-display text-lg/snug font-extrabold">{title}</p>
       ) : null}
       <div className="flex flex-col gap-2 text-[0.975rem]/relaxed text-foreground/90">
         {children}
