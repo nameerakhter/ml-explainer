@@ -345,7 +345,7 @@ export const CURRICULUM: Track[] = [
         title: 'Recurrent neural networks',
         question: 'How does a network remember what came before?',
         minutes: 15,
-        status: 'planned',
+        status: 'live',
         prerequisites: ['training-deep-networks'],
       },
       {

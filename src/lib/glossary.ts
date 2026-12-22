@@ -47,6 +47,12 @@ export const GLOSSARY = {
       'The area under the ROC curve. It is the chance that a random positive example scores higher than a random negative one: 1 is perfect, 0.5 is guessing.',
     lesson: 'classification-metrics',
   },
+  'backpropagation-through-time': {
+    term: 'Backpropagation through time',
+    definition:
+      'Backpropagation applied to a recurrent network unrolled step by step, so blame travels from the last step back to the first.',
+    lesson: 'recurrent-networks',
+  },
   bagging: {
     term: 'Bagging',
     definition:
@@ -404,11 +410,29 @@ export const GLOSSARY = {
     lesson: 'backpropagation',
     aliases: ['numerical gradient check'],
   },
+  'gradient-clipping': {
+    term: 'Gradient clipping',
+    definition:
+      'Shrinking a gradient that is too big before taking a training step.',
+    lesson: 'recurrent-networks',
+  },
   'gradient-descent': {
     term: 'Gradient descent',
     definition:
       'A way to train a model: measure the slope of the loss, take a small step downhill, repeat.',
     lesson: 'gradient-descent',
+  },
+  gru: {
+    term: 'GRU (gated recurrent unit)',
+    definition:
+      'A recurrent network with two gates that decide what to keep in memory and what to replace.',
+    lesson: 'recurrent-networks',
+  },
+  'hidden-state': {
+    term: 'Hidden state',
+    definition:
+      'The list of numbers a recurrent network carries from one step to the next. It is its memory.',
+    lesson: 'recurrent-networks',
   },
   'hierarchical-clustering': {
     term: 'Hierarchical clustering',
@@ -541,6 +565,12 @@ export const GLOSSARY = {
     definition:
       "A formula that turns all of a model's errors into one number. Lower is better.",
     lesson: 'loss-functions',
+  },
+  lstm: {
+    term: 'LSTM (long short-term memory)',
+    definition:
+      'A recurrent network with a separate memory line and three gates, designed to remember over many steps.',
+    lesson: 'recurrent-networks',
   },
   'machine-learning': {
     term: 'Machine learning',
@@ -798,6 +828,12 @@ export const GLOSSARY = {
       'The first node of a tree. It holds all training examples and asks the first question.',
     lesson: 'decision-trees',
   },
+  sequence: {
+    term: 'Sequence',
+    definition:
+      'A list of items where order matters, like words in a sentence or daily temperatures.',
+    lesson: 'recurrent-networks',
+  },
   sgd: {
     term: 'Stochastic gradient descent (SGD)',
     definition:
@@ -883,6 +919,12 @@ export const GLOSSARY = {
     definition:
       'The score above which a classifier says “positive”. Moving it trades false alarms for misses.',
     lesson: 'classification-metrics',
+  },
+  token: {
+    term: 'Token',
+    definition:
+      'One piece of a sequence that a model reads, such as a word or part of a word.',
+    lesson: 'recurrent-networks',
   },
   training: {
     term: 'Training',

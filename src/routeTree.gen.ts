@@ -18,6 +18,7 @@ import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app
 import { Route as AppStochasticGradientDescentIndexRouteImport } from './routes/_app/stochastic-gradient-descent/index'
 import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
 import { Route as AppRegularizationIndexRouteImport } from './routes/_app/regularization/index'
+import { Route as AppRecurrentNetworksIndexRouteImport } from './routes/_app/recurrent-networks/index'
 import { Route as AppRandomForestsIndexRouteImport } from './routes/_app/random-forests/index'
 import { Route as AppPolynomialRegressionIndexRouteImport } from './routes/_app/polynomial-regression/index'
 import { Route as AppPerceptronIndexRouteImport } from './routes/_app/perceptron/index'
@@ -94,6 +95,12 @@ const AppRegularizationIndexRoute = AppRegularizationIndexRouteImport.update({
   path: '/regularization/',
   getParentRoute: () => AppRoute,
 } as any)
+const AppRecurrentNetworksIndexRoute =
+  AppRecurrentNetworksIndexRouteImport.update({
+    id: '/recurrent-networks/',
+    path: '/recurrent-networks/',
+    getParentRoute: () => AppRoute,
+  } as any)
 const AppRandomForestsIndexRoute = AppRandomForestsIndexRouteImport.update({
   id: '/random-forests/',
   path: '/random-forests/',
@@ -270,6 +277,7 @@ export interface FileRoutesByFullPath {
   '/perceptron/': typeof AppPerceptronIndexRoute
   '/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/random-forests/': typeof AppRandomForestsIndexRoute
+  '/recurrent-networks/': typeof AppRecurrentNetworksIndexRoute
   '/regularization/': typeof AppRegularizationIndexRoute
   '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
@@ -307,6 +315,7 @@ export interface FileRoutesByTo {
   '/perceptron': typeof AppPerceptronIndexRoute
   '/polynomial-regression': typeof AppPolynomialRegressionIndexRoute
   '/random-forests': typeof AppRandomForestsIndexRoute
+  '/recurrent-networks': typeof AppRecurrentNetworksIndexRoute
   '/regularization': typeof AppRegularizationIndexRoute
   '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
   '/stochastic-gradient-descent': typeof AppStochasticGradientDescentIndexRoute
@@ -346,6 +355,7 @@ export interface FileRoutesById {
   '/_app/perceptron/': typeof AppPerceptronIndexRoute
   '/_app/polynomial-regression/': typeof AppPolynomialRegressionIndexRoute
   '/_app/random-forests/': typeof AppRandomForestsIndexRoute
+  '/_app/recurrent-networks/': typeof AppRecurrentNetworksIndexRoute
   '/_app/regularization/': typeof AppRegularizationIndexRoute
   '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/_app/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
@@ -385,6 +395,7 @@ export interface FileRouteTypes {
     | '/perceptron/'
     | '/polynomial-regression/'
     | '/random-forests/'
+    | '/recurrent-networks/'
     | '/regularization/'
     | '/slopes-and-derivatives/'
     | '/stochastic-gradient-descent/'
@@ -422,6 +433,7 @@ export interface FileRouteTypes {
     | '/perceptron'
     | '/polynomial-regression'
     | '/random-forests'
+    | '/recurrent-networks'
     | '/regularization'
     | '/slopes-and-derivatives'
     | '/stochastic-gradient-descent'
@@ -460,6 +472,7 @@ export interface FileRouteTypes {
     | '/_app/perceptron/'
     | '/_app/polynomial-regression/'
     | '/_app/random-forests/'
+    | '/_app/recurrent-networks/'
     | '/_app/regularization/'
     | '/_app/slopes-and-derivatives/'
     | '/_app/stochastic-gradient-descent/'
@@ -536,6 +549,13 @@ declare module '@tanstack/react-router' {
       path: '/regularization'
       fullPath: '/regularization/'
       preLoaderRoute: typeof AppRegularizationIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/recurrent-networks/': {
+      id: '/_app/recurrent-networks/'
+      path: '/recurrent-networks'
+      fullPath: '/recurrent-networks/'
+      preLoaderRoute: typeof AppRecurrentNetworksIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/random-forests/': {
@@ -759,6 +779,7 @@ interface AppRouteChildren {
   AppPerceptronIndexRoute: typeof AppPerceptronIndexRoute
   AppPolynomialRegressionIndexRoute: typeof AppPolynomialRegressionIndexRoute
   AppRandomForestsIndexRoute: typeof AppRandomForestsIndexRoute
+  AppRecurrentNetworksIndexRoute: typeof AppRecurrentNetworksIndexRoute
   AppRegularizationIndexRoute: typeof AppRegularizationIndexRoute
   AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
   AppStochasticGradientDescentIndexRoute: typeof AppStochasticGradientDescentIndexRoute
@@ -798,6 +819,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppPerceptronIndexRoute: AppPerceptronIndexRoute,
   AppPolynomialRegressionIndexRoute: AppPolynomialRegressionIndexRoute,
   AppRandomForestsIndexRoute: AppRandomForestsIndexRoute,
+  AppRecurrentNetworksIndexRoute: AppRecurrentNetworksIndexRoute,
   AppRegularizationIndexRoute: AppRegularizationIndexRoute,
   AppSlopesAndDerivativesIndexRoute: AppSlopesAndDerivativesIndexRoute,
   AppStochasticGradientDescentIndexRoute:
