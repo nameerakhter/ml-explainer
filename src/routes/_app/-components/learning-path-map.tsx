@@ -7,72 +7,114 @@ import {
   LessonStatusDot,
 } from '@/components/lesson'
 import { Badge } from '@/components/ui/badge'
+import { TrackStamp } from '@/components/ui/track-stamp'
 import { CURRICULUM, type Lesson } from '@/lib/curriculum'
 import { countCompleted, getLessonStatus, useProgress } from '@/lib/progress'
 import { cn } from '@/lib/utils'
 
-/** Every track as a numbered stop on a vertical route, every lesson as a node. */
+import './route-line.css'
+
+/** The album: one page per track with its stamp, and every lesson in a list. */
 export default function LearningPathMap() {
   const progress = useProgress()
 
   return (
-    <ol className="flex flex-col gap-14">
+    <ol className="flex flex-col">
       {CURRICULUM.map((track, trackIndex) => {
         const live = track.lessons.filter((lesson) => lesson.status === 'live')
         const done = countCompleted(
           progress,
           live.map((lesson) => lesson.slug),
         )
+        const last = trackIndex === CURRICULUM.length - 1
         return (
-          <li
-            key={track.id}
-            aria-labelledby={`track-${track.id}`}
-            className="grid gap-5 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-10 lg:grid-cols-[20rem_minmax(0,1fr)]"
-          >
-            <div className="flex flex-col gap-2 md:sticky md:top-[calc(var(--top-bar-height)+1.5rem)] md:self-start">
-              <span className="tabular text-sm text-primary">
-                Track {String(trackIndex + 1).padStart(2, '0')}
-              </span>
-              <h3
-                id={`track-${track.id}`}
-                className="font-display text-2xl/tight font-semibold"
-              >
-                {track.title}
-              </h3>
-              <p className="text-sm/relaxed text-muted-foreground">
-                {track.description}
-              </p>
-              <div className="flex flex-wrap items-center gap-2 pt-1 text-xs text-muted-foreground">
-                <span className="tabular">{track.lessons.length} lessons</span>
-                {live.length > 0 ? (
-                  <span className="tabular">
-                    · {done}/{live.length} ready lessons done
-                  </span>
-                ) : null}
-                {track.wave > 1 ? <Badge variant="outline">Later</Badge> : null}
-              </div>
-            </div>
-
-            <ol className="relative flex flex-col">
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-4  left-[11px] w-0.5 rounded-full bg-border"
-              />
-              {track.lessons.map((lesson) => (
-                <LessonNode
-                  key={lesson.slug}
-                  lesson={lesson}
-                  status={getDisplayStatus(
-                    lesson.status,
-                    getLessonStatus(progress, lesson.slug),
-                  )}
+          <li key={track.id} aria-labelledby={`track-${track.id}`}>
+            <div className="grid gap-5 md:grid-cols-[16rem_minmax(0,1fr)] md:gap-10 lg:grid-cols-[20rem_minmax(0,1fr)]">
+              <div className="flex flex-col items-start gap-3 md:sticky md:top-[calc(var(--top-bar-height)+1.5rem)] md:self-start">
+                <TrackStamp
+                  trackId={track.id}
+                  size="album"
+                  tilted
+                  postmarked={live.length > 0 && done === live.length}
+                  className="md:mb-3"
                 />
-              ))}
-            </ol>
+                <p className="tabular text-sm text-muted-foreground">
+                  <span className="sr-only">Track {trackIndex + 1}. </span>
+                  {done}/{live.length} done
+                  {track.wave > 1 ? (
+                    <Badge variant="outline" className="ml-2">
+                      Later
+                    </Badge>
+                  ) : null}
+                </p>
+                <h3
+                  id={`track-${track.id}`}
+                  className="text-2xl/tight md:text-3xl/tight"
+                >
+                  {track.title}
+                </h3>
+                <p className="text-sm/relaxed text-muted-foreground">
+                  {track.description}
+                </p>
+              </div>
+
+              <ol className="flex flex-col divide-y self-start rounded-lg border bg-card px-2 sm:px-3">
+                {track.lessons.map((lesson) => (
+                  <LessonNode
+                    key={lesson.slug}
+                    lesson={lesson}
+                    status={getDisplayStatus(
+                      lesson.status,
+                      getLessonStatus(progress, lesson.slug),
+                    )}
+                  />
+                ))}
+              </ol>
+            </div>
+            {last ? <div className="h-4" /> : <RouteLine index={trackIndex} />}
           </li>
         )
       })}
     </ol>
+  )
+}
+
+/** Dashed route from one stamp to the next. A solid mask path reveals it. */
+function RouteLine({ index }: { index: number }) {
+  const id = `route-${index}`
+  const path = 'M50 0C90 25 10 55 50 80'
+  return (
+    <svg
+      viewBox="0 0 100 80"
+      aria-hidden="true"
+      fill="none"
+      className="mx-auto my-2 h-20 w-25 text-muted-foreground md:mx-0 md:ml-16"
+    >
+      <mask
+        id={id}
+        maskUnits="userSpaceOnUse"
+        x="0"
+        y="0"
+        width="100"
+        height="80"
+      >
+        <path
+          d={path}
+          pathLength={1}
+          stroke="#fff"
+          strokeWidth="8"
+          className="route-line-draw"
+        />
+      </mask>
+      <path
+        d={path}
+        stroke="currentColor"
+        strokeWidth="3"
+        strokeDasharray="6 7"
+        strokeLinecap="round"
+        mask={`url(#${id})`}
+      />
+    </svg>
   )
 }
 
@@ -85,7 +127,7 @@ function LessonNode({
 }) {
   const body = (
     <>
-      <span className="relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full bg-background">
+      <span className="flex size-6 shrink-0 items-center justify-center">
         <LessonStatusDot status={status} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -107,7 +149,7 @@ function LessonNode({
         </span>
         <span className="text-sm text-muted-foreground">{lesson.question}</span>
       </span>
-      <span className="flex shrink-0 items-center gap-1 pt-0.5 text-xs text-muted-foreground">
+      <span className="flex shrink-0 items-center gap-1 pt-0.5 text-xs whitespace-nowrap text-muted-foreground">
         {status === 'coming-soon' ? (
           'Coming soon'
         ) : (
@@ -129,7 +171,7 @@ function LessonNode({
       {lesson.status === 'live' ? (
         <LessonLink
           slug={lesson.slug}
-          className="group flex items-start gap-3 rounded-xl px-0 py-3 pr-2 transition-colors outline-none hover:bg-accent/40 focus-visible:ring-3 focus-visible:ring-ring/50 sm:pr-3"
+          className="group flex min-h-11 items-start gap-2 rounded-md py-3 pr-1 transition-colors hover:bg-accent/40 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:gap-3 sm:pr-2"
         >
           {body}
         </LessonLink>

@@ -1,0 +1,138 @@
+/*
+ * Perforated stamp, CSS 3D. Width and height must be multiples of --pitch,
+ * or the holes are cut off on one side. Never put a mask, filter or opacity on
+ * .stamp itself: it flattens preserve-3d.
+ */
+.stamp-scene {
+  perspective: 900px;
+}
+
+.stamp {
+  --r: 5px;
+  --pitch: calc(var(--r) * 3.2);
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.stamp-sm {
+  --r: 1.25px;
+  width: 32px;
+  height: 40px;
+}
+
+.stamp-md {
+  --r: 2.5px;
+  width: 128px;
+  height: 160px;
+}
+
+.stamp-lg {
+  width: 144px;
+  height: 192px;
+}
+
+.stamp-face {
+  position: absolute;
+  inset: 0;
+  background: var(--stamp-paper);
+  mask:
+    radial-gradient(
+        circle at center,
+        #0000 var(--r),
+        #000 calc(var(--r) + 0.5px)
+      )
+      calc(var(--pitch) / -2) calc(var(--pitch) / -2) / var(--pitch)
+      var(--pitch),
+    linear-gradient(#000 0 0) center / calc(100% - var(--pitch))
+      calc(100% - var(--pitch)) no-repeat;
+}
+
+.dark .stamp-face {
+  background: #eaf2e4;
+}
+
+.stamp-art {
+  position: absolute;
+  inset: calc(var(--pitch) * 1.1);
+}
+
+.stamp-motif {
+  position: absolute;
+  inset: 20% 18%;
+}
+
+.stamp-edge,
+.stamp-shadow {
+  display: none;
+}
+
+@media (min-width: 40rem) {
+  .stamp-lg {
+    width: 176px;
+    height: 224px;
+  }
+}
+
+@media (min-width: 48rem) {
+  .stamp-album {
+    width: 224px;
+    height: 288px;
+  }
+
+  .stamp-3d {
+    transform: rotateX(calc(12deg + var(--tilt-x, 0deg)))
+      rotateY(calc(-18deg + var(--tilt-y, 0deg))) rotateZ(var(--roll, -4deg));
+    transition: transform 150ms var(--ease-out-soft);
+  }
+
+  .stamp-3d .stamp-edge {
+    display: block;
+    position: absolute;
+    inset: 6px;
+    background: var(--border);
+    transform: translateZ(-5px);
+  }
+
+  .stamp-3d .stamp-shadow {
+    display: block;
+    position: absolute;
+    inset: 8px;
+    background: rgb(20 40 31 / 0.33);
+    filter: blur(14px);
+    transform: translateZ(-40px) translate(14px, 22px);
+  }
+
+  .stamp-3d .stamp-motif {
+    transform: translateZ(34px);
+  }
+}
+
+.stamp-postmark {
+  position: absolute;
+  top: -10%;
+  right: -16%;
+  width: 62%;
+  transform: translateZ(40px) rotate(-12deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp-postmark {
+    animation: postmark 280ms var(--ease-out-soft) backwards;
+  }
+
+  .stamp-drop {
+    animation: stamp-drop 600ms var(--ease-out-soft) backwards;
+  }
+}
+
+@keyframes postmark {
+  from {
+    transform: translateZ(40px) rotate(0deg) scale(1.6);
+  }
+}
+
+@keyframes stamp-drop {
+  from {
+    transform: translateY(-40px) rotateZ(8deg);
+  }
+}
