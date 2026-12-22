@@ -720,6 +720,12 @@ export const GLOSSARY = {
     lesson: 'loss-functions',
     aliases: ['MSE'],
   },
+  'neighbor-graph': {
+    term: 'Neighbor graph',
+    definition:
+      'A drawing that joins each point to its few closest points. It records who is near whom.',
+    lesson: 't-sne-and-umap',
+  },
   'noise-point': {
     term: 'Noise point',
     definition:
@@ -1018,6 +1024,13 @@ export const GLOSSARY = {
       'A training point that sits on the edge of the margin. Only these points decide where an SVM draws its line.',
     lesson: 'support-vector-machines',
   },
+  't-sne': {
+    term: 't-SNE',
+    definition:
+      'A method that draws many-feature data in 2D by keeping near neighbors together. Sizes and gaps on its map are not reliable.',
+    lesson: 't-sne-and-umap',
+    aliases: ['tsne', 't-distributed stochastic neighbor embedding'],
+  },
   'tangent-line': {
     term: 'Tangent line',
     definition:
@@ -1084,6 +1097,13 @@ export const GLOSSARY = {
     definition:
       'Roughly how far off a model is on a typical example. It is the square root of the average squared miss, and its short name is RMSE.',
     lesson: 'train-test-split',
+  },
+  umap: {
+    term: 'UMAP',
+    definition:
+      'A method that builds a neighbor graph of the data and then lays that graph out in 2D.',
+    lesson: 't-sne-and-umap',
+    aliases: ['uniform manifold approximation and projection'],
   },
   underfitting: {
     term: 'Underfitting',

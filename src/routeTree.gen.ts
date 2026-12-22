@@ -14,6 +14,7 @@ import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppWhatIsMlIndexRouteImport } from './routes/_app/what-is-ml/index'
 import { Route as AppTrainingDeepNetworksIndexRouteImport } from './routes/_app/training-deep-networks/index'
 import { Route as AppTrainTestSplitIndexRouteImport } from './routes/_app/train-test-split/index'
+import { Route as AppTSneAndUmapIndexRouteImport } from './routes/_app/t-sne-and-umap/index'
 import { Route as AppSupportVectorMachinesIndexRouteImport } from './routes/_app/support-vector-machines/index'
 import { Route as AppStochasticGradientDescentIndexRouteImport } from './routes/_app/stochastic-gradient-descent/index'
 import { Route as AppSlopesAndDerivativesIndexRouteImport } from './routes/_app/slopes-and-derivatives/index'
@@ -72,6 +73,11 @@ const AppTrainingDeepNetworksIndexRoute =
 const AppTrainTestSplitIndexRoute = AppTrainTestSplitIndexRouteImport.update({
   id: '/train-test-split/',
   path: '/train-test-split/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppTSneAndUmapIndexRoute = AppTSneAndUmapIndexRouteImport.update({
+  id: '/t-sne-and-umap/',
+  path: '/t-sne-and-umap/',
   getParentRoute: () => AppRoute,
 } as any)
 const AppSupportVectorMachinesIndexRoute =
@@ -296,6 +302,7 @@ export interface FileRoutesByFullPath {
   '/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
   '/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
+  '/t-sne-and-umap/': typeof AppTSneAndUmapIndexRoute
   '/train-test-split/': typeof AppTrainTestSplitIndexRoute
   '/training-deep-networks/': typeof AppTrainingDeepNetworksIndexRoute
   '/what-is-ml/': typeof AppWhatIsMlIndexRoute
@@ -336,6 +343,7 @@ export interface FileRoutesByTo {
   '/slopes-and-derivatives': typeof AppSlopesAndDerivativesIndexRoute
   '/stochastic-gradient-descent': typeof AppStochasticGradientDescentIndexRoute
   '/support-vector-machines': typeof AppSupportVectorMachinesIndexRoute
+  '/t-sne-and-umap': typeof AppTSneAndUmapIndexRoute
   '/train-test-split': typeof AppTrainTestSplitIndexRoute
   '/training-deep-networks': typeof AppTrainingDeepNetworksIndexRoute
   '/what-is-ml': typeof AppWhatIsMlIndexRoute
@@ -378,6 +386,7 @@ export interface FileRoutesById {
   '/_app/slopes-and-derivatives/': typeof AppSlopesAndDerivativesIndexRoute
   '/_app/stochastic-gradient-descent/': typeof AppStochasticGradientDescentIndexRoute
   '/_app/support-vector-machines/': typeof AppSupportVectorMachinesIndexRoute
+  '/_app/t-sne-and-umap/': typeof AppTSneAndUmapIndexRoute
   '/_app/train-test-split/': typeof AppTrainTestSplitIndexRoute
   '/_app/training-deep-networks/': typeof AppTrainingDeepNetworksIndexRoute
   '/_app/what-is-ml/': typeof AppWhatIsMlIndexRoute
@@ -420,6 +429,7 @@ export interface FileRouteTypes {
     | '/slopes-and-derivatives/'
     | '/stochastic-gradient-descent/'
     | '/support-vector-machines/'
+    | '/t-sne-and-umap/'
     | '/train-test-split/'
     | '/training-deep-networks/'
     | '/what-is-ml/'
@@ -460,6 +470,7 @@ export interface FileRouteTypes {
     | '/slopes-and-derivatives'
     | '/stochastic-gradient-descent'
     | '/support-vector-machines'
+    | '/t-sne-and-umap'
     | '/train-test-split'
     | '/training-deep-networks'
     | '/what-is-ml'
@@ -501,6 +512,7 @@ export interface FileRouteTypes {
     | '/_app/slopes-and-derivatives/'
     | '/_app/stochastic-gradient-descent/'
     | '/_app/support-vector-machines/'
+    | '/_app/t-sne-and-umap/'
     | '/_app/train-test-split/'
     | '/_app/training-deep-networks/'
     | '/_app/what-is-ml/'
@@ -545,6 +557,13 @@ declare module '@tanstack/react-router' {
       path: '/train-test-split'
       fullPath: '/train-test-split/'
       preLoaderRoute: typeof AppTrainTestSplitIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/t-sne-and-umap/': {
+      id: '/_app/t-sne-and-umap/'
+      path: '/t-sne-and-umap'
+      fullPath: '/t-sne-and-umap/'
+      preLoaderRoute: typeof AppTSneAndUmapIndexRouteImport
       parentRoute: typeof AppRoute
     }
     '/_app/support-vector-machines/': {
@@ -824,6 +843,7 @@ interface AppRouteChildren {
   AppSlopesAndDerivativesIndexRoute: typeof AppSlopesAndDerivativesIndexRoute
   AppStochasticGradientDescentIndexRoute: typeof AppStochasticGradientDescentIndexRoute
   AppSupportVectorMachinesIndexRoute: typeof AppSupportVectorMachinesIndexRoute
+  AppTSneAndUmapIndexRoute: typeof AppTSneAndUmapIndexRoute
   AppTrainTestSplitIndexRoute: typeof AppTrainTestSplitIndexRoute
   AppTrainingDeepNetworksIndexRoute: typeof AppTrainingDeepNetworksIndexRoute
   AppWhatIsMlIndexRoute: typeof AppWhatIsMlIndexRoute
@@ -867,6 +887,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppStochasticGradientDescentIndexRoute:
     AppStochasticGradientDescentIndexRoute,
   AppSupportVectorMachinesIndexRoute: AppSupportVectorMachinesIndexRoute,
+  AppTSneAndUmapIndexRoute: AppTSneAndUmapIndexRoute,
   AppTrainTestSplitIndexRoute: AppTrainTestSplitIndexRoute,
   AppTrainingDeepNetworksIndexRoute: AppTrainingDeepNetworksIndexRoute,
   AppWhatIsMlIndexRoute: AppWhatIsMlIndexRoute,
