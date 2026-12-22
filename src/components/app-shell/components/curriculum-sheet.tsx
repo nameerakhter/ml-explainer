@@ -42,9 +42,9 @@ export default function CurriculumSheet({
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent
         side="left"
-        className="w-[min(92vw,24rem)] gap-0 p-0 sm:max-w-none"
+        className="w-[min(92vw,24rem)] gap-0 bg-paper p-0 sm:max-w-none"
       >
-        <SheetHeader className="gap-3 border-b bg-paper p-5">
+        <SheetHeader className="gap-3 border-b p-5">
           <SheetTitle className="font-display text-2xl font-semibold">
             The learning path
           </SheetTitle>
@@ -65,7 +65,7 @@ export default function CurriculumSheet({
             <Link
               to="/"
               onClick={close}
-              className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
+              className="flex min-h-11 items-center gap-1.5 text-muted-foreground hover:text-foreground"
             >
               <HomeIcon className="size-4" aria-hidden="true" />
               Home
@@ -73,7 +73,7 @@ export default function CurriculumSheet({
             <Link
               to="/glossary"
               onClick={close}
-              className="flex items-center gap-1.5 text-muted-foreground hover:text-foreground"
+              className="flex min-h-11 items-center gap-1.5 text-muted-foreground hover:text-foreground"
             >
               <BookOpenIcon className="size-4" aria-hidden="true" />
               Glossary
@@ -94,7 +94,11 @@ export default function CurriculumSheet({
                   </span>
                   <span>{track.title}</span>
                 </p>
-                <ol className="flex flex-col">
+                <ol className="relative flex flex-col">
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-4 left-4.75 border-l-2 border-dashed border-input"
+                  />
                   {track.lessons.map((lesson) => {
                     const status = getDisplayStatus(
                       lesson.status,
@@ -103,7 +107,16 @@ export default function CurriculumSheet({
                     const isCurrent = lesson.slug === currentSlug
                     const content = (
                       <>
-                        <LessonStatusDot status={status} className="mt-1.5" />
+                        <span
+                          className={cn(
+                            'relative flex size-6 shrink-0 items-center justify-center rounded-full',
+                            isCurrent
+                              ? 'bg-brand-2 ring-2 ring-brand-ink'
+                              : 'bg-paper',
+                          )}
+                        >
+                          <LessonStatusDot status={status} />
+                        </span>
                         <span className="flex min-w-0 flex-1 flex-col">
                           <span className="truncate">{lesson.title}</span>
                           {status === 'coming-soon' ? (
@@ -125,7 +138,7 @@ export default function CurriculumSheet({
                             onClick={close}
                             aria-current={isCurrent ? 'page' : undefined}
                             className={cn(
-                              'flex items-start gap-3 rounded-lg p-2  text-sm transition-colors hover:bg-muted',
+                              'flex min-h-11 items-start gap-2 rounded-lg p-2 text-sm transition-colors hover:bg-muted',
                               isCurrent
                                 ? 'bg-accent font-medium text-accent-foreground hover:bg-accent'
                                 : null,
@@ -134,7 +147,7 @@ export default function CurriculumSheet({
                             {content}
                           </LessonLink>
                         ) : (
-                          <div className="flex items-start gap-3 p-2  text-sm text-muted-foreground">
+                          <div className="flex items-start gap-2 p-2 text-sm text-muted-foreground">
                             {content}
                           </div>
                         )}
