@@ -23,7 +23,12 @@ export default function ThemeMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon-lg" aria-label={`Theme: ${theme}`}>
+        <Button
+          variant="outline"
+          size="icon-lg"
+          className="size-11 border-input bg-card"
+          aria-label={`Theme: ${theme}`}
+        >
           <SunIcon className="dark:hidden" />
           <MoonIcon className="hidden dark:block" />
         </Button>

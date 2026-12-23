@@ -1,22 +1,24 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
-@import '@fontsource-variable/geist';
+@import '@fontsource-variable/instrument-sans';
 @import '@fontsource-variable/geist-mono';
-@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/bricolage-grotesque';
 
 @custom-variant dark (&:is(.dark *));
 
 /*
- * Design tokens: "the lab notebook".
- * Paper-like neutrals, one indigo-violet accent, and a semantic viz palette.
+ * Design tokens: "stamp album".
+ * Pale green paper, postal red accent, four stamp grounds and a semantic viz palette.
  * See docs/plan/ui-redesign.md §2 and docs/plan/component-kit.md.
  */
 
 @theme inline {
-  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-heading: 'Fraunces Variable', ui-serif, Georgia, serif;
-  --font-display: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-sans: 'Instrument Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading:
+    'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display:
+    'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Geist Mono Variable', ui-monospace, SFMono-Regular, monospace;
 
   --color-background: var(--background);
@@ -39,6 +41,9 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-paper: var(--paper);
+  --color-brand-2: var(--brand-2);
+  --color-brand-3: var(--brand-3);
+  --color-brand-4: var(--brand-4);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -94,33 +99,33 @@
 
 :root {
   color-scheme: light;
-  --radius: 0.75rem;
+  --radius: 0.5rem;
 
-  --background: oklch(0.985 0.006 85);
-  --paper: oklch(0.97 0.009 85);
-  --foreground: oklch(0.2 0.02 265);
-  --card: oklch(0.995 0.004 85);
-  --card-foreground: oklch(0.2 0.02 265);
-  --popover: oklch(0.995 0.004 85);
-  --popover-foreground: oklch(0.2 0.02 265);
-  --primary: oklch(0.52 0.2 275);
-  --primary-foreground: oklch(0.985 0.006 85);
-  --secondary: oklch(0.95 0.012 85);
-  --secondary-foreground: oklch(0.25 0.02 265);
-  --muted: oklch(0.95 0.01 85);
-  --muted-foreground: oklch(0.47 0.02 265);
-  --accent: oklch(0.94 0.03 275);
-  --accent-foreground: oklch(0.3 0.12 275);
-  --destructive: oklch(0.55 0.2 27);
-  --success: oklch(0.52 0.13 155);
-  --border: oklch(0.9 0.012 85);
-  --input: oklch(0.88 0.012 85);
-  --ring: oklch(0.55 0.2 275);
+  --background: #f1f5ec;
+  --paper: #e4ecdd;
+  --foreground: #14281f;
+  --card: #fbfdf8;
+  --card-foreground: #14281f;
+  --popover: #fbfdf8;
+  --popover-foreground: #14281f;
+  --primary: #b8321a;
+  --primary-foreground: #fff9f5;
+  --secondary: #dce7d5;
+  --secondary-foreground: #14281f;
+  --muted: #e4ecdd;
+  --muted-foreground: #4a5f54;
+  --accent: #fbddd2;
+  --accent-foreground: #7a1e0e;
+  --destructive: #b3123b;
+  --success: #1b6b42;
+  --border: #c6d3bf;
+  --input: #7f9184;
+  --ring: #b8321a;
 
   --chart-1: oklch(0.55 0.14 245);
   --chart-2: oklch(0.6 0.17 35);
   --chart-3: oklch(0.55 0.12 165);
-  --chart-4: oklch(0.52 0.2 275);
+  --chart-4: var(--primary);
   --chart-5: oklch(0.62 0.14 75);
 
   --sidebar: var(--paper);
@@ -141,7 +146,7 @@
   --viz-class-b: oklch(0.6 0.17 45);
   --viz-class-c: oklch(0.55 0.13 150);
   --viz-highlight: oklch(0.64 0.14 80);
-  --viz-grid: oklch(0.91 0.01 85);
+  --viz-grid: #c6d3bf;
   --viz-axis: oklch(0.5 0.02 265);
 
   --ml-class-0: var(--viz-class-a);
@@ -157,37 +162,49 @@
   --ml-residual: var(--viz-error);
   --ml-regression-line: var(--viz-model);
 
+  --brand-2: #f4b72f;
+  --brand-3: #1d5fa8;
+  --brand-4: #2e7d4f;
+
+  /* Printed stamps keep these colors in both themes. */
+  --stamp-1: #b8321a;
+  --stamp-2: #f4b72f;
+  --stamp-3: #1d5fa8;
+  --stamp-4: #2e7d4f;
+  --stamp-paper: #fbfdf8;
+  --stamp-ink: #14281f;
+
   --top-bar-height: 3.5rem;
 }
 
 .dark {
   color-scheme: dark;
 
-  --background: oklch(0.17 0.015 265);
-  --paper: oklch(0.2 0.016 265);
-  --foreground: oklch(0.93 0.01 85);
-  --card: oklch(0.205 0.016 265);
-  --card-foreground: oklch(0.93 0.01 85);
-  --popover: oklch(0.22 0.017 265);
-  --popover-foreground: oklch(0.93 0.01 85);
-  --primary: oklch(0.74 0.14 275);
-  --primary-foreground: oklch(0.17 0.015 265);
-  --secondary: oklch(0.25 0.018 265);
-  --secondary-foreground: oklch(0.93 0.01 85);
-  --muted: oklch(0.24 0.016 265);
-  --muted-foreground: oklch(0.72 0.015 265);
-  --accent: oklch(0.28 0.05 275);
-  --accent-foreground: oklch(0.9 0.06 275);
-  --destructive: oklch(0.7 0.17 25);
-  --success: oklch(0.75 0.14 155);
-  --border: oklch(0.3 0.016 265);
-  --input: oklch(0.34 0.016 265);
-  --ring: oklch(0.74 0.14 275);
+  --background: #0e1d17;
+  --paper: #14271f;
+  --foreground: #eaf2e4;
+  --card: #172c23;
+  --card-foreground: #eaf2e4;
+  --popover: #1c342a;
+  --popover-foreground: #eaf2e4;
+  --primary: #ff9478;
+  --primary-foreground: #2a0b04;
+  --secondary: #203a2f;
+  --secondary-foreground: #eaf2e4;
+  --muted: #1c342a;
+  --muted-foreground: #a6baad;
+  --accent: #4a251b;
+  --accent-foreground: #ffd0c2;
+  --destructive: #ff8fa3;
+  --success: #6fd79c;
+  --border: #2c4a3d;
+  --input: #64806f;
+  --ring: #ff9478;
 
   --chart-1: oklch(0.74 0.12 245);
   --chart-2: oklch(0.76 0.14 45);
   --chart-3: oklch(0.76 0.12 165);
-  --chart-4: oklch(0.74 0.14 275);
+  --chart-4: var(--primary);
   --chart-5: oklch(0.82 0.13 85);
 
   --viz-data: oklch(0.74 0.11 245);
@@ -198,8 +215,12 @@
   --viz-class-b: oklch(0.77 0.14 50);
   --viz-class-c: oklch(0.76 0.13 150);
   --viz-highlight: oklch(0.84 0.14 88);
-  --viz-grid: oklch(0.27 0.016 265);
+  --viz-grid: #2c4a3d;
   --viz-axis: oklch(0.66 0.015 265);
+
+  --brand-2: #f6c552;
+  --brand-3: #7db4f2;
+  --brand-4: #7ccb97;
 }
 
 @layer base {
@@ -209,7 +230,6 @@
 
   html {
     @apply font-sans antialiased;
-    font-feature-settings: 'ss01';
     text-rendering: optimizeLegibility;
     scroll-padding-top: calc(var(--top-bar-height) + 1.5rem);
   }
@@ -224,8 +244,17 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    font-optical-sizing: auto;
+    letter-spacing: -0.03em;
     text-wrap: balance;
+  }
+
+  h1 {
+    font-weight: 800;
+  }
+
+  h2,
+  h3 {
+    font-weight: 700;
   }
 
   p,
@@ -342,4 +371,15 @@
   &::before {
     content: 'Figure ' counter(figure);
   }
+}
+
+/* Airmail envelope edge: diagonal bars. */
+@utility airmail {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--primary) 0 12px,
+    var(--card) 12px 20px,
+    var(--brand-3) 20px 32px,
+    var(--card) 32px 40px
+  );
 }

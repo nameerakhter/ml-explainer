@@ -23,7 +23,7 @@ export function Analogy(props: CalloutProps) {
       {...props}
       icon={WaypointsIcon}
       label="Think of it like…"
-      tone="border-l-viz-gradient bg-viz-gradient/5"
+      tone="bg-[color-mix(in_oklab,var(--viz-gradient)_16%,var(--card))]"
       iconTone="text-viz-gradient"
     />
   )
@@ -36,7 +36,7 @@ export function Note(props: CalloutProps) {
       {...props}
       icon={InfoIcon}
       label="Note"
-      tone="border-l-muted-foreground/50 bg-muted/50"
+      tone="bg-[color-mix(in_oklab,var(--muted-foreground)_16%,var(--card))]"
       iconTone="text-muted-foreground"
     />
   )
@@ -49,7 +49,7 @@ export function Warning(props: CalloutProps) {
       {...props}
       icon={TriangleAlertIcon}
       label="Watch out"
-      tone="border-l-viz-highlight bg-viz-highlight/10"
+      tone="bg-[color-mix(in_oklab,var(--viz-highlight)_16%,var(--card))]"
       iconTone="text-viz-highlight"
     />
   )
@@ -62,7 +62,7 @@ export function Example(props: CalloutProps) {
       {...props}
       icon={SparklesIcon}
       label="Real-world example"
-      tone="border-l-primary bg-primary/5"
+      tone="bg-[color-mix(in_oklab,var(--primary)_16%,var(--card))]"
       iconTone="text-primary"
     />
   )
@@ -75,7 +75,7 @@ export function KeyIdea(props: CalloutProps) {
       {...props}
       icon={LightbulbIcon}
       label="Key idea"
-      tone="border-l-viz-model bg-viz-model/5"
+      tone="bg-[color-mix(in_oklab,var(--viz-model)_16%,var(--card))]"
       iconTone="text-viz-model"
     />
   )
@@ -101,18 +101,22 @@ function CalloutFrame({
   return (
     <aside
       className={cn(
-        'flex flex-col gap-2 rounded-r-xl border-l-4 px-5 py-4',
-        tone,
+        'flex flex-col gap-2 rounded-lg border bg-card px-5 pb-4',
         className,
       )}
       style={style}
     >
-      <p className="flex items-center gap-1.5 text-xs font-semibold tracking-wider text-muted-foreground uppercase">
+      <p
+        className={cn(
+          '-ml-5 flex items-center gap-1.5 self-start rounded-tl-lg rounded-br-lg px-3 py-1.5 text-xs font-semibold tracking-wider uppercase',
+          tone,
+        )}
+      >
         <Icon className={cn('size-4', iconTone)} aria-hidden="true" />
         {label}
       </p>
       {title ? (
-        <p className="font-display text-lg/snug font-semibold">{title}</p>
+        <p className="font-display text-lg/snug font-bold">{title}</p>
       ) : null}
       <div className="flex flex-col gap-2 text-[0.975rem]/relaxed text-foreground/90">
         {children}

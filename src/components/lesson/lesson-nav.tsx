@@ -41,11 +41,11 @@ export function LessonNav({
       {next ? (
         <NavCard lesson={next} direction="next" />
       ) : upcoming ? (
-        <div className="flex flex-col gap-1 rounded-xl border border-dashed p-5 text-right">
+        <div className="flex flex-col gap-1 rounded-lg border border-dashed p-5 text-right">
           <span className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
             Coming soon
           </span>
-          <span className="font-display text-lg font-semibold text-muted-foreground">
+          <span className="font-display text-lg font-bold text-muted-foreground">
             {upcoming.title}
           </span>
           <span className="text-sm text-muted-foreground">
@@ -69,7 +69,7 @@ function NavCard({
     <LessonLink
       slug={lesson.slug}
       className={cn(
-        'group flex flex-col gap-1 rounded-xl border bg-card p-5 transition-colors hover:border-primary/50 hover:bg-accent/40',
+        'group flex flex-col gap-1 rounded-lg border bg-card p-5 transition-colors hover:border-primary/50 hover:bg-accent/40',
         isNext ? 'text-right sm:col-start-2' : null,
       )}
     >
@@ -90,7 +90,7 @@ function NavCard({
           />
         ) : null}
       </span>
-      <span className="font-display text-lg font-semibold group-hover:text-primary">
+      <span className="font-display text-lg font-bold group-hover:text-primary">
         {lesson.title}
       </span>
       <span className="text-sm text-muted-foreground">{lesson.question}</span>

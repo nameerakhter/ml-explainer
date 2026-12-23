@@ -3,12 +3,15 @@ import { CheckIcon, CircleCheckBigIcon, PartyPopperIcon } from 'lucide-react'
 import { useCurrentLesson } from './lesson-context'
 
 import { Button } from '@/components/ui/button'
+import { Postmark } from '@/components/ui/postmark'
 import {
   markLessonComplete,
   markLessonIncomplete,
   useLessonProgress,
 } from '@/lib/progress'
 import { cn, type WithBasicProps } from '@/lib/utils'
+
+import '@/components/ui/track-stamp.css'
 
 type RecapProps = WithBasicProps<{
   /** "You can now…" items, each finishing that sentence. */
@@ -28,14 +31,17 @@ export function Recap({ items, slug: slugProp, className, style }: RecapProps) {
     <section
       aria-labelledby="recap-heading"
       className={cn(
-        'flex flex-col gap-5 rounded-2xl border bg-paper p-6 md:p-8',
+        'relative flex flex-col gap-5 rounded-lg border bg-paper p-6 md:p-8',
         className,
       )}
       style={style}
     >
+      {done ? (
+        <Postmark className="stamp-postmark pointer-events-none top-3! right-3! w-20!" />
+      ) : null}
       <h2
         id="recap-heading"
-        className="font-display text-2xl font-semibold tracking-tight md:text-3xl"
+        className="pr-20 font-display text-2xl font-bold md:text-3xl"
       >
         {items?.length ? 'You can now…' : 'Finished reading?'}
       </h2>
