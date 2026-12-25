@@ -1,5 +1,7 @@
 import { Link } from '@tanstack/react-router'
 
+import GitHubLink from './github-link'
+
 import { Logo } from '@/components/ui/logo'
 
 type SiteFooterProps = {
@@ -23,6 +25,11 @@ export default function SiteFooter({ onOpenLessons }: SiteFooterProps) {
             lessons, playing with live models and checking yourself. No sign-up;
             progress stays in your browser.
           </p>
+          <p className="max-w-[44ch] leading-relaxed">
+            Free and open source. If it helped you, a star helps other learners
+            find it.
+          </p>
+          <GitHubLink className="w-fit">Star on GitHub</GitHubLink>
         </div>
         <nav aria-label="Footer" className="flex flex-col">
           <p className="text-xs font-semibold tracking-wider text-muted-foreground uppercase">
@@ -41,14 +48,6 @@ export default function SiteFooter({ onOpenLessons }: SiteFooterProps) {
           >
             Glossary
           </Link>
-          <a
-            href="https://github.com/nameerakhter/ml-explainer"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex min-h-11 w-fit items-center hover:text-primary"
-          >
-            Source on GitHub
-          </a>
         </nav>
         <div className="flex flex-col text-muted-foreground">
           <p className="text-xs font-semibold tracking-wider uppercase">

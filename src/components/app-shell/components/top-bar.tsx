@@ -1,6 +1,7 @@
 import { Link } from '@tanstack/react-router'
 import { LibraryBigIcon, SearchIcon } from 'lucide-react'
 
+import GitHubLink from './github-link'
 import ThemeMenu from './theme-menu'
 
 import { Button } from '@/components/ui/button'
@@ -81,6 +82,9 @@ export default function TopBar({
             <Kbd>K</Kbd>
           </span>
         </Button>
+        <GitHubLink className="hidden lg:inline-flex">
+          Star<span className="sr-only"> ML Explainer on GitHub</span>
+        </GitHubLink>
         <ThemeMenu />
       </div>
       {currentLesson ? <ReadingProgress /> : null}
