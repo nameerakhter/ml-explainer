@@ -4,6 +4,8 @@ Interactive lessons that teach machine learning from zero. No account, no setup,
 
 **Live site: [ml-explainer.nameer.live](https://ml-explainer.nameer.live)**
 
+If a lesson helped you, please star this repository. It helps other learners find it.
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 ## What this is

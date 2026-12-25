@@ -1,0 +1,46 @@
+.github-star {
+  overflow: visible;
+  color: var(--brand-2);
+}
+
+.github-star-shape,
+.github-star-sparks {
+  transform-origin: 12px 12px;
+}
+
+.github-star-shape {
+  stroke: color-mix(in oklab, var(--brand-2), black 30%);
+  animation: github-star-arrive 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 400ms
+    backwards;
+  transition: transform 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.github-star-sparks {
+  opacity: 0;
+}
+
+/* A five-pointed star looks the same after 144 degrees, so it lands upright. */
+.github-link:is(:hover, :focus-visible) .github-star-shape {
+  transform: rotate(144deg) scale(1.2);
+}
+
+.github-link:is(:hover, :focus-visible) .github-star-sparks {
+  animation: github-star-burst 600ms ease-out;
+}
+
+@keyframes github-star-arrive {
+  from {
+    transform: rotate(-144deg) scale(0);
+  }
+}
+
+@keyframes github-star-burst {
+  from {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
